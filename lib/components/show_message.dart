@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+
+class ShowMessage extends StatelessWidget {
+  ShowMessage({this.message, this.isError});
+
+  final String message;
+  final bool isError;
+
+  Color calculateColor() {
+    if (isError == true) {
+      return Colors.red;
+    } else {
+      return Colors.green;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      message ?? '',
+      textAlign: TextAlign.center,
+      style: TextStyle(color: calculateColor()),
+    );
+  }
+}

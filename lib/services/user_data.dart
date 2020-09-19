@@ -1,0 +1,49 @@
+import 'dart:convert';
+import 'package:flutter/cupertino.dart';
+import 'package:foodapp_master/models/user_model.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'network_helper.dart';
+
+class UserData {
+  Future<String> getCurrentUserPhone() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var userPhone = prefs.getString('userPhone');
+    return userPhone;
+  }
+
+  Future<UserModel> getChefData({@required String phoneNumber}) async {
+    NetworkHelper networkHelper = NetworkHelper();
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/users/$phoneNumber';
+    http.Response response = await networkHelper.getData(url);
+    if (response != null) {
+      var userData = jsonDecode(response.body);
+      if (userData['message'] == null) {
+        return UserModel.fromJson(userData);
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future getCustomerData({@required String phoneNumber}) async {
+    NetworkHelper networkHelper = NetworkHelper();
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/users/$phoneNumber';
+    http.Response response = await networkHelper.getData(url);
+    if (response != null) {
+      var userData = jsonDecode(response.body);
+      if (userData['message'] == null) {
+        return userData;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+}

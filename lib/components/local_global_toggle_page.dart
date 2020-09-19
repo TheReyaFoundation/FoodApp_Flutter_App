@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+
+enum Area { local, global }
+
+class LocalGlobalTogglePage extends StatefulWidget {
+  LocalGlobalTogglePage(
+      {@required this.pageOne, @required this.pageTwo, this.bgColor});
+  final Widget pageOne;
+  final Widget pageTwo;
+  final Color bgColor;
+
+  @override
+  _LocalGlobalTogglePageState createState() => _LocalGlobalTogglePageState();
+}
+
+class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
+  PageController _areaPageController = PageController();
+  var _selectedPage = Area.local;
+
+  void _togglePage() {
+    setState(() {
+      if (_selectedPage == Area.local) {
+        _selectedPage = Area.global;
+        _areaPageController.animateToPage(1,
+            duration: Duration(milliseconds: 300),
+            curve: Curves.easeInOutQuint);
+      } else {
+        _selectedPage = Area.local;
+        _areaPageController.animateToPage(0,
+            duration: Duration(milliseconds: 300),
+            curve: Curves.easeInOutQuint);
+      }
+    });
+  }
+
+  void _togglePageTabs(index) {
+    setState(() {
+      if (index == 0) {
+        _selectedPage = Area.local;
+      } else {
+        _selectedPage = Area.global;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pHeight = MediaQuery.of(context).size.height;
+    return Expanded(
+      child: Column(
+        children: [
+          SizedBox(height: 15.0),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.0),
+            child: Stack(
+              children: [
+                InkWell(
+                  onTap: _togglePage,
+                  child: Container(
+                    width: double.infinity,
+                    height: 40.0,
+                    decoration: BoxDecoration(
+                      color: widget.bgColor ?? Colors.blue.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Center(child: Text('Local')),
+                        ),
+                        Expanded(
+                          child: Center(child: Text('Global')),
+                        )
+                      ],
+                    ),
+                  ),
+                  borderRadius: BorderRadius.circular(20.0),
+                ),
+                AnimatedAlign(
+                  duration: Duration(milliseconds: 200),
+                  alignment: _selectedPage == Area.local
+                      ? Alignment.centerLeft
+                      : Alignment.centerRight,
+                  child: Container(
+                    width: 200.0,
+                    height: 40.0,
+                    decoration: BoxDecoration(
+                      color: kPrimaryColor,
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    child: Center(
+                        child: Text(
+                      (_selectedPage == Area.local) ? 'Local' : 'Global',
+                      style: kButtonTextStyle,
+                    )),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 10.0),
+          Container(
+            child: Expanded(
+              child: PageView(
+                onPageChanged: (index) {
+                  _togglePageTabs(index);
+                },
+                controller: _areaPageController,
+                children: [widget.pageOne, widget.pageTwo],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

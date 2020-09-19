@@ -1,0 +1,57 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+class NetworkHelper {
+  Future getData(url) async {
+    try {
+      http.Response response =
+          await http.get(url).timeout(Duration(seconds: 30));
+      return response;
+    } on TimeoutException catch (e) {
+      return null;
+    } on SocketException catch (e) {
+      print('Socket Error: $e');
+      return null;
+    } on Error catch (e) {
+      print('General Error: $e');
+      return null;
+    }
+  }
+
+  Future postData({String url, Map postBody}) async {
+    try {
+      http.Response response = await http
+          .post(url, body: jsonEncode(postBody))
+          .timeout(Duration(seconds: 30));
+      return response;
+    } on TimeoutException catch (e) {
+      return null;
+    } on SocketException catch (e) {
+      print('Socket Error: $e');
+      return null;
+    } on Error catch (e) {
+      print('General Error: $e');
+      return null;
+    }
+  }
+
+  Future putData({String url, Map putBody}) async {
+    try {
+      http.Response response = await http
+          .put(url, body: jsonEncode(putBody))
+          .timeout(Duration(seconds: 30));
+      return response;
+    } on TimeoutException catch (e) {
+      return null;
+    } on SocketException catch (e) {
+      print('Socket Error: $e');
+      return null;
+    } on Error catch (e) {
+      print('General Error: $e');
+      return null;
+    }
+  }
+}

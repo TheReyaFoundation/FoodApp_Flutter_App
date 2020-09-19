@@ -1,0 +1,291 @@
+import 'dart:io';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/customer_dish_item_card.dart';
+import 'package:foodapp_master/components/customer_pickup_time_card.dart';
+import 'package:foodapp_master/components/dish_rating_icon_text.dart';
+import 'package:foodapp_master/components/icon_text_data_card.dart';
+import 'package:foodapp_master/components/large_button.dart';
+import 'package:foodapp_master/components/large_dish_thumbnail_box.dart';
+import 'package:foodapp_master/components/order_count_button.dart';
+import 'package:foodapp_master/components/order_time_left_text.dart';
+import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
+import 'package:foodapp_master/services/user_account.dart';
+import 'package:foodapp_master/services/dish.dart';
+import 'package:foodapp_master/services/locationHelper.dart';
+import 'package:foodapp_master/services/provide_image.dart';
+import 'package:foodapp_master/services/user_data.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+import 'package:location/location.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+
+import 'customer_dish_detail_screen.dart';
+
+class KitchenScreen extends StatefulWidget {
+  @override
+  _KitchenScreenState createState() => _KitchenScreenState();
+}
+
+class _KitchenScreenState extends State<KitchenScreen> {
+  bool _veg = false;
+  bool _loading = false;
+  User _chefData;
+  List<DishModel> _dishList;
+  String _profileImageUrl;
+  LocationData userLatLong;
+  @override
+  void initState() {
+    _getChefData();
+    _fetchDishes();
+    super.initState();
+  }
+
+  void _getChefData() async {
+    setState(() => _loading = true);
+    String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+    var chefDetails =
+        await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+    if (chefDetails != null) {
+      setState(() {
+        _chefData = chefDetails.user;
+        _loading = false;
+      });
+    }
+    _getImageUrl();
+  }
+
+  void _fetchDishes() async {
+    String userId = 'e8b89fb2-9517-4162-a451-ef2e22a5f105';
+    setState(() => _loading = true);
+    List<DishModel> dishes = await Dish().dishList(userId: userId);
+    print(dishes.length);
+    if (dishes != null) {
+      if (dishes.length > 0) {
+        setState(() {
+          _dishList = dishes;
+          _loading = false;
+        });
+        _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      } else {
+        setState(() => _loading = false);
+      }
+    } else {
+      setState(() => _loading = false);
+    }
+    //get user lat long
+    LocationData latLong = await _getUserLatLong();
+    setState(() {
+      userLatLong = latLong;
+    });
+  }
+
+  void _getImageUrl() async {
+    if (_chefData != null) {
+      ProvideImage provideImage = ProvideImage();
+      String url = await provideImage.getImageUrl(_chefData.profileImage);
+      setState(() {
+        _profileImageUrl = url;
+      });
+    }
+  }
+
+  //get user lat long
+  Future<LocationData> _getUserLatLong() async {
+    setState(() => _loading = true);
+    LocationHelper locationHelper = LocationHelper();
+    LocationData latLong = await locationHelper.getUserLatLong();
+
+    if (latLong != null) {
+      setState(() => _loading = false);
+      return latLong;
+    } else {
+      setState(() => _loading = false);
+      return null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pHeight = MediaQuery.of(context).size.height;
+    return Scaffold(
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              iconTheme: IconThemeData(
+                color: Colors.white,
+              ),
+              pinned: true,
+              title: Text(''),
+              expandedHeight: pHeight * 0.35,
+              flexibleSpace: FlexibleSpaceBar(
+                background: _profileImageUrl != null
+                    ? CachedNetworkImage(
+                        imageUrl: _profileImageUrl,
+                        fit: BoxFit.cover,
+                        useOldImageOnUrlChange: false,
+                        placeholder: (context, url) =>
+                            CircularProgressIndicator(),
+                        errorWidget: (context, url, error) => Icon(Icons.error),
+                      )
+                    : SizedBox(),
+              ),
+            ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(20.0),
+                    child: Row(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _chefData != null ? _chefData.fullName : '',
+                              style: kHeadTextStyle,
+                            ),
+                            Text(
+                              _chefData != null
+                                  ? _chefData.addresses[0].address
+                                  : '',
+                              style: kSecondaryLabelStyle,
+                            ),
+                            // DishRatingIconText(),
+                          ],
+                        ),
+                        Spacer(),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text('Veg Only'),
+                                Switch(
+                                    value: _veg,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _veg = value;
+                                      });
+                                    }),
+                              ],
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Divider(),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Container(
+                        padding: EdgeInsets.all(20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 20.0),
+                            // CustomerDishItemCard(),
+                            // Padding(
+                            //   padding: EdgeInsets.symmetric(vertical: 5.0),
+                            //   child: Divider(),
+                            // ),
+                            // CustomerDishItemCard(),
+
+                            _dishList != null
+                                ? Column(
+                                    children: _dishList.length > 0 &&
+                                            userLatLong != null
+                                        ? List.generate(_dishList.length,
+                                            (index) {
+                                            return Column(
+                                              children: [
+                                                CustomerDishItemCard(
+                                                  userLocation: userLatLong,
+                                                  dish: _dishList[index],
+                                                ),
+                                                CustomDivider()
+                                              ],
+                                            );
+                                          })
+                                        : [],
+                                  )
+                                : SizedBox(),
+
+                            CustomDivider(),
+                            SizedBox(height: 20.0),
+                            Text(
+                              'Our Measure for your Safety',
+                              style: kHeadTextStyle,
+                            ),
+                            SizedBox(height: 10.0),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        color: Colors.blueGrey,
+                                        borderRadius:
+                                            BorderRadius.circular(10.0)),
+                                    height: 100.0,
+                                    width: 200.0,
+                                  ),
+                                  SizedBox(width: 20.0),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        color: Colors.blueGrey,
+                                        borderRadius:
+                                            BorderRadius.circular(10.0)),
+                                    height: 100.0,
+                                    width: 200.0,
+                                  ),
+                                  SizedBox(width: 20.0),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        color: Colors.blueGrey,
+                                        borderRadius:
+                                            BorderRadius.circular(10.0)),
+                                    height: 100.0,
+                                    width: 200.0,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 40.0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CustomDivider extends StatelessWidget {
+  const CustomDivider({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 5.0),
+      child: Divider(),
+    );
+  }
+}

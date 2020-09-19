@@ -1,0 +1,240 @@
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart';
+import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/services/network_helper.dart';
+import 'package:http/http.dart' as http;
+
+class Dish {
+  Future<DishModel> addDish({postBody}) async {
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/addOffering';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response =
+        await networkHelper.postData(url: url, postBody: postBody);
+    if (response.statusCode == 200) {
+      if (response != null) {
+        var dishData = jsonDecode(response.body)['productOffering'];
+        DishModel addedDish = DishModel(
+          phoneNumber: dishData["phoneNumber"],
+          servingArea: dishData["servingArea"],
+          pickupLocation: PickupLocation.fromJson(dishData["pickupLocation"]),
+          productStatus: dishData["productStatus"],
+          supplyLocation: dishData["supplyLocation"],
+          unitType: dishData["unitType"],
+          dishPriceType: dishData["dishPriceType"],
+          dishSupplyCloseDateTime: dishData["dishSupplyCloseDateTime"],
+          userId: dishData["userId"],
+          dishWeight: dishData["dishWeight"],
+          images: List<String>.from(dishData["images"].map((x) => x)),
+          foodType: dishData["foodType"],
+          description: dishData["description"],
+          price: dishData["price"],
+          dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"],
+          productOfferingId: dishData["productOfferingId"],
+          servingCount: dishData["servingCount"],
+          productName: dishData["productName"],
+          createdAt: DateTime.parse(dishData["createdAt"]),
+          publishStatus: dishData["publishStatus"],
+        );
+        return addedDish;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future<DishModel> getDish(dishId) async {
+    String dishUrl =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/getOffering/$dishId';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(dishUrl);
+    if (response.statusCode == 200) {
+      if (response != null) {
+        try {
+          var responseData =
+              DishModel.fromJson(jsonDecode(response.body)['offering']);
+          return responseData;
+        } catch (e) {
+          print(e);
+        }
+      } else {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  Future<List<DishModel>> dishList({@required String userId}) async {
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/getUserOfferings/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      print('dishes: $responseData');
+      List<DishModel> listDish = [];
+      for (Map dish in responseData) {
+        if (dish['productStatus'] != 'disabled') {
+          DishModel listItem = DishModel(
+            phoneNumber: dish["phoneNumber"],
+            servingArea: dish["servingArea"],
+            pickupLocation: PickupLocation.fromJson(dish["pickupLocation"]),
+            productStatus: dish["productStatus"],
+            supplyLocation: dish["supplyLocation"],
+            unitType: dish["unitType"],
+            dishPriceType: dish["dishPriceType"],
+            dishSupplyCloseDateTime: dish["dishSupplyCloseDateTime"],
+            userId: dish["userId"],
+            dishWeight: dish["dishWeight"],
+            images: List<String>.from(dish["images"].map((x) => x)),
+            foodType: dish["foodType"],
+            description: dish["description"],
+            price: dish["price"],
+            dishSupplyStartDateTime: dish["dishSupplyStartDateTime"],
+            productOfferingId: dish["productOfferingId"],
+            servingCount: dish["servingCount"],
+            productName: dish["productName"],
+            createdAt: DateTime.parse(dish["createdAt"]),
+            publishStatus: dish['publishStatus'],
+          );
+          listDish.add(listItem);
+        }
+      }
+      print('listDish: $listDish');
+      return listDish;
+    } else {
+      return null;
+    }
+  }
+
+  Future<List<DishModel>> nearByDishList({
+    @required Map userLocation,
+    @required int radius,
+    @required String customerId,
+  }) async {
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/checkIfWithInRange';
+    Map postBody = {
+      "userLatLng": userLocation,
+      "km": "10000",
+      "userId": customerId
+    };
+
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response =
+        await networkHelper.postData(url: url, postBody: postBody);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      List<DishModel> listDish = [];
+      for (Map dish in responseData) {
+        if (dish['productStatus'] != 'disabled' &&
+            dish['publishStatus'] != 'Un-Published') {
+          DishModel listItem = DishModel(
+            phoneNumber: dish["phoneNumber"],
+            servingArea: dish["servingArea"],
+            pickupLocation: PickupLocation.fromJson(dish["pickupLocation"]),
+            productStatus: dish["productStatus"],
+            supplyLocation: dish["supplyLocation"],
+            unitType: dish["unitType"],
+            dishPriceType: dish["dishPriceType"],
+            dishSupplyCloseDateTime: dish["dishSupplyCloseDateTime"],
+            userId: dish["userId"],
+            dishWeight: dish["dishWeight"],
+            images: List<String>.from(dish["images"].map((x) => x)),
+            foodType: dish["foodType"],
+            description: dish["description"],
+            price: dish["price"],
+            dishSupplyStartDateTime: dish["dishSupplyStartDateTime"],
+            productOfferingId: dish["productOfferingId"],
+            servingCount: dish["servingCount"],
+            productName: dish["productName"],
+            createdAt: DateTime.parse(dish["createdAt"]),
+          );
+          listDish.add(listItem);
+        }
+      }
+      return listDish;
+    } else {
+      return null;
+    }
+  }
+
+  Future<bool> delete(DishModel dish) async {
+    Map postBody = {
+      "productOfferingId": dish.productOfferingId,
+      "userId": dish.userId,
+      "productName": dish.productName,
+      "price": dish.price,
+      "phoneNumber": dish.phoneNumber,
+      "productStatus": "disabled",
+    };
+
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/updateOffering/${dish.productOfferingId}';
+
+    NetworkHelper networkHelper = NetworkHelper();
+
+    try {
+      http.Response response =
+          await networkHelper.postData(url: url, postBody: postBody);
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      print(e);
+      return null;
+    }
+  }
+
+  Future<DishModel> update({postBody, dishId}) async {
+    String url =
+        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/updateOffering/$dishId';
+
+    NetworkHelper networkHelper = NetworkHelper();
+
+    try {
+      http.Response response =
+          await networkHelper.postData(url: url, postBody: postBody);
+      if (response.statusCode == 200) {
+        if (response != null) {
+          var dishData = jsonDecode(response.body)['productOffering'];
+          DishModel updatedDish = DishModel(
+            phoneNumber: dishData["phoneNumber"],
+            servingArea: dishData["servingArea"],
+            pickupLocation: PickupLocation.fromJson(dishData["pickupLocation"]),
+            productStatus: dishData["productStatus"],
+            supplyLocation: dishData["supplyLocation"],
+            unitType: dishData["unitType"],
+            dishPriceType: dishData["dishPriceType"],
+            dishSupplyCloseDateTime: dishData["dishSupplyCloseDateTime"],
+            userId: dishData["userId"],
+            dishWeight: dishData["dishWeight"],
+            images: List<String>.from(dishData["images"].map((x) => x)),
+            foodType: dishData["foodType"],
+            description: dishData["description"],
+            price: dishData["price"],
+            dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"],
+            productOfferingId: dishData["productOfferingId"],
+            servingCount: dishData["servingCount"],
+            productName: dishData["productName"],
+            createdAt: DateTime.parse(dishData["createdAt"]),
+            publishStatus: dishData["publishStatus"],
+          );
+          return updatedDish;
+        } else {
+          return null;
+        }
+      } else {
+        return null;
+      }
+    } catch (e) {
+      print(e);
+      return null;
+    }
+  }
+}

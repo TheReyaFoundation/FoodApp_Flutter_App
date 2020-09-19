@@ -1,0 +1,274 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/customer_dish_item_card.dart';
+
+import 'package:foodapp_master/components/large_button.dart';
+import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
+import 'package:foodapp_master/services/payment.dart';
+
+import 'package:foodapp_master/utilities/cart_data.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+import 'package:foodapp_master/utilities/user_location_data.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:provider/provider.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toast/toast.dart';
+
+class CustomerCartScreen extends StatefulWidget {
+  CustomerCartScreen({this.tabController});
+
+  PersistentTabController tabController;
+  @override
+  _CustomerCartScreenState createState() => _CustomerCartScreenState();
+}
+
+class _CustomerCartScreenState extends State<CustomerCartScreen> {
+  Razorpay _razorpay;
+  bool _loading = false;
+  @override
+  void initState() {
+    super.initState();
+    //fetch local cart
+    context.read<CartData>().fetchLocalCart();
+    //Payment
+    _razorpay = Razorpay();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+  }
+
+  void _handlePaymentSuccess(PaymentSuccessResponse response) async {
+    Payment payment = Payment();
+    setState(() {
+      _loading = true;
+    });
+    var confirm = await payment.confirmPayment(
+        paymentId: response.paymentId,
+        orderId: response.orderId,
+        signature: response.signature);
+    setState(() {
+      _loading = false;
+    });
+    context.read<CartData>().resetCart();
+    if (confirm != null) {
+      print('payment confirmed');
+      pushNewScreen(
+        context,
+        screen: CustomerOrdersScreen(),
+        withNavBar: true, // OPTIONAL VALUE. True by default.
+        pageTransitionAnimation: PageTransitionAnimation.cupertino,
+      );
+    }
+  }
+
+  void _handlePaymentError(PaymentFailureResponse response) {
+    print('payment was unsuccessful');
+    Toast.show("Payment was unsuccessful", context,
+        duration: Toast.LENGTH_LONG,
+        gravity: Toast.BOTTOM,
+        backgroundColor: Colors.red);
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {}
+
+  void _initiatePayment() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Payment payment = Payment();
+    setState(() {
+      _loading = true;
+    });
+    var createOrder = await payment.generateOrderId();
+    setState(() {
+      _loading = false;
+    });
+    String customerPhone = prefs.getString('customerPhone');
+    print('user order id');
+    print(createOrder['orderDetails']['userOrderId']);
+    var options = {
+      'key': 'rzp_test_bFTRMhLkag8wLo',
+      'order_id': createOrder['orderDetails']['razorpayOrderId'],
+      'currency': 'INR',
+      'prefill': {
+        'contact': customerPhone ?? '',
+        'email': 'jayprakashmandal9@gmail.com',
+      },
+      'external': {
+        'wallets': ['paytm'],
+      },
+      "theme": {"color": "#fe772c"}
+    };
+    try {
+      if (createOrder != null) {
+        _razorpay.open(options);
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  @override
+  void dispose() {
+    _razorpay.clear();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        backgroundColor: kCustomerPrimaryColor,
+        title: Text(
+          'Cart',
+          style: TextStyle(color: Colors.white),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.delete),
+            onPressed: () {
+              context.read<CartData>().resetCart();
+            },
+          )
+        ],
+      ),
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Consumer<CartData>(
+              builder: (context, _cartData, child) {
+                var cart = [];
+                if (_cartData == null) {
+                  cart = [];
+                } else {
+                  cart = _cartData.savedCart.values.toList();
+                }
+
+                return cart.length > 0
+                    ? Container(
+                        padding: EdgeInsets.symmetric(
+                            vertical: 20.0, horizontal: 20.0),
+                        child: Column(
+                          children: [
+                            Column(
+                              children: List.generate(
+                                cart.length,
+                                (index) {
+                                  return Column(
+                                    children: [
+                                      CustomerDishItemCard(
+                                        dish: DishModel.fromJson(
+                                            cart[index]['dish']),
+                                        userLocation: context
+                                            .watch<UserLocationData>()
+                                            .userCurrentLatLong,
+                                      ),
+                                      Padding(
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 5.0),
+                                        child: Divider(),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ),
+                            SizedBox(height: 20.0),
+                            Container(
+                              decoration: BoxDecoration(
+                                  border: Border.all(),
+                                  borderRadius: BorderRadius.circular(5.0)),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    flex: 2,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 10.0),
+                                      child: TextFormField(
+                                        decoration: InputDecoration(
+                                          hintText: 'Enter Coupon Code',
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Container(
+                                      color: Colors.blueGrey,
+                                      child: FlatButton(
+                                        padding: EdgeInsets.all(15.0),
+                                        child: Text(
+                                          'APPLY',
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                        color: Colors.blueGrey,
+                                        onPressed: () {},
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 30.0),
+                            Row(
+                              children: [
+                                Spacer(),
+                                Text(
+                                  'Total:',
+                                  style: kHeadTextStyle,
+                                ),
+                                SizedBox(width: 20.0),
+                                Text(
+                                  _cartData.totalSavedCartValue.toString(),
+                                  style: kHeadTextStyle,
+                                )
+                              ],
+                            ),
+                            SizedBox(height: 30.0),
+                            // TextField(
+                            //   maxLines: 2,
+                            //   style: kInputTextStyle,
+                            //   decoration: InputDecoration(
+                            //       hintText: 'ADD COMMENTS  (optional)',
+                            //       border: OutlineInputBorder()),
+                            // ),
+                            // SizedBox(height: 30.0),
+                            LargeButton(
+                              text: 'PROCEED TO PAYMENT',
+                              color: kCustomerPrimaryColor,
+                              onPressed: _initiatePayment,
+                            ),
+                            SizedBox(height: 30.0),
+                          ],
+                        ),
+                      )
+                    : Center(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 50.0),
+                          child: Column(
+                            children: [
+                              Icon(
+                                Icons.restaurant_menu,
+                                color: Colors.black12,
+                                size: 100.0,
+                              ),
+                              Text(
+                                'Cart is empty',
+                                style: kSecondaryLabelStyle,
+                              )
+                            ],
+                          ),
+                        ),
+                      );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

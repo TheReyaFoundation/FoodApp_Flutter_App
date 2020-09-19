@@ -1,0 +1,399 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/big_button.dart';
+import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/components/upload_box.dart';
+import 'package:foodapp_master/components/upload_box_two.dart';
+import 'package:foodapp_master/screens/chef/chef_id_upload_dialog.dart';
+import 'package:foodapp_master/services/provide_image.dart';
+import 'package:foodapp_master/services/upload_s3.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:rflutter_alert/rflutter_alert.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+// ignore: must_be_immutable
+class ChefJoinDocumentForm extends StatefulWidget {
+  ChefJoinDocumentForm({@required this.tabController});
+
+  final TabController tabController;
+  bool isCompleted;
+
+  @override
+  _ChefJoinDocumentFormState createState() => _ChefJoinDocumentFormState();
+}
+
+class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
+  bool _loading = false;
+  String _message;
+  String _profileImage;
+  String _imageToDisplay;
+  String _document;
+  String _documentImageToDisplay;
+  List<String> _videos = [];
+  String _documentType;
+
+  Future<void> _pickProfileImage() async {
+    ImagePicker picker = ImagePicker();
+    try {
+      final pickedImage = await picker.getImage(source: ImageSource.gallery);
+      if (pickedImage != null) {
+        setState(() => _loading = true);
+        //upload image
+        String uploadedImageUrl =
+            await UploadS3().uploadFile(filePicked: pickedImage);
+        setState(() {
+          _profileImage = uploadedImageUrl;
+          _loading = false;
+        });
+        String profileImageUrl =
+            await ProvideImage().getImageUrl(_profileImage);
+        setState(() {
+          _imageToDisplay = profileImageUrl;
+        });
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> _pickDocumentImage() async {
+    ImagePicker picker = ImagePicker();
+    try {
+      final pickedImage = await picker.getImage(source: ImageSource.gallery);
+      if (pickedImage != null) {
+        setState(() => _loading = true);
+        //upload document
+        String uploadedImageUrl =
+            await UploadS3().uploadFile(filePicked: pickedImage);
+        setState(() {
+          _document = uploadedImageUrl;
+          _loading = false;
+        });
+        String documentImageUrl = await ProvideImage().getImageUrl(_document);
+        setState(() {
+          _documentImageToDisplay = documentImageUrl;
+        });
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  Future<void> _pickVideo() async {
+    ImagePicker picker = ImagePicker();
+    try {
+      final pickedVideo = await picker.getVideo(
+          source: ImageSource.gallery, maxDuration: Duration(minutes: 2));
+      if (pickedVideo != null) {
+        setState(() {
+          _videos.add(pickedVideo.path);
+        });
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
+//  Future getIdImage() async {
+//    PickedFile pickedIdImage =
+//        await _picker.getImage(source: ImageSource.gallery);
+//    setState(() {
+//      _idImage = File(pickedIdImage.path);
+//    });
+//  }
+
+//  Future getVideo() async {
+//    PickedFile pickedVideo =
+//        await _picker.getVideo(source: ImageSource.gallery);
+//    setState(() {
+//      _video = File(pickedVideo.path);
+//    });
+//  }
+
+  final documentsList = ['Aadhar Card', 'Voter Id Card', 'Pan Card', 'Others'];
+//  uploadImageDialog(context) {
+//    String selectedDocument;
+//    Alert(
+//        closeFunction: () {},
+//        title: 'ADD DOCUMENT',
+//        context: context,
+//        content: Column(
+//          children: [
+//            DropdownButtonFormField(
+//              hint: Text('Select Id Type'),
+//              value: selectedDocument,
+//              onChanged: (value) {
+//                setState(() {
+//                  _documentType = value;
+//                });
+//                print(_documentType);
+//              },
+//              items: documentsList.map((String value) {
+//                return DropdownMenuItem(
+//                  value: value,
+//                  child: Text(value),
+//                );
+//              }).toList(),
+//            ),
+//            SizedBox(height: 10.0),
+//            InkWell(
+//                onTap: _pickDocumentImage,
+//                child: _document != null
+//                    ? Container(
+//                        width: double.infinity,
+//                        child: Image.file(
+//                          File(_document),
+//                        ))
+//                    : UploadBoxTwo(height: 100.0)),
+//            SizedBox(height: 10.0),
+////            Row(
+////              children: [
+////                Icon(
+////                  Icons.check_circle,
+////                  size: 18.0,
+////                  color: kSecondaryLabelColor,
+////                ),
+////                SizedBox(width: 10.0),
+////                Text(
+////                  'Use this as address proof',
+////                  style: kSmallLabelStyle,
+////                )
+////              ],
+////            )
+//          ],
+//        ),
+//        buttons: [
+//          DialogButton(
+//            color: kButtonColor,
+//            onPressed: () async {
+//              Navigator.pop(context);
+//            },
+//            child: Text(
+//              'ADD',
+//              style: kButtonTextStyle,
+//            ),
+//          )
+//        ]).show();
+//  }
+
+  void _saveDocuments() async {
+    if (_documentType != null) {
+      if (_document != null) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        Map userJoinDocumentsData = {
+          'profileImage': _profileImage,
+          'documentType': _documentType,
+          'document': _document,
+          'videos': _videos,
+        };
+        prefs.setString(
+            'userJoinDocumentsData', jsonEncode(userJoinDocumentsData));
+        widget.tabController.animateTo(widget.tabController.index + 1);
+      } else {
+        setState(() {
+          _message = 'Please upload a document';
+        });
+      }
+    } else {
+      setState(() {
+        _message = 'Please select a document type';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final double pWidth = MediaQuery.of(context).size.width;
+    return ModalProgressHUD(
+      inAsyncCall: _loading,
+      child: SingleChildScrollView(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+          width: pWidth,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              //select profile photo
+              Container(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      height: 90.0,
+                      width: 90.0,
+                      decoration: BoxDecoration(
+                          color: kUploadBackgroundColor,
+                          borderRadius: BorderRadius.circular(100)),
+                      child: Stack(
+                        children: [
+                          Container(
+                            height: 90.0,
+                            width: 90.0,
+                            decoration: BoxDecoration(
+                                color: kUploadBackgroundColor,
+                                borderRadius: BorderRadius.circular(100)),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(100),
+                              child: _imageToDisplay != null
+                                  ? CachedNetworkImage(
+                                      imageUrl: _imageToDisplay,
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    )
+                                  : Container(),
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.center,
+                            child: IconButton(
+                              onPressed: _pickProfileImage,
+                              icon: Icon(
+                                Icons.add,
+                                color: kPrimaryColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 15.0),
+                    Text(
+                      'ADD PROFILE PHOTO',
+                      style: kPrimaryLabelStyle,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20.0),
+              Divider(height: 5.0),
+              SizedBox(height: 15.0),
+              //upload image
+              Container(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'ADD DOCUMENT',
+                      style: kPrimaryLabelStyle,
+                    ),
+                    Text(
+                      'Make sure your id proof should not be blured.',
+                      style: kSecondaryLabelStyle,
+                    ),
+                    SizedBox(height: 10.0),
+                    Column(
+                      children: [
+                        DropdownButtonFormField(
+                          hint: Text('Select Id Type'),
+                          value: _documentType,
+                          onChanged: (value) {
+                            setState(() {
+                              _documentType = value;
+                              _message = '';
+                            });
+                            print(_documentType);
+                          },
+                          items: documentsList.map((String value) {
+                            return DropdownMenuItem(
+                              value: value,
+                              child: Text(value),
+                            );
+                          }).toList(),
+                        ),
+                        SizedBox(height: 10.0),
+                        InkWell(
+                            onTap: () {},
+                            child: _documentImageToDisplay != null
+                                ? Container(
+                                    width: double.infinity,
+                                    child: CachedNetworkImage(
+                                      imageUrl: _documentImageToDisplay,
+                                      useOldImageOnUrlChange: false,
+                                      placeholder: (context, url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                                  )
+                                : Container()),
+                        SizedBox(height: 10.0),
+//            Row(
+//              children: [
+//                Icon(
+//                  Icons.check_circle,
+//                  size: 18.0,
+//                  color: kSecondaryLabelColor,
+//                ),
+//                SizedBox(width: 10.0),
+//                Text(
+//                  'Use this as address proof',
+//                  style: kSmallLabelStyle,
+//                )
+//              ],
+//            )
+                      ],
+                    ),
+                    InkWell(
+                      onTap: _pickDocumentImage,
+                      child: UploadBox(height: 60.0),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20.0),
+              Divider(height: 5.0),
+              SizedBox(height: 15.0),
+              //add kitchen video
+              Container(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'ADD KITCHEN VIDEO',
+                      style: kPrimaryLabelStyle,
+                    ),
+                    Text(
+                      'File size should be 5 MB max.',
+                      style: kSecondaryLabelStyle,
+                    ),
+                    SizedBox(height: 10.0),
+                    InkWell(onTap: _pickVideo, child: UploadBox(height: 60.0)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20.0),
+              Divider(height: 5.0),
+              SizedBox(height: 30.0),
+              // document submit button
+              BigButton(
+                onPress: _saveDocuments,
+                pWidth: pWidth,
+                text: 'NEXT',
+              ),
+              SizedBox(height: 15.0),
+              ShowMessage(
+                message: _message,
+                isError: true,
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class PopUp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}

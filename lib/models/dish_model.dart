@@ -1,0 +1,125 @@
+// To parse this JSON data, do
+//
+//     final dishModel = dishModelFromJson(jsonString);
+
+import 'dart:convert';
+
+DishModel dishModelFromJson(String str) => DishModel.fromJson(json.decode(str));
+
+String dishModelToJson(DishModel data) => json.encode(data.toJson());
+
+class DishModel {
+  DishModel({
+    this.phoneNumber,
+    this.servingArea,
+    this.pickupLocation,
+    this.productStatus,
+    this.supplyLocation,
+    this.unitType,
+    this.dishPriceType,
+    this.dishSupplyCloseDateTime,
+    this.userId,
+    this.dishWeight,
+    this.images,
+    this.foodType,
+    this.description,
+    this.price,
+    this.dishSupplyStartDateTime,
+    this.productOfferingId,
+    this.servingCount,
+    this.productName,
+    this.createdAt,
+    this.pickUpLocationId,
+    this.publishStatus,
+  });
+
+  String phoneNumber;
+  String servingArea;
+  PickupLocation pickupLocation;
+  String productStatus;
+  String supplyLocation;
+  String unitType;
+  String dishPriceType;
+  String dishSupplyCloseDateTime;
+  String userId;
+  String dishWeight;
+  List<String> images;
+  String foodType;
+  String description;
+  String price;
+  String dishSupplyStartDateTime;
+  String productOfferingId;
+  int servingCount;
+  String productName;
+  DateTime createdAt;
+  String pickUpLocationId;
+  String publishStatus;
+
+  factory DishModel.fromJson(Map<String, dynamic> json) => DishModel(
+        phoneNumber: json["phoneNumber"] ?? '',
+        servingArea: json["servingArea"] ?? '',
+        pickupLocation: PickupLocation.fromJson(json["pickupLocation"]),
+        productStatus: json["productStatus"] ?? '',
+        supplyLocation: json["supplyLocation"] ?? '',
+        unitType: json["unitType"] ?? '',
+        dishPriceType: json["dishPriceType"] ?? '',
+        dishSupplyCloseDateTime: json["dishSupplyCloseDateTime"] ?? '',
+        userId: json["userId"] ?? '',
+        dishWeight: json["dishWeight"] ?? '',
+        images: List<String>.from(json["images"].map((x) => x)) ?? [],
+        foodType: json["foodType"] ?? '',
+        description: json["description"] ?? '',
+        price: json["price"] ?? '',
+        dishSupplyStartDateTime: json["dishSupplyStartDateTime"] ?? '',
+        productOfferingId: json["productOfferingId"] ?? '',
+        servingCount: json["servingCount"] ?? '',
+        productName: json["productName"] ?? '',
+        createdAt: DateTime.parse(json["createdAt"]) ?? '',
+        pickUpLocationId: json["pickUpLocationId"] ?? '',
+        publishStatus: json["publishStatus"] ?? '',
+      );
+
+  Map<String, dynamic> toJson() => {
+        "phoneNumber": phoneNumber,
+        "servingArea": servingArea,
+        "pickupLocation": pickupLocation.toJson(),
+        "productStatus": productStatus,
+        "supplyLocation": supplyLocation,
+        "unitType": unitType,
+        "dishPriceType": dishPriceType,
+        "dishSupplyCloseDateTime": dishSupplyCloseDateTime,
+        "userId": userId,
+        "dishWeight": dishWeight,
+        "images": List<dynamic>.from(images.map((x) => x)),
+        "foodType": foodType,
+        "description": description,
+        "price": price,
+        "dishSupplyStartDateTime": dishSupplyStartDateTime,
+        "productOfferingId": productOfferingId,
+        "servingCount": servingCount,
+        "productName": productName,
+        "createdAt": createdAt.toIso8601String(),
+        "pickUpLocationId": pickUpLocationId,
+        "publishStatus": publishStatus,
+      };
+}
+
+class PickupLocation {
+  PickupLocation({
+    this.long,
+    this.lat,
+  });
+
+  String long;
+  String lat;
+
+  factory PickupLocation.fromJson(Map<String, dynamic> json) => PickupLocation(
+        long: json["Long"].toString() ?? '',
+        lat: json["Lat"].toString() ?? '',
+      );
+
+  Map<String, dynamic> toJson() => {
+        "Long": long,
+        "Lat": lat,
+      };
+}

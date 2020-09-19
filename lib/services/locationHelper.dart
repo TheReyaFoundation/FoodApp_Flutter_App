@@ -1,0 +1,119 @@
+import 'dart:convert';
+
+import 'package:foodapp_master/models/geo_code_model.dart';
+import 'package:foodapp_master/services/network_helper.dart';
+import 'package:http/http.dart' as http;
+import 'package:location/location.dart' as gps;
+
+class LocationHelper {
+  final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
+
+  Future<Map> getLatLong({String address}) async {
+    Map emptyLatLong = {
+      'Lat': '',
+      'Long': '',
+    };
+    String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?address=$address&key=$_googleApikey';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['status'] != 'ZERO_RESULTS') {
+        var coOrdinates = responseData['results'][0]['geometry']['location'];
+        Map latLong = {
+          'Lat': coOrdinates['lat'].toString(),
+          'Long': coOrdinates['lng'].toString(),
+        };
+        return latLong;
+      } else {
+        return emptyLatLong;
+      }
+    } else {
+      return emptyLatLong;
+    }
+  }
+
+  Future<String> fetchAddressFromGeoCode(
+      {gps.LocationData locationData}) async {
+    String latLong = '${locationData.latitude},${locationData.longitude}';
+    print(latLong);
+
+    String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['status'] == 'OK') {
+        // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
+        var address =
+            responseData['results'][1]['address_components'][0]['short_name'];
+        return address;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future<gps.LocationData> getUserLatLong() async {
+    gps.Location location = new gps.Location();
+
+    bool _serviceEnabled;
+    gps.PermissionStatus _permissionGranted;
+    gps.LocationData _locationData;
+
+    _serviceEnabled = await location.serviceEnabled();
+    if (!_serviceEnabled) {
+      _serviceEnabled = await location.requestService();
+      if (!_serviceEnabled) {
+        return null;
+      }
+    }
+
+    _permissionGranted = await location.hasPermission();
+    if (_permissionGranted == gps.PermissionStatus.denied) {
+      _permissionGranted = await location.requestPermission();
+      if (_permissionGranted != gps.PermissionStatus.granted) {
+        return null;
+      }
+    }
+
+    _locationData = await location.getLocation();
+    if (_locationData != null) {
+      return _locationData;
+    } else {
+      return null;
+    }
+  }
+
+  Future<Map> getSearchedLocation(String address) async {
+    print('searching: $address');
+    String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?address=$address&key=$_googleApikey';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['status'] != 'ZERO_RESULTS') {
+        var searchedAddress =
+            responseData['results'][0]['address_components'][0]['short_name'];
+        var searchedLatLong =
+            responseData['results'][0]['geometry']['location'];
+        Map addressWithLatLong = {
+          'Address': searchedAddress,
+          'Lat': searchedLatLong['lat'].toString(),
+          'Long': searchedLatLong['lng'].toString(),
+        };
+        return addressWithLatLong;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+}
