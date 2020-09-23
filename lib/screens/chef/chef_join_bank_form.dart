@@ -8,6 +8,7 @@ import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/services/auth.dart';
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/services/user_data.dart';
+import 'package:foodapp_master/utilities/banks.dart';
 import 'package:foodapp_master/utilities/chef_join_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
@@ -39,17 +40,50 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
   String _message;
 
   Widget _buildSelectBankInput() {
-    return TextFormField(
-      style: kInputTextStyle,
-      decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Select Bank", hintTextStr: "Select Bank"),
-      onSaved: (value) {
-        setState(() {
-          _bankName = value;
-        });
-      },
+    return ButtonTheme(
+      child: DropdownButton(
+        hint: Text('Select Bank'),
+        underline: Divider(
+          height: 0.0,
+          thickness: 1.0,
+          color: Colors.black38,
+        ),
+        isExpanded: true,
+        style: TextStyle(
+            fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
+        value: _bankName,
+        onChanged: (value) {
+          setState(() {
+            _bankName = value;
+            print(_bankName);
+          });
+        },
+        items: List.generate(
+          kBankList.length,
+          (index) => DropdownMenuItem<String>(
+            value: kBankList[index],
+            child: Text(
+              '''${kBankList[index]}''',
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+      ),
     );
   }
+
+  // Widget _buildSelectBankInput() {
+  //   return TextFormField(
+  //     style: kInputTextStyle,
+  //     decoration: InputStyle.textFieldStyle(
+  //         labelTextStr: "Select Bank", hintTextStr: "Select Bank"),
+  //     onSaved: (value) {
+  //       setState(() {
+  //         _bankName = value;
+  //       });
+  //     },
+  //   );
+  // }
 
   Widget _buildAccountNumber() {
     return TextFormField(
@@ -124,12 +158,11 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       prefs.setString('customerPhone', userData.user.phoneNumber);
       prefs.setString('userId', userData.user.userId);
       prefs.setString('customerId', userData.user.userId);
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) {
-          return ChefHomeScreen();
-        }),
-      );
+
+      Navigator.pushAndRemoveUntil(context,
+          MaterialPageRoute(builder: (context) {
+        return ChefHomeScreen();
+      }), ModalRoute.withName('/'));
     } else {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';
@@ -148,6 +181,7 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String customerId = userData['User']['userId'];
     String customerPhone = userData['User']['phoneNumber'];
+    String customerEmail = userData['User']['email'];
     var chefRegister = await UserAccount().convertToChef(customerId);
     setState(() {
       _loading = false;
@@ -156,10 +190,11 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString('userPhone', customerPhone);
       prefs.setString('userId', customerId);
+      prefs.setString('userEmail', customerEmail);
       Navigator.pushAndRemoveUntil(context,
           MaterialPageRoute(builder: (context) {
         return ChefHomeScreen();
-      }), (route) => false);
+      }), ModalRoute.withName('/'));
     } else {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';

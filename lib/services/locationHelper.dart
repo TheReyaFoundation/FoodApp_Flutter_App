@@ -5,10 +5,12 @@ import 'package:foodapp_master/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart' as gps;
 
+// AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4
 class LocationHelper {
-  final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
+  final String _googleApikey = 'AIzaSyCjWK3QXRJ4bNXhf8XWHP15xf6MQN4GWpU';
 
   Future<Map> getLatLong({String address}) async {
+    print(address);
     Map emptyLatLong = {
       'Lat': '',
       'Long': '',

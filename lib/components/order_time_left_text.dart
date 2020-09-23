@@ -58,9 +58,10 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
   @override
   void dispose() {
     super.dispose();
-    if (_timer != null) {
-      _timer.cancel();
-    }
+    // if (_timer != null) {
+    //   _timer.cancel();
+    // }
+    _timer.cancel();
   }
 
   @override
@@ -79,14 +80,18 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
               SizedBox(width: 5.0),
               Text(
                 timeLeft,
-                style: KTextStyle,
+                style: TextStyle(
+                    fontFamily: 'Calibre',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13.0,
+                    color: kCustomerPrimaryColor),
               ),
               SizedBox(width: 5.0),
               Text(
                 'Time left to order',
                 style: TextStyle(
                     fontFamily: 'Calibre',
-                    fontSize: 15.0,
+                    fontSize: 13.0,
                     fontWeight: FontWeight.w500),
               ),
             ],

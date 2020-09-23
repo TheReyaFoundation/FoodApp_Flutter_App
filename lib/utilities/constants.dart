@@ -17,6 +17,7 @@ const kWhiteAppBarIconColor = IconThemeData(
 
 const kHeadTextStyle = TextStyle(
   fontFamily: 'Calibre',
+  fontWeight: FontWeight.w500,
   fontSize: 20.0,
 );
 const kPrimaryLabelStyle = TextStyle(
@@ -26,7 +27,8 @@ const kPrimaryLabelStyle = TextStyle(
 );
 const kSecondaryLabelStyle = TextStyle(
   fontFamily: 'Calibre',
-  fontSize: 15.0,
+  fontSize: 14.0,
+  fontWeight: FontWeight.w500,
   color: Color.fromRGBO(147, 159, 174, 1),
 );
 const kSmallLabelStyle = TextStyle(
@@ -128,7 +130,7 @@ const kRatingIconColor = Color(0xffff9900);
 
 const kDishTitleTextStyle = TextStyle(
   fontFamily: 'Calibre',
-  fontSize: 18.0,
+  fontSize: 16.0,
   fontWeight: FontWeight.w500,
 );
 const kSmallTextStyle =

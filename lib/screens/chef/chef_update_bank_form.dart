@@ -5,6 +5,7 @@ import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/user_account.dart';
+import 'package:foodapp_master/utilities/banks.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
@@ -31,19 +32,55 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
   String _IFSCCode;
   String _message;
 
+  initState() {
+    super.initState();
+    _bankName = widget.userData.bankname;
+  }
+
   Widget _buildSelectBankInput() {
-    return TextFormField(
-      initialValue: widget.userData.bankname,
-      style: kInputTextStyle,
-      decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Select Bank", hintTextStr: "Select Bank"),
-      onSaved: (value) {
-        setState(() {
-          _bankName = value;
-        });
-      },
+    return ButtonTheme(
+      child: DropdownButton(
+        hint: Text('Select Bank'),
+        underline: Divider(
+          thickness: 1.0,
+          color: Colors.black38,
+        ),
+        isExpanded: true,
+        style: TextStyle(
+            fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
+        value: _bankName,
+        onChanged: (value) {
+          setState(() {
+            _bankName = value;
+          });
+        },
+        items: List.generate(
+          kBankList.length,
+          (index) => DropdownMenuItem<String>(
+            value: kBankList[index],
+            child: Text(
+              '''${kBankList[index]}''',
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+      ),
     );
   }
+
+  // Widget _buildSelectBankInput() {
+  //   return TextFormField(
+  //     initialValue: widget.userData.bankname,
+  //     style: kInputTextStyle,
+  //     decoration: InputStyle.textFieldStyle(
+  //         labelTextStr: "Select Bank", hintTextStr: "Select Bank"),
+  //     onSaved: (value) {
+  //       setState(() {
+  //         _bankName = value;
+  //       });
+  //     },
+  //   );
+  // }
 
   Widget _buildAccountNumber() {
     return TextFormField(

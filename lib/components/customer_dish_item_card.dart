@@ -70,7 +70,7 @@ class CustomerDishItemCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: pWidth - 250.0,
+                // width: pWidth - 250.0,
                 child: Text(
                   dish.productName ?? '',
                   overflow: TextOverflow.ellipsis,
@@ -89,23 +89,6 @@ class CustomerDishItemCard extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              // Row(
-              //   children: [
-              //     Padding(
-              //       padding: EdgeInsets.only(bottom: 5.0),
-              //       child: Icon(
-              //         Icons.star,
-              //         color: kRatingIconColor,
-              //         size: 20.0,
-              //       ),
-              //     ),
-              //     SizedBox(width: 2.0),
-              //     Text(
-              //       '3.5',
-              //       style: kPrimaryLabelStyle,
-              //     )
-              //   ],
-              // ),
               RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(

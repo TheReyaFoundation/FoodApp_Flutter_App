@@ -85,15 +85,16 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       _loading = false;
     });
     String customerPhone = prefs.getString('customerPhone');
+    String customerEmail = prefs.getString('customerEmail');
     print('user order id');
     print(createOrder['orderDetails']['userOrderId']);
     var options = {
-      'key': 'rzp_test_bFTRMhLkag8wLo',
+      'key': 'rzp_live_6sNP2CzTwYhLOG',
       'order_id': createOrder['orderDetails']['razorpayOrderId'],
       'currency': 'INR',
       'prefill': {
         'contact': customerPhone ?? '',
-        'email': 'jayprakashmandal9@gmail.com',
+        'email': customerEmail,
       },
       'external': {
         'wallets': ['paytm'],
@@ -117,156 +118,193 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
-        backgroundColor: kCustomerPrimaryColor,
-        title: Text(
-          'Cart',
-          style: TextStyle(color: Colors.white),
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.delete),
-            onPressed: () {
-              context.read<CartData>().resetCart();
-            },
-          )
-        ],
-      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            child: Consumer<CartData>(
-              builder: (context, _cartData, child) {
-                var cart = [];
-                if (_cartData == null) {
-                  cart = [];
-                } else {
-                  cart = _cartData.savedCart.values.toList();
-                }
-
-                return cart.length > 0
-                    ? Container(
-                        padding: EdgeInsets.symmetric(
-                            vertical: 20.0, horizontal: 20.0),
-                        child: Column(
-                          children: [
-                            Column(
-                              children: List.generate(
-                                cart.length,
-                                (index) {
-                                  return Column(
-                                    children: [
-                                      CustomerDishItemCard(
-                                        dish: DishModel.fromJson(
-                                            cart[index]['dish']),
-                                        userLocation: context
-                                            .watch<UserLocationData>()
-                                            .userCurrentLatLong,
-                                      ),
-                                      Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 5.0),
-                                        child: Divider(),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              ),
+        child: Column(
+          children: [
+            Container(
+              width: screenSize.width,
+              color: kCustomerPrimaryColor,
+              child: Padding(
+                padding: EdgeInsets.only(
+                    top: 20.0, right: 20.0, bottom: 15.0, left: 20.0),
+                child: SafeArea(
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 50.0,
+                        child: Image.asset('assets/images/logo-white@3x.png'),
+                      ),
+                      SizedBox(height: 15.0),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4.0),
+                            child: Icon(
+                              Icons.shopping_cart,
+                              color: Colors.white,
+                              size: 18.0,
                             ),
-                            SizedBox(height: 20.0),
-                            Container(
-                              decoration: BoxDecoration(
-                                  border: Border.all(),
-                                  borderRadius: BorderRadius.circular(5.0)),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    flex: 2,
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 10.0),
-                                      child: TextFormField(
-                                        decoration: InputDecoration(
-                                          hintText: 'Enter Coupon Code',
-                                          border: InputBorder.none,
+                          ),
+                          SizedBox(width: 5.0),
+                          Text(
+                            'Cart',
+                            style: TextStyle(
+                              fontFamily: 'Calibre',
+                              fontWeight: FontWeight.w500,
+                              fontSize: 18.0,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SingleChildScrollView(
+              child: Consumer<CartData>(
+                builder: (context, _cartData, child) {
+                  var cart = [];
+                  if (_cartData == null) {
+                    cart = [];
+                  } else {
+                    cart = _cartData.savedCart.values.toList();
+                  }
+
+                  return cart.length > 0
+                      ? Container(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 20.0, horizontal: 20.0),
+                          child: Column(
+                            children: [
+                              Column(
+                                children: List.generate(
+                                  cart.length,
+                                  (index) {
+                                    return Column(
+                                      children: [
+                                        CustomerDishItemCard(
+                                          dish: DishModel.fromJson(
+                                              cart[index]['dish']),
+                                          userLocation: context
+                                              .watch<UserLocationData>()
+                                              .userCurrentLatLong,
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: 5.0),
+                                          child: Divider(),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
+                              SizedBox(height: 20.0),
+                              Container(
+                                decoration: BoxDecoration(
+                                    border: Border.all(),
+                                    borderRadius: BorderRadius.circular(5.0)),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      flex: 2,
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 10.0),
+                                        child: TextFormField(
+                                          decoration: InputDecoration(
+                                            hintText: 'Enter Coupon Code',
+                                            border: InputBorder.none,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Container(
-                                      color: Colors.blueGrey,
-                                      child: FlatButton(
-                                        padding: EdgeInsets.all(15.0),
-                                        child: Text(
-                                          'APPLY',
-                                          style: TextStyle(color: Colors.white),
-                                        ),
+                                    Expanded(
+                                      child: Container(
                                         color: Colors.blueGrey,
-                                        onPressed: () {},
+                                        child: FlatButton(
+                                          padding: EdgeInsets.all(15.0),
+                                          child: Text(
+                                            'APPLY',
+                                            style:
+                                                TextStyle(color: Colors.white),
+                                          ),
+                                          color: Colors.blueGrey,
+                                          onPressed: () {},
+                                        ),
                                       ),
-                                    ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 30.0),
+                              Row(
+                                children: [
+                                  Spacer(),
+                                  Text(
+                                    'Total:',
+                                    style: kHeadTextStyle,
+                                  ),
+                                  SizedBox(width: 20.0),
+                                  Text(
+                                    _cartData.totalSavedCartValue.toString(),
+                                    style: kHeadTextStyle,
                                   )
                                 ],
                               ),
-                            ),
-                            SizedBox(height: 30.0),
-                            Row(
+                              SizedBox(height: 30.0),
+                              // TextField(
+                              //   maxLines: 2,
+                              //   style: kInputTextStyle,
+                              //   decoration: InputDecoration(
+                              //       hintText: 'ADD COMMENTS  (optional)',
+                              //       border: OutlineInputBorder()),
+                              // ),
+                              // SizedBox(height: 30.0),
+                              LargeButton(
+                                text: 'CHECKOUT',
+                                color: kCustomerPrimaryColor,
+                                onPressed: _initiatePayment,
+                              ),
+                              SizedBox(height: 10.0),
+                              FlatButton(
+                                onPressed: () {
+                                  context.read<CartData>().resetCart();
+                                },
+                                child: Text('CLEAR CART'),
+                              ),
+                              SizedBox(height: 30.0),
+                            ],
+                          ),
+                        )
+                      : Center(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 50.0),
+                            child: Column(
                               children: [
-                                Spacer(),
-                                Text(
-                                  'Total:',
-                                  style: kHeadTextStyle,
+                                Icon(
+                                  Icons.restaurant_menu,
+                                  color: Colors.black12,
+                                  size: 100.0,
                                 ),
-                                SizedBox(width: 20.0),
                                 Text(
-                                  _cartData.totalSavedCartValue.toString(),
-                                  style: kHeadTextStyle,
+                                  'Cart is empty',
+                                  style: kSecondaryLabelStyle,
                                 )
                               ],
                             ),
-                            SizedBox(height: 30.0),
-                            // TextField(
-                            //   maxLines: 2,
-                            //   style: kInputTextStyle,
-                            //   decoration: InputDecoration(
-                            //       hintText: 'ADD COMMENTS  (optional)',
-                            //       border: OutlineInputBorder()),
-                            // ),
-                            // SizedBox(height: 30.0),
-                            LargeButton(
-                              text: 'PROCEED TO PAYMENT',
-                              color: kCustomerPrimaryColor,
-                              onPressed: _initiatePayment,
-                            ),
-                            SizedBox(height: 30.0),
-                          ],
-                        ),
-                      )
-                    : Center(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 50.0),
-                          child: Column(
-                            children: [
-                              Icon(
-                                Icons.restaurant_menu,
-                                color: Colors.black12,
-                                size: 100.0,
-                              ),
-                              Text(
-                                'Cart is empty',
-                                style: kSecondaryLabelStyle,
-                              )
-                            ],
                           ),
-                        ),
-                      );
-              },
+                        );
+                },
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

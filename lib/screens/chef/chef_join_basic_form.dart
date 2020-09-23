@@ -30,7 +30,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
 
   String _appId = 'food';
   String _requestType = 'verify';
-  String _type = 'provider';
+  String _type = 'provider_consumer';
   String _name;
   String _phone;
   String _email;

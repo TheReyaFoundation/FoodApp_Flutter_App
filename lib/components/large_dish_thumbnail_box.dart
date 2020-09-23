@@ -33,24 +33,28 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
     if (widget.imagePath != null) {
       ProvideImage provideImage = ProvideImage();
       String url = await provideImage.getImageUrl(widget.imagePath);
-      setState(() {
-        imageUrl = url;
-      });
+      if (this.mounted && imageUrl == null) {
+        setState(() {
+          imageUrl = url;
+        });
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Stack(
       children: [
         Container(
-          width: 100.0,
-          height: 80.0,
+          width: screenSize.width * 0.2,
+          height: screenSize.width * 0.18,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5.0),
             child: imageUrl != null
                 ? CachedNetworkImage(
                     imageUrl: imageUrl,
+                    useOldImageOnUrlChange: false,
                     fit: BoxFit.cover,
                     placeholder: (context, url) => CircularProgressIndicator(),
                     errorWidget: (context, url, error) => Icon(Icons.error),

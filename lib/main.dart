@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'screens/splash_screen.dart';
 
 void main() {
@@ -19,7 +20,11 @@ class MyApp extends StatelessWidget {
           ),
           bottomSheetTheme: BottomSheetThemeData(
               backgroundColor: Colors.black.withOpacity(0))),
-      home: SplashScreen(),
+      initialRoute: '/splash_screen',
+      routes: {
+        '/': (context) => SelectRoleScreen(),
+        '/splash_screen': (context) => SplashScreen()
+      },
     );
   }
 }

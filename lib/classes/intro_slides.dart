@@ -25,6 +25,7 @@ class IntroSlide extends StatelessWidget {
             SizedBox(height: 40.0),
             Text(
               title,
+              textAlign: TextAlign.center,
               style: kHeadTextStyle,
             ),
             SizedBox(height: 10.0),

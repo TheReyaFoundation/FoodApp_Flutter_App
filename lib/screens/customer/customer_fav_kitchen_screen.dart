@@ -8,6 +8,7 @@ import 'kitchen_screen.dart';
 class CustomerFavKitchenScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       body: Column(
         children: [
@@ -28,18 +29,45 @@ class CustomerFavKitchenScreen extends StatelessWidget {
                     children: [
                       Text(
                         'Your Personalized Kitchen',
-                        style: kHeadTextStyle,
+                        style: TextStyle(
+                          fontFamily: 'Calibre',
+                          fontWeight: FontWeight.w500,
+                          fontSize: screenSize.width * 0.05,
+                        ),
                       ),
                       Text(
                         'Your handpicked chefs',
-                        style: kSecondaryTextStyle,
+                        style: TextStyle(
+                            fontSize: screenSize.width * 0.045,
+                            fontFamily: 'Calibre',
+                            fontWeight: FontWeight.w500,
+                            color: Color.fromRGBO(147, 159, 174, 1)),
                       ),
                       SizedBox(height: 20.0),
-                      KitchenCard(),
-                      Padding(
-                        padding: EdgeInsets.symmetric(vertical: 5.0),
-                        child: Divider(),
-                      ),
+                      // KitchenCard(),
+
+                      // Padding(
+                      //   padding: EdgeInsets.symmetric(vertical: 5.0),
+                      //   child: Divider(),
+                      // ),
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 50.0),
+                          child: Column(
+                            children: [
+                              Icon(
+                                Icons.restaurant_menu,
+                                color: Colors.black12,
+                                size: 100.0,
+                              ),
+                              Text(
+                                'No Chefs Added',
+                                style: kSecondaryLabelStyle,
+                              )
+                            ],
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),

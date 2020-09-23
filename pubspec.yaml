@@ -31,6 +31,10 @@ dependencies:
   latlong: ^0.6.1
   razorpay_flutter: ^1.2.2
   toast: ^0.1.5
+  barcode_scan: ^3.0.1
+  qr_flutter: ^3.1.0
+  font_awesome_flutter: ^8.8.1
+  month_picker_dialog: ^0.3.2
 
 dev_dependencies:
   flutter_test:

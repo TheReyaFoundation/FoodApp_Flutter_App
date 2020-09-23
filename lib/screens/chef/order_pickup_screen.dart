@@ -8,7 +8,10 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/order.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:barcode_scan/barcode_scan.dart';
 
 class OrderPickupScreen extends StatefulWidget {
   @override
@@ -16,14 +19,17 @@ class OrderPickupScreen extends StatefulWidget {
 }
 
 class _OrderPickupScreenState extends State<OrderPickupScreen> {
+  TextEditingController orderIdField;
   List<Map> orderPickupList;
   bool _loading = false;
   String orderId;
+  String orderIdLong;
   String btnText;
   String _message;
 
   initState() {
     super.initState();
+    orderIdField = TextEditingController();
     orderPickupList = null;
     if (orderPickupList == null) {
       btnText = 'SEARCH';
@@ -36,12 +42,18 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     setState(() {
       _loading = true;
     });
-    Map orders = await Order().getOrder(orderId);
+    Map userOrders = await Order().getOrder(orderId);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map orders = userOrders['products'][prefs.getString('userId')];
+    print(orders);
     if (orders == null) {
       setState(() {
         orderPickupList = null;
       });
     } else {
+      setState(() {
+        orderIdLong = userOrders['orderId'];
+      });
       List<Map> ordersData = [];
       orders.forEach((key, value) async {
         DishModel dish = await Dish().getDish(key);
@@ -65,7 +77,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     if (orderPicked == true) {
       Toast.show("Order was picked", context,
           duration: Toast.LENGTH_LONG,
-          gravity: Toast.CENTER,
+          gravity: Toast.BOTTOM,
           backgroundColor: Colors.green);
     } else {
       setState(() {
@@ -93,10 +105,16 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget _buildOrderConfirmPickupButton() {
     return LargeButton(
       onPressed: () {
-        updateOrder(orderId);
+        updateOrder(orderIdLong);
       },
       text: 'CONFIRM PICKUP',
     );
+  }
+
+  @override
+  void dispose() {
+    orderIdField.dispose();
+    super.dispose();
   }
 
   @override
@@ -137,6 +155,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                 Container(
                   padding: EdgeInsets.all(20.0),
                   child: TextField(
+                    controller: orderIdField,
                     style: kInputTextStyle,
                     decoration: InputDecoration(
                         contentPadding: EdgeInsets.symmetric(
@@ -185,6 +204,17 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             ),
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () async {
+          var result = await BarcodeScanner.scan();
+          setState(() {
+            orderId = result.rawContent;
+            getOrders(orderId);
+          });
+        },
+        child: FaIcon(FontAwesomeIcons.qrcode),
+        backgroundColor: kPrimaryColor,
       ),
     );
   }

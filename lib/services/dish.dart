@@ -78,28 +78,7 @@ class Dish {
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
-          DishModel listItem = DishModel(
-            phoneNumber: dish["phoneNumber"],
-            servingArea: dish["servingArea"],
-            pickupLocation: PickupLocation.fromJson(dish["pickupLocation"]),
-            productStatus: dish["productStatus"],
-            supplyLocation: dish["supplyLocation"],
-            unitType: dish["unitType"],
-            dishPriceType: dish["dishPriceType"],
-            dishSupplyCloseDateTime: dish["dishSupplyCloseDateTime"],
-            userId: dish["userId"],
-            dishWeight: dish["dishWeight"],
-            images: List<String>.from(dish["images"].map((x) => x)),
-            foodType: dish["foodType"],
-            description: dish["description"],
-            price: dish["price"],
-            dishSupplyStartDateTime: dish["dishSupplyStartDateTime"],
-            productOfferingId: dish["productOfferingId"],
-            servingCount: dish["servingCount"],
-            productName: dish["productName"],
-            createdAt: DateTime.parse(dish["createdAt"]),
-            publishStatus: dish['publishStatus'],
-          );
+          DishModel listItem = DishModel.fromJson(dish);
           listDish.add(listItem);
         }
       }
@@ -119,7 +98,7 @@ class Dish {
         'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/checkIfWithInRange';
     Map postBody = {
       "userLatLng": userLocation,
-      "km": "10000",
+      "km": radius,
       "userId": customerId
     };
 

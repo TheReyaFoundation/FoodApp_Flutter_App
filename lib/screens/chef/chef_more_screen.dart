@@ -261,6 +261,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         width: 90,
                         height: 90,
                         child: CircleAvatar(
+                          backgroundColor: Colors.black12,
                           backgroundImage: _profileImageUrl != null
                               ? CachedNetworkImageProvider(_profileImageUrl)
                               : AssetImage('assets/images/chef_avatar.jpg'),

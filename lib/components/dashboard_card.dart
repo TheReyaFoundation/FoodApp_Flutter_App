@@ -11,6 +11,7 @@ class DashboardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return ColorCard(
       color: color,
       child: Padding(
@@ -33,7 +34,7 @@ class DashboardCard extends StatelessWidget {
               '$bottomText',
               style: TextStyle(
                 fontFamily: 'Calibre-Medium',
-                fontSize: 18,
+                fontSize: screenSize.width * 0.04,
                 color: Colors.white,
               ),
             ),

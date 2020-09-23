@@ -99,87 +99,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
     }
   }
 
-//  Future getIdImage() async {
-//    PickedFile pickedIdImage =
-//        await _picker.getImage(source: ImageSource.gallery);
-//    setState(() {
-//      _idImage = File(pickedIdImage.path);
-//    });
-//  }
-
-//  Future getVideo() async {
-//    PickedFile pickedVideo =
-//        await _picker.getVideo(source: ImageSource.gallery);
-//    setState(() {
-//      _video = File(pickedVideo.path);
-//    });
-//  }
-
   final documentsList = ['Aadhar Card', 'Voter Id Card', 'Pan Card', 'Others'];
-//  uploadImageDialog(context) {
-//    String selectedDocument;
-//    Alert(
-//        closeFunction: () {},
-//        title: 'ADD DOCUMENT',
-//        context: context,
-//        content: Column(
-//          children: [
-//            DropdownButtonFormField(
-//              hint: Text('Select Id Type'),
-//              value: selectedDocument,
-//              onChanged: (value) {
-//                setState(() {
-//                  _documentType = value;
-//                });
-//                print(_documentType);
-//              },
-//              items: documentsList.map((String value) {
-//                return DropdownMenuItem(
-//                  value: value,
-//                  child: Text(value),
-//                );
-//              }).toList(),
-//            ),
-//            SizedBox(height: 10.0),
-//            InkWell(
-//                onTap: _pickDocumentImage,
-//                child: _document != null
-//                    ? Container(
-//                        width: double.infinity,
-//                        child: Image.file(
-//                          File(_document),
-//                        ))
-//                    : UploadBoxTwo(height: 100.0)),
-//            SizedBox(height: 10.0),
-////            Row(
-////              children: [
-////                Icon(
-////                  Icons.check_circle,
-////                  size: 18.0,
-////                  color: kSecondaryLabelColor,
-////                ),
-////                SizedBox(width: 10.0),
-////                Text(
-////                  'Use this as address proof',
-////                  style: kSmallLabelStyle,
-////                )
-////              ],
-////            )
-//          ],
-//        ),
-//        buttons: [
-//          DialogButton(
-//            color: kButtonColor,
-//            onPressed: () async {
-//              Navigator.pop(context);
-//            },
-//            child: Text(
-//              'ADD',
-//              style: kButtonTextStyle,
-//            ),
-//          )
-//        ]).show();
-//  }
 
   void _saveDocuments() async {
     if (_documentType != null) {
@@ -243,6 +163,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                   ? CachedNetworkImage(
                                       imageUrl: _imageToDisplay,
                                       fit: BoxFit.cover,
+                                      useOldImageOnUrlChange: false,
                                       placeholder: (context, url) =>
                                           CircularProgressIndicator(),
                                       errorWidget: (context, url, error) =>
@@ -324,21 +245,27 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                     ),
                                   )
                                 : Container()),
+                        _document != null
+                            ? Container(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10.0),
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      _document = null;
+                                      _documentImageToDisplay = null;
+                                    });
+                                  },
+                                  child: Text(
+                                    'CLEAR',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: kPrimaryColor),
+                                  ),
+                                ),
+                              )
+                            : SizedBox.shrink(),
                         SizedBox(height: 10.0),
-//            Row(
-//              children: [
-//                Icon(
-//                  Icons.check_circle,
-//                  size: 18.0,
-//                  color: kSecondaryLabelColor,
-//                ),
-//                SizedBox(width: 10.0),
-//                Text(
-//                  'Use this as address proof',
-//                  style: kSmallLabelStyle,
-//                )
-//              ],
-//            )
                       ],
                     ),
                     InkWell(

@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/models/dashboard_model.dart';
+import 'package:foodapp_master/services/dashboard.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:intl/intl.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 
-class MonthlyEarningCard extends StatelessWidget {
+class MonthlyEarningCard extends StatefulWidget {
   MonthlyEarningCard({
     @required this.totalOrders,
     @required this.totalEarning,
@@ -9,6 +13,29 @@ class MonthlyEarningCard extends StatelessWidget {
 
   final String totalOrders;
   final String totalEarning;
+
+  @override
+  _MonthlyEarningCardState createState() => _MonthlyEarningCardState();
+}
+
+class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
+  DateTime dateToday = DateTime.now();
+  String currentMonth = DateTime.now().toIso8601String().substring(5, 7);
+  String currentYear = DateTime.now().year.toString();
+
+  String startDate;
+  String endDate = DateTime.now().toIso8601String().substring(0, 10);
+  DateTime selectedDate;
+
+  @override
+  void initState() {
+    if (selectedDate == null) {
+      startDate = '$currentYear-$currentMonth-01';
+    }
+
+    print(startDate);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +55,54 @@ class MonthlyEarningCard extends StatelessWidget {
                 color: kPrimaryColor,
               ),
               SizedBox(width: 5.0),
-              Text(
-                '12 June - 10 July',
-                style: TextStyle(
-                  color: kPrimaryColor,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 16.0,
+              InkWell(
+                onTap: () {
+                  showMonthPicker(
+                    context: context,
+                    firstDate: DateTime(DateTime.now().year - 1, 5),
+                    lastDate: DateTime.now(),
+                    initialDate: selectedDate ?? DateTime.now(),
+                    locale: Locale("en"),
+                  ).then((date) {
+                    if (date != null) {
+                      setState(() {
+                        selectedDate = date;
+                      });
+                      if (selectedDate.month != dateToday.month) {
+                        setState(() {
+                          endDate = selectedDate
+                              .add(Duration(days: 30))
+                              .toIso8601String()
+                              .substring(0, 10);
+                        });
+                        print(endDate);
+                      } else {
+                        setState(() {
+                          endDate = selectedDate
+                              .add(Duration(days: dateToday.day))
+                              .toIso8601String()
+                              .substring(0, 10);
+                        });
+                      }
+                      print(
+                          'startDate: ${selectedDate.toIso8601String().substring(0, 10)}');
+                      print('endDate: $endDate');
+                    }
+                  });
+                },
+                child: Text(
+                  selectedDate != null
+                      ? DateFormat('MMM').format(selectedDate) +
+                          ' ' +
+                          currentYear
+                      : DateFormat('MMM').format(DateTime.now()) +
+                          ' ' +
+                          currentYear,
+                  style: TextStyle(
+                    color: kPrimaryColor,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 16.0,
+                  ),
                 ),
               ),
             ],
@@ -47,52 +116,69 @@ class MonthlyEarningCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.0)),
             child: Padding(
               padding: EdgeInsets.all(20.0),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Total Orders',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w400,
+              child: FutureBuilder(
+                future: Dashboard().getDashboardDataByRange(
+                    selectedDate != null
+                        ? selectedDate.toIso8601String().substring(0, 10)
+                        : startDate,
+                    endDate),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.done &&
+                      snapshot.data != null) {
+                    DashboardModel data = snapshot.data;
+                    return Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Total Orders',
+                              style: TextStyle(
+                                fontFamily: 'Calibre',
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            Text(
+                              data.totalProviderOrdersCount.toString(),
+                              style: TextStyle(
+                                fontFamily: 'Calibre',
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      Text(
-                        totalOrders ?? '',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20.0),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Total Earnings',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      Text(
-                        '₹ $totalEarning',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
+                        SizedBox(height: 20.0),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Total Earnings',
+                              style: TextStyle(
+                                fontFamily: 'Calibre',
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            Text(
+                              '₹ ${data.totalEarningOfProvider}',
+                              style: TextStyle(
+                                fontFamily: 'Calibre',
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
+                    );
+                  } else {
+                    return Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                },
               ),
             ),
           ),

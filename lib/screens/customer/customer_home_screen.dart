@@ -29,8 +29,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   List<DishModel> _filteredDish = [];
   gps.LocationData _userLatLong;
   String _customerAddress;
+  bool _showFilter = false;
+  bool _showKMSlider = false;
 
-  int _radius = 10000;
+  int _radius = 5;
   bool _isOnlyVeg = false;
 
   @override
@@ -94,31 +96,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
+    print(dishes);
     if (dishes != null) {
       if (dishes.length > 0) {
-        if (_isOnlyVeg == true) {
-          for (DishModel dish in dishes) {
-            if (dish.foodType == 'veg') {
-              setState(() {
-                _dishList.add(dish);
-              });
-            } else {
-              setState(() {
-                _dishList = [];
-                _loading = false;
-              });
-            }
-          }
-          setState(() {
-            _filteredDish = _dishList;
-          });
-        } else {
-          setState(() {
-            _dishList = dishes;
-            _filteredDish = dishes;
-            _loading = false;
-          });
-        }
+        setState(() {
+          _dishList = dishes;
+          _filteredDish = dishes;
+          _loading = false;
+        });
 
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
@@ -181,20 +166,55 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     }
   }
 
+  void _toggleFilters() {
+    if (_showFilter == true) {
+      setState(() {
+        _showFilter = false;
+        _showKMSlider = false;
+      });
+    } else {
+      setState(() {
+        _showFilter = true;
+      });
+    }
+  }
+
+  void _toggleKMSlider() {
+    if (_showKMSlider == true) {
+      setState(() {
+        _showKMSlider = false;
+      });
+    } else {
+      setState(() {
+        _showKMSlider = true;
+      });
+    }
+  }
+
   void _filterDish() async {
     Map filterData = await Navigator.push(
         context, CupertinoPageRoute(builder: (context) => DishFilterScreen()));
+    print(filterData);
     if (filterData != null) {
       setState(() {
         _radius = filterData['km'];
         _isOnlyVeg = filterData['isVegOnly'];
       });
-      _fetchDishes();
+      // if (_isOnlyVeg) {
+      //   List<DishModel> newList = _dishList
+      //       .where((DishModel element) => element.foodType == 'veg')
+      //       .toList();
+      //   setState(() {
+      //     _filteredDish = newList;
+      //   });
+      // }
+      print(_filteredDish);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -222,56 +242,160 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 }
               },
             ),
-            SizedBox(height: 31.0),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                    left: 20.0, top: 20.0, bottom: 20.0, right: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Nearby Delicacies',
-                          style: kHeadTextStyle,
-                        ),
-                        Spacer(),
-                        InkWell(
-                          onTap: _filterDish,
-                          child: Icon(
-                            Icons.sort,
-                            color: kBlackIconColor,
+            SizedBox(height: 10.0),
+            _filteredDish.length > 0
+                ? Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          left: 20.0, top: 20.0, bottom: 20.0, right: 20.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 18.0),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Nearby Delicacies',
+                                    style: TextStyle(
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: screenSize.width * 0.05,
+                                    ),
+                                  ),
+                                  Spacer(),
+                                  InkWell(
+                                    onTap: _toggleFilters,
+                                    child: Icon(
+                                      Icons.sort,
+                                      color: kBlackIconColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                'Discover unique tastes near you',
+                                style: TextStyle(
+                                    fontSize: screenSize.width * 0.045,
+                                    fontFamily: 'Calibre',
+                                    fontWeight: FontWeight.w500,
+                                    color: Color.fromRGBO(147, 159, 174, 1)),
+                              ),
+                              SizedBox(height: 8.0),
+                              if (_showFilter)
+                                Row(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text('Veg Only'),
+                                        SizedBox(width: 5.0),
+                                        Switch(
+                                          value: _isOnlyVeg,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              _isOnlyVeg = value;
+                                            });
+                                            if (_isOnlyVeg == true) {
+                                              List<DishModel> newList =
+                                                  _dishList
+                                                      .where(
+                                                          (DishModel element) =>
+                                                              element
+                                                                  .foodType ==
+                                                              'veg')
+                                                      .toList();
+                                              setState(() {
+                                                _filteredDish = newList;
+                                              });
+                                            } else {
+                                              List<DishModel> newList =
+                                                  _dishList
+                                                      .where(
+                                                          (DishModel element) =>
+                                                              true)
+                                                      .toList();
+                                              setState(() {
+                                                _filteredDish = newList;
+                                              });
+                                            }
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                    Text('Distance: '),
+                                    SizedBox(width: 5.0),
+                                    InkWell(
+                                        onTap: _toggleKMSlider,
+                                        child: Row(
+                                          children: [
+                                            Text('$_radius km'),
+                                            Icon(Icons.arrow_drop_down)
+                                          ],
+                                        )),
+                                  ],
+                                ),
+                              if (_showKMSlider)
+                                Container(
+                                  child: Slider(
+                                    value: _radius.toDouble(),
+                                    min: 1,
+                                    max: 20,
+                                    label: 10.toString(),
+                                    onChanged: (double value) {
+                                      setState(() {
+                                        _radius = value.round();
+                                      });
+                                    },
+                                    onChangeEnd: (value) {
+                                      _saveUserLocationAndGetDishes();
+                                    },
+                                  ),
+                                )
+                            ],
                           ),
-                        ),
-                      ],
+                          Expanded(
+                            child: ListView.builder(
+                                itemCount: _filteredDish.length,
+                                itemBuilder: (context, index) {
+                                  return Column(
+                                    children: [
+                                      CustomerDishItemCard(
+                                        dish: _filteredDish[index],
+                                        userLocation: _userLatLong,
+                                      ),
+                                      Padding(
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 5.0),
+                                        child: Divider(),
+                                      ),
+                                    ],
+                                  );
+                                }),
+                          ),
+                        ],
+                      ),
                     ),
-                    Text(
-                      'Discover unique tastes near you',
-                      style: kSecondaryTextStyle,
+                  )
+                : Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 50.0),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.restaurant_menu,
+                            color: Colors.black12,
+                            size: 100.0,
+                          ),
+                          Text(
+                            'No Dishes Found Near You',
+                            style: kSecondaryLabelStyle,
+                          ),
+                        ],
+                      ),
                     ),
-                    Expanded(
-                      child: ListView.builder(
-                          itemCount: _filteredDish.length,
-                          itemBuilder: (context, index) {
-                            return Column(
-                              children: [
-                                CustomerDishItemCard(
-                                  dish: _filteredDish[index],
-                                  userLocation: _userLatLong,
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 5.0),
-                                  child: Divider(),
-                                ),
-                              ],
-                            );
-                          }),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                  ),
           ],
         ),
       ),

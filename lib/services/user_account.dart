@@ -144,6 +144,7 @@ class UserAccount {
       'ifsc_code': bankDetails['ifsc_code'],
       'addresses': [formattedAddress],
     };
+    print(putBodyForDataUpdate);
     //change user type
     var response = await networkHelper.putData(
         url: convertCustomerUrl, putBody: putBodyForConversion);

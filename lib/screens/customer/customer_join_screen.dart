@@ -135,7 +135,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
             Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (context) => CustomerMainScreen()),
-                (route) => false);
+                ModalRoute.withName('/'));
           } else {
             setState(() {
               _loading = false;

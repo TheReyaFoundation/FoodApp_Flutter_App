@@ -34,7 +34,8 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
   @override
   void initState() {
     super.initState();
-    _getFileUrl(widget.userData.profileImage);
+    _profileImage = widget.userData.profileImage;
+    _getFileUrl(_profileImage);
     _videos = widget.userData.videos;
   }
 
@@ -82,20 +83,6 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
     }
   }
 
-  // Future<void> _pickDocumentImage() async {
-  //   ImagePicker picker = ImagePicker();
-  //   try {
-  //     final pickedImage = await picker.getImage(source: ImageSource.gallery);
-  //     if (pickedImage != null) {
-  //       setState(() {
-  //         _document = pickedImage.path;
-  //       });
-  //     }
-  //   } catch (e) {
-  //     print(e);
-  //   }
-  // }
-
   Future<void> _pickVideo() async {
     ImagePicker picker = ImagePicker();
     try {
@@ -127,70 +114,6 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
   }
 
   final documentsList = ['Aadhar Card', 'Voter Id Card', 'Pan Card', 'Others'];
-//  uploadImageDialog(context) {
-//    String selectedDocument;
-//    Alert(
-//        closeFunction: () {},
-//        title: 'ADD DOCUMENT',
-//        context: context,
-//        content: Column(
-//          children: [
-//            DropdownButtonFormField(
-//              hint: Text('Select Id Type'),
-//              value: selectedDocument,
-//              onChanged: (value) {
-//                setState(() {
-//                  _documentType = value;
-//                });
-//                print(_documentType);
-//              },
-//              items: documentsList.map((String value) {
-//                return DropdownMenuItem(
-//                  value: value,
-//                  child: Text(value),
-//                );
-//              }).toList(),
-//            ),
-//            SizedBox(height: 10.0),
-//            InkWell(
-//                onTap: _pickDocumentImage,
-//                child: _document != null
-//                    ? Container(
-//                        width: double.infinity,
-//                        child: Image.file(
-//                          File(_document),
-//                        ))
-//                    : UploadBoxTwo(height: 100.0)),
-//            SizedBox(height: 10.0),
-////            Row(
-////              children: [
-////                Icon(
-////                  Icons.check_circle,
-////                  size: 18.0,
-////                  color: kSecondaryLabelColor,
-////                ),
-////                SizedBox(width: 10.0),
-////                Text(
-////                  'Use this as address proof',
-////                  style: kSmallLabelStyle,
-////                )
-////              ],
-////            )
-//          ],
-//        ),
-//        buttons: [
-//          DialogButton(
-//            color: kButtonColor,
-//            onPressed: () async {
-//              Navigator.pop(context);
-//            },
-//            child: Text(
-//              'ADD',
-//              style: kButtonTextStyle,
-//            ),
-//          )
-//        ]).show();
-//  }
 
   @override
   Widget build(BuildContext context) {
@@ -229,6 +152,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                                   ? CachedNetworkImage(
                                       imageUrl: _profileImageView,
                                       fit: BoxFit.cover,
+                                      useOldImageOnUrlChange: false,
                                       placeholder: (context, url) =>
                                           CircularProgressIndicator(),
                                       errorWidget: (context, url, error) =>
@@ -261,76 +185,6 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
               SizedBox(height: 20.0),
               Divider(height: 5.0),
               SizedBox(height: 15.0),
-              //upload image
-//             Container(
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text(
-//                     'ADD DOCUMENT',
-//                     style: kPrimaryLabelStyle,
-//                   ),
-//                   Text(
-//                     'Make sure your id proof should not be blured.',
-//                     style: kSecondaryLabelStyle,
-//                   ),
-//                   SizedBox(height: 10.0),
-//                   Column(
-//                     children: [
-//                       DropdownButtonFormField(
-//                         hint: Text('Select Id Type'),
-//                         value: _documentType,
-//                         onChanged: (value) {
-//                           setState(() {
-//                             _documentType = value;
-//                           });
-//                           print(_documentType);
-//                         },
-//                         items: documentsList.map((String value) {
-//                           return DropdownMenuItem(
-//                             value: value,
-//                             child: Text(value),
-//                           );
-//                         }).toList(),
-//                       ),
-//                       SizedBox(height: 10.0),
-//                       InkWell(
-//                           onTap: () {},
-//                           child: _document != null
-//                               ? Container(
-//                                   width: double.infinity,
-//                                   child: Image.file(
-//                                     File(_document),
-//                                   ))
-//                               : Container()),
-//                       SizedBox(height: 10.0),
-// //            Row(
-// //              children: [
-// //                Icon(
-// //                  Icons.check_circle,
-// //                  size: 18.0,
-// //                  color: kSecondaryLabelColor,
-// //                ),
-// //                SizedBox(width: 10.0),
-// //                Text(
-// //                  'Use this as address proof',
-// //                  style: kSmallLabelStyle,
-// //                )
-// //              ],
-// //            )
-//                     ],
-//                   ),
-//                   InkWell(
-//                     onTap: _pickDocumentImage,
-//                     child: UploadBox(height: 60.0),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//             SizedBox(height: 20.0),
-//             Divider(height: 5.0),
-//             SizedBox(height: 15.0),
-              //add kitchen video
               Container(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,9 +230,9 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
   }
 }
 
-class PopUp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container();
-  }
-}
+// class PopUp extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container();
+//   }
+// }

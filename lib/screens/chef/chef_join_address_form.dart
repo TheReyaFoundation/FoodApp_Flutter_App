@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:foodapp_master/utilities/countries.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,7 +21,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   final _addressFormKey = GlobalKey<FormState>();
   bool isCompleted;
   String _address;
-  String _country;
+  String _country = 'India';
   String _street;
   String _pinCode;
 
@@ -35,7 +37,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       decoration: InputStyle.textFieldStyle(
         labelTextStr: "Address",
         hintTextStr: "Address",
-        suffixIcon: Icons.gps_fixed,
+        // suffixIcon: Icons.gps_fixed,
       ),
       onSaved: (value) {
         setState(() {
@@ -46,26 +48,57 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   }
 
   Widget buildCountryInput() {
-    return TextFormField(
-      style: kInputTextStyle,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'please enter your country';
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-        labelTextStr: "Country",
-        hintTextStr: "Country",
-        suffixIcon: Icons.arrow_drop_down,
+    return ButtonTheme(
+      child: DropdownButton(
+        underline: Divider(
+          height: 0.0,
+          thickness: 1.0,
+          color: Colors.black38,
+        ),
+        isExpanded: true,
+        style: TextStyle(
+            fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
+        value: _country,
+        onChanged: (value) {
+          setState(() {
+            _country = value;
+          });
+        },
+        items: List.generate(
+          kCountryList.length,
+          (index) => DropdownMenuItem<String>(
+            value: kCountryList[index],
+            child: Text(
+              '''${kCountryList[index]}''',
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
       ),
-      onSaved: (value) {
-        setState(() {
-          _country = value;
-        });
-      },
     );
   }
+
+  // Widget buildCountryInput() {
+  //   return TextFormField(
+  //     style: kInputTextStyle,
+  //     validator: (value) {
+  //       if (value.isEmpty) {
+  //         return 'please enter your country';
+  //       }
+  //       return null;
+  //     },
+  //     decoration: InputStyle.textFieldStyle(
+  //       labelTextStr: "Country",
+  //       hintTextStr: "Country",
+  //       suffixIcon: Icons.arrow_drop_down,
+  //     ),
+  //     onSaved: (value) {
+  //       setState(() {
+  //         _country = value;
+  //       });
+  //     },
+  //   );
+  // }
 
   Widget buildStreetInput() {
     return TextFormField(
@@ -90,6 +123,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
 
   Widget buildPinCodeInput() {
     return TextFormField(
+      maxLength: 6,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -107,7 +141,6 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         labelTextStr: "Pin",
         hintTextStr: "Pin",
       ),
-      keyboardType: TextInputType.number,
       onSaved: (value) {
         setState(() {
           _pinCode = value;

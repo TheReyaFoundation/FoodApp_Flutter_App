@@ -21,7 +21,10 @@ class OrderItemCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 5.0),
       child: Row(
         children: [
-          DishThumbnailBox(imagePath: null, isVeg: true, isNonVeg: false),
+          DishThumbnailBox(
+              imagePath: dish.images.length > 0 ? dish.images[0] : null,
+              isVeg: true,
+              isNonVeg: false),
           SizedBox(width: 10.0),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

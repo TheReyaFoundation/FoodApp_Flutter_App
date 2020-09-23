@@ -14,8 +14,8 @@ class ChefGlobalDashboardPage extends StatelessWidget {
             SizedBox(height: 5.0),
             //today's details
             DailyOrderEarningCard(
-              orders: '1500',
-              earning: '55,600',
+              orders: '0',
+              earning: '0',
             ),
             SizedBox(height: 10.0),
             //monthly earning
@@ -25,14 +25,14 @@ class ChefGlobalDashboardPage extends StatelessWidget {
                 vertical: 15.0,
               ),
               child: MonthlyEarningCard(
-                totalOrders: '1500',
-                totalEarning: '55,000',
+                totalOrders: '',
+                totalEarning: '',
               ),
             ),
             //button
             SizedBox(height: 30.0),
-            LargeIconButton(
-                text: 'EXPORT', icon: Icons.forward, onPressed: () {}),
+            // LargeIconButton(
+            //     text: 'EXPORT', icon: Icons.forward, onPressed: () {}),
             SizedBox(height: 50.0)
           ],
         ),

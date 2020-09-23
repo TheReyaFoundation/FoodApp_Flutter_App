@@ -12,6 +12,7 @@ import 'chef/chef_join_screen.dart';
 import 'customer/customer_main_screen.dart';
 
 class SelectRoleScreen extends StatelessWidget {
+  static String id = 'select_role_screen';
   @override
   Widget build(BuildContext context) {
     final pHeight = MediaQuery.of(context).size.height;
@@ -19,178 +20,180 @@ class SelectRoleScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Container(
-        height: pHeight,
-        width: double.infinity,
-        child: Stack(
-          alignment: Alignment.center,
-          children: <Widget>[
-            Positioned(
-              top: 0,
-              left: 0,
-              child: Image.asset(
-                'assets/images/main_top.png',
-                fit: BoxFit.fill,
-                height: pHeight * 0.35,
-                width: pWidth,
+      body: SingleChildScrollView(
+        child: Container(
+          height: pHeight,
+          width: double.infinity,
+          child: Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              Positioned(
+                top: 0,
+                left: 0,
+                child: Image.asset(
+                  'assets/images/main_top.png',
+                  fit: BoxFit.fill,
+                  height: pHeight * 0.35,
+                  width: pWidth,
+                ),
               ),
-            ),
-            Column(
-              children: <Widget>[
-                //header start
-                SizedBox(
-                  height: pHeight * 0.125,
-                ),
-                Text(
-                  'Please Select Your Role',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontSize: pHeight * 0.04,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.white,
+              Column(
+                children: <Widget>[
+                  //header start
+                  SizedBox(
+                    height: pHeight * 0.125,
                   ),
-                ),
-                SizedBox(
-                  height: pHeight * 0.005,
-                ),
-                Text(
-                  'You want to continue as:',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontSize: pHeight * 0.035,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
+                  Text(
+                    'Please Select Your Role',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Calibre',
+                      fontSize: pHeight * 0.04,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-                SizedBox(
-                  height: pHeight * 0.025,
-                ),
-                //header end
-
-                Card(
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                  SizedBox(
+                    height: pHeight * 0.005,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      children: <Widget>[
-                        RoleSelectButton(
-                          imagePath: 'assets/images/customer@3x.png',
-                          label: 'CUSTOMER',
-                          onPress: () async {
-                            String role = 'Customer';
+                  Text(
+                    'You want to continue as:',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Calibre',
+                      fontSize: pHeight * 0.035,
+                      fontWeight: FontWeight.w300,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(
+                    height: pHeight * 0.025,
+                  ),
+                  //header end
 
-                            SharedPreferences prefs =
-                                await SharedPreferences.getInstance();
-                            bool hasSeenIntro =
-                                prefs.getBool('hasSeenCustomerIntro');
-                            bool isCustLoggedIn = await isCustomerLoggedIn();
-                            if (hasSeenIntro == false) {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          ConsumerIntro(role: role)));
-                            } else {
-                              if (isCustLoggedIn == true) {
-                                Navigator.push(context,
-                                    MaterialPageRoute(builder: (context) {
-                                  return CustomerMainScreen();
-                                }));
-                              } else {
-                                Navigator.push(context,
-                                    MaterialPageRoute(builder: (context) {
-                                  return LoginScreen(role: role);
-                                }));
-                              }
-                            }
+                  Card(
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        children: <Widget>[
+                          RoleSelectButton(
+                            imagePath: 'assets/images/customer@3x.png',
+                            label: 'CUSTOMER',
+                            onPress: () async {
+                              String role = 'Customer';
 
-                            // Navigator.push(
-                            //     context,
-                            //     MaterialPageRoute(
-                            //         builder: (context) =>
-                            //             CustomerMainScreen()));
-                          },
-                        ),
-                        SizedBox(height: pHeight * 0.03),
-
-                        // divider start
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            SizedBox(
-                              width: pWidth * 0.25,
-                              child: Divider(
-                                thickness: 2,
-                                color: Colors.deepOrange.withOpacity(0.45),
-                              ),
-                            ),
-                            SizedBox(width: pWidth * 0.05),
-                            Text(
-                              'OR',
-                              style: TextStyle(
-                                fontFamily: 'Calibre',
-                                fontWeight: FontWeight.bold,
-                                fontSize: pHeight * 0.02,
-                                color: Colors.deepOrange.withOpacity(0.5),
-                              ),
-                            ),
-                            SizedBox(width: pWidth * 0.05),
-                            SizedBox(
-                              width: pWidth * 0.25,
-                              child: Divider(
-                                thickness: 2,
-                                color: Colors.deepOrange.withOpacity(0.45),
-                              ),
-                            ),
-                          ],
-                        ),
-                        // divider end
-
-                        SizedBox(height: pHeight * 0.03),
-                        RoleSelectButton(
-                          imagePath: 'assets/images/chef@3x.png',
-                          label: 'CHEF',
-                          onPress: () async {
-                            String role = 'Chef';
-                            bool hasSeenChefIntro = await getChefIntroFlag();
-                            bool userIsLoggedIn = await isLoggedIn();
-                            if (hasSeenChefIntro == true) {
-                              if (userIsLoggedIn == true) {
+                              SharedPreferences prefs =
+                                  await SharedPreferences.getInstance();
+                              bool hasSeenIntro =
+                                  prefs.getBool('hasSeenCustomerIntro');
+                              bool isCustLoggedIn = await isCustomerLoggedIn();
+                              if (hasSeenIntro == false) {
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                         builder: (context) =>
-                                            ChefHomeScreen()));
+                                            ConsumerIntro(role: role)));
+                              } else {
+                                if (isCustLoggedIn == true) {
+                                  Navigator.push(context,
+                                      MaterialPageRoute(builder: (context) {
+                                    return CustomerMainScreen();
+                                  }));
+                                } else {
+                                  Navigator.push(context,
+                                      MaterialPageRoute(builder: (context) {
+                                    return LoginScreen(role: role);
+                                  }));
+                                }
+                              }
+
+                              // Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //         builder: (context) =>
+                              //             CustomerMainScreen()));
+                            },
+                          ),
+                          SizedBox(height: pHeight * 0.03),
+
+                          // divider start
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              SizedBox(
+                                width: pWidth * 0.25,
+                                child: Divider(
+                                  thickness: 2,
+                                  color: Colors.deepOrange.withOpacity(0.45),
+                                ),
+                              ),
+                              SizedBox(width: pWidth * 0.05),
+                              Text(
+                                'OR',
+                                style: TextStyle(
+                                  fontFamily: 'Calibre',
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: pHeight * 0.02,
+                                  color: Colors.deepOrange.withOpacity(0.5),
+                                ),
+                              ),
+                              SizedBox(width: pWidth * 0.05),
+                              SizedBox(
+                                width: pWidth * 0.25,
+                                child: Divider(
+                                  thickness: 2,
+                                  color: Colors.deepOrange.withOpacity(0.45),
+                                ),
+                              ),
+                            ],
+                          ),
+                          // divider end
+
+                          SizedBox(height: pHeight * 0.03),
+                          RoleSelectButton(
+                            imagePath: 'assets/images/chef@3x.png',
+                            label: 'CHEF',
+                            onPress: () async {
+                              String role = 'Chef';
+                              bool hasSeenChefIntro = await getChefIntroFlag();
+                              bool userIsLoggedIn = await isLoggedIn();
+                              if (hasSeenChefIntro == true) {
+                                if (userIsLoggedIn == true) {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              ChefHomeScreen()));
+                                } else {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => LoginScreen(
+                                                role: role,
+                                              )));
+                                }
                               } else {
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => LoginScreen(
+                                        builder: (context) => ChefIntro(
                                               role: role,
                                             )));
                               }
-                            } else {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => ChefIntro(
-                                            role: role,
-                                          )));
-                            }
-                          },
-                        ),
-                      ],
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

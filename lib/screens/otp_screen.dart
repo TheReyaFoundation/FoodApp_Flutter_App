@@ -1,8 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
+import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/services/auth.dart';
 import 'package:foodapp_master/services/otp.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -78,13 +80,14 @@ class _OTPScreenState extends State<OTPScreen> {
       }
       //if role is customer, redirect to customer register
       if (widget.role.toLowerCase() == 'customer') {
-        Navigator.push(
+        Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
                 builder: (context) => CustomerJoinScreen(
                       phoneNumber: widget.phoneNumber,
                       otp: _otp,
-                    )));
+                    )),
+            ModalRoute.withName('/'));
       }
     } else if (response['user'] != '') {
       //if user is registered
@@ -94,15 +97,17 @@ class _OTPScreenState extends State<OTPScreen> {
 
       //if registered and role is chef redirect to chef home screen
       if (widget.role.toLowerCase() == 'chef') {
+        //if user type is only consumer then migrate the user to provider_consumer
         if (response['User']['userType'] == 'consumer') {
-          Navigator.push(
+          Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
                   builder: (context) => ChefJoinScreen(
                         phoneNumber: widget.phoneNumber,
                         otp: _otp,
                         isCustomer: true,
-                      )));
+                      )),
+              ModalRoute.withName('/'));
         } else {
           var userData = User.fromJson(response['User']);
           //save the user phone and id to the phone for faster login
@@ -110,20 +115,29 @@ class _OTPScreenState extends State<OTPScreen> {
           prefs.setString('userPhone', userData.phoneNumber);
           prefs.setString('userId', userData.userId);
           prefs.setString('userEmail', userData.email);
+          prefs.setString('customerPhone', userData.phoneNumber);
+          prefs.setString('customerId', userData.userId);
+          prefs.setString('customerEmail', userData.email);
 
-          Navigator.push(context,
-              MaterialPageRoute(builder: (context) => ChefHomeScreen()));
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => ChefHomeScreen()),
+              ModalRoute.withName('/'));
         }
       }
-      //if registered and role is customer redirect to chef home screen
+      //if registered and role is customer redirect to customer home screen
       if (widget.role.toLowerCase() == 'customer') {
         var userData = response['User'];
         //save the user phone and id to the phone for faster login
         SharedPreferences prefs = await SharedPreferences.getInstance();
         prefs.setString('customerPhone', userData['phoneNumber']);
         prefs.setString('customerId', userData['userId']);
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => CustomerMainScreen()));
+        prefs.setString('customerEmail', userData['email']);
+
+        Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) => CustomerMainScreen()),
+            ModalRoute.withName('/'));
       }
     } else {
       //show error message

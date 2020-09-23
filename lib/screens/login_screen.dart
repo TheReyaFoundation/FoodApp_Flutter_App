@@ -19,12 +19,21 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  FocusNode myFocusNode;
   bool _loading = false;
   final GlobalKey<FormState> _otpFormKey = GlobalKey<FormState>();
 
   String phoneNumber;
   String _message;
   bool _isError;
+
+  initState() {
+    super.initState();
+    myFocusNode = FocusNode();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusScope.of(context).requestFocus(myFocusNode);
+    });
+  }
 
   //this sends otp
   _sendOtp() async {
@@ -63,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildPhoneInput() {
     return TextFormField(
-      autofocus: true,
+      focusNode: myFocusNode,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -97,6 +106,14 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       },
     );
+  }
+
+  @override
+  void dispose() {
+    // Clean up the focus node when the Form is disposed.
+    myFocusNode.dispose();
+
+    super.dispose();
   }
 
   @override
@@ -137,29 +154,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     isError: _isError,
                   ),
                   SizedBox(height: 20.0),
-                  // Social login
-
-//                  Row(
-//                    crossAxisAlignment: CrossAxisAlignment.center,
-//                    mainAxisAlignment: MainAxisAlignment.center,
-//                    children: [
-//                      Text(
-//                        'Not a member?',
-//                        style: kHeadTextStyle,
-//                      ),
-//                      SizedBox(width: 10.0),
-//                      GestureDetector(
-//                        onTap: () {
-//                          print('Register screen');
-//                        },
-//                        child: Text(
-//                          'REGISTER',
-//                          style: kLinkStyle,
-//                        ),
-//                      ),
-//                    ],
-//                  ),
-//                  SizedBox(height: 20),
                 ],
               ),
             ),

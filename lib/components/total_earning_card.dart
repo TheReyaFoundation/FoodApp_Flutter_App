@@ -9,6 +9,7 @@ class TotalEarningCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return ColorCard(
       color: Color(0xff2accac),
       child: Padding(
@@ -43,7 +44,7 @@ class TotalEarningCard extends StatelessWidget {
               'Total Earnings',
               style: TextStyle(
                 fontFamily: 'Calibre-Medium',
-                fontSize: 18,
+                fontSize: screenSize.width * 0.04,
                 color: Colors.white,
               ),
             ),

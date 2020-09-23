@@ -111,7 +111,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     );
     if (addedDishes != null) {
       setState(() {
-        _dishList += addedDishes;
+        _dishList = addedDishes + _dishList;
       });
     }
   }
