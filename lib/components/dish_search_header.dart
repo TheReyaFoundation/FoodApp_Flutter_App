@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/screens/customer/location_search.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 
-class DishSearchHeader extends StatelessWidget {
+class DishSearchHeader extends StatefulWidget {
   DishSearchHeader(
       {@required this.customerAddress,
       @required this.onSearch,
@@ -13,26 +14,72 @@ class DishSearchHeader extends StatelessWidget {
   final Function onLocationChanged;
   final Function onVoiceSearch;
 
+  @override
+  _DishSearchHeaderState createState() => _DishSearchHeaderState();
+}
+
+class _DishSearchHeaderState extends State<DishSearchHeader> {
+  var searchInput = TextEditingController();
+  stt.SpeechToText speech;
+  initState() {
+    super.initState();
+    speech = stt.SpeechToText();
+  }
+
+  bool _isListening = false;
+
+  void _listen() async {
+    if (!_isListening) {
+      searchInput.text = 'listening...';
+      bool available = await speech.initialize(onStatus: (val) {
+        print(val);
+      }, onError: (val) {
+        print(val);
+        searchInput.text = '';
+      });
+      if (available) {
+        setState(() {
+          _isListening = true;
+        });
+        speech.listen(onResult: (val) {
+          searchInput.text = val.recognizedWords;
+          widget.onSearch(val.recognizedWords);
+        });
+      } else {
+        print("The user has denied the use of speech recognition.");
+      }
+    } else {
+      setState(() {
+        _isListening = false;
+      });
+      // some time later...
+      speech.stop();
+    }
+  }
+
   TextField _buildSearchInput() {
     return TextField(
+      controller: searchInput,
       style: kInputTextStyle,
       decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 15.0),
           hintText: 'Search',
           prefixIcon: GestureDetector(
-            onTap: onVoiceSearch,
+            onTap: widget.onVoiceSearch,
             child: Icon(
               Icons.search,
               color: kBlackIconColor,
             ),
           ),
-          suffixIcon: Icon(
-            Icons.keyboard_voice,
-            color: kBlackIconColor,
-          ),
           border: InputBorder.none),
-      onChanged: onSearch,
+      onChanged: widget.onSearch,
     );
+  }
+
+  @override
+  void dispose() {
+    searchInput.dispose();
+    super.dispose();
   }
 
   @override
@@ -65,9 +112,9 @@ class DishSearchHeader extends StatelessWidget {
                     ),
                     Spacer(),
                     GestureDetector(
-                      onTap: onLocationChanged,
+                      onTap: widget.onLocationChanged,
                       child: Text(
-                        customerAddress ?? 'loading',
+                        widget.customerAddress ?? 'loading',
                         style: TextStyle(
                           fontFamily: 'Calibre',
                           fontSize: 18.0,
@@ -101,9 +148,26 @@ class DishSearchHeader extends StatelessWidget {
             child: Card(
               elevation: 6.0,
               margin: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.0),
-                child: _buildSearchInput(),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10.0),
+                      child: _buildSearchInput(),
+                    ),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(right: 10.0),
+                    child: IconButton(
+                      onPressed: _listen,
+                      icon: Icon(
+                        Icons.keyboard_voice,
+                        color: kBlackIconColor,
+                      ),
+                    ),
+                  )
+                ],
               ),
             ),
           )
@@ -112,3 +176,11 @@ class DishSearchHeader extends StatelessWidget {
     );
   }
 }
+
+// suffixIcon: IconButton(
+// onPressed: _listen,
+// icon: Icon(
+// Icons.keyboard_voice,
+// color: kBlackIconColor,
+// ),
+// ),

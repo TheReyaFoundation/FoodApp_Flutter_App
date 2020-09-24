@@ -35,6 +35,8 @@ dependencies:
   qr_flutter: ^3.1.0
   font_awesome_flutter: ^8.8.1
   month_picker_dialog: ^0.3.2
+  speech_to_text: ^2.7.0
+  avatar_glow: ^1.2.0
 
 dev_dependencies:
   flutter_test:

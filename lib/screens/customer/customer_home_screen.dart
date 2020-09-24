@@ -366,21 +366,23 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                   ],
                                 );
                               })
-                          : Center(
-                              child: Padding(
-                                padding: const EdgeInsets.only(top: 50.0),
-                                child: Column(
-                                  children: [
-                                    Icon(
-                                      Icons.restaurant_menu,
-                                      color: Colors.black12,
-                                      size: 100.0,
-                                    ),
-                                    Text(
-                                      'No Dishes Found Near You',
-                                      style: kSecondaryLabelStyle,
-                                    ),
-                                  ],
+                          : SingleChildScrollView(
+                              child: Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 50.0),
+                                  child: Column(
+                                    children: [
+                                      Icon(
+                                        Icons.restaurant_menu,
+                                        color: Colors.black12,
+                                        size: 100.0,
+                                      ),
+                                      Text(
+                                        'No Dishes Found Near You',
+                                        style: kSecondaryLabelStyle,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

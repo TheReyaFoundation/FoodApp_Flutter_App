@@ -77,25 +77,12 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     super.initState();
   }
 
-  // void _setCart() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   prefs.setString('cart', '');
-  // }
-
   void _addToCart(dish) {
     context.read<CartData>().addToCart(dish: dish);
-    // setState(() {
-    //   _count++;
-    // });
   }
 
   void _removeFromCart(dish) {
     context.read<CartData>().removeFromCart(dish: dish);
-    // if (_count > 0) {
-    //   setState(() {
-    //     _count--;
-    //   });
-    // }
   }
 
   @override
@@ -123,7 +110,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
             decoration: BoxDecoration(
-                border: Border.symmetric(horizontal: BorderSide(width: 0.5))),
+                border: Border.symmetric(vertical: BorderSide(width: 0.5))),
             child: Consumer<CartData>(
               builder: (context, cartData, child) {
                 Map cart = cartData.savedCart;
