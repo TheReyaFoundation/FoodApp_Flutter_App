@@ -8,8 +8,11 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 class ShowQRScreen extends StatelessWidget {
   final String userOrderId;
+  final String orderId;
 
-  const ShowQRScreen({Key key, @required this.userOrderId}) : super(key: key);
+  const ShowQRScreen(
+      {Key key, @required this.userOrderId, @required this.orderId})
+      : super(key: key);
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
@@ -48,7 +51,7 @@ class ShowQRScreen extends StatelessWidget {
                   SizedBox(height: 30.0),
                   Container(
                     child: FutureBuilder(
-                      future: Order().getOrder(userOrderId),
+                      future: Order().getOrderDetailForConsumer(orderId),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           Map data = snapshot.data['products'];

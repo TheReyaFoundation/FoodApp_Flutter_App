@@ -1,80 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/dish_rating_icon_text.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
+import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/screens/customer/kitchen_search.dart';
+import 'package:foodapp_master/services/all_chef.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
 
 import 'kitchen_screen.dart';
 
-class CustomerFavKitchenScreen extends StatelessWidget {
+class CustomerFavKitchenScreen extends StatefulWidget {
+  @override
+  _CustomerFavKitchenScreenState createState() =>
+      _CustomerFavKitchenScreenState();
+}
+
+class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
+  bool _loading = false;
+
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
-      body: Column(
-        children: [
-          DishSearchHeader(
-            customerAddress: 'loading',
-            onSearch: (value) {},
-          ),
-          SizedBox(height: 31.0),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.only(
-                    left: 20.0, top: 20.0, bottom: 20.0, right: 20.0),
-                child: Container(
-                  width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Your Personalized Kitchen',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontWeight: FontWeight.w500,
-                          fontSize: screenSize.width * 0.05,
-                        ),
-                      ),
-                      Text(
-                        'Your handpicked chefs',
-                        style: TextStyle(
-                            fontSize: screenSize.width * 0.045,
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: Column(
+          children: [
+            DishSearchHeader(
+              text: 'ADD',
+              onSearch: (value) {},
+              icon: Icons.add,
+              onTap: () async {
+                setState(() {
+                  _loading = true;
+                });
+                var chefList = await AllChef().getChefs();
+                setState(() {
+                  _loading = false;
+                });
+                var isLocationSelected = showSearch(
+                    context: context, delegate: KitchenSearch(chefs: chefList));
+              },
+            ),
+            SizedBox(height: 31.0),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                      left: 20.0, top: 20.0, bottom: 20.0, right: 20.0),
+                  child: Container(
+                    width: double.infinity,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'My Favourite Kitchens',
+                          style: TextStyle(
                             fontFamily: 'Calibre',
                             fontWeight: FontWeight.w500,
-                            color: Color.fromRGBO(147, 159, 174, 1)),
-                      ),
-                      SizedBox(height: 20.0),
-                      // KitchenCard(),
-
-                      // Padding(
-                      //   padding: EdgeInsets.symmetric(vertical: 5.0),
-                      //   child: Divider(),
-                      // ),
-                      Center(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 50.0),
-                          child: Column(
-                            children: [
-                              Icon(
-                                Icons.restaurant_menu,
-                                color: Colors.black12,
-                                size: 100.0,
-                              ),
-                              Text(
-                                'No Chefs Added',
-                                style: kSecondaryLabelStyle,
-                              )
-                            ],
+                            fontSize: screenSize.width * 0.05,
                           ),
                         ),
-                      )
-                    ],
+                        Text(
+                          'Your handpicked chefs',
+                          style: TextStyle(
+                              fontSize: screenSize.width * 0.045,
+                              fontFamily: 'Calibre',
+                              fontWeight: FontWeight.w500,
+                              color: Color.fromRGBO(147, 159, 174, 1)),
+                        ),
+                        SizedBox(height: 20.0),
+                        // KitchenCard(),
+
+                        // Padding(
+                        //   padding: EdgeInsets.symmetric(vertical: 5.0),
+                        //   child: Divider(),
+                        // ),
+                        Center(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 50.0),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  Icons.restaurant_menu,
+                                  color: Colors.black12,
+                                  size: 100.0,
+                                ),
+                                Text(
+                                  'No Chefs Added',
+                                  style: kSecondaryLabelStyle,
+                                )
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }

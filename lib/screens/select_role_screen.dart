@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_intro.dart';
-import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
 import 'package:foodapp_master/screens/login_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/user_location_data.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'chef/chef_intro.dart';
-import 'chef/chef_join_screen.dart';
 import 'customer/customer_main_screen.dart';
 
 class SelectRoleScreen extends StatelessWidget {
@@ -159,7 +155,8 @@ class SelectRoleScreen extends StatelessWidget {
                             label: 'CHEF',
                             onPress: () async {
                               String role = 'Chef';
-                              bool hasSeenChefIntro = await getChefIntroFlag();
+                              // bool hasSeenChefIntro = await getChefIntroFlag();
+                              bool hasSeenChefIntro = true;
                               bool userIsLoggedIn = await isLoggedIn();
                               if (hasSeenChefIntro == true) {
                                 if (userIsLoggedIn == true) {

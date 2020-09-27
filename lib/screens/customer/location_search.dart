@@ -6,7 +6,7 @@ import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocationSearch extends SearchDelegate {
-  String location = 'Panjim';
+  String location = '';
 
   @override
   List<Widget> buildActions(BuildContext context) {

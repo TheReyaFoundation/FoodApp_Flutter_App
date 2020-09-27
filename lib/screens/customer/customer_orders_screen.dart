@@ -78,6 +78,8 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                   userOrderId: data
                                                       .orders[index]
                                                       .userOrderId,
+                                                  orderId: data
+                                                      .orders[index].orderId,
                                                 )));
                                   },
                                   leading: Icon(Icons.fastfood),
@@ -114,7 +116,33 @@ class CustomerOrdersScreen extends StatelessWidget {
                                           Text(
                                             '${data.orders[index].createdAt.day}/${data.orders[index].createdAt.month}/${data.orders[index].createdAt.year}',
                                             style: TextStyle(fontSize: 10.0),
-                                          )
+                                          ),
+                                          SizedBox(width: 5.0),
+                                          Container(
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 2.0),
+                                            height: 10.0,
+                                            decoration: BoxDecoration(
+                                                color: data.orders[index]
+                                                            .orderStatus ==
+                                                        'created'
+                                                    ? Colors.green
+                                                    : Colors.red,
+                                                borderRadius:
+                                                    BorderRadius.circular(3.0)),
+                                            child: Align(
+                                                alignment: Alignment.center,
+                                                child: Text(
+                                                  data.orders[index]
+                                                              .orderStatus ==
+                                                          'created'
+                                                      ? 'Order Placed'
+                                                      : 'Order Picked',
+                                                  style: TextStyle(
+                                                      fontSize: 8.0,
+                                                      color: Colors.white),
+                                                )),
+                                          ),
                                         ],
                                       ),
                                       SizedBox(height: 5.0),

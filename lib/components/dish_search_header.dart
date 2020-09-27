@@ -5,14 +5,16 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class DishSearchHeader extends StatefulWidget {
   DishSearchHeader(
-      {@required this.customerAddress,
+      {@required this.text,
       @required this.onSearch,
-      this.onLocationChanged,
-      this.onVoiceSearch});
-  final String customerAddress;
+      this.onTap,
+      this.onVoiceSearch,
+      this.icon});
+  final String text;
   final Function(String value) onSearch;
-  final Function onLocationChanged;
+  final Function onTap;
   final Function onVoiceSearch;
+  final IconData icon;
 
   @override
   _DishSearchHeaderState createState() => _DishSearchHeaderState();
@@ -112,25 +114,30 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
                     ),
                     Spacer(),
                     GestureDetector(
-                      onTap: widget.onLocationChanged,
-                      child: Text(
-                        widget.customerAddress ?? 'loading',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white,
-                        ),
+                      onTap: widget.onTap,
+                      child: Row(
+                        children: [
+                          Text(
+                            widget.text ?? 'loading',
+                            style: TextStyle(
+                              fontFamily: 'Calibre',
+                              fontSize: 18.0,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white,
+                            ),
+                          ),
+                          SizedBox(width: 5.0),
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 5.0),
+                            child: Icon(
+                              widget.icon,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    SizedBox(width: 5.0),
-                    Padding(
-                      padding: EdgeInsets.only(bottom: 5.0),
-                      child: Icon(
-                        Icons.location_on,
-                        color: Colors.white,
-                      ),
-                    ),
+
                     // SizedBox(width: 20.0),
                     // Icon(
                     //   Icons.menu,

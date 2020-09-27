@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/network_helper.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Dish {
   Future<DishModel> addDish({postBody}) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/addOffering';
+    String url = kApiBaseUrl + '/addOffering';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
@@ -36,6 +37,7 @@ class Dish {
           productName: dishData["productName"],
           createdAt: DateTime.parse(dishData["createdAt"]),
           publishStatus: dishData["publishStatus"],
+          orderCloseDateTime: dishData["orderCloseDateTime"],
         );
         return addedDish;
       } else {
@@ -47,8 +49,7 @@ class Dish {
   }
 
   Future<DishModel> getDish(dishId) async {
-    String dishUrl =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/getOffering/$dishId';
+    String dishUrl = kApiBaseUrl + '/getOffering/$dishId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(dishUrl);
     if (response.statusCode == 200) {
@@ -68,13 +69,11 @@ class Dish {
   }
 
   Future<List<DishModel>> dishList({@required String userId}) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/getUserOfferings/$userId';
+    String url = kApiBaseUrl + '/getUserOfferings/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      print('dishes: $responseData');
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
@@ -94,8 +93,7 @@ class Dish {
     @required int radius,
     @required String customerId,
   }) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/checkIfWithInRange';
+    String url = kApiBaseUrl + '/checkIfWithInRange';
     Map postBody = {
       "userLatLng": userLocation,
       "km": radius,
@@ -131,6 +129,7 @@ class Dish {
             servingCount: dish["servingCount"],
             productName: dish["productName"],
             createdAt: DateTime.parse(dish["createdAt"]),
+            orderCloseDateTime: dish["orderCloseDateTime"],
           );
           listDish.add(listItem);
         }
@@ -151,8 +150,7 @@ class Dish {
       "productStatus": "disabled",
     };
 
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/updateOffering/${dish.productOfferingId}';
+    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -171,8 +169,7 @@ class Dish {
   }
 
   Future<DishModel> update({postBody, dishId}) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/updateOffering/$dishId';
+    String url = kApiBaseUrl + '/updateOffering/$dishId';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -203,6 +200,7 @@ class Dish {
             productName: dishData["productName"],
             createdAt: DateTime.parse(dishData["createdAt"]),
             publishStatus: dishData["publishStatus"],
+            orderCloseDateTime: dishData["orderCloseDateTime"],
           );
           return updatedDish;
         } else {
@@ -214,6 +212,54 @@ class Dish {
     } catch (e) {
       print(e);
       return null;
+    }
+  }
+
+  Future dishTemplates() async {
+    NetworkHelper networkHelper = NetworkHelper();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
+    String url = kApiBaseUrl + '/offering/getProviderOfferingTemplates/$userId';
+
+    http.Response response = await networkHelper.getData(url);
+
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['offeringTemplates'].length > 0) {
+        return responseData;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future togglePublish({DishModel dish}) async {
+    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
+
+    NetworkHelper networkHelper = NetworkHelper();
+
+    Map postBody = {
+      'productOfferingId': dish.productOfferingId,
+      'userId': dish.userId,
+      'productName': dish.productName,
+      'price': dish.price,
+      'phoneNumber': dish.phoneNumber,
+      'publishStatus':
+          dish.publishStatus == 'Published' ? 'Un-Published' : 'Published',
+    };
+
+    http.Response response =
+        await networkHelper.postData(url: url, postBody: postBody);
+    if (response != null) {
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return false;
     }
   }
 }

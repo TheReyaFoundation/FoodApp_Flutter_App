@@ -41,29 +41,29 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
     return ButtonTheme(
       child: DropdownButton(
         hint: Text('Select Bank'),
-        underline: Divider(
-          thickness: 1.0,
-          color: Colors.black38,
-        ),
         isExpanded: true,
         style: TextStyle(
             fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
-        value: _bankName,
+        value: kBankList
+            .where((element) => element.contains(widget.userData.bankname))
+            .toList()[0],
         onChanged: (value) {
           setState(() {
             _bankName = value;
           });
         },
-        items: List.generate(
-          kBankList.length,
-          (index) => DropdownMenuItem<String>(
-            value: kBankList[index],
-            child: Text(
-              '''${kBankList[index]}''',
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ),
+        items: widget.userData.userStatus == 'InActive'
+            ? List.generate(
+                kBankList.length,
+                (index) => DropdownMenuItem<String>(
+                  value: kBankList[index],
+                  child: Text(
+                    '''${kBankList[index]}''',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              )
+            : null,
       ),
     );
   }
@@ -84,6 +84,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
 
   Widget _buildAccountNumber() {
     return TextFormField(
+      readOnly: widget.userData.userStatus == 'Active' ? true : false,
       initialValue: widget.userData.accountNumber,
       style: kInputTextStyle,
       decoration: InputStyle.textFieldStyle(
@@ -99,6 +100,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
 
   Widget _buildIFSCCodeInput() {
     return TextFormField(
+      readOnly: widget.userData.userStatus == 'Active' ? true : false,
       initialValue: widget.userData.ifscCode,
       style: kInputTextStyle,
       decoration: InputStyle.textFieldStyle(

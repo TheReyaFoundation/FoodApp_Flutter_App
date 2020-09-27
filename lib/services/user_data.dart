@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,8 +16,7 @@ class UserData {
 
   Future<UserModel> getChefData({@required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/users/$phoneNumber';
+    String url = kApiBaseUrl + '/users/$phoneNumber';
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -32,8 +32,7 @@ class UserData {
 
   Future getCustomerData({@required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/users/$phoneNumber';
+    String url = kApiBaseUrl + '/users/$phoneNumber';
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -46,4 +45,16 @@ class UserData {
       return null;
     }
   }
+
+  // Future getAllChefs() async {
+  //   String url =
+  //       'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/getUsersByTypeAndStatus/provider_consumer/Active';
+  //
+  //   NetworkHelper networkHelper = NetworkHelper();
+  //   http.Response response = await networkHelper.getData(url);
+  //   if (response.statusCode == 200) {
+  //     var responseData = jsonDecode(response.body);
+  //     if (responseData['Users'].length > 0) {}
+  //   }
+  // }
 }

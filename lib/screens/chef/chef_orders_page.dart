@@ -8,6 +8,7 @@ import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
 import 'package:foodapp_master/components/order_item_card.dart';
 import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/chef/chef_global_orders_page.dart';
 import 'package:foodapp_master/screens/chef/chef_local_orders_page.dart';
@@ -16,7 +17,9 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/order.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/order_data.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'order_pickup_screen.dart';
 
@@ -31,24 +34,51 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
   bool _loading = false;
   String _message;
   DateTime dateTime = DateTime.now();
+  List<DishModel> _dishList = [];
+
+  @override
+  void initState() {
+    _fetchDishes();
+    super.initState();
+  }
+
+  void _fetchDishes() async {
+    print('fetching dishes');
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
+    setState(() => _loading = true);
+    List<DishModel> dishes = await Dish().dishList(userId: userId);
+    if (dishes != null) {
+      if (dishes.length > 0) {
+        setState(() {
+          _dishList = dishes;
+          _loading = false;
+        });
+        _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      } else {
+        setState(() => _loading = false);
+      }
+    } else {
+      setState(() => _loading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final pWidth = MediaQuery.of(context).size.width;
-    final pHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      body: SafeArea(
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
         child: Column(
           children: [
-            AppBarWhite(
+            TopAppBar(
+              title: 'Orders',
               icon: Icons.insert_chart,
-              title: 'Order Details',
-              rightIcon: Icons.calendar_today,
-              rightText:
-                  '${dateTime.day} - ${dateTime.month} - ${dateTime.year}',
+              color: kPrimaryColor,
             ),
             LocalGlobalTogglePage(
-              pageOne: ChefLocalOrdersPage(),
+              pageOne: ChefLocalOrdersPage(
+                dishList: _dishList,
+              ),
               pageTwo: ChefGlobalOrdersPage(),
             ),
           ],

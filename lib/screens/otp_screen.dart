@@ -194,7 +194,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 20.0, vertical: 20.0),
                   child: Text(
-                    'Please enter OTP, you have received on\nyour register mobile number.',
+                    'Please enter OTP, you have received on\n+91 ${widget.phoneNumber}',
                     textAlign: TextAlign.center,
                     style: kSecondaryTextStyle,
                   ),

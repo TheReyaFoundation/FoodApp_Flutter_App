@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 
 import 'package:foodapp_master/components/large_button.dart';
+import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
 import 'package:foodapp_master/services/payment.dart';
@@ -96,9 +97,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         'contact': customerPhone ?? '',
         'email': customerEmail,
       },
-      'external': {
-        'wallets': ['paytm'],
-      },
+      // 'external': {
+      //   'wallets': ['paytm'],
+      // },
       "theme": {"color": "#fe772c"}
     };
     try {
@@ -124,48 +125,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         inAsyncCall: _loading,
         child: Column(
           children: [
-            Container(
-              width: screenSize.width,
-              color: kCustomerPrimaryColor,
-              child: Padding(
-                padding: EdgeInsets.only(
-                    top: 20.0, right: 20.0, bottom: 15.0, left: 20.0),
-                child: SafeArea(
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 50.0,
-                        child: Image.asset('assets/images/logo-white@3x.png'),
-                      ),
-                      SizedBox(height: 15.0),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 4.0),
-                            child: Icon(
-                              Icons.shopping_cart,
-                              color: Colors.white,
-                              size: 18.0,
-                            ),
-                          ),
-                          SizedBox(width: 5.0),
-                          Text(
-                            'Cart',
-                            style: TextStyle(
-                              fontFamily: 'Calibre',
-                              fontWeight: FontWeight.w500,
-                              fontSize: 18.0,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            TopAppBar(title: 'Cart', icon: Icons.shopping_cart),
             SingleChildScrollView(
               child: Consumer<CartData>(
                 builder: (context, _cartData, child) {

@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,9 +8,7 @@ import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_my_kitchen_screen.dart';
 import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/services/user_data.dart';
@@ -22,10 +17,9 @@ import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
+import 'package:toast/toast.dart';
 
 class ChefAddMenuItemScreen extends StatefulWidget {
   @override
@@ -33,7 +27,11 @@ class ChefAddMenuItemScreen extends StatefulWidget {
 }
 
 class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
+  var _dishNameInput = TextEditingController();
+  var _priceInput = TextEditingController();
+  final _orderCloseDateTimeInput = TextEditingController();
   final _supplyStartDateTimeInput = TextEditingController();
+  DateTime _orderCloseDate;
   DateTime _pickedSupplyStartDate;
   final _supplyCloseDateTimeInput = TextEditingController();
   final _addDishFormKey = GlobalKey<FormState>();
@@ -54,6 +52,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String _selectedUnitType;
   String _dishSupplyStartDateTime = '';
   String _dishSupplyCloseDateTime = '';
+  String _orderCloseDateTime = '';
   Address _supplyLocation;
   String _description;
   bool _isVeg = false;
@@ -62,6 +61,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   List<String> _imagesList = [];
 
   List<String> _imagesForDisplay = [];
+  List<DishModel> templates = [];
 
   String url =
       'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
@@ -69,9 +69,20 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   initState() {
     super.initState();
     _getUserData();
+    _getTemplates();
   }
 
   String selectedUnit;
+
+  void _getTemplates() async {
+    var response = await Dish().dishTemplates();
+    if (response != null) {
+      for (var dish in response['offeringTemplates']) {
+        DishModel dishData = DishModel.fromJson(dish);
+        templates.add(dishData);
+      }
+    }
+  }
 
   void _getUserData() async {
     setState(() => _loading = true);
@@ -221,6 +232,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   TextFormField _buildDishNameInput() {
     return TextFormField(
+      controller: _dishNameInput,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -242,6 +254,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   TextFormField _buildDishPriceInput() {
     return TextFormField(
+      controller: _priceInput,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -254,7 +267,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           labelTextStr: 'Dish Price',
           prefixText: 'Rs. '),
       keyboardType: TextInputType.number,
-      inputFormatters: [WhitelistingTextInputFormatter.digitsOnly],
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
         setState(() {
           _dishPrice = value;
@@ -306,7 +319,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         border: InputBorder.none,
       ),
       keyboardType: TextInputType.number,
-      inputFormatters: [WhitelistingTextInputFormatter.digitsOnly],
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
           _isLocalSelected = true;
@@ -338,7 +351,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         border: InputBorder.none,
       ),
       keyboardType: TextInputType.number,
-      inputFormatters: [WhitelistingTextInputFormatter.digitsOnly],
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
           _isGlobalSelected = true;
@@ -405,6 +418,49 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  TextFormField _buildOrderCloseDateTime(BuildContext context) {
+    return TextFormField(
+      controller: _orderCloseDateTimeInput,
+      readOnly: true,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please select supply start date & time';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Order Close Date & Time',
+          labelTextStr: 'Order Close Date & Time',
+          suffixIcon: Icons.watch_later),
+      onTap: () {
+        DateTime today = DateTime.now();
+        DatePicker.showDatePicker(context,
+            showTitleActions: true,
+            minTime: DateTime(today.year, today.month, today.day),
+            maxTime: DateTime(today.year, today.month, today.day + 5),
+            onChanged: (date) {}, onConfirm: (date) {
+          String pickedDate = DateFormat("d MMMM y").format(date);
+          setState(() {
+            _orderCloseDate = date;
+          });
+
+          DatePicker.showTime12hPicker(context, onConfirm: (time) {
+            String pickedTime = DateFormat("h:mma").format(time);
+            setState(() {
+              _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+            });
+          });
+        }, currentTime: DateTime.now(), locale: LocaleType.en);
+      },
+      onSaved: (value) {
+        setState(() {
+          _orderCloseDateTime = value;
+        });
+      },
+    );
+  }
+
   TextFormField _buildDishSupplyStartDateTime(BuildContext context) {
     return TextFormField(
       controller: _supplyStartDateTimeInput,
@@ -417,28 +473,33 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Date & Time',
-          labelTextStr: 'Dish Supply Date & Time',
+          hintTextStr: 'Dish Supply Start Date & Time',
+          labelTextStr: 'Dish Supply Start Date & Time',
           suffixIcon: Icons.watch_later),
       onTap: () {
-        DateTime today = DateTime.now();
-        DatePicker.showDatePicker(context,
-            showTitleActions: true,
-            minTime: DateTime(today.year, today.month, today.day),
-            maxTime: DateTime(today.year, today.month, today.day + 5),
-            onChanged: (date) {}, onConfirm: (date) {
-          String pickedDate = DateFormat("d MMMM y").format(date);
-          setState(() {
-            _pickedSupplyStartDate = date;
-          });
-
-          DatePicker.showTime12hPicker(context, onConfirm: (time) {
-            String pickedTime = DateFormat("h:mma").format(time);
+        if (_orderCloseDate != null) {
+          DateTime today = DateTime.now();
+          DatePicker.showDatePicker(context,
+              showTitleActions: true,
+              minTime: _orderCloseDate,
+              maxTime: DateTime(today.year, today.month, today.day + 5),
+              onChanged: (date) {}, onConfirm: (date) {
+            String pickedDate = DateFormat("d MMMM y").format(date);
             setState(() {
-              _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+              _pickedSupplyStartDate = date;
             });
-          });
-        }, currentTime: DateTime.now(), locale: LocaleType.en);
+
+            DatePicker.showTime12hPicker(context, onConfirm: (time) {
+              String pickedTime = DateFormat("h:mma").format(time);
+              setState(() {
+                _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+              });
+            });
+          }, currentTime: DateTime.now(), locale: LocaleType.en);
+        } else {
+          Toast.show("Please select order close date & time", context,
+              duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+        }
       },
       onSaved: (value) {
         setState(() {
@@ -460,26 +521,30 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time',
-          labelTextStr: 'Order Close Date & Time',
+          hintTextStr: 'Dish Supply Close Date & Time',
+          labelTextStr: 'Dish Supply Close Date & Time',
           suffixIcon: Icons.watch_later),
       onTap: () {
-        DateTime today = DateTime.now();
-        DatePicker.showDatePicker(context,
-            showTitleActions: true,
-            minTime: _pickedSupplyStartDate,
-            maxTime: DateTime(_pickedSupplyStartDate.year,
-                _pickedSupplyStartDate.month, _pickedSupplyStartDate.day + 5),
-            onChanged: (date) {}, onConfirm: (date) {
-          String pickedDate = DateFormat("d MMMM y").format(date);
+        if (_pickedSupplyStartDate != null) {
+          DatePicker.showDatePicker(context,
+              showTitleActions: true,
+              minTime: _pickedSupplyStartDate,
+              maxTime: DateTime(_pickedSupplyStartDate.year,
+                  _pickedSupplyStartDate.month, _pickedSupplyStartDate.day + 5),
+              onChanged: (date) {}, onConfirm: (date) {
+            String pickedDate = DateFormat("d MMMM y").format(date);
 
-          DatePicker.showTime12hPicker(context, onConfirm: (time) {
-            String pickedTime = DateFormat("h:mma").format(time);
-            setState(() {
-              _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+            DatePicker.showTime12hPicker(context, onConfirm: (time) {
+              String pickedTime = DateFormat("h:mma").format(time);
+              setState(() {
+                _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+              });
             });
-          });
-        }, currentTime: DateTime.now(), locale: LocaleType.en);
+          }, currentTime: DateTime.now(), locale: LocaleType.en);
+        } else {
+          Toast.show("Please select order supply start time", context,
+              duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+        }
       },
       onSaved: (value) {
         setState(() {
@@ -513,7 +578,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           : null,
       value: _supplyLocation != null
           ? _supplyLocation
-          : _userData != null ? _userData.addresses[0] : null,
+          : _userData != null
+              ? _userData.addresses[0]
+              : null,
       onChanged: (value) {
         setState(() {
           _supplyLocation = value;
@@ -605,6 +672,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'servingCount': servingCount,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
+      'orderCloseDateTime': _orderCloseDateTime,
       'dishSupplyStartDateTime': _dishSupplyStartDateTime,
       'dishSupplyCloseDateTime': _dishSupplyCloseDateTime,
       'pickUpLocationId': _supplyLocation.addressId.toString(),
@@ -635,7 +703,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             (String data) => DropdownMenuItem(
               value: data,
               child: Text(
-                data ?? '',
+                data == 'Published' ? 'Activate My Dish' : 'Save My Dish',
                 style: kInputTextStyle,
               ),
             ),
@@ -668,43 +736,49 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           } else {
             _addDishFormKey.currentState.save();
 
-            List<DishModel> addedDishes = [];
+            if (_userData.userStatus == 'InActive' &&
+                publishStatus == 'Published') {
+              Toast.show('Your account is pending for approval', context,
+                  duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+            } else {
+              List<DishModel> addedDishes = [];
 
-            if (_isLocalSelected) {
-              Map postBody = await _postBody(isLocal: true);
-              setState(() => _loading = true);
-              DishModel newDish = await Dish().addDish(postBody: postBody);
-              print('postBody: $postBody');
-              print('localDish: $newDish');
-              if (newDish != null) {
-                print('local dish added successfully');
-                addedDishes.add(newDish);
-                setState(() {
-                  _loading = false;
-                  _message = '';
-                });
-              } else {
-                setState(() => _loading = false);
-                print('Something went wrong');
+              if (_isLocalSelected) {
+                Map postBody = await _postBody(isLocal: true);
+                setState(() => _loading = true);
+                DishModel newDish = await Dish().addDish(postBody: postBody);
+                print('postBody: $postBody');
+                print('localDish: $newDish');
+                if (newDish != null) {
+                  print('local dish added successfully');
+                  addedDishes.add(newDish);
+                  setState(() {
+                    _loading = false;
+                    _message = '';
+                  });
+                } else {
+                  setState(() => _loading = false);
+                  print('Something went wrong');
+                }
               }
-            }
-            if (_isGlobalSelected) {
-              Map postBody = await _postBody(isGlobal: true);
-              setState(() => _loading = true);
-              DishModel newDish = await Dish().addDish(postBody: postBody);
-              if (newDish != null) {
-                addedDishes.add(newDish);
-                setState(() {
-                  _loading = false;
-                  _message = '';
-                });
-              } else {
-                setState(() => _loading = false);
-                print('Something went wrong');
+              if (_isGlobalSelected) {
+                Map postBody = await _postBody(isGlobal: true);
+                setState(() => _loading = true);
+                DishModel newDish = await Dish().addDish(postBody: postBody);
+                if (newDish != null) {
+                  addedDishes.add(newDish);
+                  setState(() {
+                    _loading = false;
+                    _message = '';
+                  });
+                } else {
+                  setState(() => _loading = false);
+                  print('Something went wrong');
+                }
               }
+              print(addedDishes);
+              Navigator.pop(context, addedDishes);
             }
-            print(addedDishes);
-            Navigator.pop(context, addedDishes);
           }
         } else {
           setState(() {
@@ -736,6 +810,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     super.dispose();
     _supplyStartDateTimeInput.dispose();
     _supplyCloseDateTimeInput.dispose();
+    _dishNameInput.dispose();
+    _priceInput.dispose();
   }
 
   @override
@@ -752,204 +828,242 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             onTap: () {
               FocusScope.of(context).unfocus();
             },
-            child: Container(
-              padding: EdgeInsets.all(20.0),
-              child: Form(
-                key: _addDishFormKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildDishNameInput(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildDishPriceInput(),
-                        ),
-                        SizedBox(width: 10.0),
-                        SizedBox(
-                          width: 150.0,
-                          child: _buildPriceTypeDropDownInput(),
-                        )
-                      ],
-                    ),
-                    SizedBox(height: 30.0),
-                    Text(
-                      'Total Serving Count: ${_calculateTotal()}',
-                      style: kInputTextStyle,
-                    ),
-                    SizedBox(height: 20.0),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              IconButton(
-                                icon: Padding(
-                                  padding: EdgeInsets.only(bottom: 3.0),
-                                  child: Icon(
-                                    Icons.check_circle,
-                                    color: (_isLocalSelected == true)
-                                        ? kPrimaryColor
-                                        : Colors.black45,
-                                  ),
-                                ),
-                                onPressed: _toggleIsLocal,
-                              ),
-                              SizedBox(height: 10.0),
-                              Text(
-                                'Local',
-                                style: kInputTextStyle,
-                              ),
-                              SizedBox(width: 20.0),
-                              Expanded(
-                                child: Container(
-                                  child: _buildLocalServeInput(),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: Row(
-                            children: [
-                              IconButton(
-                                onPressed: _toggleIsGlobal,
-                                icon: Padding(
-                                  padding: EdgeInsets.only(bottom: 3.0),
-                                  child: Icon(
-                                    Icons.check_circle,
-                                    color: (_isGlobalSelected == true)
-                                        ? kPrimaryColor
-                                        : Colors.black45,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(height: 10.0),
-                              Text(
-                                'Global',
-                                style: kInputTextStyle,
-                              ),
-                              SizedBox(width: 20.0),
-                              Expanded(
-                                child: Container(
-                                  child: _buildGlobalServeInput(),
-                                ),
-                              )
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
-                    SizedBox(height: 15.0),
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: _buildIn1ServingInput(),
-                        ),
-                        SizedBox(width: 20.0),
-                        Expanded(
-                          child: _buildUnitTypeDropdownInput(),
-                        )
-                      ],
-                    ),
-                    SizedBox(height: 10.0),
-                    _buildDishSupplyStartDateTime(context),
-                    SizedBox(height: 10.0),
-                    _buildDishSupplyCloseDateTime(context),
-                    SizedBox(height: 30.0),
-                    Text(
-                      'Select Supply Location:',
-                      style: kInputTextStyle,
-                    ),
-                    SizedBox(height: 10.0),
-                    _buildSupplyLocationDropdownInput(),
-                    SizedBox(height: 20.0),
-                    _buildDescriptionInput(),
-                    SizedBox(height: 10.0),
-                    _buildVegNonVegToggle(),
-                    SizedBox(height: 20.0),
-                    Text(
-                      'ADD DISH IMAGES',
-                      style: kPrimaryLabelStyle,
-                    ),
-                    Text(
-                      'Upload high resolution images only',
-                      style: kSecondaryLabelStyle,
-                    ),
-                    SizedBox(height: 20.0),
-                    SingleChildScrollView(
+            child: Column(
+              children: [
+                if (templates.length > 0)
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    height: 50.0,
+                    child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      child: _imagesForDisplay != null
-                          ? Row(
-                              children: List.generate(
-                                  _imagesForDisplay.length,
-                                  (index) => Stack(
-                                        children: [
-                                          Container(
-                                            margin: EdgeInsets.only(
-                                                bottom: 20.0, right: 5.0),
-                                            width: 100.0,
-                                            height: 100.0,
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(5.0),
-                                              child: CachedNetworkImage(
-                                                imageUrl:
-                                                    _imagesForDisplay[index],
-                                                useOldImageOnUrlChange: false,
-                                                fit: BoxFit.cover,
-                                                placeholder: (context, url) =>
-                                                    CircularProgressIndicator(),
-                                                errorWidget:
-                                                    (context, url, error) =>
-                                                        Icon(Icons.error),
-                                              ),
-                                            ),
-                                          ),
-                                          Positioned(
-                                            right: -4.0,
-                                            top: -9.0,
-                                            child: IconButton(
-                                              icon: Icon(
-                                                Icons.remove_circle,
-                                                color: Colors.white,
-                                              ),
-                                              onPressed: () {
-                                                _removeUploadedImage(index);
-                                              },
-                                            ),
-                                          )
-                                        ],
-                                      )),
-                            )
-                          : null,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        _showUploadImageOptions();
+                      itemCount: templates.length,
+                      itemBuilder: (context, index) {
+                        DishModel dishTemplate = templates[index];
+                        return Row(
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                _dishNameInput.text = dishTemplate.productName;
+                                _priceInput.text = dishTemplate.price;
+                              },
+                              child: Chip(
+                                label: Text(dishTemplate.productName),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 3.0,
+                            ),
+                          ],
+                        );
                       },
-                      child: UploadBox(
-                        height: 80.0,
-                      ),
                     ),
-                    SizedBox(height: 20.0),
-                    _buildPublishDropdownInput(),
-                    SizedBox(height: 20.0),
-                    Center(
-                      child: _buildSubmitButton(),
+                  ),
+                Container(
+                  padding: EdgeInsets.all(20.0),
+                  child: Form(
+                    key: _addDishFormKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildDishNameInput(),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildDishPriceInput(),
+                            ),
+                            SizedBox(width: 10.0),
+                            SizedBox(
+                              width: 150.0,
+                              child: _buildPriceTypeDropDownInput(),
+                            )
+                          ],
+                        ),
+                        SizedBox(height: 30.0),
+                        Text(
+                          'Total Serving Count: ${_calculateTotal()}',
+                          style: kInputTextStyle,
+                        ),
+                        SizedBox(height: 20.0),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  IconButton(
+                                    icon: Padding(
+                                      padding: EdgeInsets.only(bottom: 3.0),
+                                      child: Icon(
+                                        Icons.check_circle,
+                                        color: (_isLocalSelected == true)
+                                            ? kPrimaryColor
+                                            : Colors.black45,
+                                      ),
+                                    ),
+                                    onPressed: _toggleIsLocal,
+                                  ),
+                                  SizedBox(height: 10.0),
+                                  Text(
+                                    'Local',
+                                    style: kInputTextStyle,
+                                  ),
+                                  SizedBox(width: 20.0),
+                                  Expanded(
+                                    child: Container(
+                                      child: _buildLocalServeInput(),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  IconButton(
+                                    onPressed: _toggleIsGlobal,
+                                    icon: Padding(
+                                      padding: EdgeInsets.only(bottom: 3.0),
+                                      child: Icon(
+                                        Icons.check_circle,
+                                        color: (_isGlobalSelected == true)
+                                            ? kPrimaryColor
+                                            : Colors.black45,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: 10.0),
+                                  Text(
+                                    'Global',
+                                    style: kInputTextStyle,
+                                  ),
+                                  SizedBox(width: 20.0),
+                                  Expanded(
+                                    child: Container(
+                                      child: _buildGlobalServeInput(),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                        SizedBox(height: 15.0),
+                        Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: _buildIn1ServingInput(),
+                            ),
+                            SizedBox(width: 10.0),
+                            Container(
+                              width: 110.0,
+                              child: _buildUnitTypeDropdownInput(),
+                            )
+                          ],
+                        ),
+                        SizedBox(height: 10.0),
+                        _buildOrderCloseDateTime(context),
+                        SizedBox(height: 10.0),
+                        _buildDishSupplyStartDateTime(context),
+                        SizedBox(height: 10.0),
+                        _buildDishSupplyCloseDateTime(context),
+                        SizedBox(height: 30.0),
+                        Text(
+                          'Select Supply Location:',
+                          style: kInputTextStyle,
+                        ),
+                        SizedBox(height: 10.0),
+                        _buildSupplyLocationDropdownInput(),
+                        SizedBox(height: 20.0),
+                        _buildDescriptionInput(),
+                        SizedBox(height: 10.0),
+                        _buildVegNonVegToggle(),
+                        SizedBox(height: 20.0),
+                        Text(
+                          'ADD DISH IMAGES',
+                          style: kPrimaryLabelStyle,
+                        ),
+                        Text(
+                          'Upload high resolution images only',
+                          style: kSecondaryLabelStyle,
+                        ),
+                        SizedBox(height: 20.0),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: _imagesForDisplay != null
+                              ? Row(
+                                  children: List.generate(
+                                      _imagesForDisplay.length,
+                                      (index) => Stack(
+                                            children: [
+                                              Container(
+                                                margin: EdgeInsets.only(
+                                                    bottom: 20.0, right: 5.0),
+                                                width: 100.0,
+                                                height: 100.0,
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          5.0),
+                                                  child: CachedNetworkImage(
+                                                    imageUrl: _imagesForDisplay[
+                                                        index],
+                                                    useOldImageOnUrlChange:
+                                                        false,
+                                                    fit: BoxFit.cover,
+                                                    placeholder: (context,
+                                                            url) =>
+                                                        CircularProgressIndicator(),
+                                                    errorWidget:
+                                                        (context, url, error) =>
+                                                            Icon(Icons.error),
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                right: -4.0,
+                                                top: -9.0,
+                                                child: IconButton(
+                                                  icon: Icon(
+                                                    Icons.remove_circle,
+                                                    color: Colors.white,
+                                                  ),
+                                                  onPressed: () {
+                                                    _removeUploadedImage(index);
+                                                  },
+                                                ),
+                                              )
+                                            ],
+                                          )),
+                                )
+                              : null,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            _showUploadImageOptions();
+                          },
+                          child: UploadBox(
+                            height: 80.0,
+                          ),
+                        ),
+                        SizedBox(height: 20.0),
+                        _buildPublishDropdownInput(),
+                        SizedBox(height: 20.0),
+                        Center(
+                          child: _buildSubmitButton(),
+                        ),
+                        SizedBox(height: 20.0),
+                        Center(
+                          child: ShowMessage(
+                            message: _message,
+                            isError: true,
+                          ),
+                        ),
+                        SizedBox(height: 10.0),
+                      ],
                     ),
-                    SizedBox(height: 20.0),
-                    Center(
-                      child: ShowMessage(
-                        message: _message,
-                        isError: true,
-                      ),
-                    ),
-                    SizedBox(height: 10.0),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),

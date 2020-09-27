@@ -14,11 +14,13 @@ class ChefJoinBasicForm extends StatefulWidget {
     @required this.tabController,
     @required this.phoneNumber,
     @required this.otp,
+    this.isCustomer,
   });
 
   final TabController tabController;
   final String phoneNumber;
   final String otp;
+  final bool isCustomer;
 
   @override
   _ChefJoinBasicFormState createState() => _ChefJoinBasicFormState();
@@ -34,6 +36,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
   String _name;
   String _phone;
   String _email;
+  String _referralCode;
 
   Widget buildNameInput() {
     return TextFormField(
@@ -94,6 +97,19 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
     );
   }
 
+  Widget buildReferralInput() {
+    return TextFormField(
+      style: kInputTextStyle,
+      decoration: InputStyle.textFieldStyle(
+          labelTextStr: "Referral Code", hintTextStr: "Referral Code"),
+      onSaved: (value) {
+        setState(() {
+          _referralCode = value;
+        });
+      },
+    );
+  }
+
   Widget buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
@@ -107,6 +123,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
             'fullName': _name,
             'phoneNumber': _phone,
             'email': _email,
+            'referredBy': _referralCode,
             'otpValue': widget.otp,
             'type': _type,
           };
@@ -126,47 +143,61 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-        width: double.infinity,
-        child: Form(
-          key: _basicFormKey,
-          child: Column(
-            children: [
-              // full name
-              buildNameInput(),
-              SizedBox(height: 25.0),
-              buildPhoneInput(),
-              SizedBox(height: 25.0),
-              buildEmailInput(),
-              SizedBox(height: 30.0),
-              buildSubmitButton(),
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              width: double.infinity,
+              child: Form(
+                key: _basicFormKey,
+                child: Column(
+                  children: [
+                    // full name
+                    buildNameInput(),
+                    SizedBox(height: 25.0),
+                    buildPhoneInput(),
+                    SizedBox(height: 25.0),
+                    buildEmailInput(),
+                    SizedBox(height: 25.0),
+                    if (!widget.isCustomer) buildReferralInput(),
+                    // SizedBox(height: 30.0),
+                    // buildSubmitButton(),
 
-              SizedBox(height: 20.0),
-              Column(
-                children: [
-                  Text('By joining, you are agreeing to our'),
-                  SizedBox(height: 5.0),
-                  InkWell(
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => TermsAndConditions()));
-                    },
-                    child: Text(
-                      'Terms & Conditions',
-                      style: TextStyle(color: kPrimaryColor),
+                    SizedBox(height: 20.0),
+                    Column(
+                      children: [
+                        Text('By joining, you are agreeing to our'),
+                        SizedBox(height: 5.0),
+                        InkWell(
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        TermsAndConditions()));
+                          },
+                          child: Text(
+                            'Terms & Conditions',
+                            style: TextStyle(color: kPrimaryColor),
+                          ),
+                        )
+                      ],
                     ),
-                  )
-                ],
+                    SizedBox(height: 40.0),
+                  ],
+                ),
               ),
-              SizedBox(height: 40.0),
-            ],
+            ),
           ),
         ),
-      ),
+        SizedBox(height: 5.0),
+        Container(
+          child: buildSubmitButton(),
+        ),
+        SizedBox(height: 15.0),
+      ],
     );
   }
 }

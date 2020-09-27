@@ -35,7 +35,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
   }
 
   String _calculateTimeLeft() {
-    var timeLeft = widget.dish.dishSupplyCloseDateTime;
+    var timeLeft = widget.dish.orderCloseDateTime;
 
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");

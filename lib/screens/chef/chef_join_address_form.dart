@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
+import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/countries.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
@@ -19,11 +20,25 @@ class ChefJoinAddressForm extends StatefulWidget {
 
 class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   final _addressFormKey = GlobalKey<FormState>();
+  var _stateInput = TextEditingController();
   bool isCompleted;
   String _address;
   String _country = 'India';
   String _street;
   String _pinCode;
+  String _state;
+
+  void _fetchAddressData() async {
+    var addressData = await LocationHelper().fetchAddressData(_address);
+    for (var item in addressData[0]['address_components']) {
+      print(item);
+      if (item['types'][0] == 'administrative_area_level_1') {
+        setState(() {
+          _stateInput.text = item['long_name'];
+        });
+      }
+    }
+  }
 
   Widget buildAddressInput() {
     return TextFormField(
@@ -39,6 +54,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "Address",
         // suffixIcon: Icons.gps_fixed,
       ),
+      onChanged: (value) {
+        setState(() {
+          _address = value;
+        });
+      },
       onSaved: (value) {
         setState(() {
           _address = value;
@@ -102,6 +122,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
 
   Widget buildStreetInput() {
     return TextFormField(
+      onTap: _fetchAddressData,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -149,6 +170,28 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     );
   }
 
+  Widget buildStateInput() {
+    return TextFormField(
+      controller: _stateInput,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'please enter your state name';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        labelTextStr: "State",
+        hintTextStr: "State",
+      ),
+      onSaved: (value) {
+        setState(() {
+          _state = value;
+        });
+      },
+    );
+  }
+
   Widget submitButton() {
     return LargeButton(
       onPressed: () async {
@@ -160,6 +203,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
             'country': _country,
             'street': _street,
             'pincode': _pinCode,
+            'state': _state,
           };
 
           prefs.setString(
@@ -174,28 +218,47 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   }
 
   @override
+  void dispose() {
+    _stateInput.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-        width: double.infinity,
-        child: Form(
-          key: _addressFormKey,
-          child: Column(
-            children: [
-              buildAddressInput(),
-              SizedBox(height: 25.0),
-              buildCountryInput(),
-              SizedBox(height: 25.0),
-              buildStreetInput(),
-              SizedBox(height: 25.0),
-              buildPinCodeInput(),
-              SizedBox(height: 30.0),
-              submitButton(),
-            ],
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              width: double.infinity,
+              child: Form(
+                key: _addressFormKey,
+                child: Column(
+                  children: [
+                    buildAddressInput(),
+                    SizedBox(height: 25.0),
+                    buildCountryInput(),
+                    SizedBox(height: 25.0),
+                    buildStreetInput(),
+                    SizedBox(height: 25.0),
+                    buildPinCodeInput(),
+                    SizedBox(height: 10.0),
+                    buildStateInput(),
+                    SizedBox(height: 30.0),
+                    // submitButton(),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
-      ),
+        SizedBox(height: 5.0),
+        Container(
+          child: submitButton(),
+        ),
+        SizedBox(height: 15.0),
+      ],
     );
   }
 }

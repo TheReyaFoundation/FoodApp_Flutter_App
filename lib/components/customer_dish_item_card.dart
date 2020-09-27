@@ -32,7 +32,7 @@ class CustomerDishItemCard extends StatelessWidget {
   bool _isClosed() {
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(dish.dishSupplyCloseDateTime);
+    DateTime endTime = format.parse(dish.orderCloseDateTime);
     if (timeNow.isBefore(endTime)) {
       return false;
     } else {
@@ -80,6 +80,10 @@ class CustomerDishItemCard extends StatelessWidget {
               Text(
                 '${_calculateDistance()} KM',
                 style: kSecondaryLabelStyle,
+              ),
+              Text(
+                'ORDER BEFORE: ${dish.orderCloseDateTime}',
+                style: TextStyle(fontSize: 8),
               ),
               SizedBox(height: 5.0),
               OrderTimeLeftText(dish: dish)

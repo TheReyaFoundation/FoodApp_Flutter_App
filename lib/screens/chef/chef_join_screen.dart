@@ -105,6 +105,7 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
                 tabController: _tabController,
                 phoneNumber: widget.phoneNumber,
                 otp: widget.otp,
+                isCustomer: isCustomer,
               ),
               ChefJoinAddressForm(
                 tabController: _tabController,

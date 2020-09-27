@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/network_helper.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 class Payment {
   Future<Map> generateOrderId() async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/order/';
+    String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Map cart = jsonDecode(prefs.getString('cart'));
@@ -52,8 +52,7 @@ class Payment {
   Future<Map> confirmPayment(
       {String paymentId, String orderId, String signature}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/capturePayment/';
+    String url = kApiBaseUrl + '/capturePayment/';
     Map postBody = {
       'userId': prefs.getString('customerId'),
       'razorpay_payment_id': paymentId,

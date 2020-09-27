@@ -10,7 +10,7 @@
 
     <application
         android:name="io.flutter.app.FlutterApplication"
-        android:label="foodapp_master"
+        android:label="foodapp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher">
         <activity

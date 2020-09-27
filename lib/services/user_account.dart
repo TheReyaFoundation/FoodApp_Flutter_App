@@ -4,13 +4,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/network_helper.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class UserAccount {
   Future registerChef() async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/registerUser';
+    String url = kApiBaseUrl + '/registerUser';
 
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -40,10 +40,12 @@ class UserAccount {
       'requestType': basicDetails['requestType'],
       'userType': basicDetails['type'],
       'email': basicDetails['email'],
+      'referredBy': basicDetails['referredBy'],
       'address': addressDetails['address'],
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pincode'],
+      'state': addressDetails['state'],
       'profileImage': documentDetails['profileImage'],
       'document': documentDetails['document'],
       'documentType': documentDetails['documentType'],
@@ -64,8 +66,7 @@ class UserAccount {
   }
 
   Future<bool> registerCustomer(Map userData) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/registerUser';
+    String url = kApiBaseUrl + '/registerUser';
     NetworkHelper networkHelper = NetworkHelper();
     Map postBody = {
       'fullName': userData['fullName'],
@@ -97,11 +98,9 @@ class UserAccount {
   }
 
   Future<bool> convertToChef(String customerId) async {
-    String convertCustomerUrl =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/userType/$customerId';
+    String convertCustomerUrl = kApiBaseUrl + '/userType/$customerId';
 
-    String updateUserDataUrl =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/user/$customerId';
+    String updateUserDataUrl = kApiBaseUrl + '/user/$customerId';
 
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -137,6 +136,7 @@ class UserAccount {
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pincode'],
+      'state': addressDetails['state'],
       'profileImage': documentDetails['profileImage'],
       'vodeos': documentDetails['videos'],
       'bankname': bankDetails['bankname'],
@@ -163,8 +163,7 @@ class UserAccount {
   }
 
   Future update(String userId) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Map basicDetails = jsonDecode(prefs.getString('userUpdateBasic'));
@@ -197,8 +196,7 @@ class UserAccount {
 
   Future<bool> addPickUpAddress(
       {@required String userId, @required List<Address> addressList}) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {'addresses': addressList};

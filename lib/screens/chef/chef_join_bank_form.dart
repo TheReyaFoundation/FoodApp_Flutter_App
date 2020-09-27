@@ -87,9 +87,42 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
 
   Widget _buildAccountNumber() {
     return TextFormField(
+      obscureText: true,
       style: kInputTextStyle,
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Account Number", hintTextStr: "Account Number"),
+      keyboardType: TextInputType.number,
+      onChanged: (value) {
+        setState(() {
+          _accountNumber = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          _accountNumber = value;
+        });
+      },
+    );
+  }
+
+  Widget _buildConfirmAccountNumber() {
+    return TextFormField(
+      style: kInputTextStyle,
+      validator: (value) {
+        if (_accountNumber != null) {
+          if (value.isEmpty) {
+            return 'Please confirm account number';
+          }
+          if (value != _accountNumber) {
+            return 'Account number does not match';
+          }
+          return null;
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          labelTextStr: "Confirm Account Number",
+          hintTextStr: "Confirm Account Number"),
       keyboardType: TextInputType.number,
       onSaved: (value) {
         setState(() {
@@ -155,9 +188,11 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
           await UserData().getChefData(phoneNumber: '+91${widget.phoneNumber}');
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString('userPhone', userData.user.phoneNumber);
-      prefs.setString('customerPhone', userData.user.phoneNumber);
       prefs.setString('userId', userData.user.userId);
+      prefs.setString('userEmail', userData.user.email);
+      prefs.setString('customerPhone', userData.user.phoneNumber);
       prefs.setString('customerId', userData.user.userId);
+      prefs.setString('customerEmail', userData.user.email);
 
       Navigator.pushAndRemoveUntil(context,
           MaterialPageRoute(builder: (context) {
@@ -203,36 +238,77 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
     }
   }
 
+  void _skip() async {
+    setState(() {
+      _loading = true;
+    });
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map userJoinBankData = {
+      'bankname': _bankName,
+      'accountNumber': _accountNumber,
+      'ifsc_code': _IFSCCode,
+    };
+    prefs.setString('userJoinBankData', jsonEncode(userJoinBankData));
+    print(widget.isCustomer);
+    if (widget.isCustomer == true) {
+      print('converting customer');
+      _convertToChef();
+    } else {
+      print('new chef');
+      _registerChef();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final double pWidth = MediaQuery.of(context).size.width;
     return ModalProgressHUD(
       inAsyncCall: _loading,
-      child: SingleChildScrollView(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-          width: double.infinity,
-          child: Form(
-            key: _bankFormKey,
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                width: double.infinity,
+                child: Form(
+                  key: _bankFormKey,
+                  child: Column(
+                    children: [
+                      _buildSelectBankInput(),
+                      SizedBox(height: 25.0),
+                      _buildAccountNumber(),
+                      SizedBox(height: 25.0),
+                      _buildConfirmAccountNumber(),
+                      SizedBox(height: 25.0),
+                      _buildIFSCCodeInput(),
+                      // SizedBox(height: 30.0),
+                      // bank submit button
+                      // _buildSubmitButton(),
+                      SizedBox(height: 20.0),
+                      ShowMessage(
+                        message: _message,
+                        isError: true,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 5.0),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.0),
             child: Column(
               children: [
-                _buildSelectBankInput(),
-                SizedBox(height: 25.0),
-                _buildAccountNumber(),
-                SizedBox(height: 25.0),
-                _buildIFSCCodeInput(),
-                SizedBox(height: 30.0),
-                // bank submit button
                 _buildSubmitButton(),
-                SizedBox(height: 20.0),
-                ShowMessage(
-                  message: _message,
-                  isError: true,
-                )
+                SizedBox(width: 5.0),
+                FlatButton(onPressed: _skip, child: Text('SKIP & SUBMIT'))
               ],
             ),
           ),
-        ),
+          SizedBox(height: 15.0),
+        ],
       ),
     );
   }

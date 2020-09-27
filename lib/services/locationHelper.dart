@@ -7,7 +7,7 @@ import 'package:location/location.dart' as gps;
 
 // AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4
 class LocationHelper {
-  final String _googleApikey = 'AIzaSyCjWK3QXRJ4bNXhf8XWHP15xf6MQN4GWpU';
+  final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
 
   Future<Map> getLatLong({String address}) async {
     print(address);
@@ -111,6 +111,23 @@ class LocationHelper {
           'Long': searchedLatLong['lng'].toString(),
         };
         return addressWithLatLong;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future fetchAddressData(String address) async {
+    String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?address=$address&key=$_googleApikey';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['status'] != 'ZERO_RESULTS') {
+        return responseData['results'];
       } else {
         return null;
       }

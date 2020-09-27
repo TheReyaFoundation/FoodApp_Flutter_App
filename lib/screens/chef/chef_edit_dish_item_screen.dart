@@ -10,9 +10,7 @@ import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_my_kitchen_screen.dart';
 import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/services/user_data.dart';
@@ -21,9 +19,7 @@ import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
   ChefEditDishItemScreen({@required this.dishData});
@@ -37,14 +33,17 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   User _userData;
   DishModel dish;
   String supplyStartDateTime;
+  DateTime _orderCloseDate;
   DateTime _pickedSupplyStartDate;
   String supplyCloseDateTime;
+  String _orderCloseDateTime;
   bool _isVeg = false;
   List _imagesList = [];
   List<String> _images;
 
   TextEditingController _supplyStartDateTimeInput;
   TextEditingController _supplyCloseDateTimeInput;
+  TextEditingController _orderCloseDateTimeInput;
 
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
@@ -53,6 +52,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   void initState() {
     super.initState();
     dish = widget.dishData;
+    _orderCloseDateTimeInput =
+        TextEditingController(text: dish.orderCloseDateTime);
     _supplyStartDateTimeInput =
         TextEditingController(text: dish.dishSupplyStartDateTime);
     _supplyCloseDateTimeInput =
@@ -277,7 +278,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           labelTextStr: 'Dish Price',
           prefixText: 'Rs. '),
       keyboardType: TextInputType.number,
-      inputFormatters: [WhitelistingTextInputFormatter.digitsOnly],
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
         setState(() {
           _dishPrice = value;
@@ -329,7 +330,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         border: InputBorder.none,
       ),
       keyboardType: TextInputType.number,
-      inputFormatters: [WhitelistingTextInputFormatter.digitsOnly],
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
           _isLocalSelected = true;
@@ -424,6 +425,49 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       onSaved: (value) {
         setState(() {
           _selectedUnitType = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildOrderCloseDateTime(BuildContext context) {
+    return TextFormField(
+      controller: _orderCloseDateTimeInput,
+      readOnly: true,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please select supply start date & time';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Order Close Date & Time',
+          labelTextStr: 'Order Close Date & Time',
+          suffixIcon: Icons.watch_later),
+      onTap: () {
+        DateTime today = DateTime.now();
+        DatePicker.showDatePicker(context,
+            showTitleActions: true,
+            minTime: DateTime(today.year, today.month, today.day),
+            maxTime: DateTime(today.year, today.month, today.day + 5),
+            onChanged: (date) {}, onConfirm: (date) {
+          String pickedDate = DateFormat("d MMMM y").format(date);
+          setState(() {
+            _orderCloseDate = date;
+          });
+
+          DatePicker.showTime12hPicker(context, onConfirm: (time) {
+            String pickedTime = DateFormat("h:mma").format(time);
+            setState(() {
+              _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+            });
+          });
+        }, currentTime: DateTime.now(), locale: LocaleType.en);
+      },
+      onSaved: (value) {
+        setState(() {
+          _orderCloseDateTime = value;
         });
       },
     );
@@ -631,6 +675,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       'servingCount': servingCount,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
+      'orderCloseDateTime': _orderCloseDateTime,
       'dishSupplyStartDateTime': _dishSupplyStartDateTime,
       'dishSupplyCloseDateTime': _dishSupplyCloseDateTime,
       'pickUpLocationId': _supplyLocation.addressId.toString(),
@@ -683,7 +728,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             (String data) => DropdownMenuItem(
               value: data,
               child: Text(
-                data ?? '',
+                data == 'Published' ? 'Activate My Dish' : 'Save My Dish',
                 style: kInputTextStyle,
               ),
             ),
@@ -867,12 +912,15 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                           flex: 2,
                           child: _buildIn1ServingInput(),
                         ),
-                        SizedBox(width: 20.0),
-                        Expanded(
+                        SizedBox(width: 10.0),
+                        Container(
+                          width: 110.0,
                           child: _buildUnitTypeDropdownInput(),
                         )
                       ],
                     ),
+                    SizedBox(height: 10.0),
+                    _buildOrderCloseDateTime(context),
                     SizedBox(height: 10.0),
                     _buildDishSupplyStartDateTime(context),
                     SizedBox(height: 10.0),

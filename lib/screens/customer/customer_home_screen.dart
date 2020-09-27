@@ -221,13 +221,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         child: Column(
           children: [
             DishSearchHeader(
-              customerAddress: _customerAddress,
+              icon: Icons.location_on,
+              text: _customerAddress,
               onSearch: (value) {
                 _searchDish(value);
               },
-              onLocationChanged: () async {
-                var isLocationSelected =
-                    showSearch(context: context, delegate: LocationSearch());
+              onTap: () async {
+                var isLocationSelected = await showSearch(
+                    context: context, delegate: LocationSearch());
                 SharedPreferences prefs = await SharedPreferences.getInstance();
                 if (isLocationSelected != null) {
                   Map selectedLocation =
@@ -236,6 +237,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   setState(() {
                     _customerAddress = selectedLocation['Address'];
                   });
+                  _filteredDish = [];
                   _fetchDishes(
                       lat: double.parse(selectedLocation['Lat']),
                       long: double.parse(selectedLocation['Long']));

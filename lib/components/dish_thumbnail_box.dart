@@ -39,11 +39,12 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Stack(
       children: [
         Container(
-          width: 50.0,
-          height: 50.0,
+          width: screenSize.width * 0.18,
+          height: screenSize.width * 0.18,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5.0),
             child: imageUrl != null

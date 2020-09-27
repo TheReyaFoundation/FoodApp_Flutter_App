@@ -93,6 +93,12 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                               SizedBox(height: 25),
                               IconTextDataCard(
                                 icon: Icons.access_time,
+                                topText: 'Order Close Date & Time',
+                                bottomText: _dish.orderCloseDateTime ?? '',
+                              ),
+                              SizedBox(height: 15),
+                              IconTextDataCard(
+                                icon: Icons.access_time,
                                 topText: 'Dish Supply Start Date & Time',
                                 bottomText: _dish.dishSupplyStartDateTime ?? '',
                               ),

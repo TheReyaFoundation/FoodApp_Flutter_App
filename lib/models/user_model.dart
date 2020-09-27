@@ -50,6 +50,7 @@ class User {
     this.type,
     this.street,
     this.addresses,
+    this.state,
   });
 
   String phoneNumber;
@@ -76,6 +77,7 @@ class User {
   String type;
   String street;
   List<Address> addresses;
+  String state;
 
   factory User.fromJson(Map<String, dynamic> json) => User(
         phoneNumber: json["phoneNumber"] ?? '',
@@ -105,6 +107,7 @@ class User {
         street: json["street"] ?? '',
         addresses: List<Address>.from(
             json["addresses"].map((x) => Address.fromJson(x))),
+        state: json["'state"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -131,6 +134,7 @@ class User {
         "type": type,
         "street": street,
         "addresses": List<dynamic>.from(addresses.map((x) => x.toJson())),
+        "state": state,
       };
 }
 

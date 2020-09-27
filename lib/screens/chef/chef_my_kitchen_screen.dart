@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/app_bar_white.dart';
+import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_add_menu_item_screen.dart';
@@ -12,6 +13,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/menu_item_card.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toast/toast.dart';
 
 import 'chef_edit_dish_item_screen.dart';
 
@@ -23,12 +25,25 @@ class ChefMyKitchenScreen extends StatefulWidget {
 class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   List<DishModel> _dishList = [];
   bool _loading = false;
+  User _userData;
 
   @override
   void initState() {
     super.initState();
     _fetchDishes();
-    print(_dishList);
+  }
+
+  void _getUserData() async {
+    setState(() => _loading = true);
+    String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+    var userDetails =
+        await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+    if (userDetails != null) {
+      setState(() {
+        _userData = userDetails.user;
+        _loading = false;
+      });
+    }
   }
 
   Future<String> getUserId() async {
@@ -38,10 +53,10 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
 
   void _fetchDishes() async {
     print('fetching dishes');
+    _getUserData();
     String userId = await getUserId();
     setState(() => _loading = true);
     List<DishModel> dishes = await Dish().dishList(userId: userId);
-    print('fetched dishes: $dishes');
     if (dishes != null) {
       if (dishes.length > 0) {
         setState(() {
@@ -174,97 +189,124 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: ModalProgressHUD(
-          inAsyncCall: _loading,
-          child: Container(
-            color: Colors.white,
-            width: double.infinity,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppBarWhite(
-                  icon: Icons.restaurant_menu,
-                  title: 'All Dishes',
-                  isRightButton: true,
-                  rightButtonIcon: Icons.add,
-                  onRightButtonPressed: _addDish,
-                  refresh: () {
-                    _fetchDishes();
-                    setState(() {});
-                  },
-                ),
-                Container(
-                    margin: EdgeInsets.only(bottom: 5.0),
-                    padding: EdgeInsets.only(
-                        top: 20.0, left: 20.0, bottom: 10.0, right: 10.0),
-                    child: Text(
-                      'All Added Items',
-                      style: kPrimaryLabelStyle,
-                    )),
-                Expanded(
-                  child: _dishList.length > 0
-                      ? ListView.builder(
-                          itemCount: _dishList.length,
-                          itemBuilder: (context, index) {
-                            return Column(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.only(
-                                      left: 20.0,
-                                      top: 5.0,
-                                      bottom: 5.0,
-                                      right: 20.0),
-                                  child: MenuItemCard(
-                                    onPressed: () async {
-                                      bool isUpdated = await Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              ChefDishDetailScreen(
-                                            dishId: _dishList[index]
-                                                .productOfferingId,
-                                          ),
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: Container(
+          color: Colors.white,
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TopAppBar(
+                title: 'All Dishes',
+                icon: Icons.restaurant_menu,
+                color: kPrimaryColor,
+              ),
+              Container(
+                  margin: EdgeInsets.only(bottom: 5.0),
+                  padding: EdgeInsets.only(
+                      top: 20.0, left: 20.0, bottom: 10.0, right: 10.0),
+                  child: Row(
+                    children: [
+                      Text(
+                        'All Added Items',
+                        style: kPrimaryLabelStyle,
+                      ),
+                      Spacer(),
+                      InkWell(
+                        onTap: () {
+                          _fetchDishes();
+                          setState(() {});
+                        },
+                        child: Icon(Icons.refresh),
+                      ),
+                      SizedBox(width: 20.0),
+                      InkWell(
+                        onTap: _addDish,
+                        child: Icon(Icons.add),
+                      ),
+                    ],
+                  )),
+              Expanded(
+                child: _dishList.length > 0
+                    ? ListView.builder(
+                        itemCount: _dishList.length,
+                        itemBuilder: (context, index) {
+                          return Column(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.only(
+                                    left: 20.0,
+                                    top: 5.0,
+                                    bottom: 5.0,
+                                    right: 20.0),
+                                child: MenuItemCard(
+                                  onPressed: () async {
+                                    bool isUpdated = await Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            ChefDishDetailScreen(
+                                          dishId: _dishList[index]
+                                              .productOfferingId,
                                         ),
-                                      );
-                                      if (isUpdated == true) {
+                                      ),
+                                    );
+                                    if (isUpdated == true) {
+                                      _fetchDishes();
+                                    }
+                                  },
+                                  imagePath: _dishList[index].images.length > 0
+                                      ? _dishList[index].images[0]
+                                      : null,
+                                  itemName: _dishList[index].productName,
+                                  isVeg: _dishList[index].foodType == 'veg',
+                                  isNonVeg:
+                                      _dishList[index].foodType == 'non-veg',
+                                  supplyArea: _dishList[index].servingArea,
+                                  publishStatus: _dishList[index].publishStatus,
+                                  onPublishToggle: (value) async {
+                                    if (_userData.userStatus == 'Active') {
+                                      setState(() {
+                                        _loading = true;
+                                      });
+                                      bool isUpdated = await Dish()
+                                          .togglePublish(
+                                              dish: _dishList[index]);
+                                      if (isUpdated) {
+                                        setState(() {
+                                          _loading = false;
+                                        });
                                         _fetchDishes();
                                       }
-                                    },
-                                    imagePath:
-                                        _dishList[index].images.length > 0
-                                            ? _dishList[index].images[0]
-                                            : null,
-                                    itemName: _dishList[index].productName,
-                                    isVeg: _dishList[index].foodType == 'veg',
-                                    isNonVeg:
-                                        _dishList[index].foodType == 'non-veg',
-                                    supplyArea: _dishList[index].servingArea,
-                                    publishStatus:
-                                        _dishList[index].publishStatus,
-                                    onUpdate: () {
-                                      _updateDish(index);
-                                    },
-                                    onDelete: () {
-                                      _confirmDeleteDialog(
-                                          context, _dishList[index], index);
-                                    },
-                                  ),
+                                    } else {
+                                      Toast.show(
+                                          'Your account is pending for approval',
+                                          context,
+                                          duration: Toast.LENGTH_LONG);
+                                    }
+                                  },
+                                  onUpdate: () {
+                                    _updateDish(index);
+                                  },
+                                  onDelete: () {
+                                    _confirmDeleteDialog(
+                                        context, _dishList[index], index);
+                                  },
                                 ),
-                                Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(horizontal: 20.0),
-                                  child: Divider(),
-                                )
-                              ],
-                            );
-                          },
-                        )
-                      : _buildEmptyDishScreen(),
-                ),
-                SizedBox(height: 30.0)
-              ],
-            ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                child: Divider(),
+                              )
+                            ],
+                          );
+                        },
+                      )
+                    : _buildEmptyDishScreen(),
+              ),
+              SizedBox(height: 30.0)
+            ],
           ),
         ),
       ),

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/big_button.dart';
+import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/components/upload_box_two.dart';
@@ -101,19 +102,34 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
 
   final documentsList = ['Aadhar Card', 'Voter Id Card', 'Pan Card', 'Others'];
 
+  // void _saveDocuments() async {
+  //   if (_documentType != null) {
+  //     if (_document != null) {
+  //       SharedPreferences prefs = await SharedPreferences.getInstance();
+  //       Map userJoinDocumentsData = {
+  //         'profileImage': _profileImage,
+  //         'documentType': _documentType,
+  //         'document': _document,
+  //         'videos': _videos,
+  //       };
+  //       prefs.setString(
+  //           'userJoinDocumentsData', jsonEncode(userJoinDocumentsData));
+  //       widget.tabController.animateTo(widget.tabController.index + 1);
+  //     } else {
+  //       setState(() {
+  //         _message = 'Please upload a document';
+  //       });
+  //     }
+  //   } else {
+  //     setState(() {
+  //       _message = 'Please select a document type';
+  //     });
+  //   }
+  // }
   void _saveDocuments() async {
     if (_documentType != null) {
       if (_document != null) {
-        SharedPreferences prefs = await SharedPreferences.getInstance();
-        Map userJoinDocumentsData = {
-          'profileImage': _profileImage,
-          'documentType': _documentType,
-          'document': _document,
-          'videos': _videos,
-        };
-        prefs.setString(
-            'userJoinDocumentsData', jsonEncode(userJoinDocumentsData));
-        widget.tabController.animateTo(widget.tabController.index + 1);
+        saveAndNext();
       } else {
         setState(() {
           _message = 'Please upload a document';
@@ -126,30 +142,41 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
     }
   }
 
+  void skip() async {
+    saveAndNext();
+  }
+
+  void saveAndNext() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map userJoinDocumentsData = {
+      'profileImage': _profileImage,
+      'documentType': _documentType,
+      'document': _document,
+      'videos': _videos,
+    };
+    prefs.setString('userJoinDocumentsData', jsonEncode(userJoinDocumentsData));
+    widget.tabController.animateTo(widget.tabController.index + 1);
+  }
+
   @override
   Widget build(BuildContext context) {
     final double pWidth = MediaQuery.of(context).size.width;
     return ModalProgressHUD(
       inAsyncCall: _loading,
-      child: SingleChildScrollView(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-          width: pWidth,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              //select profile photo
-              Container(
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                width: pWidth,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    //select profile photo
                     Container(
-                      height: 90.0,
-                      width: 90.0,
-                      decoration: BoxDecoration(
-                          color: kUploadBackgroundColor,
-                          borderRadius: BorderRadius.circular(100)),
-                      child: Stack(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Container(
                             height: 90.0,
@@ -157,162 +184,192 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                             decoration: BoxDecoration(
                                 color: kUploadBackgroundColor,
                                 borderRadius: BorderRadius.circular(100)),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(100),
-                              child: _imageToDisplay != null
-                                  ? CachedNetworkImage(
-                                      imageUrl: _imageToDisplay,
-                                      fit: BoxFit.cover,
-                                      useOldImageOnUrlChange: false,
-                                      placeholder: (context, url) =>
-                                          CircularProgressIndicator(),
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.error),
-                                    )
-                                  : Container(),
+                            child: Stack(
+                              children: [
+                                Container(
+                                  height: 90.0,
+                                  width: 90.0,
+                                  decoration: BoxDecoration(
+                                      color: kUploadBackgroundColor,
+                                      borderRadius: BorderRadius.circular(100)),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(100),
+                                    child: _imageToDisplay != null
+                                        ? CachedNetworkImage(
+                                            imageUrl: _imageToDisplay,
+                                            fit: BoxFit.cover,
+                                            useOldImageOnUrlChange: false,
+                                            placeholder: (context, url) =>
+                                                CircularProgressIndicator(),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
+                                          )
+                                        : Container(),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: Alignment.center,
+                                  child: IconButton(
+                                    onPressed: _pickProfileImage,
+                                    icon: Icon(
+                                      Icons.add,
+                                      color: kPrimaryColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          Align(
-                            alignment: Alignment.center,
-                            child: IconButton(
-                              onPressed: _pickProfileImage,
-                              icon: Icon(
-                                Icons.add,
-                                color: kPrimaryColor,
-                              ),
-                            ),
+                          SizedBox(height: 15.0),
+                          Text(
+                            'ADD PROFILE PHOTO',
+                            style: kPrimaryLabelStyle,
                           ),
                         ],
                       ),
                     ),
+                    SizedBox(height: 20.0),
+                    Divider(height: 5.0),
                     SizedBox(height: 15.0),
-                    Text(
-                      'ADD PROFILE PHOTO',
-                      style: kPrimaryLabelStyle,
+                    //upload image
+                    Container(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'ADD DOCUMENT',
+                            style: kPrimaryLabelStyle,
+                          ),
+                          Text(
+                            'Make sure your id proof should not be blured.',
+                            style: kSecondaryLabelStyle,
+                          ),
+                          SizedBox(height: 10.0),
+                          Column(
+                            children: [
+                              DropdownButtonFormField(
+                                hint: Text('Select Id Type'),
+                                value: _documentType,
+                                onChanged: (value) {
+                                  setState(() {
+                                    _documentType = value;
+                                    _message = '';
+                                  });
+                                  print(_documentType);
+                                },
+                                items: documentsList.map((String value) {
+                                  return DropdownMenuItem(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                }).toList(),
+                              ),
+                              SizedBox(height: 10.0),
+                              InkWell(
+                                  onTap: () {},
+                                  child: _documentImageToDisplay != null
+                                      ? Container(
+                                          width: double.infinity,
+                                          child: CachedNetworkImage(
+                                            imageUrl: _documentImageToDisplay,
+                                            useOldImageOnUrlChange: false,
+                                            placeholder: (context, url) =>
+                                                CircularProgressIndicator(),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
+                                          ),
+                                        )
+                                      : Container()),
+                              _document != null
+                                  ? Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10.0),
+                                      child: InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            _document = null;
+                                            _documentImageToDisplay = null;
+                                          });
+                                        },
+                                        child: Text(
+                                          'CLEAR',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: kPrimaryColor),
+                                        ),
+                                      ),
+                                    )
+                                  : SizedBox.shrink(),
+                              SizedBox(height: 10.0),
+                            ],
+                          ),
+                          InkWell(
+                            onTap: _pickDocumentImage,
+                            child: UploadBox(height: 60.0),
+                          ),
+                        ],
+                      ),
                     ),
+                    SizedBox(height: 20.0),
+                    Divider(height: 5.0),
+                    SizedBox(height: 15.0),
+                    //add kitchen video
+                    Container(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'ADD KITCHEN VIDEO',
+                            style: kPrimaryLabelStyle,
+                          ),
+                          Text(
+                            'File size should be 5 MB max.',
+                            style: kSecondaryLabelStyle,
+                          ),
+                          SizedBox(height: 10.0),
+                          InkWell(
+                              onTap: _pickVideo,
+                              child: UploadBox(height: 60.0)),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 20.0),
+                    Divider(height: 5.0),
+                    // SizedBox(height: 30.0),
+                    // document submit button
+                    // BigButton(
+                    //   onPress: _saveDocuments,
+                    //   pWidth: pWidth,
+                    //   text: 'NEXT',
+                    // ),
+                    SizedBox(height: 15.0),
+                    ShowMessage(
+                      message: _message,
+                      isError: true,
+                    )
                   ],
                 ),
               ),
-              SizedBox(height: 20.0),
-              Divider(height: 5.0),
-              SizedBox(height: 15.0),
-              //upload image
-              Container(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'ADD DOCUMENT',
-                      style: kPrimaryLabelStyle,
-                    ),
-                    Text(
-                      'Make sure your id proof should not be blured.',
-                      style: kSecondaryLabelStyle,
-                    ),
-                    SizedBox(height: 10.0),
-                    Column(
-                      children: [
-                        DropdownButtonFormField(
-                          hint: Text('Select Id Type'),
-                          value: _documentType,
-                          onChanged: (value) {
-                            setState(() {
-                              _documentType = value;
-                              _message = '';
-                            });
-                            print(_documentType);
-                          },
-                          items: documentsList.map((String value) {
-                            return DropdownMenuItem(
-                              value: value,
-                              child: Text(value),
-                            );
-                          }).toList(),
-                        ),
-                        SizedBox(height: 10.0),
-                        InkWell(
-                            onTap: () {},
-                            child: _documentImageToDisplay != null
-                                ? Container(
-                                    width: double.infinity,
-                                    child: CachedNetworkImage(
-                                      imageUrl: _documentImageToDisplay,
-                                      useOldImageOnUrlChange: false,
-                                      placeholder: (context, url) =>
-                                          CircularProgressIndicator(),
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.error),
-                                    ),
-                                  )
-                                : Container()),
-                        _document != null
-                            ? Container(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10.0),
-                                child: InkWell(
-                                  onTap: () {
-                                    setState(() {
-                                      _document = null;
-                                      _documentImageToDisplay = null;
-                                    });
-                                  },
-                                  child: Text(
-                                    'CLEAR',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: kPrimaryColor),
-                                  ),
-                                ),
-                              )
-                            : SizedBox.shrink(),
-                        SizedBox(height: 10.0),
-                      ],
-                    ),
-                    InkWell(
-                      onTap: _pickDocumentImage,
-                      child: UploadBox(height: 60.0),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 20.0),
-              Divider(height: 5.0),
-              SizedBox(height: 15.0),
-              //add kitchen video
-              Container(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'ADD KITCHEN VIDEO',
-                      style: kPrimaryLabelStyle,
-                    ),
-                    Text(
-                      'File size should be 5 MB max.',
-                      style: kSecondaryLabelStyle,
-                    ),
-                    SizedBox(height: 10.0),
-                    InkWell(onTap: _pickVideo, child: UploadBox(height: 60.0)),
-                  ],
-                ),
-              ),
-              SizedBox(height: 20.0),
-              Divider(height: 5.0),
-              SizedBox(height: 30.0),
-              // document submit button
-              BigButton(
-                onPress: _saveDocuments,
-                pWidth: pWidth,
-                text: 'NEXT',
-              ),
-              SizedBox(height: 15.0),
-              ShowMessage(
-                message: _message,
-                isError: true,
-              )
-            ],
+            ),
           ),
-        ),
+          SizedBox(height: 5.0),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.0),
+            child: Row(
+              children: [
+                LargeButton(
+                  onPressed: _saveDocuments,
+                  text: 'NEXT',
+                ),
+                SizedBox(width: 5.0),
+                FlatButton(onPressed: skip, child: Text('SKIP'))
+              ],
+            ),
+          ),
+          SizedBox(height: 15.0),
+        ],
       ),
     );
   }

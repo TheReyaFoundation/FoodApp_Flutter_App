@@ -17,6 +17,7 @@ class DishModel {
     this.supplyLocation,
     this.unitType,
     this.dishPriceType,
+    this.orderCloseDateTime,
     this.dishSupplyCloseDateTime,
     this.userId,
     this.dishWeight,
@@ -40,6 +41,7 @@ class DishModel {
   String supplyLocation;
   String unitType;
   String dishPriceType;
+  String orderCloseDateTime;
   String dishSupplyCloseDateTime;
   String userId;
   String dishWeight;
@@ -77,6 +79,7 @@ class DishModel {
         createdAt: DateTime.parse(json["createdAt"]) ?? '',
         pickUpLocationId: json["pickUpLocationId"] ?? '',
         publishStatus: json["publishStatus"] ?? '',
+        orderCloseDateTime: json["orderCloseDateTime"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -101,6 +104,7 @@ class DishModel {
         "createdAt": createdAt.toIso8601String(),
         "pickUpLocationId": pickUpLocationId,
         "publishStatus": publishStatus,
+        "orderCloseDateTime": orderCloseDateTime,
       };
 }
 

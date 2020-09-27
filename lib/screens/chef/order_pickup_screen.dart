@@ -22,10 +22,11 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   TextEditingController orderIdField;
   List<Map> orderPickupList;
   bool _loading = false;
+  String userOrderId;
   String orderId;
-  String orderIdLong;
   String btnText;
   String _message;
+  String orderStatus;
 
   initState() {
     super.initState();
@@ -38,21 +39,22 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     }
   }
 
-  void getOrders(String orderId) async {
+  void getOrders(String userOrderId) async {
     setState(() {
       _loading = true;
     });
-    Map userOrders = await Order().getOrder(orderId);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map orders = userOrders['products'][prefs.getString('userId')];
-    print(orders);
+    Map userOrders = await Order().getOrderDetailForChef(userOrderId);
+    if (userOrders != null) {
+      orderStatus = userOrders['orderStatus'];
+    }
+    Map orders = userOrders['productOfferingIds'];
     if (orders == null) {
       setState(() {
         orderPickupList = null;
       });
     } else {
       setState(() {
-        orderIdLong = userOrders['orderId'];
+        orderId = userOrders['orderId'];
       });
       List<Map> ordersData = [];
       orders.forEach((key, value) async {
@@ -73,14 +75,22 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   }
 
   void updateOrder(orderId) async {
+    setState(() {
+      _loading = true;
+    });
     bool orderPicked = await Order().updateOrder(orderId);
     if (orderPicked == true) {
+      setState(() {
+        _loading = false;
+      });
       Toast.show("Order was picked", context,
           duration: Toast.LENGTH_LONG,
           gravity: Toast.BOTTOM,
           backgroundColor: Colors.green);
+      Navigator.pop(context);
     } else {
       setState(() {
+        _loading = false;
         _message = 'Something went wrong, please try again';
       });
     }
@@ -89,8 +99,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget _buildOrderSearchButton() {
     return LargeButton(
       onPressed: () {
-        if (orderId != null) {
-          getOrders(orderId);
+        if (userOrderId != null) {
+          getOrders(userOrderId);
           print(orderPickupList);
         } else {
           setState(() {
@@ -105,7 +115,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget _buildOrderConfirmPickupButton() {
     return LargeButton(
       onPressed: () {
-        updateOrder(orderIdLong);
+        if (orderStatus == 'created') {
+          updateOrder(userOrderId);
+        } else {
+          Toast.show('This order is already picked by the customer', context,
+              duration: Toast.LENGTH_LONG);
+        }
       },
       text: 'CONFIRM PICKUP',
     );
@@ -164,7 +179,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                         hintText: 'Enter Order ID Here'),
                     onChanged: (value) {
                       setState(() {
-                        orderId = value;
+                        userOrderId = value;
                       });
                     },
                   ),
@@ -209,8 +224,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         onPressed: () async {
           var result = await BarcodeScanner.scan();
           setState(() {
-            orderId = result.rawContent;
-            getOrders(orderId);
+            userOrderId = result.rawContent;
+            getOrders(userOrderId);
           });
         },
         child: FaIcon(FontAwesomeIcons.qrcode),

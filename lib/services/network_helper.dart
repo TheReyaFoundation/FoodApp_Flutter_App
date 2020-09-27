@@ -4,11 +4,16 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+const kApiHeaders = {
+  'X-api-key': 'FUNPXVdIK11wZ1APJpPsD9nk9eTNY9XhwBpY9289',
+};
+
 class NetworkHelper {
   Future getData(url) async {
     try {
-      http.Response response =
-          await http.get(url).timeout(Duration(seconds: 30));
+      http.Response response = await http
+          .get(url, headers: kApiHeaders)
+          .timeout(Duration(seconds: 30));
       return response;
     } on TimeoutException catch (e) {
       return null;
@@ -24,7 +29,7 @@ class NetworkHelper {
   Future postData({String url, Map postBody}) async {
     try {
       http.Response response = await http
-          .post(url, body: jsonEncode(postBody))
+          .post(url, body: jsonEncode(postBody), headers: kApiHeaders)
           .timeout(Duration(seconds: 30));
       return response;
     } on TimeoutException catch (e) {
@@ -41,7 +46,7 @@ class NetworkHelper {
   Future putData({String url, Map putBody}) async {
     try {
       http.Response response = await http
-          .put(url, body: jsonEncode(putBody))
+          .put(url, body: jsonEncode(putBody), headers: kApiHeaders)
           .timeout(Duration(seconds: 30));
       return response;
     } on TimeoutException catch (e) {

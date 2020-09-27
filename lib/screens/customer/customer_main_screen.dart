@@ -37,7 +37,7 @@ class CustomerMainScreen extends StatelessWidget {
       ),
       PersistentBottomNavBarItem(
         icon: Icon(Icons.restaurant),
-        title: ("Your Kitchens"),
+        title: ("My Fav Kitchens"),
         activeColor: kCustomerPrimaryColor,
         inactiveColor: CupertinoColors.systemGrey,
       ),

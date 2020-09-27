@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
 import 'package:foodapp_master/services/network_helper.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Order {
-  Future<Map> getOrder(String userOrderId) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/order/userOrderId/$userOrderId';
+  Future<Map> getOrderDetailForConsumer(String orderId) async {
+    String url = kApiBaseUrl + '/order/$orderId';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -16,22 +16,63 @@ class Order {
 
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      SharedPreferences prefs = await SharedPreferences.getInstance();
       return responseData['orders'][0];
     } else {
       return null;
     }
   }
 
-  Future<bool> updateOrder(String orderId) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/order/updateOrder/$orderId';
+  Future<Map> getOrderDetailForChef(String userOrderId) async {
+    print('userOrderId: $userOrderId');
+    String url = kApiBaseUrl + '/order/userOrderId/$userOrderId';
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    String chefId = prefs.getString('userId');
+
+    NetworkHelper networkHelper = NetworkHelper();
+
+    Map postBody = {'providerId': chefId};
+
+    http.Response response =
+        await networkHelper.postData(url: url, postBody: postBody);
+    print('Orders for Chef: $response');
+
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      return responseData['orders'][0];
+    } else {
+      return null;
+    }
+  }
+
+  // Future<bool> updateOrder(String orderId) async {
+  //   String url = kApiBaseUrl + '/order/updateOrder/$orderId';
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   String userId = prefs.getString('userId');
+  //   Map putBody = {
+  //     "orderId": orderId,
+  //     "orderStatus": "picked",
+  //     "userId": userId,
+  //   };
+  //
+  //   NetworkHelper networkHelper = NetworkHelper();
+  //
+  //   http.Response response =
+  //       await networkHelper.putData(url: url, putBody: putBody);
+  //   if (response.statusCode == 200) {
+  //     return true;
+  //   } else {
+  //     return false;
+  //   }
+  // }
+  Future<bool> updateOrder(String userOrderId) async {
+    String url = kApiBaseUrl + '/order/updateOrder/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     Map putBody = {
-      "orderId": orderId,
+      "userOrderId": userOrderId,
       "orderStatus": "picked",
-      "userId": userId,
+      "providerId": userId,
     };
 
     NetworkHelper networkHelper = NetworkHelper();
@@ -46,8 +87,7 @@ class Order {
   }
 
   Future<ConsumerOrders> consumerOrders() async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/order/getOrderByUsertype/consumer';
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {"userId": prefs.getString('customerId')};

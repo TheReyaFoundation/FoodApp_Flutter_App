@@ -35,10 +35,10 @@ android {
     lintOptions {
         disable 'InvalidPackage'
     }
-
+//    com.jayprakash.foodapp_master
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.jayprakash.foodapp_master"
+        applicationId "com.fac1world.foodapp"
         minSdkVersion 21
         targetSdkVersion 28
         versionCode flutterVersionCode.toInteger()

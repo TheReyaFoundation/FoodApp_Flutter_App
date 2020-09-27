@@ -1,12 +1,13 @@
 import 'dart:convert';
 
+import 'package:foodapp_master/utilities/constants.dart';
+
 import 'network_helper.dart';
 import 'package:http/http.dart' as http;
 
 class Auth {
   Future checkUser(String phoneNumber) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/users/+91$checkUser';
+    String url = kApiBaseUrl + '/users/+91$checkUser';
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
@@ -25,8 +26,7 @@ class Auth {
   }
 
   Future login({String phoneNumber, String otp}) async {
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/login';
+    String url = kApiBaseUrl + '/login';
 
     Map postBody = {'phoneNumber': '+91$phoneNumber', 'otpValue': otp};
 
