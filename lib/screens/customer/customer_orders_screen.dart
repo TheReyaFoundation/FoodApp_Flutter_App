@@ -1,13 +1,24 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/order_item_card.dart';
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
-import 'package:foodapp_master/services/dish.dart';
+import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/services/order.dart' as order;
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
+  String _orderStatus(String status) {
+    if (status == 'captured') {
+      return 'Order Placed';
+    } else if (status == 'picked') {
+      return 'Order Picked';
+    } else {
+      return 'Payment Failed';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
@@ -41,7 +52,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                         ),
                         SizedBox(width: 5.0),
                         Text(
-                          'Order History',
+                          'Account',
                           style: TextStyle(
                             fontFamily: 'Calibre',
                             fontWeight: FontWeight.w500,
@@ -56,13 +67,51 @@ class CustomerOrdersScreen extends StatelessWidget {
               ),
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20.0, 10.0, 10.0, 0),
+            child: Row(
+              children: [
+                Text(
+                  'Orders History',
+                  style: kPrimaryLabelStyle,
+                ),
+                Spacer(),
+                FlatButton(
+                  onPressed: () async {
+                    SharedPreferences prefs =
+                        await SharedPreferences.getInstance();
+                    prefs.setString('customerId', null);
+                    prefs.setString('customerPhone', null);
+                    prefs.setString('customerEmail', null);
+                    // Navigator.popUntil(context, ModalRoute.withName('/'));
+                    pushNewScreen(
+                      context,
+                      screen: SelectRoleScreen(),
+                      withNavBar: false, // OPTIONAL VALUE. True by default.
+                      pageTransitionAnimation:
+                          PageTransitionAnimation.cupertino,
+                    );
+                    // Navigator.pushAndRemoveUntil(
+                    //     context,
+                    //     MaterialPageRoute(
+                    //         builder: (context) => SelectRoleScreen()),
+                    //     ModalRoute.withName('/'));
+                  },
+                  child: Text('Logout'),
+                )
+              ],
+            ),
+          ),
           Expanded(
             child: FutureBuilder(
               future: order.Order().consumerOrders(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.done) {
                   ConsumerOrders data = snapshot.data;
-
+                  if (data != null) {
+                    data.orders
+                        .sort((a, b) => b.createdAt.compareTo(a.createdAt));
+                  }
                   return data != null && data.orders.length > 0
                       ? ListView.builder(
                           itemCount: data.orders.length,
@@ -125,23 +174,21 @@ class CustomerOrdersScreen extends StatelessWidget {
                                             decoration: BoxDecoration(
                                                 color: data.orders[index]
                                                             .orderStatus ==
-                                                        'created'
+                                                        'captured'
                                                     ? Colors.green
                                                     : Colors.red,
                                                 borderRadius:
                                                     BorderRadius.circular(3.0)),
                                             child: Align(
-                                                alignment: Alignment.center,
-                                                child: Text(
-                                                  data.orders[index]
-                                                              .orderStatus ==
-                                                          'created'
-                                                      ? 'Order Placed'
-                                                      : 'Order Picked',
-                                                  style: TextStyle(
-                                                      fontSize: 8.0,
-                                                      color: Colors.white),
-                                                )),
+                                              alignment: Alignment.center,
+                                              child: Text(
+                                                _orderStatus(data
+                                                    .orders[index].orderStatus),
+                                                style: TextStyle(
+                                                    fontSize: 8.0,
+                                                    color: Colors.white),
+                                              ),
+                                            ),
                                           ),
                                         ],
                                       ),

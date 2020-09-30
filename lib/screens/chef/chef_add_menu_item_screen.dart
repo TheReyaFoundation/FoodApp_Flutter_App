@@ -554,8 +554,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField _buildSupplyLocationDropdownInput() {
+  DropdownButtonFormField _buildSupplyLocationDropdownInput(Size screenSize) {
     return DropdownButtonFormField<Address>(
+      isExpanded: true,
       hint: Text(
         'Select unit',
         style: kInputTextStyle,
@@ -572,6 +573,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   value: data,
                   child: Text(
                     data.address ?? '',
+                    overflow: TextOverflow.ellipsis,
                     style: kInputTextStyle,
                   )))
               .toList()
@@ -816,6 +818,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
         title: Text('Add Menu Item'),
@@ -972,7 +975,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           style: kInputTextStyle,
                         ),
                         SizedBox(height: 10.0),
-                        _buildSupplyLocationDropdownInput(),
+                        _buildSupplyLocationDropdownInput(screenSize),
                         SizedBox(height: 20.0),
                         _buildDescriptionInput(),
                         SizedBox(height: 10.0),

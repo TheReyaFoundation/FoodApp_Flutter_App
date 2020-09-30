@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 const kApiBaseUrl = 'https://api.fac1world.com';
 
+const kGoogleApiKey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
+
 const kPrimaryColor = Color(0xFFF83C65);
 const kSecondaryLabelColor = Color.fromRGBO(147, 159, 174, 1);
 const kButtonColor = Color(0xFFF83C65);

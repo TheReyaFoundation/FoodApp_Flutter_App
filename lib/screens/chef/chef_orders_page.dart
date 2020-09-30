@@ -1,24 +1,20 @@
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/app_bar_white.dart';
-import 'package:foodapp_master/components/dish_thumbnail_box.dart';
-import 'package:foodapp_master/components/large_button.dart';
+
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
-import 'package:foodapp_master/components/order_item_card.dart';
-import 'package:foodapp_master/components/show_message.dart';
+
 import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/chef/chef_global_orders_page.dart';
 import 'package:foodapp_master/screens/chef/chef_local_orders_page.dart';
 
 import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/order.dart';
+
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/order_data.dart';
+import 'package:intl/intl.dart';
+
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:provider/provider.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'order_pickup_screen.dart';
@@ -63,6 +59,17 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
     }
   }
 
+  String _calculateTimeLeft(timeLeft) {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    var supplyEndTime = format.parse(timeLeft);
+    var timeRemaining = supplyEndTime.difference(timeNow).toString().split(':');
+    String rHour = timeRemaining[0];
+    String rMinute = timeRemaining[1];
+    String formattedTimeLeft = '$rHour:$rMinute';
+    return formattedTimeLeft;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,18 +101,3 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
     );
   }
 }
-
-// class MyFloatingActionButton extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return FloatingActionButton(
-//       onPressed: () {
-//         showBottomSheet(
-//             context: context,
-//             builder: (context) => Container(
-//               color: Colors.red,
-//             ));
-//       },
-//     );
-//   }
-// }

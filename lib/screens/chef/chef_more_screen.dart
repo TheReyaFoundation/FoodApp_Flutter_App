@@ -25,6 +25,8 @@ import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:foodapp_master/screens/contact_us_page.dart';
+import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class ChefMoreScreen extends StatefulWidget {
   @override
@@ -196,10 +198,10 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                 if (_formKey.currentState.validate()) {
                   _formKey.currentState.save();
                   Navigator.of(context).pop();
-                  bool addAddress = await _addPickUpLocation(pickupAddress);
-                  if (addAddress == true) {
-                    _getUserData();
-                  }
+                  // bool addAddress = await _addPickUpLocation(pickupAddress);
+                  // if (addAddress == true) {
+                  //   _getUserData();
+                  // }
                 }
               },
             ),
@@ -209,27 +211,57 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     );
   }
 
-  Future<bool> _addPickUpLocation(String address) async {
+  // Future<bool> _addPickUpLocation(String address) async {
+  //   setState(() => _loading = true);
+  //   List<Address> addresses = _userData.addresses ?? [];
+  //   String chefId = _userData.userId;
+  //
+  //   var latLongFromAddress =
+  //       await LocationHelper().getLatLong(address: address);
+  //
+  //   if (latLongFromAddress != null) {
+  //     var addressNo = addresses.length + 1;
+  //
+  //     String baseAddressId = _userData.addresses[0].addressId;
+  //     String newAddressId =
+  //         baseAddressId.substring(0, baseAddressId.length - 2) +
+  //             addressNo.toString();
+  //     Address newAddress = Address(
+  //         addressId: newAddressId,
+  //         address: address,
+  //         pickupLocation: PickupLocation(
+  //             lat: latLongFromAddress['Lat'],
+  //             long: latLongFromAddress['Long']));
+  //     addresses.add(newAddress);
+  //     bool addAddresses = await UserAccount()
+  //         .addPickUpAddress(addressList: addresses, userId: chefId);
+  //     setState(() => _loading = false);
+  //     addresses = [];
+  //     //returns true or false
+  //     return addAddresses;
+  //   } else {
+  //     setState(() => _loading = false);
+  //     return false;
+  //   }
+  // }
+
+  Future<bool> _addPickUpLocation(LocationResult addressData) async {
     setState(() => _loading = true);
     List<Address> addresses = _userData.addresses ?? [];
     String chefId = _userData.userId;
 
-    var latLongFromAddress =
-        await LocationHelper().getLatLong(address: address);
-
-    if (latLongFromAddress != null) {
+    if (addressData != null) {
       var addressNo = addresses.length + 1;
-
       String baseAddressId = _userData.addresses[0].addressId;
       String newAddressId =
           baseAddressId.substring(0, baseAddressId.length - 2) +
               addressNo.toString();
       Address newAddress = Address(
           addressId: newAddressId,
-          address: address,
+          address: addressData.address,
           pickupLocation: PickupLocation(
-              lat: latLongFromAddress['Lat'],
-              long: latLongFromAddress['Long']));
+              lat: addressData.latLng.latitude.toString(),
+              long: addressData.latLng.longitude.toString()));
       addresses.add(newAddress);
       bool addAddresses = await UserAccount()
           .addPickUpAddress(addressList: addresses, userId: chefId);
@@ -343,8 +375,17 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             width: 30.0,
                             height: 30.0,
                             child: InkWell(
-                              onTap: () {
-                                _showAddKitchenDialog(context);
+                              onTap: () async {
+                                // _showAddKitchenDialog(context);
+                                LocationResult result =
+                                    await showLocationPicker(
+                                        context, kGoogleApiKey);
+
+                                bool addAddress =
+                                    await _addPickUpLocation(result);
+                                if (addAddress == true) {
+                                  _getUserData();
+                                }
                               },
                               child: Icon(Icons.add),
                             ),
@@ -365,9 +406,11 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                                           child: Icon(Icons.location_on),
                                         ),
                                         SizedBox(width: 5.0),
-                                        Text(
-                                          _userData.addresses[index].address,
-                                          style: kPrimaryLabelStyle,
+                                        Expanded(
+                                          child: Text(
+                                            _userData.addresses[index].address,
+                                            style: kPrimaryLabelStyle,
+                                          ),
                                         )
                                       ],
                                     ),

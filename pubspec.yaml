@@ -37,6 +37,7 @@ dependencies:
   month_picker_dialog: ^0.3.2
   speech_to_text: ^2.7.0
   avatar_glow: ^1.2.0
+  google_map_location_picker: ^3.3.5
 
 dev_dependencies:
   flutter_test:

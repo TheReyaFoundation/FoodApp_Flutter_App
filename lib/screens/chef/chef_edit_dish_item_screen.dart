@@ -566,6 +566,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     }
 
     return DropdownButtonFormField<Address>(
+      isExpanded: true,
       hint: Text('Select Pickup Location'),
       validator: (value) {
         if (value == null) {
@@ -579,6 +580,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   value: data,
                   child: Text(
                     data.address ?? '',
+                    overflow: TextOverflow.ellipsis,
                     style: kInputTextStyle,
                   )))
               .toList()

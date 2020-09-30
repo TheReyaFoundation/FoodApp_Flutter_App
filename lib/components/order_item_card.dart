@@ -36,6 +36,15 @@ class OrderItemCard extends StatelessWidget {
                   style: kOrderItemTitleStyle,
                 ),
               ),
+              Text(
+                'Supply Starts: ${dish.dishSupplyStartDateTime}',
+                style: TextStyle(fontSize: 10.0),
+              ),
+              Text(
+                'Supply Ends: ${dish.dishSupplyCloseDateTime}',
+                style: TextStyle(fontSize: 10.0),
+              ),
+              SizedBox(height: 5.0),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [

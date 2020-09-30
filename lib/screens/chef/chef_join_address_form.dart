@@ -8,6 +8,8 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/countries.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
   ChefJoinAddressForm({@required this.tabController});
@@ -21,7 +23,7 @@ class ChefJoinAddressForm extends StatefulWidget {
 class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   final _addressFormKey = GlobalKey<FormState>();
   var _stateInput = TextEditingController();
-  bool isCompleted;
+  bool isCompleted = false;
   String _address;
   String _country = 'India';
   String _street;
@@ -197,6 +199,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       onPressed: () async {
         if (_addressFormKey.currentState.validate()) {
           _addressFormKey.currentState.save();
+          isCompleted = true;
           SharedPreferences prefs = await SharedPreferences.getInstance();
           Map userJoinAddressData = {
             'address': _address,
@@ -209,7 +212,6 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           prefs.setString(
               'userJoinAddressData', jsonEncode(userJoinAddressData));
 
-          isCompleted = true;
           widget.tabController.animateTo(widget.tabController.index + 1);
         }
       },
@@ -246,7 +248,15 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
                     SizedBox(height: 10.0),
                     buildStateInput(),
                     SizedBox(height: 30.0),
-                    // submitButton(),
+                    if (_address != '')
+                      FlatButton.icon(
+                          onPressed: () async {
+                            LocationResult result = await showLocationPicker(
+                                context, kGoogleApiKey);
+                          },
+                          icon: Icon(Icons.location_on),
+                          label:
+                              Text('Use this as pickup location'.toUpperCase()))
                   ],
                 ),
               ),

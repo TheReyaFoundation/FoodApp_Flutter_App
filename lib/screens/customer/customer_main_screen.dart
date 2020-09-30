@@ -49,7 +49,7 @@ class CustomerMainScreen extends StatelessWidget {
       ),
       PersistentBottomNavBarItem(
         icon: Icon(Icons.person),
-        title: ("Orders"),
+        title: ("Account"),
         activeColor: kCustomerPrimaryColor,
         inactiveColor: CupertinoColors.systemGrey,
       ),
@@ -103,6 +103,7 @@ class CustomerMainScreen extends StatelessWidget {
           curve: Curves.ease,
           duration: Duration(milliseconds: 200),
         ),
+
         navBarStyle: NavBarStyle.style6,
       ),
     );

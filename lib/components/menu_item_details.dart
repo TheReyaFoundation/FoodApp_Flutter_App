@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:intl/intl.dart';
 
 class MenuItemDetails extends StatelessWidget {
   MenuItemDetails(
@@ -14,6 +15,26 @@ class MenuItemDetails extends StatelessWidget {
   final String orderPlaced;
   final String pickedUp;
   final String orderCloseTime;
+
+  String _calculateTimeLeft() {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    var supplyEndTime = format.parse(orderCloseTime);
+    var timeRemaining = supplyEndTime.difference(timeNow).toString().split(':');
+    String rHour = timeRemaining[0];
+    String rMinute = timeRemaining[1];
+    String formattedTimeLeft = '$rHour:$rMinute';
+    return formattedTimeLeft;
+  }
+
+  bool isClosed() {
+    String timeLeft = _calculateTimeLeft();
+    if (timeLeft.contains('-')) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,10 +108,15 @@ class MenuItemDetails extends StatelessWidget {
                 'Order Close Time',
                 style: kMenuItemDetailsStyle,
               ),
-              Text(
-                '$orderCloseTime',
-                style: kMenuItemDetailsStyle,
-              ),
+              isClosed() != true
+                  ? Text(
+                      '$orderCloseTime',
+                      style: kMenuItemDetailsStyle,
+                    )
+                  : Text(
+                      'Closed',
+                      style: TextStyle(color: Colors.red),
+                    ),
             ],
           ),
         ],
