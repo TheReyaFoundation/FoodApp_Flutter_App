@@ -189,6 +189,14 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text(
+          'My Kitchen',
+          style: kWhiteText,
+        ),
+        backgroundColor: kPrimaryColor,
+      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: Container(
@@ -197,11 +205,11 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TopAppBar(
-                title: 'All Dishes',
-                icon: Icons.restaurant_menu,
-                color: kPrimaryColor,
-              ),
+              // TopAppBar(
+              //   title: 'All Dishes',
+              //   icon: Icons.restaurant_menu,
+              //   color: kPrimaryColor,
+              // ),
               Container(
                   margin: EdgeInsets.only(bottom: 5.0),
                   padding: EdgeInsets.only(

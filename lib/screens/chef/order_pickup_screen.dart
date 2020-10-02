@@ -134,6 +134,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       body: SafeArea(
         child: ModalProgressHUD(
@@ -144,7 +145,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                 Stack(
                   children: [
                     Container(
-                      height: 150.0,
+                      height: screenSize.height / 5,
                       width: double.infinity,
                       child: Image.asset(
                         'assets/images/main_top.png',
@@ -155,6 +156,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                       child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Container(
+                          width: screenSize.height / 14,
                           padding: EdgeInsets.only(top: 40.0),
                           child: Image.asset('assets/images/logo-white@3x.png'),
                         ),

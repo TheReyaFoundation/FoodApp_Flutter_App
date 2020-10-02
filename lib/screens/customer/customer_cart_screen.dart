@@ -5,6 +5,7 @@ import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
 import 'package:foodapp_master/services/payment.dart';
 
@@ -121,11 +122,19 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text(
+          'Cart',
+          style: kWhiteText,
+        ),
+        backgroundColor: kCustomerPrimaryColor,
+      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: Column(
           children: [
-            TopAppBar(title: 'Cart', icon: Icons.shopping_cart),
+            // TopAppBar(title: 'Cart', icon: Icons.shopping_cart),
             SingleChildScrollView(
               child: Consumer<CartData>(
                 builder: (context, _cartData, child) {
@@ -248,15 +257,27 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                             padding: const EdgeInsets.only(top: 50.0),
                             child: Column(
                               children: [
-                                Icon(
-                                  Icons.restaurant_menu,
-                                  color: Colors.black12,
-                                  size: 100.0,
+                                Container(
+                                  width: screenSize.width * 0.7,
+                                  child: Image.asset(
+                                      'assets/images/empty_cart.png'),
                                 ),
+                                SizedBox(height: 20.0),
                                 Text(
-                                  'Cart is empty',
-                                  style: kSecondaryLabelStyle,
-                                )
+                                  'Your cart is empty',
+                                  style: TextStyle(fontSize: 20.0),
+                                ),
+                                SizedBox(height: 20.0),
+                                // FlatButton(
+                                //   onPressed: () {
+                                //     CustomerMainScreen();
+                                //   },
+                                //   child: Text(
+                                //     'SHOP NOW',
+                                //     style: kWhiteText,
+                                //   ),
+                                //   color: kCustomerPrimaryColor,
+                                // )
                               ],
                             ),
                           ),

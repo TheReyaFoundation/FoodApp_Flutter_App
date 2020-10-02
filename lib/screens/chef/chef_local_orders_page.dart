@@ -6,6 +6,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 class ChefLocalOrdersPage extends StatelessWidget {
   ChefLocalOrdersPage({@required this.dishList});
   final List<DishModel> dishList;
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -16,13 +17,18 @@ class ChefLocalOrdersPage extends StatelessWidget {
           dishList.length > 0
               ? Column(
                   children: List.generate(dishList.length, (index) {
-                    return MenuItemDetails(
-                      title: dishList[index].productName,
-                      totalQty: '${dishList[index].servingCount} Servings',
-                      orderPlaced: '0/${dishList[index].servingCount} Servings',
-                      pickedUp: '0/0 Items',
-                      orderCloseTime: '${dishList[index].orderCloseDateTime}',
-                    );
+                    if (dishList[index].servingArea == 'local') {
+                      return MenuItemDetails(
+                        title: dishList[index].productName,
+                        totalQty: '${dishList[index].servingCount} Servings',
+                        orderPlaced:
+                            '0/${dishList[index].servingCount} Servings',
+                        pickedUp: '0/0 Items',
+                        orderCloseTime: '${dishList[index].orderCloseDateTime}',
+                      );
+                    } else {
+                      return SizedBox();
+                    }
                   }),
                 )
               : Center(

@@ -9,21 +9,31 @@ import 'chef_local_dashboard_page.dart';
 class ChefDashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Color(0xfff0f4f8),
-      child: Column(
-        children: [
-          TopAppBar(
-            title: 'Dashboard',
-            icon: Icons.insert_chart,
-            color: kPrimaryColor,
-          ),
-          LocalGlobalTogglePage(
-            bgColor: Colors.white,
-            pageOne: ChefLocalDashboardPage(),
-            pageTwo: ChefGlobalDashboardPage(),
-          )
-        ],
+    return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text(
+          'Dashboard',
+          style: kWhiteText,
+        ),
+        backgroundColor: kPrimaryColor,
+      ),
+      body: Container(
+        color: Color(0xfff0f4f8),
+        child: Column(
+          children: [
+            // TopAppBar(
+            //   title: 'Dashboard',
+            //   icon: Icons.insert_chart,
+            //   color: kPrimaryColor,
+            // ),
+            LocalGlobalTogglePage(
+              bgColor: Colors.white,
+              pageOne: ChefLocalDashboardPage(),
+              pageTwo: ChefGlobalDashboardPage(),
+            )
+          ],
+        ),
       ),
     );
   }

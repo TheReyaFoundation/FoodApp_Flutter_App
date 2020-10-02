@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
+import 'package:foodapp_master/components/my_flutter_app_icons.dart';
+import 'package:foodapp_master/components/pickup_icon.dart';
 
 import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
@@ -73,27 +75,37 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text(
+          'Orders',
+          style: kWhiteText,
+        ),
+        backgroundColor: kPrimaryColor,
+      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: Column(
           children: [
-            TopAppBar(
-              title: 'Orders',
-              icon: Icons.insert_chart,
-              color: kPrimaryColor,
-            ),
+            // TopAppBar(
+            //   title: 'Orders',
+            //   icon: Icons.insert_chart,
+            //   color: kPrimaryColor,
+            // ),
             LocalGlobalTogglePage(
               pageOne: ChefLocalOrdersPage(
                 dishList: _dishList,
               ),
-              pageTwo: ChefGlobalOrdersPage(),
+              pageTwo: ChefGlobalOrdersPage(
+                dishList: _dishList,
+              ),
             ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
           backgroundColor: kPrimaryColor,
-          child: Icon(Icons.search),
+          child: Icon(PickupIcon.pickupIcon),
           onPressed: () {
             Navigator.push(context,
                 MaterialPageRoute(builder: (context) => OrderPickupScreen()));

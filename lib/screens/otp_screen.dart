@@ -183,80 +183,94 @@ class _OTPScreenState extends State<OTPScreen> {
       appBar: AppBar(
         title: Text('Verification'),
       ),
-      body: ModalProgressHUD(
-        inAsyncCall: _loading,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20.0, vertical: 20.0),
-                  child: Text(
-                    'Please enter OTP, you have received on\n+91 ${widget.phoneNumber}',
-                    textAlign: TextAlign.center,
-                    style: kSecondaryTextStyle,
-                  ),
-                ),
-                SizedBox(height: 20.0),
-                OTPTextField(
-                  length: 4,
-                  width: MediaQuery.of(context).size.width * 0.7,
-                  fieldWidth: pWidth * 0.15,
-                  style: TextStyle(fontSize: 17),
-                  textFieldAlignment: MainAxisAlignment.spaceAround,
-                  fieldStyle: FieldStyle.box,
-                  onCompleted: (pin) {
-                    this.setState(() {
-                      _otp = pin;
-                    });
-                  },
-                ),
-                SizedBox(height: 35.0),
-                LargeButton(
-                  onPressed: () {
-                    _validateOtp();
-                  },
-                  text: 'LOGIN',
-                ),
-                SizedBox(height: 20.0),
-                ShowMessage(
-                  message: _message,
-                  isError: _isError,
-                ),
-                SizedBox(height: 20.0),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return ModalProgressHUD(
+            inAsyncCall: _loading,
+            child: SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
-                    Text(
-                      'Didn\'t get OTP?',
-                      style: kBodyTextStyle,
-                    ),
-                    SizedBox(width: 10.0),
-                    GestureDetector(
-                      onTap: () {
-                        if (_otpResent != true) {
-                          resendOtp();
-                        }
-                      },
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 20.0),
                       child: Text(
-                        'RESEND',
-                        style: _otpResent
-                            ? TextStyle(
-                                color: Colors.grey,
-                                fontSize: 17.0,
-                                fontFamily: 'Calibre')
-                            : kLinkStyle,
+                        'Please enter OTP, you have received on\n+91 ${widget.phoneNumber}',
+                        textAlign: TextAlign.center,
+                        style: kSecondaryTextStyle,
                       ),
                     ),
+                    SizedBox(height: 20.0),
+                    OTPTextField(
+                      length: 4,
+                      width: constraints.maxWidth > 700
+                          ? pWidth * 0.4
+                          : pWidth * 0.7,
+                      fieldWidth: constraints.maxWidth > 700
+                          ? pWidth * 0.07
+                          : pWidth * 0.15,
+                      style: TextStyle(fontSize: 17),
+                      textFieldAlignment: MainAxisAlignment.spaceAround,
+                      fieldStyle: FieldStyle.box,
+                      onCompleted: (pin) {
+                        this.setState(() {
+                          _otp = pin;
+                        });
+                      },
+                    ),
+                    SizedBox(height: 35.0),
+                    Container(
+                      margin: EdgeInsets.symmetric(
+                          horizontal: constraints.maxWidth > 700
+                              ? pWidth * 0.4
+                              : pWidth * 0.2),
+                      child: LargeButton(
+                        onPressed: () {
+                          _validateOtp();
+                        },
+                        text: 'LOGIN',
+                      ),
+                    ),
+                    SizedBox(height: 20.0),
+                    ShowMessage(
+                      message: _message,
+                      isError: _isError,
+                    ),
+                    SizedBox(height: 20.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          'Didn\'t get OTP?',
+                          style: kBodyTextStyle,
+                        ),
+                        SizedBox(width: 10.0),
+                        GestureDetector(
+                          onTap: () {
+                            if (_otpResent != true) {
+                              resendOtp();
+                            }
+                          },
+                          child: Text(
+                            'RESEND',
+                            style: _otpResent
+                                ? TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: 17.0,
+                                    fontFamily: 'Calibre')
+                                : kLinkStyle,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 10.0),
                   ],
                 ),
-                SizedBox(height: 10.0),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
