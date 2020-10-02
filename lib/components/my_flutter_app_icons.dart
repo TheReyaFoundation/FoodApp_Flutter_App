@@ -14,6 +14,4 @@ class MyFlutterApp {
       IconData(0xeba6, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData more =
       IconData(0xeba7, fontFamily: _kFontFam, fontPackage: _kFontPkg);
-  static const IconData rupee =
-      IconData(0xf156, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }

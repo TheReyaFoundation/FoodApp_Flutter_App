@@ -17,7 +17,6 @@ import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:lite_rolling_switch/lite_rolling_switch.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:share/share.dart';
@@ -27,6 +26,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:foodapp_master/screens/contact_us_page.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ChefMoreScreen extends StatefulWidget {
   @override
@@ -76,12 +76,32 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   void _logOut(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('userPhone', null);
-    pushNewScreen(
-      context,
-      screen: SelectRoleScreen(),
-      withNavBar: false, // OPTIONAL VALUE. True by default.
-      pageTransitionAnimation: PageTransitionAnimation.cupertino,
-    );
+    // pushNewScreen(
+    //   context,
+    //   screen: SelectRoleScreen(),
+    //   withNavBar: false, // OPTIONAL VALUE. True by default.
+    //   pageTransitionAnimation: PageTransitionAnimation.cupertino,
+    // );
+    Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => SelectRoleScreen()),
+        (route) => false);
+    // pushDynamicScreen(
+    //   context,
+    //   withNavBar: false,
+    //   screen: Navigator.pushReplacement(
+    //       context, MaterialPageRoute(builder: (context) => SelectRoleScreen())),
+    // );
+    // pushNewScreenWithRouteSettings(context,
+    //     withNavBar: false,
+    //     screen: SelectRoleScreen(),
+    //     settings: RouteSettings(
+    //         name: SelectRoleScreen.id,
+    //         arguments: (Route<dynamic> route) => false));
+    // Navigator.pushAndRemoveUntil(
+    //     context,
+    //     MaterialPageRoute(builder: (context) => SelectRoleScreen()),
+    //     (route) => false);
   }
 
   Future<void> _showEditKitchenDialog(context) async {
@@ -275,6 +295,15 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     }
   }
 
+  _openEmail() async {
+    const url = 'mailto:support@fac1world.com?subject=Contact From FOOD APP';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -457,16 +486,17 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      OptionTextLink(
-                        onPressed: () {},
-                        text: 'Notifications',
-                      ),
+                      // OptionTextLink(
+                      //   onPressed: () {},
+                      //   text: 'Notifications',
+                      // ),
                       OptionTextLink(
                         onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return ContactUsPage();
-                          }));
+                          // Navigator.push((context),
+                          //     CupertinoPageRoute(builder: (context) {
+                          //   return ContactUsPage();
+                          // }));
+                          _openEmail();
                         },
                         text: 'Contact Us',
                       ),

@@ -212,43 +212,99 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     }
   }
 
+  void changeLocation() async {
+    var isLocationSelected =
+        await showSearch(context: context, delegate: LocationSearch());
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (isLocationSelected != null) {
+      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+      print(selectedLocation);
+      setState(() {
+        _customerAddress = selectedLocation['Address'];
+      });
+      _filteredDish = [];
+      _fetchDishes(
+          lat: double.parse(selectedLocation['Lat']),
+          long: double.parse(selectedLocation['Long']));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text(
+          'Home',
+          style: kWhiteText,
+        ),
+        backgroundColor: kCustomerPrimaryColor,
+        actions: [
+          GestureDetector(
+            onTap: () {
+              changeLocation();
+            },
+            child: Row(
+              children: [
+                Text(
+                  _customerAddress ?? 'loading',
+                  style: TextStyle(
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            icon: Icon(Icons.location_on),
+            onPressed: () async {
+              changeLocation();
+            },
+          ),
+        ],
+      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: Column(
           children: [
+            SizedBox(height: 10.0),
             DishSearchHeader(
-              icon: Icons.location_on,
-              text: _customerAddress,
               onSearch: (value) {
                 _searchDish(value);
               },
-              onTap: () async {
-                var isLocationSelected = await showSearch(
-                    context: context, delegate: LocationSearch());
-                SharedPreferences prefs = await SharedPreferences.getInstance();
-                if (isLocationSelected != null) {
-                  Map selectedLocation =
-                      jsonDecode(prefs.getString('searchedLocation'));
-                  print(selectedLocation);
-                  setState(() {
-                    _customerAddress = selectedLocation['Address'];
-                  });
-                  _filteredDish = [];
-                  _fetchDishes(
-                      lat: double.parse(selectedLocation['Lat']),
-                      long: double.parse(selectedLocation['Long']));
-                }
-              },
             ),
-            SizedBox(height: 10.0),
+            // DishSearchHeader(
+            //   icon: Icons.location_on,
+            //   text: _customerAddress,
+            //   onSearch: (value) {
+            //     _searchDish(value);
+            //   },
+            //   onTap: () async {
+            //     var isLocationSelected = await showSearch(
+            //         context: context, delegate: LocationSearch());
+            //     SharedPreferences prefs = await SharedPreferences.getInstance();
+            //     if (isLocationSelected != null) {
+            //       Map selectedLocation =
+            //           jsonDecode(prefs.getString('searchedLocation'));
+            //       print(selectedLocation);
+            //       setState(() {
+            //         _customerAddress = selectedLocation['Address'];
+            //       });
+            //       _filteredDish = [];
+            //       _fetchDishes(
+            //           lat: double.parse(selectedLocation['Lat']),
+            //           long: double.parse(selectedLocation['Long']));
+            //     }
+            //   },
+            // ),
+
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(
-                    left: 20.0, top: 20.0, bottom: 20.0, right: 20.0),
+                    left: 20.0, top: 10.0, bottom: 20.0, right: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

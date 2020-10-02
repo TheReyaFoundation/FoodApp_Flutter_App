@@ -1,0 +1,219 @@
+import 'dart:io';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/custom_card.dart';
+import 'package:foodapp_master/components/option_text_link.dart';
+import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
+import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
+import 'package:foodapp_master/screens/privacy_policy.dart';
+import 'package:foodapp_master/screens/select_role_screen.dart';
+import 'package:foodapp_master/screens/terms_and_conditions.dart';
+import 'package:foodapp_master/services/user_account.dart';
+import 'package:foodapp_master/services/provide_image.dart';
+import 'package:foodapp_master/services/user_data.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:share/share.dart';
+import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class CustomerMoreScreen extends StatefulWidget {
+  @override
+  _CustomerMoreScreenState createState() => _CustomerMoreScreenState();
+}
+
+class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
+  bool _loading = false;
+  User _userData;
+  String _profileImageUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _getUserData();
+  }
+
+  void _getUserData() async {
+    setState(() => _loading = true);
+    String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+    var userDetails =
+        await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+    if (userDetails != null) {
+      setState(() {
+        _userData = userDetails.user;
+        _loading = false;
+      });
+    }
+    // _getImageUrl();
+  }
+
+  // void _getImageUrl() async {
+  //   if (_userData != null && _userData.profileImage != null) {
+  //     ProvideImage provideImage = ProvideImage();
+  //     String url = await provideImage.getImageUrl(_userData.profileImage);
+  //     setState(() {
+  //       _profileImageUrl = url;
+  //     });
+  //   }
+  // }
+
+  void _sendInvite() {
+    Share.share('check out my website https://example.com',
+        subject: 'Look what I\'ve made!');
+  }
+
+  void _logOut(context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString('customerId', null);
+    prefs.setString('customerPhone', null);
+    prefs.setString('customerEmail', null);
+    // Navigator.popUntil(context, ModalRoute.withName('/'));
+
+    Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => SelectRoleScreen()),
+        (route) => false);
+  }
+
+  _openEmail() async {
+    const url = 'mailto:support@fac1world.com?subject=Contact From FOOD APP';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                padding: EdgeInsets.fromLTRB(20.0, 40.0, 20.0, 20.0),
+                color: kCustomerPrimaryColor,
+                child: SafeArea(
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 50,
+                        height: 50,
+                        child: CircleAvatar(
+                          backgroundColor: Colors.white,
+                          child: Text(
+                            _userData != null
+                                ? _userData.fullName[0].toUpperCase()
+                                : '...',
+                            style: TextStyle(
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold,
+                                color: kCustomerPrimaryColor),
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 10.0),
+                      //Name & Button
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          //Name
+                          Text(
+                            _userData != null
+                                ? _userData.fullName
+                                : 'loading...',
+                            style: TextStyle(
+                                fontFamily: 'Calibre',
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white,
+                                fontSize: 22.0),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 12.0),
+              CustomCard(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                  child: Column(
+                    children: [
+                      OptionTextLink(
+                        onPressed: () {
+                          Share.share('check out our app');
+                        },
+                        text: 'Send Invitation',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 12.0),
+              CustomCard(
+                child: Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      // OptionTextLink(
+                      //   onPressed: () {},
+                      //   text: 'Notifications',
+                      // ),
+                      OptionTextLink(
+                        onPressed: () {
+                          // Navigator.push((context),
+                          //     CupertinoPageRoute(builder: (context) {
+                          //   return ContactUsPage();
+                          // }));
+                          _openEmail();
+                        },
+                        text: 'Contact Us',
+                      ),
+                      OptionTextLink(
+                        onPressed: () {
+                          Navigator.push((context),
+                              CupertinoPageRoute(builder: (context) {
+                            return TermsAndConditions();
+                          }));
+                        },
+                        text: 'Term’s & Conditions',
+                      ),
+                      OptionTextLink(
+                        onPressed: () {
+                          Navigator.push((context),
+                              CupertinoPageRoute(builder: (context) {
+                            return PrivacyPolicy();
+                          }));
+                        },
+                        text: 'Privacy Policy',
+                      ),
+                      OptionTextLink(
+                        onPressed: () {
+                          _logOut(context);
+                        },
+                        text: 'Log out',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 40.0),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

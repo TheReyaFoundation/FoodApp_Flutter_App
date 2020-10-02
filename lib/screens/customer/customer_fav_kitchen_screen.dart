@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/dish_rating_icon_text.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
-import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/customer/kitchen_search.dart';
 import 'package:foodapp_master/services/all_chef.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -18,31 +16,78 @@ class CustomerFavKitchenScreen extends StatefulWidget {
 class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
   bool _loading = false;
 
+  void searchAllChefs() async {
+    setState(() {
+      _loading = true;
+    });
+    var chefList = await AllChef().getChefs();
+    setState(() {
+      _loading = false;
+    });
+    var isLocationSelected =
+        showSearch(context: context, delegate: KitchenSearch(chefs: chefList));
+  }
+
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text(
+          'My Fav Kitchens',
+          style: kWhiteText,
+        ),
+        backgroundColor: kCustomerPrimaryColor,
+        actions: [
+          GestureDetector(
+            onTap: () {
+              searchAllChefs();
+            },
+            child: Row(
+              children: [
+                Text(
+                  'ADD',
+                  style: TextStyle(
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            icon: Icon(Icons.add),
+            onPressed: () async {
+              searchAllChefs();
+            },
+          ),
+        ],
+      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: Column(
           children: [
-            DishSearchHeader(
-              text: 'ADD',
-              onSearch: (value) {},
-              icon: Icons.add,
-              onTap: () async {
-                setState(() {
-                  _loading = true;
-                });
-                var chefList = await AllChef().getChefs();
-                setState(() {
-                  _loading = false;
-                });
-                var isLocationSelected = showSearch(
-                    context: context, delegate: KitchenSearch(chefs: chefList));
-              },
-            ),
-            SizedBox(height: 31.0),
+            // DishSearchHeader(
+            //   text: 'ADD',
+            //   onSearch: (value) {},
+            //   icon: Icons.add,
+            //   onTap: () async {
+            //     setState(() {
+            //       _loading = true;
+            //     });
+            //     var chefList = await AllChef().getChefs();
+            //     setState(() {
+            //       _loading = false;
+            //     });
+            //     var isLocationSelected = showSearch(
+            //         context: context, delegate: KitchenSearch(chefs: chefList));
+            //   },
+            // ),
+            SizedBox(height: 10.0),
+            DishSearchHeader(),
+
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(

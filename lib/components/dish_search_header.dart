@@ -96,89 +96,30 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
           currentFocus.unfocus();
         }
       },
-      child: Stack(
-        overflow: Overflow.visible,
-        children: [
-          Container(
-            width: screenSize.width,
-            color: kCustomerPrimaryColor,
-            child: SafeArea(
+      child: Card(
+        elevation: 6.0,
+        margin: EdgeInsets.symmetric(horizontal: 20.0),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 2,
               child: Padding(
-                padding: EdgeInsets.only(
-                    top: 20.0, right: 20.0, bottom: 50.0, left: 20.0),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 50.0,
-                      child: Image.asset('assets/images/logo-white@3x.png'),
-                    ),
-                    Spacer(),
-                    GestureDetector(
-                      onTap: widget.onTap,
-                      child: Row(
-                        children: [
-                          Text(
-                            widget.text ?? 'loading',
-                            style: TextStyle(
-                              fontFamily: 'Calibre',
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white,
-                            ),
-                          ),
-                          SizedBox(width: 5.0),
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 5.0),
-                            child: Icon(
-                              widget.icon,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // SizedBox(width: 20.0),
-                    // Icon(
-                    //   Icons.menu,
-                    //   color: Colors.white,
-                    //   size: 30.0,
-                    // ),
-                  ],
+                padding: EdgeInsets.symmetric(horizontal: 10.0),
+                child: _buildSearchInput(),
+              ),
+            ),
+            Container(
+              margin: EdgeInsets.only(right: 10.0),
+              child: IconButton(
+                onPressed: _listen,
+                icon: Icon(
+                  Icons.keyboard_voice,
+                  color: kBlackIconColor,
                 ),
               ),
-            ),
-          ),
-          Positioned(
-            width: screenSize.width,
-            bottom: -30.0,
-            child: Card(
-              elevation: 6.0,
-              margin: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10.0),
-                      child: _buildSearchInput(),
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(right: 10.0),
-                    child: IconButton(
-                      onPressed: _listen,
-                      icon: Icon(
-                        Icons.keyboard_voice,
-                        color: kBlackIconColor,
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }

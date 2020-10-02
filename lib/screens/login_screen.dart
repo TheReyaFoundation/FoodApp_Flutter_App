@@ -123,41 +123,55 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Colors.white,
       body: ModalProgressHUD(
         inAsyncCall: _loading,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            child: Form(
-              key: _otpFormKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  LoginScreenHeader(joinAs: widget.role ?? ''),
-                  SizedBox(height: 30.0),
-                  // INPUT Number
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        width: pWidth * 0.7,
-                        child: _buildPhoneInput(),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Form(
+                      key: _otpFormKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          LoginScreenHeader(joinAs: widget.role ?? ''),
+                          SizedBox(height: 30.0),
+                          // INPUT Number
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Container(
+                                width: constraints.maxWidth > 700
+                                    ? 400
+                                    : pWidth * 0.7,
+                                child: _buildPhoneInput(),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 30.0),
+                          // INPUT Button
+                          Container(
+                            margin: EdgeInsets.symmetric(
+                                horizontal: constraints.maxWidth > 700
+                                    ? pWidth * 0.4
+                                    : pWidth * 0.2),
+                            child: _buildSubmitButton(),
+                          ),
+
+                          SizedBox(height: 20.0),
+                          ShowMessage(
+                            message: _message,
+                            isError: _isError,
+                          ),
+                          SizedBox(height: 20.0),
+                        ],
                       ),
-                    ],
-                  ),
-                  SizedBox(height: 30.0),
-                  // INPUT Button
-                  Container(
-                    margin: EdgeInsets.symmetric(horizontal: pWidth * 0.2),
-                    child: _buildSubmitButton(),
-                  ),
-                  SizedBox(height: 20.0),
-                  ShowMessage(
-                    message: _message,
-                    isError: _isError,
-                  ),
-                  SizedBox(height: 20.0),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

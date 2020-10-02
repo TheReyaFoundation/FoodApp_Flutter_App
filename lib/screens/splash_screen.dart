@@ -13,12 +13,18 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Duration delaySeconds = Duration(seconds: 3);
     Future.delayed(delaySeconds, () async {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => SelectRoleScreen(),
-        ),
-      );
+      // Navigator.pushReplacement(
+      //   context,
+      //   MaterialPageRoute(
+      //     builder: (context) => SelectRoleScreen(),
+      //   ),
+      // );
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+            builder: (context) => SelectRoleScreen(),
+          ),
+          (route) => false);
     });
   }
 
