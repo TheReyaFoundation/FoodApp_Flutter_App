@@ -408,6 +408,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     Expanded(
                       child: _filteredDish.length > 0
                           ? ListView.builder(
+                              key: UniqueKey(),
                               itemCount: _filteredDish.length,
                               itemBuilder: (context, index) {
                                 return Column(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'screens/splash_screen.dart';
 
@@ -23,7 +24,8 @@ class MyApp extends StatelessWidget {
       initialRoute: '/splash_screen',
       routes: {
         '/': (context) => SelectRoleScreen(),
-        '/splash_screen': (context) => SplashScreen()
+        '/splash_screen': (context) => SplashScreen(),
+        '/chef_home': (context) => ChefHomeScreen(),
       },
     );
   }

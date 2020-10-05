@@ -1,27 +1,20 @@
-import 'dart:io';
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
-import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../help_screen.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -30,7 +23,7 @@ class CustomerMoreScreen extends StatefulWidget {
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   bool _loading = false;
-  User _userData;
+  Map _userData;
   String _profileImageUrl;
 
   @override
@@ -39,14 +32,33 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
     _getUserData();
   }
 
+  // void _getUserData() async {
+  //   setState(() => _loading = true);
+  //   String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+  //   var userDetails =
+  //       await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+  //   if (userDetails != null) {
+  //     setState(() {
+  //       _userData = userDetails.user;
+  //       _loading = false;
+  //     });
+  //   }
+  //   // _getImageUrl();
+  // }
+
   void _getUserData() async {
+    print('fethcing user data');
     setState(() => _loading = true);
-    String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    String getCurrentUserPhone = prefs.getString('customerPhone');
+    print('CustomerPhone: $getCurrentUserPhone');
     var userDetails =
-        await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+    print(userDetails);
     if (userDetails != null) {
       setState(() {
-        _userData = userDetails.user;
+        _userData = userDetails['User'];
         _loading = false;
       });
     }
@@ -111,7 +123,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           backgroundColor: Colors.white,
                           child: Text(
                             _userData != null
-                                ? _userData.fullName[0].toUpperCase()
+                                ? _userData['fullName'][0].toUpperCase()
                                 : '...',
                             style: TextStyle(
                                 fontSize: 20.0,
@@ -129,7 +141,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           //Name
                           Text(
                             _userData != null
-                                ? _userData.fullName
+                                ? _userData['fullName']
                                 : 'loading...',
                             style: TextStyle(
                                 fontFamily: 'Calibre',
@@ -198,6 +210,15 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           }));
                         },
                         text: 'Privacy Policy',
+                      ),
+                      OptionTextLink(
+                        onPressed: () {
+                          Navigator.push((context),
+                              CupertinoPageRoute(builder: (context) {
+                            return HelpScreen();
+                          }));
+                        },
+                        text: 'Help',
                       ),
                       OptionTextLink(
                         onPressed: () {

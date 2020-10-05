@@ -8,32 +8,38 @@ class LoginScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: kBoxShadow,
-      ),
-      child: Column(
-        children: [
-          SizedBox(height: 20.0),
-          Image.asset(
-            'assets/images/logoLogin@3x.png',
-            width: MediaQuery.of(context).size.width * 0.2,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            boxShadow: kBoxShadow,
           ),
-          SizedBox(height: 20.0),
-          Text(
-            'Login As $joinAs',
-            style: kHeadTextStyle,
+          child: Column(
+            children: [
+              SizedBox(height: 20.0),
+              Image.asset(
+                'assets/images/logoLogin@3x.png',
+                width: constraints.maxWidth > 700
+                    ? 100.0
+                    : MediaQuery.of(context).size.width * 0.2,
+              ),
+              SizedBox(height: 20.0),
+              Text(
+                'Login As $joinAs',
+                style: kHeadTextStyle,
+              ),
+              SizedBox(height: 10.0),
+              Text(
+                'Please enter your phone number and we will\nsend you an “OTP” to continue',
+                style: kSecondaryTextStyle,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20.0)
+            ],
           ),
-          SizedBox(height: 10.0),
-          Text(
-            'Please enter your phone number and we will\nsend you an “OTP” to continue',
-            style: kSecondaryTextStyle,
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 20.0)
-        ],
-      ),
+        );
+      },
     );
   }
 }

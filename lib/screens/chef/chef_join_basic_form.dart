@@ -65,7 +65,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       decoration: InputDecoration(
         hintText: 'Mobile Number',
         hintStyle: kInputTextStyle,
-        prefix: Text('+91 ', style: kInputPrefixTextStyle),
+        // prefix: Text('+91 ', style: kInputPrefixTextStyle),
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {

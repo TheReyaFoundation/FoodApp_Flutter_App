@@ -125,9 +125,10 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
       ),
     );
     if (addedDishes != null) {
-      setState(() {
-        _dishList = addedDishes + _dishList;
-      });
+      // setState(() {
+      //   _dishList = addedDishes + _dishList;
+      // });
+      _fetchDishes();
     }
   }
 
@@ -141,9 +142,10 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
       ),
     );
     if (updatedDish != null) {
-      setState(() {
-        _dishList[index] = updatedDish;
-      });
+      // setState(() {
+      //   _dishList[index] = updatedDish;
+      // });
+      _fetchDishes();
     }
   }
 
@@ -238,6 +240,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
               Expanded(
                 child: _dishList.length > 0
                     ? ListView.builder(
+                        key: UniqueKey(),
                         itemCount: _dishList.length,
                         itemBuilder: (context, index) {
                           return Column(

@@ -46,72 +46,80 @@ class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
 
   @override
   Widget build(BuildContext context) {
-    final pHeight = MediaQuery.of(context).size.height;
+    final Size screenSize = MediaQuery.of(context).size;
     return Expanded(
-      child: Column(
-        children: [
-          SizedBox(height: 15.0),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 20.0),
-            child: Stack(
-              children: [
-                InkWell(
-                  onTap: _togglePage,
-                  child: Container(
-                    width: double.infinity,
-                    height: 40.0,
-                    decoration: BoxDecoration(
-                      color: widget.bgColor ?? Colors.blue.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(20.0),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Center(child: Text('Local')),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Column(
+            children: [
+              SizedBox(height: 15.0),
+              Container(
+                width: constraints.maxWidth > 700.0 ? 400.0 : null,
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Stack(
+                    children: [
+                      InkWell(
+                        onTap: _togglePage,
+                        child: Container(
+                          width: double.infinity,
+                          height: 40.0,
+                          decoration: BoxDecoration(
+                            color:
+                                widget.bgColor ?? Colors.blue.withOpacity(0.08),
+                            borderRadius: BorderRadius.circular(20.0),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Center(child: Text('Local')),
+                              ),
+                              Expanded(
+                                child: Center(child: Text('Global')),
+                              )
+                            ],
+                          ),
                         ),
-                        Expanded(
-                          child: Center(child: Text('Global')),
-                        )
-                      ],
-                    ),
-                  ),
-                  borderRadius: BorderRadius.circular(20.0),
-                ),
-                AnimatedAlign(
-                  duration: Duration(milliseconds: 200),
-                  alignment: _selectedPage == Area.local
-                      ? Alignment.centerLeft
-                      : Alignment.centerRight,
-                  child: Container(
-                    width: 200.0,
-                    height: 40.0,
-                    decoration: BoxDecoration(
-                      color: kPrimaryColor,
-                      borderRadius: BorderRadius.circular(20.0),
-                    ),
-                    child: Center(
-                        child: Text(
-                      (_selectedPage == Area.local) ? 'Local' : 'Global',
-                      style: kButtonTextStyle,
-                    )),
+                        borderRadius: BorderRadius.circular(20.0),
+                      ),
+                      AnimatedAlign(
+                        duration: Duration(milliseconds: 200),
+                        alignment: _selectedPage == Area.local
+                            ? Alignment.centerLeft
+                            : Alignment.centerRight,
+                        child: Container(
+                          width: 200.0,
+                          height: 40.0,
+                          decoration: BoxDecoration(
+                            color: kPrimaryColor,
+                            borderRadius: BorderRadius.circular(20.0),
+                          ),
+                          child: Center(
+                              child: Text(
+                            (_selectedPage == Area.local) ? 'Local' : 'Global',
+                            style: kButtonTextStyle,
+                          )),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
-          ),
-          SizedBox(height: 10.0),
-          Container(
-            child: Expanded(
-              child: PageView(
-                onPageChanged: (index) {
-                  _togglePageTabs(index);
-                },
-                controller: _areaPageController,
-                children: [widget.pageOne, widget.pageTwo],
               ),
-            ),
-          ),
-        ],
+              SizedBox(height: 10.0),
+              Container(
+                child: Expanded(
+                  child: PageView(
+                    onPageChanged: (index) {
+                      _togglePageTabs(index);
+                    },
+                    controller: _areaPageController,
+                    children: [widget.pageOne, widget.pageTwo],
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

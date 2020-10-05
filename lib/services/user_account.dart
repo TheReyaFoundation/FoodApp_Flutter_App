@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/network_helper.dart';
+import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -27,14 +28,14 @@ class UserAccount {
         await LocationHelper().getLatLong(address: chefAddress);
 
     var formattedAddress = {
-      "address_id": "91${basicDetails['phoneNumber']}_addresss_01",
+      "address_id": "${basicDetails['phoneNumber']}_addresss_01",
       "address": addressDetails['address'],
       "pickupLocation": latLongFromAddress
     };
 
     Map postBody = {
       'fullName': basicDetails['fullName'],
-      'phoneNumber': '+91${basicDetails['phoneNumber']}',
+      'phoneNumber': '${basicDetails['phoneNumber']}',
       'otpValue': basicDetails['otpValue'],
       'appId': basicDetails['appId'],
       'requestType': basicDetails['requestType'],
@@ -45,7 +46,7 @@ class UserAccount {
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pincode'],
-      'state': addressDetails['state'],
+      'userState': addressDetails['state'],
       'profileImage': documentDetails['profileImage'],
       'document': documentDetails['document'],
       'documentType': documentDetails['documentType'],
@@ -70,26 +71,30 @@ class UserAccount {
     NetworkHelper networkHelper = NetworkHelper();
     Map postBody = {
       'fullName': userData['fullName'],
-      'phoneNumber': '+91${userData['phoneNumber']}',
+      'phoneNumber': '${userData['phoneNumber']}',
       'otpValue': userData['otpValue'],
       'appId': userData['appId'],
       'userType': userData['type'],
       'email': userData['email'],
       'referredBy': userData['referredBy'],
     };
-
-    print('userJoinData: $postBody');
+    print('preRegisterResponse: $postBody');
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
     if (response.statusCode == 200) {
-      var responseData = jsonDecode(response.body);
+      var userDetails = await UserData()
+          .getCustomerData(phoneNumber: userData['phoneNumber']);
+      var responseData = userDetails['User'];
+
       String customerId = responseData['userId'];
       String customerPhone = responseData['phoneNumber'];
+      String customerEmail = responseData['email'];
 
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString('customerPhone', customerPhone);
       prefs.setString('customerId', customerId);
+      prefs.setString('customerEmail', customerEmail);
 
       return true;
     } else {
@@ -118,7 +123,7 @@ class UserAccount {
         await LocationHelper().getLatLong(address: chefAddress);
 
     var formattedAddress = {
-      "address_id": "91${basicDetails['phoneNumber']}_addresss_01",
+      "address_id": "${basicDetails['phoneNumber']}_addresss_01",
       "address": addressDetails['address'],
       "pickupLocation": latLongFromAddress
     };
@@ -126,7 +131,7 @@ class UserAccount {
     Map putBodyForConversion = {
       'appId': "food",
       'userId': customerId,
-      'phoneNumber': '+91${basicDetails['phoneNumber']}',
+      'phoneNumber': '${basicDetails['phoneNumber']}',
     };
 
     Map putBodyForDataUpdate = {
@@ -136,22 +141,26 @@ class UserAccount {
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pincode'],
-      'state': addressDetails['state'],
+      'userState': addressDetails['state'],
       'profileImage': documentDetails['profileImage'],
-      'vodeos': documentDetails['videos'],
+      'videos': documentDetails['videos'],
       'bankname': bankDetails['bankname'],
       'accountNumber': bankDetails['accountNumber'],
       'ifsc_code': bankDetails['ifsc_code'],
       'addresses': [formattedAddress],
+      "userStatus": "InActive"
     };
-    print(putBodyForDataUpdate);
+
     //change user type
     var response = await networkHelper.putData(
         url: convertCustomerUrl, putBody: putBodyForConversion);
     if (response.statusCode == 200) {
+      print('user converted');
       var updateUserDataResponse = await networkHelper.putData(
           url: updateUserDataUrl, putBody: putBodyForDataUpdate);
+      print(updateUserDataResponse.body);
       if (updateUserDataResponse.statusCode == 200) {
+        print('user Data Updated');
         _resetSharedPrefsForUserUpdate();
         return true;
       } else {

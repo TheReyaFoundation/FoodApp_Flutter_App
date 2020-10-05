@@ -185,7 +185,7 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
     if (chefRegister == true) {
       //get user data
       UserModel userData =
-          await UserData().getChefData(phoneNumber: '+91${widget.phoneNumber}');
+          await UserData().getChefData(phoneNumber: '${widget.phoneNumber}');
       SharedPreferences prefs = await SharedPreferences.getInstance();
       prefs.setString('userPhone', userData.user.phoneNumber);
       prefs.setString('userId', userData.user.userId);
@@ -194,10 +194,12 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       prefs.setString('customerId', userData.user.userId);
       prefs.setString('customerEmail', userData.user.email);
 
-      Navigator.pushAndRemoveUntil(context,
-          MaterialPageRoute(builder: (context) {
-        return ChefHomeScreen();
-      }), ModalRoute.withName('/'));
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) {
+          return ChefHomeScreen();
+        }),
+      );
     } else {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';
@@ -211,8 +213,9 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       _loading = true;
     });
     //get user data
-    Map userData = await UserData()
-        .getCustomerData(phoneNumber: '+91${widget.phoneNumber}');
+
+    Map userData =
+        await UserData().getCustomerData(phoneNumber: '${widget.phoneNumber}');
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String customerId = userData['User']['userId'];
     String customerPhone = userData['User']['phoneNumber'];
@@ -226,10 +229,12 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       prefs.setString('userPhone', customerPhone);
       prefs.setString('userId', customerId);
       prefs.setString('userEmail', customerEmail);
-      Navigator.pushAndRemoveUntil(context,
-          MaterialPageRoute(builder: (context) {
-        return ChefHomeScreen();
-      }), ModalRoute.withName('/'));
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) {
+          return ChefHomeScreen();
+        }),
+      );
     } else {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';

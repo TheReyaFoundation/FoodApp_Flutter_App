@@ -9,7 +9,11 @@ import 'package:foodapp_master/services/otp.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/otp_screen.dart';
 import 'package:foodapp_master/components/login_screen_header.dart';
+import 'package:foodapp_master/utilities/country_phone_codes.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/country_phone_codes.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toast/toast.dart';
 
 class LoginScreen extends StatefulWidget {
   LoginScreen({@required this.role});
@@ -26,6 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String phoneNumber;
   String _message;
   bool _isError;
+  String _selectedPhoneCode = countryPhoneCodes[95];
 
   initState() {
     super.initState();
@@ -74,35 +79,43 @@ class _LoginScreenState extends State<LoginScreen> {
     return TextFormField(
       focusNode: myFocusNode,
       style: kInputTextStyle,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please enter your phone number';
-        } else if (value.length < 10) {
-          return 'Please enter a valid phone number';
-        }
-        return null;
-      },
       decoration: InputDecoration(
-          hintText: 'Mobile Number',
-          hintStyle: kSecondaryTextStyle,
-          prefixStyle: TextStyle(color: Colors.black),
-          prefix: Text('+91 ', style: kInputTextStyle)),
+        hintText: 'Mobile Number',
+        hintStyle: kSecondaryTextStyle,
+      ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
+        print(value);
         setState(() {
-          phoneNumber = value;
+          phoneNumber = _selectedPhoneCode + value;
         });
       },
     );
   }
 
-  Widget _buildSubmitButton() {
+  Widget _buildSubmitButton(context) {
     return LargeButton(
       text: 'SEND OTP',
-      onPressed: () {
+      onPressed: () async {
         if (_otpFormKey.currentState.validate()) {
           _otpFormKey.currentState.save();
-          _sendOtp();
+          if (phoneNumber.length < 12) {
+            Scaffold.of(context).showSnackBar(SnackBar(
+              backgroundColor: Colors.red,
+              content:
+                  Container(child: Text('Please enter a valid phone number')),
+            ));
+          } else if (phoneNumber != null && phoneNumber.length > 16) {
+            Scaffold.of(context).showSnackBar(SnackBar(
+              backgroundColor: Colors.red,
+              content:
+                  Container(child: Text('Please enter a valid phone number')),
+            ));
+          } else {
+            SharedPreferences prefs = await SharedPreferences.getInstance();
+            prefs.setString('countryPhoneCode', _selectedPhoneCode);
+            _sendOtp();
+          }
         }
       },
     );
@@ -140,11 +153,41 @@ class _LoginScreenState extends State<LoginScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
+                              // Container(
+                              //   child: Text(countryPhoneCodes[0]),
+                              // ),
                               Container(
                                 width: constraints.maxWidth > 700
                                     ? 400
                                     : pWidth * 0.7,
-                                child: _buildPhoneInput(),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: DropdownButtonFormField(
+                                        value: _selectedPhoneCode,
+                                        onChanged: (value) async {
+                                          _selectedPhoneCode = value;
+                                        },
+                                        items: countryPhoneCodes
+                                            .map((e) => DropdownMenuItem(
+                                                  value: e,
+                                                  child: Text(
+                                                    e,
+                                                    style: TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.w600),
+                                                  ),
+                                                ))
+                                            .toList(),
+                                      ),
+                                    ),
+                                    SizedBox(width: 10.0),
+                                    Expanded(
+                                      flex: 2,
+                                      child: _buildPhoneInput(),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
@@ -155,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 horizontal: constraints.maxWidth > 700
                                     ? pWidth * 0.4
                                     : pWidth * 0.2),
-                            child: _buildSubmitButton(),
+                            child: _buildSubmitButton(context),
                           ),
 
                           SizedBox(height: 20.0),

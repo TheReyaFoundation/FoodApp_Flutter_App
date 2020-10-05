@@ -46,7 +46,8 @@ class KitchenSearch extends SearchDelegate {
   Widget buildSuggestions(BuildContext context) {
     List chefsList = chefs
         .where((element) =>
-            element['fullName'] != null && element['fullName'].contains(query))
+            element['fullName'] != null &&
+            element['fullName'].toLowerCase().contains(query.toLowerCase()))
         .toList();
     return ListView.builder(
       itemCount: chefsList.length,

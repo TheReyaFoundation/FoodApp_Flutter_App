@@ -67,7 +67,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
       decoration: InputDecoration(
         hintText: 'Mobile Number',
         hintStyle: kInputTextStyle,
-        prefix: Text('+91 ', style: kInputPrefixTextStyle),
+        // prefix: Text('+91 ', style: kInputPrefixTextStyle),
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
@@ -129,13 +129,12 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
           };
 
           bool register = await UserAccount().registerCustomer(userJoinData);
-
           if (register == true) {
             setState(() => _loading = false);
-            Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (context) => CustomerMainScreen()),
-                ModalRoute.withName('/'));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => CustomerMainScreen()),
+            );
           } else {
             setState(() {
               _loading = false;
