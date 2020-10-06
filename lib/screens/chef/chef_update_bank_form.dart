@@ -44,9 +44,10 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
         isExpanded: true,
         style: TextStyle(
             fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
-        value: kBankList
-            .where((element) => element.contains(widget.userData.bankname))
-            .toList()[0],
+        value: _bankName ??
+            kBankList
+                .where((element) => element.contains(widget.userData.bankname))
+                .toList()[0],
         onChanged: (value) {
           setState(() {
             _bankName = value;

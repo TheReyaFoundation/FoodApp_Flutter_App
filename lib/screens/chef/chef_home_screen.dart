@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/screens/chef/chef_dashboard_page.dart';
 import 'package:foodapp_master/screens/chef/chef_more_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_orders_page.dart';
+import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/my_flutter_app_icons.dart';
 import 'chef_my_kitchen_screen.dart';
@@ -27,39 +28,51 @@ class _ChefHomeScreenState extends State<ChefHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _buildScreens()[_selectedPage],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedPage,
-        showUnselectedLabels: true,
-        selectedItemColor: kPrimaryColor,
-        unselectedItemColor: CupertinoColors.systemGrey,
-        type: BottomNavigationBarType.fixed,
-        items: [
-          BottomNavigationBarItem(
-            label: 'Orders',
-            icon: Icon(
-              MyFlutterApp.orders,
+    return WillPopScope(
+      onWillPop: () {
+        if (Navigator.canPop(context)) {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => SelectRoleScreen()),
+              (route) => false);
+          return null;
+        }
+        return null;
+      },
+      child: Scaffold(
+        body: _buildScreens()[_selectedPage],
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _selectedPage,
+          showUnselectedLabels: true,
+          selectedItemColor: kPrimaryColor,
+          unselectedItemColor: CupertinoColors.systemGrey,
+          type: BottomNavigationBarType.fixed,
+          items: [
+            BottomNavigationBarItem(
+              label: 'Orders',
+              icon: Icon(
+                MyFlutterApp.orders,
+              ),
             ),
-          ),
-          BottomNavigationBarItem(
-            label: 'My Kitchen',
-            icon: Icon(MyFlutterApp.my_kitchen),
-          ),
-          BottomNavigationBarItem(
-            label: 'Dashboard',
-            icon: Icon(MyFlutterApp.dashboard),
-          ),
-          BottomNavigationBarItem(
-            label: 'More',
-            icon: Icon(Icons.dehaze),
-          )
-        ],
-        onTap: (index) {
-          setState(() {
-            _selectedPage = index;
-          });
-        },
+            BottomNavigationBarItem(
+              label: 'My Kitchen',
+              icon: Icon(MyFlutterApp.my_kitchen),
+            ),
+            BottomNavigationBarItem(
+              label: 'Dashboard',
+              icon: Icon(MyFlutterApp.dashboard),
+            ),
+            BottomNavigationBarItem(
+              label: 'More',
+              icon: Icon(Icons.dehaze),
+            )
+          ],
+          onTap: (index) {
+            setState(() {
+              _selectedPage = index;
+            });
+          },
+        ),
       ),
     );
   }

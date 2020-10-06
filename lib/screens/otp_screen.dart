@@ -80,14 +80,13 @@ class _OTPScreenState extends State<OTPScreen> {
       }
       //if role is customer, redirect to customer register
       if (widget.role.toLowerCase() == 'customer') {
-        Navigator.pushAndRemoveUntil(
+        Navigator.push(
             context,
             MaterialPageRoute(
                 builder: (context) => CustomerJoinScreen(
                       phoneNumber: widget.phoneNumber,
                       otp: _otp,
-                    )),
-            ModalRoute.withName('/'));
+                    )));
       }
     } else if (response['user'] != '') {
       //if user is registered
@@ -119,10 +118,10 @@ class _OTPScreenState extends State<OTPScreen> {
           prefs.setString('customerId', userData.userId);
           prefs.setString('customerEmail', userData.email);
 
-          Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => ChefHomeScreen()),
-              ModalRoute.withName('/'));
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => ChefHomeScreen()),
+          );
         }
       }
       //if registered and role is customer redirect to customer home screen
@@ -134,10 +133,10 @@ class _OTPScreenState extends State<OTPScreen> {
         prefs.setString('customerId', userData['userId']);
         prefs.setString('customerEmail', userData['email']);
 
-        Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (context) => CustomerMainScreen()),
-            ModalRoute.withName('/'));
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => CustomerMainScreen()),
+        );
       }
     } else {
       //show error message
@@ -196,7 +195,7 @@ class _OTPScreenState extends State<OTPScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20.0, vertical: 20.0),
                       child: Text(
-                        'Please enter OTP, you have received on\n+91 ${widget.phoneNumber}',
+                        'Please enter OTP, you have received on\n ${widget.phoneNumber}',
                         textAlign: TextAlign.center,
                         style: kSecondaryTextStyle,
                       ),

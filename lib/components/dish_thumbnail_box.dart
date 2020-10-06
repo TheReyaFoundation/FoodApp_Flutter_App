@@ -1,6 +1,12 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 class DishThumbnailBox extends StatefulWidget {
   const DishThumbnailBox({
@@ -20,6 +26,7 @@ class DishThumbnailBox extends StatefulWidget {
 
 class _DishThumbnailBoxState extends State<DishThumbnailBox> {
   String imageUrl;
+  Uint8List _image;
 
   @override
   void initState() {
@@ -28,11 +35,39 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
   }
 
   void _getImageUrl() async {
-    if (widget.imagePath != null) {
-      ProvideImage provideImage = ProvideImage();
-      String url = await provideImage.getImageUrl(widget.imagePath);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(widget.imagePath) == null) {
+      NetworkHelper networkHelper = NetworkHelper();
+      if (widget.imagePath != null) {
+        ProvideImage provideImage = ProvideImage();
+        String url = await provideImage.getImageUrl(widget.imagePath);
+        http.Response response = await networkHelper.getData(url);
+        if (response != null) {
+          //save image in local
+          prefs.setString(widget.imagePath, base64Encode(response.bodyBytes));
+          setState(() {
+            _image = response.bodyBytes.buffer.asUint8List();
+          });
+        }
+      }
+
+      // if (widget.imagePath != null) {
+      //   ProvideImage provideImage = ProvideImage();
+      //   String url = await provideImage.getImageUrl(widget.imagePath);
+      //   setState(() {
+      //     imageUrl = url;
+      //   });
+      // }
+      // if (widget.imagePath != null) {
+      //   ProvideImage provideImage = ProvideImage();
+      //   String url = await provideImage.getImageUrl(widget.imagePath);
+      //   setState(() {
+      //     imageUrl = url;
+      //   });
+      // }
+    } else {
       setState(() {
-        imageUrl = url;
+        _image = base64Decode(prefs.getString(widget.imagePath));
       });
     }
   }
@@ -47,14 +82,8 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
           height: screenSize.width * 0.18,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5.0),
-            child: imageUrl != null
-                ? CachedNetworkImage(
-                    imageUrl: imageUrl,
-                    useOldImageOnUrlChange: false,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => CircularProgressIndicator(),
-                    errorWidget: (context, url, error) => Icon(Icons.error),
-                  )
+            child: _image != null
+                ? Image.memory(_image, fit: BoxFit.cover)
                 : Image.asset('assets/images/no-image.png', fit: BoxFit.cover),
           ),
         ),

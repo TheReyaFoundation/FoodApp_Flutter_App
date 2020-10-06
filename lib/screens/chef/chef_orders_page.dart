@@ -9,6 +9,7 @@ import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/chef/chef_global_orders_page.dart';
 import 'package:foodapp_master/screens/chef/chef_local_orders_page.dart';
+import 'package:foodapp_master/screens/chef/chef_order_screen_for_web.dart';
 
 import 'package:foodapp_master/services/dish.dart';
 
@@ -85,22 +86,30 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
-        child: Column(
-          children: [
-            // TopAppBar(
-            //   title: 'Orders',
-            //   icon: Icons.insert_chart,
-            //   color: kPrimaryColor,
-            // ),
-            LocalGlobalTogglePage(
-              pageOne: ChefLocalOrdersPage(
-                dishList: _dishList,
-              ),
-              pageTwo: ChefGlobalOrdersPage(
-                dishList: _dishList,
-              ),
-            ),
-          ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth > 700) {
+              return ChefOrderScreenForWeb();
+            } else {
+              return Column(
+                children: [
+                  // TopAppBar(
+                  //   title: 'Orders',
+                  //   icon: Icons.insert_chart,
+                  //   color: kPrimaryColor,
+                  // ),
+                  LocalGlobalTogglePage(
+                    pageOne: ChefLocalOrdersPage(
+                      dishList: _dishList,
+                    ),
+                    pageTwo: ChefGlobalOrdersPage(
+                      dishList: _dishList,
+                    ),
+                  ),
+                ],
+              );
+            }
+          },
         ),
       ),
       floatingActionButton: FloatingActionButton(

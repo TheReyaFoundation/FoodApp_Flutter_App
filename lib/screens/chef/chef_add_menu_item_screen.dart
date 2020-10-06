@@ -729,6 +729,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return LargeButton(
       onPressed: () async {
         if (_addDishFormKey.currentState.validate()) {
+          FocusScope.of(context).unfocus();
           _addDishFormKey.currentState.save();
 
           if (!_isLocalSelected && !_isGlobalSelected) {

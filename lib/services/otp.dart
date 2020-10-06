@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'network_helper.dart';
 import 'package:http/http.dart' as http;
@@ -11,9 +12,10 @@ class Otp {
   final String phoneNumber;
 
   Future<String> sendOtp() async {
+    print(phoneNumber);
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/send_otp';
-    Map postBody = {'phoneNumber': '+91$phoneNumber'};
+    Map postBody = {'phoneNumber': '$phoneNumber'};
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
     if (response != null) {

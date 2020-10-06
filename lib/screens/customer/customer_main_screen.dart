@@ -6,6 +6,7 @@ import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_more_screen.dart';
+import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/state_management/NearbyDishProvider.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -34,54 +35,66 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: MultiProvider(
-        providers: [
-          // FutureProvider<List<DishModel>>(
-          //   create: (_) => NearbyDishProvider().loadNearbyDishes(),
-          // ),
-          ChangeNotifierProvider(
-            create: (_) => NearbyDishProvider(),
-          ),
-          ChangeNotifierProvider(create: (_) => UserLocationData()),
-          ChangeNotifierProvider(create: (_) => CartData()),
-        ],
-        child: _buildScreens()[_selectedPage],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedPage,
-        showUnselectedLabels: true,
-        selectedItemColor: kCustomerPrimaryColor,
-        unselectedItemColor: CupertinoColors.systemGrey,
-        type: BottomNavigationBarType.fixed,
-        showSelectedLabels: true,
-        items: [
-          BottomNavigationBarItem(
-            label: 'Home',
-            icon: Icon(Icons.home),
-          ),
-          BottomNavigationBarItem(
-            label: 'Kitchens',
-            icon: Icon(Icons.restaurant),
-          ),
-          BottomNavigationBarItem(
-            label: 'Cart',
-            icon: Icon(Icons.shopping_cart),
-          ),
-          BottomNavigationBarItem(
-            label: 'Orders',
-            icon: Icon(Icons.history),
-          ),
-          BottomNavigationBarItem(
-            label: 'More',
-            icon: Icon(Icons.dehaze),
-          )
-        ],
-        onTap: (index) {
-          setState(() {
-            _selectedPage = index;
-          });
-        },
+    return WillPopScope(
+      onWillPop: () {
+        if (Navigator.canPop(context)) {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => SelectRoleScreen()),
+              (route) => false);
+          return null;
+        }
+        return null;
+      },
+      child: Scaffold(
+        body: MultiProvider(
+          providers: [
+            // FutureProvider<List<DishModel>>(
+            //   create: (_) => NearbyDishProvider().loadNearbyDishes(),
+            // ),
+            ChangeNotifierProvider(
+              create: (_) => NearbyDishProvider(),
+            ),
+            ChangeNotifierProvider(create: (_) => UserLocationData()),
+            ChangeNotifierProvider(create: (_) => CartData()),
+          ],
+          child: _buildScreens()[_selectedPage],
+        ),
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _selectedPage,
+          showUnselectedLabels: true,
+          selectedItemColor: kCustomerPrimaryColor,
+          unselectedItemColor: CupertinoColors.systemGrey,
+          type: BottomNavigationBarType.fixed,
+          showSelectedLabels: true,
+          items: [
+            BottomNavigationBarItem(
+              label: 'Home',
+              icon: Icon(Icons.home),
+            ),
+            BottomNavigationBarItem(
+              label: 'Kitchens',
+              icon: Icon(Icons.restaurant),
+            ),
+            BottomNavigationBarItem(
+              label: 'Cart',
+              icon: Icon(Icons.shopping_cart),
+            ),
+            BottomNavigationBarItem(
+              label: 'Orders',
+              icon: Icon(Icons.history),
+            ),
+            BottomNavigationBarItem(
+              label: 'More',
+              icon: Icon(Icons.dehaze),
+            )
+          ],
+          onTap: (index) {
+            setState(() {
+              _selectedPage = index;
+            });
+          },
+        ),
       ),
     );
   }

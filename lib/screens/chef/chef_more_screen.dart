@@ -28,6 +28,8 @@ import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../help_screen.dart';
+
 class ChefMoreScreen extends StatefulWidget {
   @override
   _ChefMoreScreenState createState() => _ChefMoreScreenState();
@@ -517,6 +519,15 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                           }));
                         },
                         text: 'Privacy Policy',
+                      ),
+                      OptionTextLink(
+                        onPressed: () {
+                          Navigator.push((context),
+                              CupertinoPageRoute(builder: (context) {
+                            return HelpScreen();
+                          }));
+                        },
+                        text: 'Help',
                       ),
                       OptionTextLink(
                         onPressed: () {

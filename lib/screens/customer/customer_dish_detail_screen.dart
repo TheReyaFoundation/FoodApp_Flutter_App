@@ -92,18 +92,23 @@ class CustomerDishDetailScreen extends StatelessWidget {
                 ),
                 Container(
                   padding: EdgeInsets.only(bottom: 20.0),
-                  child: Center(
-                    child: LargeButton(
-                      color: kCustomerPrimaryColor,
-                      text: 'PLACE ORDER',
-                      onPressed: () {
-                        context.read<CartData>().addToCart(dish: dish);
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => CustomerCartScreen(),
-                            ));
-                      },
+                  child: MultiProvider(
+                    providers: [
+                      ChangeNotifierProvider(create: (_) => CartData())
+                    ],
+                    child: Center(
+                      child: LargeButton(
+                        color: kCustomerPrimaryColor,
+                        text: 'PLACE ORDER',
+                        onPressed: () {
+                          context.read<CartData>().addToCart(dish: dish);
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => CustomerCartScreen(),
+                              ));
+                        },
+                      ),
                     ),
                   ),
                 )

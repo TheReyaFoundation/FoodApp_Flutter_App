@@ -52,12 +52,33 @@ class Payment {
   Future<Map> confirmPayment(
       {String paymentId, String orderId, String signature}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map cart = jsonDecode(prefs.getString('cart'));
+
+    Map orderBody = {};
+    cart.forEach((key, value) {
+      DishModel dish = DishModel.fromJson(value['dish']);
+      //if provider if not exists then add provider id with order data, else add only data to the provider id
+      if (!orderBody.containsKey(dish.userId)) {
+        orderBody[dish.userId] = {
+          dish.productOfferingId: {
+            'price': value['count'] * double.parse(dish.price),
+            'count': value['count']
+          }
+        };
+      } else {
+        orderBody[dish.userId][dish.productOfferingId] = {
+          'price': value['count'] * double.parse(dish.price),
+          'count': value['count']
+        };
+      }
+    });
     String url = kApiBaseUrl + '/capturePayment/';
     Map postBody = {
       'userId': prefs.getString('customerId'),
       'razorpay_payment_id': paymentId,
       'razorpay_order_id': orderId,
       'razorpay_signature': signature,
+      "products": orderBody,
     };
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =

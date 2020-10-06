@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 
 class Auth {
   Future checkUser(String phoneNumber) async {
-    String url = kApiBaseUrl + '/users/+91$checkUser';
+    String url = kApiBaseUrl + '/users/$phoneNumber';
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
@@ -28,7 +28,7 @@ class Auth {
   Future login({String phoneNumber, String otp}) async {
     String url = kApiBaseUrl + '/login';
 
-    Map postBody = {'phoneNumber': '+91$phoneNumber', 'otpValue': otp};
+    Map postBody = {'phoneNumber': '$phoneNumber', 'otpValue': otp};
 
     NetworkHelper networkHelper = NetworkHelper();
 
