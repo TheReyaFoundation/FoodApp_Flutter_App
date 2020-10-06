@@ -7,7 +7,6 @@ import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/state_management/NearbyDishProvider.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/user_location_data.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
@@ -96,7 +95,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
-    print(dishes);
+
     if (dishes != null) {
       if (dishes.length > 0) {
         setState(() {
@@ -107,7 +106,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
-        setState(() => _loading = false);
+        setState(() {
+          _dishList = [];
+          _filteredDish = [];
+          _loading = false;
+        });
       }
     } else {
       setState(() => _loading = false);
@@ -194,7 +197,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   void _filterDish() async {
     Map filterData = await Navigator.push(
         context, CupertinoPageRoute(builder: (context) => DishFilterScreen()));
-    print(filterData);
     if (filterData != null) {
       setState(() {
         _radius = filterData['km'];
@@ -208,7 +210,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       //     _filteredDish = newList;
       //   });
       // }
-      print(_filteredDish);
     }
   }
 
@@ -227,6 +228,25 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           lat: double.parse(selectedLocation['Lat']),
           long: double.parse(selectedLocation['Long']));
     }
+  }
+
+  _fetchDishesByRadius() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+    if (selectedLocation != null) {
+      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+      setState(() {
+        _customerAddress = selectedLocation['Address'];
+      });
+      _fetchDishes(
+          lat: double.parse(selectedLocation['Lat']),
+          long: double.parse(selectedLocation['Long']));
+    } else {
+      _saveUserLocationAndGetDishes();
+    }
+    setState(() {
+      _customerAddress = selectedLocation['Address'];
+    });
   }
 
   @override
@@ -399,7 +419,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                 });
                               },
                               onChangeEnd: (value) {
-                                _saveUserLocationAndGetDishes();
+                                _fetchDishesByRadius();
                               },
                             ),
                           )
