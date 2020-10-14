@@ -7,6 +7,7 @@ import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
+import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/user_location_data.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
@@ -23,6 +24,7 @@ class CustomerHomeScreen extends StatefulWidget {
 }
 
 class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  bool _disposed = false;
   bool _loading = false;
   List<DishModel> _dishList = [];
   List<DishModel> _filteredDish = [];
@@ -36,13 +38,16 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
   @override
   void initState() {
-    _saveUserLocationAndGetDishes();
-
     super.initState();
+    if (mounted) {
+      _saveUserLocationAndGetDishes();
+    }
   }
 
   void _saveUserLocationAndGetDishes() async {
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     SharedPreferences prefs = await SharedPreferences.getInstance();
     //get user lat long
     gps.LocationData latLong = await _getUserLatLong();
@@ -61,7 +66,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       _customerAddress = Provider.of<UserLocationData>(context, listen: false)
           .userCurrentAddress;
     });
-    setState(() => _loading = false);
+    if (!_disposed) {
+      setState(() => _loading = false);
+    }
     //fetch dishes
     if (_userLatLong != null) {
       _fetchDishes(lat: _userLatLong.latitude, long: _userLatLong.longitude);
@@ -70,22 +77,30 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
   //get user lat long
   Future<gps.LocationData> _getUserLatLong() async {
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     LocationHelper locationHelper = LocationHelper();
     gps.LocationData latLong = await locationHelper.getUserLatLong();
 
     if (latLong != null) {
-      setState(() => _loading = false);
+      if (!_disposed) {
+        setState(() => _loading = false);
+      }
       return latLong;
     } else {
-      setState(() => _loading = false);
+      if (!_disposed) {
+        setState(() => _loading = false);
+      }
       return null;
     }
   }
 
   //get the dishes nearby to the user location
   void _fetchDishes({double lat, double long}) async {
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     //get logged in userId
     String customerId = await getCustomerId();
     Map userLocation = {
@@ -98,42 +113,59 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     if (dishes != null) {
       if (dishes.length > 0) {
-        setState(() {
-          _dishList = dishes;
-          _filteredDish = dishes;
-          _loading = false;
-        });
+        List<DishModel> globalDishes = dishes
+            .where((DishModel element) => element.servingArea == 'global')
+            .toList();
+        if (!_disposed) {
+          setState(() {
+            _dishList = globalDishes;
+            _filteredDish = globalDishes;
+            _loading = false;
+          });
+        }
 
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
-        setState(() {
-          _dishList = [];
-          _filteredDish = [];
-          _loading = false;
-        });
+        if (!_disposed) {
+          setState(() {
+            _dishList = [];
+            _filteredDish = [];
+            _loading = false;
+          });
+        }
       }
     } else {
-      setState(() => _loading = false);
+      if (!_disposed) {
+        setState(() => _loading = false);
+      }
     }
   }
 
   //get the user current address
   Future<String> _getCustomerAddress(latLong) async {
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     LocationHelper locationHelper = LocationHelper();
     if (latLong != null) {
       String address =
           await locationHelper.fetchAddressFromGeoCode(locationData: latLong);
 
       if (address != null) {
-        setState(() => _loading = false);
+        if (!_disposed) {
+          setState(() => _loading = false);
+        }
         return address;
       } else {
-        setState(() => _loading = false);
+        if (!_disposed) {
+          setState(() => _loading = false);
+        }
         return null;
       }
     } else {
-      setState(() => _loading = false);
+      if (!_disposed) {
+        setState(() => _loading = false);
+      }
       return null;
     }
   }
@@ -247,6 +279,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     setState(() {
       _customerAddress = selectedLocation['Address'];
     });
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   @override

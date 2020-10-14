@@ -7,15 +7,19 @@ import 'network_helper.dart';
 import 'package:http/http.dart' as http;
 
 class Otp {
-  Otp(this.phoneNumber);
+  Otp(this.phoneNumber, this.appSignature);
 
   final String phoneNumber;
+  final String appSignature;
 
   Future<String> sendOtp() async {
     print(phoneNumber);
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/send_otp';
-    Map postBody = {'phoneNumber': '$phoneNumber'};
+    Map postBody = {
+      'phoneNumber': '$phoneNumber',
+      'autoReadHash': '$appSignature'
+    };
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
     if (response != null) {

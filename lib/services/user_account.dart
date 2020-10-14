@@ -82,6 +82,7 @@ class UserAccount {
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
+    print(response.statusCode);
     if (response.statusCode == 200) {
       var userDetails = await UserData()
           .getCustomerData(phoneNumber: userData['phoneNumber']);
@@ -223,5 +224,28 @@ class UserAccount {
     prefs.setString('userUpdateAddress', '');
     prefs.setString('userUpdateBank', '');
     prefs.setString('userUpdateDocuments', '');
+  }
+
+  Future<bool> joinProvider(String providerId) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String consumerId = prefs.getString('customerId');
+    String consumerPhone = prefs.getString('customerPhone');
+
+    String url = kApiBaseUrl + '/joinProvider/$consumerId';
+
+    Map putBody = {
+      "consumerId": consumerId,
+      "providerId": providerId,
+      "phoneNumber": consumerPhone
+    };
+
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response =
+        await networkHelper.putData(url: url, putBody: putBody);
+    if (response != null) {
+      return true;
+    } else {
+      return false;
+    }
   }
 }

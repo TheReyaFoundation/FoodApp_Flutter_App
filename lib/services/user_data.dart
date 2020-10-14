@@ -46,6 +46,23 @@ class UserData {
     }
   }
 
+  Future<Map> getChefWithId(String providerId) async {
+    String url = kApiBaseUrl + '/user/$providerId';
+    NetworkHelper networkHelper = NetworkHelper();
+
+    Map putBody = {
+      'reqType': 'get',
+    };
+    http.Response response =
+        await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      var chefData = jsonDecode(response.body);
+      return chefData;
+    } else {
+      return null;
+    }
+  }
+
   // Future getAllChefs() async {
   //   String url =
   //       'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/getUsersByTypeAndStatus/provider_consumer/Active';

@@ -1,15 +1,14 @@
-import 'dart:convert';
-
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/all_chef.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart';
+import 'package:foodapp_master/services/user_account.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 
 class KitchenSearch extends SearchDelegate {
-  KitchenSearch({this.chefs});
+  KitchenSearch({this.chefs, this.userData});
 
   final List chefs;
+  final Map userData;
   @override
   String get searchFieldLabel => "Search Chef Name";
 
@@ -64,36 +63,17 @@ class KitchenSearch extends SearchDelegate {
               )
             ],
           ),
-          trailing: IconButton(
-            onPressed: () {},
-            icon: Icon(Icons.add),
-          ),
+          trailing:
+              userData['joinedProviderIds'].contains(chefsList[index]['userId'])
+                  ? SizedBox()
+                  : IconButton(
+                      onPressed: () async {
+                        close(context, chefsList[index]['userId']);
+                      },
+                      icon: Icon(Icons.add),
+                    ),
         );
       },
     );
   }
 }
-
-// FutureBuilder(
-// future: LocationHelper().getSearchedLocation(query),
-// builder: (context, snapshot) {
-// if (snapshot.connectionState == ConnectionState.done) {
-// if (snapshot.data != null) {
-// return ListTile(
-// onTap: () async {
-// SharedPreferences prefs =
-// await SharedPreferences.getInstance();
-// prefs.setString(
-// 'searchedLocation', jsonEncode(snapshot.data));
-// close(context, true);
-// },
-// leading: Icon(Icons.location_on),
-// title: Text(snapshot.data['Address'].toString() ?? ''),
-// );
-// } else {
-// return Center(child: CircularProgressIndicator());
-// }
-// } else {
-// return Center(child: CircularProgressIndicator());
-// }
-// });
