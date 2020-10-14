@@ -57,10 +57,10 @@ class _SplashScreenState extends State<SplashScreen> {
               'assets/images/splash.png',
               fit: BoxFit.cover,
             ),
-            SpinKitWanderingCubes(
-              color: Colors.white,
-              size: 50.0,
-            )
+            // SpinKitWanderingCubes(
+            //   color: Colors.white,
+            //   size: 50.0,
+            // )
           ],
         ),
       ),
