@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:provider/provider.dart';
 
 import 'dish_thumbnail_box.dart';
 
@@ -17,6 +19,8 @@ class OrderItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final CountryDataModel currencyModel =
+        Provider.of<CountryDataModel>(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.0),
       child: Row(
@@ -58,7 +62,7 @@ class OrderItemCard extends StatelessWidget {
                     child: Icon(Icons.adjust, size: 5.0),
                   ),
                   Text(
-                    'Rs.$price',
+                    '${currencyModel?.currency} $price',
                     style: kOrderItemSubtextStyle,
                   )
                 ],

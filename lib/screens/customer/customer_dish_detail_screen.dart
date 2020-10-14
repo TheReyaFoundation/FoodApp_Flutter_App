@@ -3,6 +3,7 @@ import 'package:foodapp_master/components/customer_image_slider.dart';
 import 'package:foodapp_master/components/customer_pickup_time_card.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/order_time_left_text.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
@@ -27,6 +28,8 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final pHeight = MediaQuery.of(context).size.height;
+    final CountryDataModel countryDataModel =
+        Provider.of<CountryDataModel>(context);
     return ChangeNotifierProvider<CartData>(
       create: (context) => CartData(),
       child: Consumer<CartData>(
@@ -73,7 +76,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 // DishRatingIconText(),
                                 SizedBox(height: 10.0),
                                 Text(
-                                  '₹ ${widget.dish.price}/${widget.dish.dishPriceType}',
+                                  '${countryDataModel?.currency} ${widget.dish.price}/${widget.dish.dishPriceType}',
                                   style: kHeadTextStyle,
                                 ),
                               ],

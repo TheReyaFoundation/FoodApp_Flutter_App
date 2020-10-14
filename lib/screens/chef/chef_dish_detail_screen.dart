@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/icon_text_data_card.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/veg_non_veg_icon.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/chef/chef_edit_dish_item_screen.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/inr_icons.dart';
+import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
 class ChefDishDetailScreen extends StatefulWidget {
@@ -27,6 +29,14 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
   DishModel _dish;
 
   bool _isDishUpdated = false;
+
+  CountryDataModel countryDataModel;
+
+  @override
+  void initState() {
+    super.initState();
+    countryDataModel = context.read<CountryDataModel>();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +138,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                 icon: Inr.rupee,
                                 topText: 'Price',
                                 bottomText:
-                                    '₹ ${_dish.price ?? ''}/ ${_dish.dishPriceType ?? ''}',
+                                    '${countryDataModel?.currency} ${_dish.price ?? ''}/ ${_dish.dishPriceType ?? ''}',
                               ),
                               SizedBox(height: 15),
                               IconTextDataCard(

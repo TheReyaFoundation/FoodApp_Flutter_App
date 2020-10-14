@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dashboard_model.dart';
 import 'package:foodapp_master/services/dashboard.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
+import 'package:provider/provider.dart';
 
 class MonthlyEarningCard extends StatefulWidget {
   MonthlyEarningCard({
@@ -27,13 +29,14 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
   String endDate = DateTime.now().toIso8601String().substring(0, 10);
   DateTime selectedDate;
 
+  CountryDataModel countryDataModel;
+
   @override
   void initState() {
     if (selectedDate == null) {
       startDate = '$currentYear-$currentMonth-01';
     }
-
-    print(startDate);
+    countryDataModel = context.read<CountryDataModel>();
     super.initState();
   }
 
@@ -162,7 +165,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                               ),
                             ),
                             Text(
-                              '₹ ${data.totalEarningOfProvider}',
+                              '${countryDataModel?.currency} ${data.totalEarningOfProvider}',
                               style: TextStyle(
                                 fontFamily: 'Calibre',
                                 fontSize: 18.0,

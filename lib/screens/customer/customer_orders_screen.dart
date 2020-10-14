@@ -1,10 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/services/order.dart' as order;
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
@@ -21,6 +23,8 @@ class CustomerOrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    final CountryDataModel currencyModel =
+        Provider.of<CountryDataModel>(context);
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -32,48 +36,6 @@ class CustomerOrdersScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          // Container(
-          //   width: screenSize.width,
-          //   color: kCustomerPrimaryColor,
-          //   child: Padding(
-          //     padding: EdgeInsets.only(
-          //         top: 20.0, right: 20.0, bottom: 15.0, left: 20.0),
-          //     child: SafeArea(
-          //       child: Column(
-          //         children: [
-          //           Container(
-          //             width: 50.0,
-          //             child: Image.asset('assets/images/logo-white@3x.png'),
-          //           ),
-          //           SizedBox(height: 15.0),
-          //           Row(
-          //             mainAxisAlignment: MainAxisAlignment.center,
-          //             children: [
-          //               Padding(
-          //                 padding: const EdgeInsets.only(bottom: 4.0),
-          //                 child: Icon(
-          //                   Icons.history,
-          //                   color: Colors.white,
-          //                   size: 18.0,
-          //                 ),
-          //               ),
-          //               SizedBox(width: 5.0),
-          //               Text(
-          //                 'Account',
-          //                 style: TextStyle(
-          //                   fontFamily: 'Calibre',
-          //                   fontWeight: FontWeight.w500,
-          //                   fontSize: 18.0,
-          //                   color: Colors.white,
-          //                 ),
-          //               ),
-          //             ],
-          //           )
-          //         ],
-          //       ),
-          //     ),
-          //   ),
-          // ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20.0, 20.0, 10.0, 0),
             child: Row(
@@ -178,8 +140,8 @@ class CustomerOrdersScreen extends StatelessWidget {
                                       SizedBox(height: 5.0),
                                     ],
                                   ),
-                                  trailing:
-                                      Text('₹ ${data.orders[index].amount}'),
+                                  trailing: Text(
+                                      '${currencyModel?.currency} ${data.orders[index].amount}'),
                                 ),
                                 Divider(),
                                 // IconButton(
