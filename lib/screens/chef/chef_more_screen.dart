@@ -472,7 +472,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                       ),
                       OptionTextLink(
                         onPressed: () {
-                          Share.share('check out our app');
+                          Share.share(
+                              'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: ${_userData.referralCode}');
                         },
                         text: 'Send Invitation',
                       ),

@@ -29,8 +29,10 @@ class CartData extends ChangeNotifier {
       if (cart.containsKey(dish.productOfferingId)) {
         if (cart[dish.productOfferingId]['count'] > 1) {
           cart[dish.productOfferingId]['count'] -= 1;
+          notifyListeners();
         } else {
           cart.remove(dish.productOfferingId);
+          notifyListeners();
         }
       }
       calculateTotalCartValue();

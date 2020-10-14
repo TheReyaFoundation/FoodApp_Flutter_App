@@ -13,23 +13,29 @@ class InvitedMemberCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 50.0,
-            height: 50.0,
-            child: CircleAvatar(
-              backgroundImage: AssetImage('assets/images/avatar.jpg'),
-            ),
-          ),
+              width: 50.0,
+              height: 50.0,
+              child: CircleAvatar(
+                backgroundColor: kPrimaryColor,
+                child: Text(
+                  name[0].toUpperCase(),
+                  style: TextStyle(
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
+                ),
+              )),
           SizedBox(width: 10.0),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Arun Kumar',
+                name[0].toUpperCase() + name.substring(1, name.length),
                 style: kPrimaryLabelStyle,
               ),
               SizedBox(height: 4.0),
               Text(
-                '+91 9827654498',
+                phone,
                 style: kSecondaryLabelStyle,
               ),
             ],
@@ -40,7 +46,7 @@ class InvitedMemberCard extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(5.0),
               child: Text(
-                'Accept',
+                'Joined',
                 style: TextStyle(color: Colors.green),
               ),
             ),

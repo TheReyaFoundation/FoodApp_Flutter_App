@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 class Payment {
-  Future<Map> generateOrderId() async {
+  Future<Map> generateOrderId(int gst) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -34,7 +34,10 @@ class Payment {
     });
     print('amount: ${prefs.getDouble('localCartValue')}');
     Map baseBody = {
-      "amount": prefs.getDouble('localCartValue') * 100,
+      "amount": (((prefs.getDouble('localCartValue') * gst) / 100) +
+              prefs.getDouble('localCartValue')) *
+          100,
+      // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": "INR",
       "userId": prefs.getString('customerId'),
       "products": orderBody,

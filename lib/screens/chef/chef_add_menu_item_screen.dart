@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/dish.dart';
+import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/services/user_data.dart';
@@ -20,6 +23,7 @@ import 'package:intl/intl.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
+import 'package:http/http.dart' as http;
 
 class ChefAddMenuItemScreen extends StatefulWidget {
   @override
@@ -62,17 +66,32 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   List<String> _imagesForDisplay = [];
   List<DishModel> templates = [];
+  int commission;
 
   String url =
       'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
 
   initState() {
     super.initState();
+    getCommissionPercentage();
     _getUserData();
     _getTemplates();
   }
 
   String selectedUnit;
+
+  void getCommissionPercentage() async {
+    String url = kApiBaseUrl + '/commission';
+    NetworkHelper networkHelper = NetworkHelper();
+
+    http.Response response = await networkHelper.getData(url);
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      setState(() {
+        commission = responseData['CommissionPercentage'];
+      });
+    }
+  }
 
   void _getTemplates() async {
     var response = await Dish().dishTemplates();
@@ -268,6 +287,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           prefixText: 'Rs. '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          _dishPrice = value;
+        });
+      },
       onSaved: (value) {
         setState(() {
           _dishPrice = value;
@@ -663,12 +687,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
-
+    double dishPrice =
+        ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice);
     Map postBody = {
       'userId': prefs.getString('userId'),
       'phoneNumber': prefs.getString('userPhone'),
       'productName': _dishName,
-      'price': _dishPrice,
+      'price': dishPrice.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': servingArea,
       'servingCount': servingCount,
@@ -870,6 +895,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _buildDishNameInput(),
+                        SizedBox(height: 20.0),
+                        _dishPrice != null
+                            ? Text(
+                                'Total Price: ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
+                            : Text(''),
+                        SizedBox(height: 5.0),
                         Row(
                           children: [
                             Expanded(

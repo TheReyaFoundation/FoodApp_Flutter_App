@@ -1,63 +1,3 @@
-// import 'package:flutter/material.dart';
-//
-// class OrderCountButton extends StatelessWidget {
-//   OrderCountButton({
-//     @required this.value,
-//     this.suffixText,
-//     @required this.onIncrease,
-//     @required this.onDecrease,
-//   });
-//   final int value;
-//   final String suffixText;
-//   final Function onIncrease;
-//   final Function onDecrease;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       decoration: BoxDecoration(
-//           color: Colors.white,
-//           border: Border.all(width: 0.5),
-//           borderRadius: BorderRadius.circular(5.0)),
-//       child: Row(
-//         children: [
-//           InkWell(
-//             onTap: onDecrease,
-//             child: Container(
-//               padding: EdgeInsets.all(4.0),
-//               child: Icon(
-//                 Icons.remove,
-//                 size: 16.0,
-//                 color: Colors.red,
-//               ),
-//             ),
-//           ),
-//           Container(
-//             padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
-//             decoration: BoxDecoration(
-//                 border: Border.symmetric(horizontal: BorderSide(width: 0.5))),
-//             child: Text(
-//               '${value.toString()} ${suffixText ?? ''}',
-//               style: TextStyle(fontWeight: FontWeight.w500),
-//             ),
-//           ),
-//           InkWell(
-//             onTap: onIncrease,
-//             child: Container(
-//               padding: EdgeInsets.all(4.0),
-//               child: Icon(
-//                 Icons.add,
-//                 size: 16.0,
-//                 color: Colors.green,
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
@@ -114,6 +54,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
             child: Consumer<CartData>(
               builder: (context, cartData, child) {
                 Map cart = cartData.savedCart;
+                // Map cart = context.watch<CartData>().savedCart;
                 if (cart.containsKey(widget.dish.productOfferingId)) {
                   return Text(
                     '${cart[widget.dish.productOfferingId]['count']}',

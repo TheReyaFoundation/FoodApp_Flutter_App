@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
@@ -7,6 +9,7 @@ import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
+import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/payment.dart';
 
 import 'package:foodapp_master/utilities/cart_data.dart';
@@ -18,6 +21,7 @@ import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
+import 'package:http/http.dart' as http;
 
 class CustomerCartScreen extends StatefulWidget {
   CustomerCartScreen({this.tabController});
@@ -30,9 +34,11 @@ class CustomerCartScreen extends StatefulWidget {
 class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Razorpay _razorpay;
   bool _loading = false;
+  int gst;
   @override
   void initState() {
     super.initState();
+    getGstPercentage();
     //fetch local cart
     context.read<CartData>().fetchLocalCart();
     //Payment
@@ -40,6 +46,23 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+  }
+
+  void getGstPercentage() async {
+    setState(() {
+      _loading = true;
+    });
+    String url = kApiBaseUrl + '/commission';
+    NetworkHelper networkHelper = NetworkHelper();
+
+    http.Response response = await networkHelper.getData(url);
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      setState(() {
+        gst = responseData['GSTPercentage'];
+        _loading = false;
+      });
+    }
   }
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
@@ -57,12 +80,14 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     context.read<CartData>().resetCart();
     if (confirm != null) {
       print('payment confirmed');
-      pushNewScreen(
-        context,
-        screen: CustomerOrdersScreen(),
-        withNavBar: true, // OPTIONAL VALUE. True by default.
-        pageTransitionAnimation: PageTransitionAnimation.cupertino,
-      );
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
+      // pushNewScreen(
+      //   context,
+      //   screen: CustomerOrdersScreen(),
+      //   withNavBar: true, // OPTIONAL VALUE. True by default.
+      //   pageTransitionAnimation: PageTransitionAnimation.cupertino,
+      // );
     }
   }
 
@@ -82,7 +107,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    var createOrder = await payment.generateOrderId();
+    var createOrder = await payment.generateOrderId(gst);
     setState(() {
       _loading = false;
     });
@@ -217,16 +242,48 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                 children: [
                                   Spacer(),
                                   Text(
-                                    'Total:',
-                                    style: kHeadTextStyle,
+                                    'Cart Value:',
+                                    style: kSecondaryLabelStyle,
                                   ),
                                   SizedBox(width: 20.0),
                                   Text(
                                     _cartData.totalSavedCartValue.toString(),
-                                    style: kHeadTextStyle,
+                                    style: kSecondaryLabelStyle,
                                   )
                                 ],
                               ),
+                              if (gst != null)
+                                Row(
+                                  children: [
+                                    Spacer(),
+                                    Text(
+                                      'GST (${gst ?? ''}%):',
+                                      style: kSecondaryLabelStyle,
+                                    ),
+                                    SizedBox(width: 20.0),
+                                    Text(
+                                      '${(_cartData.totalSavedCartValue * gst) / 100}' ??
+                                          '',
+                                      style: kSecondaryLabelStyle,
+                                    )
+                                  ],
+                                ),
+                              if (gst != null && _cartData != null)
+                                Row(
+                                  children: [
+                                    Spacer(),
+                                    Text(
+                                      'Total Amount:',
+                                      style: kHeadTextStyle,
+                                    ),
+                                    SizedBox(width: 20.0),
+                                    Text(
+                                      '${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
+                                          '',
+                                      style: kHeadTextStyle,
+                                    )
+                                  ],
+                                ),
                               SizedBox(height: 30.0),
                               // TextField(
                               //   maxLines: 2,

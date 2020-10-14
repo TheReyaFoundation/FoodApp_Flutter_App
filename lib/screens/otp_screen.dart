@@ -12,6 +12,7 @@ import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sms_autofill/sms_autofill.dart';
 import 'chef/chef_join_screen.dart';
 import 'customer/customer_home_screen.dart';
 import 'customer/customer_join_screen.dart';
@@ -27,7 +28,7 @@ class OTPScreen extends StatefulWidget {
   _OTPScreenState createState() => _OTPScreenState();
 }
 
-class _OTPScreenState extends State<OTPScreen> {
+class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
   //error messages
   String _message = '';
   bool _isError;
@@ -37,6 +38,24 @@ class _OTPScreenState extends State<OTPScreen> {
   String _otp;
   //Load page while working
   bool _loading = false;
+
+  @override
+  void codeUpdated() {
+    setState(() {
+      _otp = code;
+    });
+    _validateOtp();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    listenForCode();
+  }
+
+  // void _listenOtp() async {
+  //   await SmsAutoFill().listenForCode;
+  // }
 
   //Try to login with phone number and entered otp
   void _tryLogin() async {
@@ -165,13 +184,20 @@ class _OTPScreenState extends State<OTPScreen> {
 
 //resend otp
   void resendOtp() async {
-    Otp otp = Otp(widget.phoneNumber);
+    final appSignature = await SmsAutoFill().getAppSignature;
+    Otp otp = Otp(widget.phoneNumber, appSignature);
     var responseData = await otp.sendOtp();
     setState(() {
       _otpResent = true;
       _isError = false;
       _message = 'OTP was sent successfully';
     });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    cancel();
   }
 
   @override
@@ -201,23 +227,41 @@ class _OTPScreenState extends State<OTPScreen> {
                       ),
                     ),
                     SizedBox(height: 20.0),
-                    OTPTextField(
-                      length: 4,
+                    Container(
                       width: constraints.maxWidth > 700
                           ? pWidth * 0.4
                           : pWidth * 0.7,
-                      fieldWidth: constraints.maxWidth > 700
-                          ? pWidth * 0.07
-                          : pWidth * 0.15,
-                      style: TextStyle(fontSize: 17),
-                      textFieldAlignment: MainAxisAlignment.spaceAround,
-                      fieldStyle: FieldStyle.box,
-                      onCompleted: (pin) {
-                        this.setState(() {
-                          _otp = pin;
-                        });
-                      },
+                      child: PinFieldAutoFill(
+                        codeLength: 4,
+                        currentCode: _otp,
+                        decoration: BoxLooseDecoration(
+                            strokeColorBuilder: PinListenColorBuilder(
+                                Colors.green, Colors.cyan)),
+                        onCodeChanged: (value) {
+                          if (value.length == 4) {
+                            FocusScope.of(context).requestFocus(FocusNode());
+                          }
+                          _otp = value;
+                        },
+                      ),
                     ),
+                    // OTPTextField(
+                    //   length: 4,
+                    //   width: constraints.maxWidth > 700
+                    //       ? pWidth * 0.4
+                    //       : pWidth * 0.7,
+                    //   fieldWidth: constraints.maxWidth > 700
+                    //       ? pWidth * 0.07
+                    //       : pWidth * 0.15,
+                    //   style: TextStyle(fontSize: 17),
+                    //   textFieldAlignment: MainAxisAlignment.spaceAround,
+                    //   fieldStyle: FieldStyle.box,
+                    //   onCompleted: (pin) {
+                    //     this.setState(() {
+                    //       _otp = pin;
+                    //     });
+                    //   },
+                    // ),
                     SizedBox(height: 35.0),
                     Container(
                       margin: EdgeInsets.symmetric(

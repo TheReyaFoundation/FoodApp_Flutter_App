@@ -178,8 +178,8 @@ class CustomerOrdersScreen extends StatelessWidget {
                                       SizedBox(height: 5.0),
                                     ],
                                   ),
-                                  trailing: Text(
-                                      '₹ ${data.orders[index].amount / 100}'),
+                                  trailing:
+                                      Text('₹ ${data.orders[index].amount}'),
                                 ),
                                 Divider(),
                                 // IconButton(

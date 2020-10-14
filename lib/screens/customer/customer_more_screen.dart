@@ -47,7 +47,6 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   // }
 
   void _getUserData() async {
-    print('fethcing user data');
     setState(() => _loading = true);
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
