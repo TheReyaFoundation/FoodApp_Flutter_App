@@ -6,6 +6,7 @@ import 'package:foodapp_master/components/customer_dish_item_card.dart';
 
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/top-app-bar.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
@@ -146,6 +147,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    final CountryDataModel currencyModel =
+        Provider.of<CountryDataModel>(context);
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -247,7 +250,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                   ),
                                   SizedBox(width: 20.0),
                                   Text(
-                                    _cartData.totalSavedCartValue.toString(),
+                                    '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toString()}',
                                     style: kSecondaryLabelStyle,
                                   )
                                 ],
@@ -262,7 +265,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     ),
                                     SizedBox(width: 20.0),
                                     Text(
-                                      '${(_cartData.totalSavedCartValue * gst) / 100}' ??
+                                      '${currencyModel?.currency} ${(_cartData.totalSavedCartValue * gst) / 100}' ??
                                           '',
                                       style: kSecondaryLabelStyle,
                                     )
@@ -278,7 +281,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     ),
                                     SizedBox(width: 20.0),
                                     Text(
-                                      '${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
+                                      '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
                                           '',
                                       style: kHeadTextStyle,
                                     )

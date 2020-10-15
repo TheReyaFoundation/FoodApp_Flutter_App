@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:provider/provider.dart';
 
 import 'color_card.dart';
 
@@ -10,6 +12,8 @@ class TotalEarningCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    final CountryDataModel countryDataModel =
+        Provider.of<CountryDataModel>(context);
     return ColorCard(
       color: Color(0xff2accac),
       child: Padding(
@@ -21,7 +25,7 @@ class TotalEarningCard extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '₹',
+                  '${countryDataModel?.currency}',
                   style: TextStyle(
                     fontSize: 25.0,
                     color: Colors.white,

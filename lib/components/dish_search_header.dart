@@ -5,7 +5,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class DishSearchHeader extends StatefulWidget {
   DishSearchHeader(
-      {@required this.text,
+      {this.text,
       @required this.onSearch,
       this.onTap,
       this.onVoiceSearch,

@@ -8,6 +8,7 @@ import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/dish.dart';
@@ -21,6 +22,7 @@ import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:http/http.dart' as http;
@@ -71,8 +73,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String url =
       'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
 
+  CountryDataModel countryDataModel;
+
   initState() {
     super.initState();
+    countryDataModel = context.read<CountryDataModel>();
     getCommissionPercentage();
     _getUserData();
     _getTemplates();
@@ -284,7 +289,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       decoration: InputStyle.textFieldStyle(
           hintTextStr: 'Dish Price',
           labelTextStr: 'Dish Price',
-          prefixText: 'Rs. '),
+          prefixText: '${countryDataModel?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
@@ -898,7 +903,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         SizedBox(height: 20.0),
                         _dishPrice != null
                             ? Text(
-                                'Total Price: ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
+                                'Total Price: ${countryDataModel?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
                             : Text(''),
                         SizedBox(height: 5.0),
                         Row(

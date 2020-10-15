@@ -16,33 +16,33 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    fetchCountry();
-    // Duration delaySeconds = Duration(seconds: 3);
-    // Future.delayed(delaySeconds, () async {
-    //   Navigator.pushAndRemoveUntil(
-    //       context,
-    //       MaterialPageRoute(
-    //         builder: (context) => SelectRoleScreen(),
-    //       ),
-    //       (route) => false);
-    // });
-  }
-
-  void fetchCountry() async {
-    print('fetching country');
-    var countryData = await LocationHelper().fetchCountryFromGeoCode();
-    if (countryData != null) {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      prefs.setString('countryCode', countryData['short_name']);
-      prefs.setString('countryName', countryData['long_name']);
+    // fetchCountry();
+    Duration delaySeconds = Duration(seconds: 3);
+    Future.delayed(delaySeconds, () async {
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
             builder: (context) => SelectRoleScreen(),
           ),
           (route) => false);
-    }
+    });
   }
+
+  // void fetchCountry() async {
+  //   print('fetching country');
+  //   var countryData = await LocationHelper().fetchCountryFromGeoCode();
+  //   if (countryData != null) {
+  //     SharedPreferences prefs = await SharedPreferences.getInstance();
+  //     prefs.setString('countryCode', countryData['short_name']);
+  //     prefs.setString('countryName', countryData['long_name']);
+  //     Navigator.pushAndRemoveUntil(
+  //         context,
+  //         MaterialPageRoute(
+  //           builder: (context) => SelectRoleScreen(),
+  //         ),
+  //         (route) => false);
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +57,10 @@ class _SplashScreenState extends State<SplashScreen> {
               'assets/images/splash.png',
               fit: BoxFit.cover,
             ),
-            SpinKitWanderingCubes(
-              color: Colors.white,
-              size: 50.0,
-            )
+            // SpinKitWanderingCubes(
+            //   color: Colors.white,
+            //   size: 50.0,
+            // )
           ],
         ),
       ),

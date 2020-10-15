@@ -266,13 +266,16 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
     if (selectedLocation != null) {
-      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
-      setState(() {
-        _customerAddress = selectedLocation['Address'];
-      });
-      _fetchDishes(
-          lat: double.parse(selectedLocation['Lat']),
-          long: double.parse(selectedLocation['Long']));
+      if (selectedLocation['Address'] != _customerAddress) {
+        _saveUserLocationAndGetDishes();
+      } else {
+        setState(() {
+          _customerAddress = selectedLocation['Address'];
+        });
+        _fetchDishes(
+            lat: double.parse(selectedLocation['Lat']),
+            long: double.parse(selectedLocation['Long']));
+      }
     } else {
       _saveUserLocationAndGetDishes();
     }
@@ -334,31 +337,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 _searchDish(value);
               },
             ),
-            // DishSearchHeader(
-            //   icon: Icons.location_on,
-            //   text: _customerAddress,
-            //   onSearch: (value) {
-            //     _searchDish(value);
-            //   },
-            //   onTap: () async {
-            //     var isLocationSelected = await showSearch(
-            //         context: context, delegate: LocationSearch());
-            //     SharedPreferences prefs = await SharedPreferences.getInstance();
-            //     if (isLocationSelected != null) {
-            //       Map selectedLocation =
-            //           jsonDecode(prefs.getString('searchedLocation'));
-            //       print(selectedLocation);
-            //       setState(() {
-            //         _customerAddress = selectedLocation['Address'];
-            //       });
-            //       _filteredDish = [];
-            //       _fetchDishes(
-            //           lat: double.parse(selectedLocation['Lat']),
-            //           long: double.parse(selectedLocation['Long']));
-            //     }
-            //   },
-            // ),
-
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(

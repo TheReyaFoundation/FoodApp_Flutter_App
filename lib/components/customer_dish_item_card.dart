@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/currency.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
 
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
@@ -28,7 +28,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   String currency;
   initState() {
     super.initState();
-    _currency();
+    // _currency();
   }
 
   int _calculateDistance() {
@@ -54,14 +54,14 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
-  void _currency() async {
-    String getCurrency = await CurrencyProvider().getCurrency();
-    if (!_disposed) {
-      setState(() {
-        currency = getCurrency;
-      });
-    }
-  }
+  // void _currency() async {
+  //   String getCurrency = await CurrencyProvider().getCurrency();
+  //   if (!_disposed) {
+  //     setState(() {
+  //       currency = getCurrency;
+  //     });
+  //   }
+  // }
 
   @override
   void dispose() {
@@ -72,6 +72,8 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   @override
   Widget build(BuildContext context) {
     final pWidth = MediaQuery.of(context).size.width;
+    final CountryDataModel currencyModel =
+        Provider.of<CountryDataModel>(context);
     return GestureDetector(
       onTap: () {
         if (_isClosed() == false) {
@@ -127,7 +129,8 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 textAlign: TextAlign.center,
                 text: TextSpan(
                   style: TextStyle(color: Colors.black, fontSize: 15.0),
-                  text: '${currency ?? ''} ${widget.dish.price}',
+                  text:
+                      '${currencyModel != null ? currencyModel.currency : ''} ${widget.dish.price}',
                   children: <TextSpan>[
                     TextSpan(
                         text: '\n per serve', style: TextStyle(fontSize: 10.0))
