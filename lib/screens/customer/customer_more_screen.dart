@@ -2,11 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
-import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
-import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
@@ -15,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../help_screen.dart';
+import 'package:provider/provider.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -23,60 +23,11 @@ class CustomerMoreScreen extends StatefulWidget {
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   bool _loading = false;
-  Map _userData;
   String _profileImageUrl;
 
-  @override
-  void initState() {
-    super.initState();
-    _getUserData();
-  }
-
-  // void _getUserData() async {
-  //   setState(() => _loading = true);
-  //   String getCurrentUserPhone = await UserData().getCurrentUserPhone();
-  //   var userDetails =
-  //       await UserData().getChefData(phoneNumber: getCurrentUserPhone);
-  //   if (userDetails != null) {
-  //     setState(() {
-  //       _userData = userDetails.user;
-  //       _loading = false;
-  //     });
-  //   }
-  //   // _getImageUrl();
-  // }
-
-  void _getUserData() async {
-    setState(() => _loading = true);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    String getCurrentUserPhone = prefs.getString('customerPhone');
-    print('CustomerPhone: $getCurrentUserPhone');
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-    print(userDetails);
-    if (userDetails != null) {
-      setState(() {
-        _userData = userDetails['User'];
-        _loading = false;
-      });
-    }
-    // _getImageUrl();
-  }
-
-  // void _getImageUrl() async {
-  //   if (_userData != null && _userData.profileImage != null) {
-  //     ProvideImage provideImage = ProvideImage();
-  //     String url = await provideImage.getImageUrl(_userData.profileImage);
-  //     setState(() {
-  //       _profileImageUrl = url;
-  //     });
-  //   }
-  // }
-
-  void _sendInvite() {
-    Share.share('check out my website https://example.com',
-        subject: 'Look what I\'ve made!');
+  void _sendInvite(String referralCode) {
+    Share.share(
+        'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: $referralCode');
   }
 
   void _logOut(context) async {
@@ -103,6 +54,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Map _userData = context.watch<CustomerDataProvider>().customerData;
     return Scaffold(
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -155,80 +107,85 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                 ),
               ),
               SizedBox(height: 12.0),
-              CustomCard(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
-                  child: Column(
-                    children: [
-                      OptionTextLink(
-                        onPressed: () {
-                          Share.share('check out our app');
-                        },
-                        text: 'Send Invitation',
+              _userData != null
+                  ? Column(
+                      children: [
+                        CustomCard(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 5.0),
+                            child: Column(
+                              children: [
+                                OptionTextLink(
+                                  onPressed: () {
+                                    _sendInvite(
+                                        _userData['referralCode'] ?? '');
+                                  },
+                                  text: 'Send Invitation',
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 12.0),
+                        CustomCard(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20.0, vertical: 5.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                OptionTextLink(
+                                  onPressed: () {
+                                    _openEmail();
+                                  },
+                                  text: 'Contact Us',
+                                ),
+                                OptionTextLink(
+                                  onPressed: () {
+                                    Navigator.push((context),
+                                        CupertinoPageRoute(builder: (context) {
+                                      return TermsAndConditions();
+                                    }));
+                                  },
+                                  text: 'Term’s & Conditions',
+                                ),
+                                OptionTextLink(
+                                  onPressed: () {
+                                    Navigator.push((context),
+                                        CupertinoPageRoute(builder: (context) {
+                                      return PrivacyPolicy();
+                                    }));
+                                  },
+                                  text: 'Privacy Policy',
+                                ),
+                                OptionTextLink(
+                                  onPressed: () {
+                                    Navigator.push((context),
+                                        CupertinoPageRoute(builder: (context) {
+                                      return HelpScreen();
+                                    }));
+                                  },
+                                  text: 'Help',
+                                ),
+                                OptionTextLink(
+                                  onPressed: () {
+                                    _logOut(context);
+                                  },
+                                  text: 'Log out',
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 20.0),
+                      child: Center(
+                        child: CircularProgressIndicator(),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(height: 12.0),
-              CustomCard(
-                child: Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      // OptionTextLink(
-                      //   onPressed: () {},
-                      //   text: 'Notifications',
-                      // ),
-                      OptionTextLink(
-                        onPressed: () {
-                          // Navigator.push((context),
-                          //     CupertinoPageRoute(builder: (context) {
-                          //   return ContactUsPage();
-                          // }));
-                          _openEmail();
-                        },
-                        text: 'Contact Us',
-                      ),
-                      OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return TermsAndConditions();
-                          }));
-                        },
-                        text: 'Term’s & Conditions',
-                      ),
-                      OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return PrivacyPolicy();
-                          }));
-                        },
-                        text: 'Privacy Policy',
-                      ),
-                      OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return HelpScreen();
-                          }));
-                        },
-                        text: 'Help',
-                      ),
-                      OptionTextLink(
-                        onPressed: () {
-                          _logOut(context);
-                        },
-                        text: 'Log out',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+                    ),
               SizedBox(height: 40.0),
             ],
           ),

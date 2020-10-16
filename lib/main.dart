@@ -1,21 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:foodapp_master/providers/country_data_provider.dart';
+import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
-import 'package:foodapp_master/utilities/country_data.dart';
 import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(
+    EasyLocalization(
+        supportedLocales: [Locale('en', 'US'), Locale('hi', 'IN')],
+        path: 'assets/translations', // <-- change patch to your
+        startLocale: Locale('en', 'US'),
+        fallbackLocale: Locale('en', 'US'),
+        child: MyApp()),
+  );
 }
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return FutureProvider<CountryDataModel>(
-      create: (_) => CountryDataProvider().getCountryData(),
+    return MultiProvider(
+      providers: [
+        FutureProvider(create: (_) => CountryDataProvider().getCountryData()),
+        ChangeNotifierProvider(create: (_) => GstAndCommissionProvider())
+      ],
       child: MaterialApp(
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
         theme: ThemeData.light().copyWith(
             scaffoldBackgroundColor: Colors.white,
             appBarTheme: AppBarTheme(

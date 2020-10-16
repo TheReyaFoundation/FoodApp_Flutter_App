@@ -79,7 +79,7 @@ const kUploadBackgroundColor = Color(0x1FFF0000);
 
 const kMenuItemTitleStyle = TextStyle(
   fontFamily: 'Calibre',
-  fontSize: 19.0,
+  fontSize: 18.0,
   fontWeight: FontWeight.w400,
   color: Colors.black87,
 );

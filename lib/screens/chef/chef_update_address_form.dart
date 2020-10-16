@@ -80,23 +80,6 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
     );
   }
 
-  // Widget buildCountryInput() {
-  //   return TextFormField(
-  //     initialValue: widget.userData.country,
-  //     style: kInputTextStyle,
-  //     decoration: InputStyle.textFieldStyle(
-  //       labelTextStr: "Country",
-  //       hintTextStr: "Country",
-  //       suffixIcon: Icons.arrow_drop_down,
-  //     ),
-  //     onSaved: (value) {
-  //       setState(() {
-  //         _country = value;
-  //       });
-  //     },
-  //   );
-  // }
-
   Widget buildStreetInput() {
     return TextFormField(
       initialValue: widget.userData.street,
@@ -120,7 +103,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isNotEmpty) {
-          if (value.length < 6 || value.length > 6) {
+          if (value.length < 5 || value.length > 6) {
             return 'Please enter a valid pincode';
           }
         }

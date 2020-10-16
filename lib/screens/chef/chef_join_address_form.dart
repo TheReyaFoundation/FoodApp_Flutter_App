@@ -100,28 +100,6 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     );
   }
 
-  // Widget buildCountryInput() {
-  //   return TextFormField(
-  //     style: kInputTextStyle,
-  //     validator: (value) {
-  //       if (value.isEmpty) {
-  //         return 'please enter your country';
-  //       }
-  //       return null;
-  //     },
-  //     decoration: InputStyle.textFieldStyle(
-  //       labelTextStr: "Country",
-  //       hintTextStr: "Country",
-  //       suffixIcon: Icons.arrow_drop_down,
-  //     ),
-  //     onSaved: (value) {
-  //       setState(() {
-  //         _country = value;
-  //       });
-  //     },
-  //   );
-  // }
-
   Widget buildStreetInput() {
     return TextFormField(
       onTap: _fetchAddressData,
@@ -153,7 +131,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           return 'please enter your pincode';
         }
         if (value.isNotEmpty) {
-          if (value.length < 6 || value.length > 6) {
+          if (value.length < 5 || value.length > 6) {
             return 'Please enter a valid pincode';
           }
         }

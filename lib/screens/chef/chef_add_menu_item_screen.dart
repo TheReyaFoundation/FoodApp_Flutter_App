@@ -11,6 +11,7 @@ import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
@@ -68,7 +69,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   List<String> _imagesForDisplay = [];
   List<DishModel> templates = [];
-  int commission;
 
   String url =
       'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
@@ -78,25 +78,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   initState() {
     super.initState();
     countryDataModel = context.read<CountryDataModel>();
-    getCommissionPercentage();
     _getUserData();
     _getTemplates();
   }
 
   String selectedUnit;
-
-  void getCommissionPercentage() async {
-    String url = kApiBaseUrl + '/commission';
-    NetworkHelper networkHelper = NetworkHelper();
-
-    http.Response response = await networkHelper.getData(url);
-    if (response != null) {
-      var responseData = jsonDecode(response.body);
-      setState(() {
-        commission = responseData['CommissionPercentage'];
-      });
-    }
-  }
 
   void _getTemplates() async {
     var response = await Dish().dishTemplates();
@@ -692,8 +678,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
-    double dishPrice =
-        ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice);
+    double dishPrice = ((int.parse(_dishPrice) *
+                context.read<GstAndCommissionProvider>().commission) /
+            100) +
+        int.parse(_dishPrice);
     Map postBody = {
       'userId': prefs.getString('userId'),
       'phoneNumber': prefs.getString('userPhone'),
@@ -850,6 +838,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    final int commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
         title: Text('Add Menu Item'),
@@ -878,7 +867,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                             InkWell(
                               onTap: () {
                                 _dishNameInput.text = dishTemplate.productName;
-                                _priceInput.text = dishTemplate.price;
+                                // double deductCommission =
+                                //     double.parse(dishTemplate.price) -
+                                //         ((double.parse(dishTemplate.price) *
+                                //                 20) /
+                                //             100);
+                                // _priceInput.text = deductCommission.toString();
                               },
                               child: Chip(
                                 label: Text(dishTemplate.productName),

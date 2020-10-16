@@ -1,7 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/app_bar_white.dart';
-import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_add_menu_item_screen.dart';
@@ -23,6 +21,7 @@ class ChefMyKitchenScreen extends StatefulWidget {
 }
 
 class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
+  bool _disposed = false;
   List<DishModel> _dishList = [];
   bool _loading = false;
   User _userData;
@@ -34,15 +33,19 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   }
 
   void _getUserData() async {
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     String getCurrentUserPhone = await UserData().getCurrentUserPhone();
     var userDetails =
         await UserData().getChefData(phoneNumber: getCurrentUserPhone);
     if (userDetails != null) {
-      setState(() {
-        _userData = userDetails.user;
-        _loading = false;
-      });
+      if (!_disposed) {
+        setState(() {
+          _userData = userDetails.user;
+          _loading = false;
+        });
+      }
     }
   }
 
@@ -52,23 +55,30 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   }
 
   void _fetchDishes() async {
-    print('fetching dishes');
     _getUserData();
     String userId = await getUserId();
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     List<DishModel> dishes = await Dish().dishList(userId: userId);
     if (dishes != null) {
       if (dishes.length > 0) {
-        setState(() {
-          _dishList = dishes;
-          _loading = false;
-        });
+        if (!_disposed) {
+          setState(() {
+            _dishList = dishes;
+            _loading = false;
+          });
+        }
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
-        setState(() => _loading = false);
+        if (!_disposed) {
+          setState(() => _loading = false);
+        }
       }
     } else {
-      setState(() => _loading = false);
+      if (!_disposed) {
+        setState(() => _loading = false);
+      }
     }
   }
 
@@ -142,9 +152,6 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
       ),
     );
     if (updatedDish != null) {
-      // setState(() {
-      //   _dishList[index] = updatedDish;
-      // });
       _fetchDishes();
     }
   }
@@ -189,6 +196,12 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   }
 
   @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -207,11 +220,6 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // TopAppBar(
-              //   title: 'All Dishes',
-              //   icon: Icons.restaurant_menu,
-              //   color: kPrimaryColor,
-              // ),
               Container(
                   margin: EdgeInsets.only(bottom: 5.0),
                   padding: EdgeInsets.only(
@@ -246,11 +254,8 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                           return Column(
                             children: [
                               Container(
-                                padding: EdgeInsets.only(
-                                    left: 20.0,
-                                    top: 5.0,
-                                    bottom: 5.0,
-                                    right: 20.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 20.0, vertical: 5.0),
                                 child: MenuItemCard(
                                   onPressed: () async {
                                     bool isUpdated = await Navigator.push(
@@ -267,15 +272,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                                       _fetchDishes();
                                     }
                                   },
-                                  imagePath: _dishList[index].images.length > 0
-                                      ? _dishList[index].images[0]
-                                      : null,
-                                  itemName: _dishList[index].productName,
-                                  isVeg: _dishList[index].foodType == 'veg',
-                                  isNonVeg:
-                                      _dishList[index].foodType == 'non-veg',
-                                  supplyArea: _dishList[index].servingArea,
-                                  publishStatus: _dishList[index].publishStatus,
+                                  dish: _dishList[index],
                                   onPublishToggle: (value) async {
                                     if (_userData.userStatus == 'Active') {
                                       setState(() {

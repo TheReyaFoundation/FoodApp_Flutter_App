@@ -8,7 +8,6 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/order.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:barcode_scan/barcode_scan.dart';
@@ -136,23 +135,31 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
-      body: SafeArea(
-        child: ModalProgressHUD(
-          inAsyncCall: _loading,
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Stack(
-                  children: [
-                    Container(
-                      height: screenSize.height / 5,
-                      width: double.infinity,
-                      child: Image.asset(
-                        'assets/images/main_top.png',
-                        fit: BoxFit.cover,
-                      ),
+      appBar: AppBar(
+        title: Text(
+          'Confirm Pickup',
+          style: kWhiteText,
+        ),
+        backgroundColor: kPrimaryColor,
+        iconTheme: IconThemeData(color: Colors.white),
+      ),
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Stack(
+                children: [
+                  Container(
+                    height: screenSize.height / 4,
+                    width: double.infinity,
+                    child: Image.asset(
+                      'assets/images/main_top.png',
+                      fit: BoxFit.cover,
                     ),
-                    Positioned(
+                  ),
+                  SafeArea(
+                    child: Positioned(
                       child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Container(
@@ -162,63 +169,63 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                         ),
                       ),
                     ),
-                  ],
-                ),
-                SizedBox(height: 20.0),
-                Text(
-                  'CONFIRM PICKUP',
-                  style: kHeadTextStyle,
-                ),
-                Container(
-                  padding: EdgeInsets.all(20.0),
-                  child: TextField(
-                    controller: orderIdField,
-                    style: kInputTextStyle,
-                    decoration: InputDecoration(
-                        contentPadding: EdgeInsets.symmetric(
-                            vertical: 20.0, horizontal: 10.0),
-                        filled: true,
-                        hintText: 'Enter Order ID Here'),
-                    onChanged: (value) {
-                      setState(() {
-                        userOrderId = value;
-                      });
-                    },
                   ),
+                ],
+              ),
+              SizedBox(height: 20.0),
+              Text(
+                'CONFIRM PICKUP',
+                style: kHeadTextStyle,
+              ),
+              Container(
+                padding: EdgeInsets.all(20.0),
+                child: TextField(
+                  controller: orderIdField,
+                  style: kInputTextStyle,
+                  decoration: InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(
+                          vertical: 20.0, horizontal: 10.0),
+                      filled: true,
+                      hintText: 'Enter Order ID Here'),
+                  onChanged: (value) {
+                    setState(() {
+                      userOrderId = value;
+                    });
+                  },
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: orderPickupList != null
-                      ? Column(
-                          children: orderPickupList.length > 0
-                              ? List.generate(
-                                  orderPickupList.length,
-                                  (index) => Column(
-                                    children: [
-                                      OrderItemCard(
-                                        dish: orderPickupList[index]['dish'],
-                                        price: orderPickupList[index]['price']
-                                            .toString(),
-                                        count: orderPickupList[index]['count']
-                                            .toString(),
-                                      ),
-                                      Divider()
-                                    ],
-                                  ),
-                                )
-                              : [],
-                        )
-                      : SizedBox(),
-                ),
-                SizedBox(height: 40.0),
-                orderPickupList == null
-                    ? _buildOrderSearchButton()
-                    : _buildOrderConfirmPickupButton(),
-                SizedBox(height: 20.0),
-                ShowMessage(message: _message, isError: true),
-                SizedBox(height: 50.0)
-              ],
-            ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: orderPickupList != null
+                    ? Column(
+                        children: orderPickupList.length > 0
+                            ? List.generate(
+                                orderPickupList.length,
+                                (index) => Column(
+                                  children: [
+                                    OrderItemCard(
+                                      dish: orderPickupList[index]['dish'],
+                                      price: orderPickupList[index]['price']
+                                          .toString(),
+                                      count: orderPickupList[index]['count']
+                                          .toString(),
+                                    ),
+                                    Divider()
+                                  ],
+                                ),
+                              )
+                            : [],
+                      )
+                    : SizedBox(),
+              ),
+              SizedBox(height: 40.0),
+              orderPickupList == null
+                  ? _buildOrderSearchButton()
+                  : _buildOrderConfirmPickupButton(),
+              SizedBox(height: 20.0),
+              ShowMessage(message: _message, isError: true),
+              SizedBox(height: 50.0)
+            ],
           ),
         ),
       ),

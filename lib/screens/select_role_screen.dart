@@ -6,6 +6,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'chef/chef_intro.dart';
 import 'customer/customer_main_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
@@ -13,7 +14,7 @@ class SelectRoleScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
-
+    context.locale = Locale('en', 'US');
     return Scaffold(
       backgroundColor: Colors.white,
       body: LayoutBuilder(
@@ -42,7 +43,7 @@ class SelectRoleScreen extends StatelessWidget {
                         height: pHeight * 0.125,
                       ),
                       Text(
-                        'Please Select Your Role',
+                        'Please Select Your Role'.tr(),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Calibre',
@@ -55,7 +56,7 @@ class SelectRoleScreen extends StatelessWidget {
                         height: pHeight * 0.005,
                       ),
                       Text(
-                        'You want to continue as:',
+                        'You want to continue as:'.tr(),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Calibre',

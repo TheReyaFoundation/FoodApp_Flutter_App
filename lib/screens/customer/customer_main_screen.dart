@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
+import 'package:foodapp_master/providers/joined_chefs_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
@@ -23,6 +23,11 @@ class CustomerMainScreen extends StatefulWidget {
 
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
   int _selectedPage = 0;
+
+  initState() {
+    super.initState();
+    GlobalDishProvider().fetchDishes();
+  }
 
   List<Widget> _buildScreens() {
     return [
@@ -58,7 +63,9 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
             ),
             ChangeNotifierProvider(create: (_) => UserLocationData()),
             ChangeNotifierProvider(create: (_) => CartData()),
-            ChangeNotifierProvider(create: (_) => GlobalDishProvider())
+            ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
+            ChangeNotifierProvider(create: (_) => JoinedChefsProvider()),
+            ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
           ],
           child: _buildScreens()[_selectedPage],
         ),
