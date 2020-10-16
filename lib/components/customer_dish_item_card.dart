@@ -54,15 +54,6 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
-  // void _currency() async {
-  //   String getCurrency = await CurrencyProvider().getCurrency();
-  //   if (!_disposed) {
-  //     setState(() {
-  //       currency = getCurrency;
-  //     });
-  //   }
-  // }
-
   @override
   void dispose() {
     super.dispose();

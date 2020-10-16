@@ -1,25 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
-import 'package:foodapp_master/components/my_flutter_app_icons.dart';
 import 'package:foodapp_master/components/pickup_icon.dart';
-
-import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/chef/chef_global_orders_page.dart';
 import 'package:foodapp_master/screens/chef/chef_local_orders_page.dart';
 import 'package:foodapp_master/screens/chef/chef_order_screen_for_web.dart';
-
 import 'package:foodapp_master/services/dish.dart';
-
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:intl/intl.dart';
-
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'order_pickup_screen.dart';
 
 class ChefOrdersPage extends StatefulWidget {
@@ -28,10 +18,10 @@ class ChefOrdersPage extends StatefulWidget {
 }
 
 class _ChefOrdersPageState extends State<ChefOrdersPage> {
+  bool _disposed = false;
   String orderId;
   List<Map> orderPickupList = [];
   bool _loading = false;
-  String _message;
   DateTime dateTime = DateTime.now();
   List<DishModel> _dishList = [];
 
@@ -45,32 +35,35 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
     print('fetching dishes');
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     List<DishModel> dishes = await Dish().dishList(userId: userId);
     if (dishes != null) {
       if (dishes.length > 0) {
-        setState(() {
-          _dishList = dishes;
-          _loading = false;
-        });
+        if (!_disposed) {
+          setState(() {
+            _dishList = dishes;
+            _loading = false;
+          });
+        }
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
-        setState(() => _loading = false);
+        if (!_disposed) {
+          setState(() => _loading = false);
+        }
       }
     } else {
-      setState(() => _loading = false);
+      if (!_disposed) {
+        setState(() => _loading = false);
+      }
     }
   }
 
-  String _calculateTimeLeft(timeLeft) {
-    DateTime timeNow = DateTime.now();
-    var format = DateFormat("h:mma, dd MMMM yyyy");
-    var supplyEndTime = format.parse(timeLeft);
-    var timeRemaining = supplyEndTime.difference(timeNow).toString().split(':');
-    String rHour = timeRemaining[0];
-    String rMinute = timeRemaining[1];
-    String formattedTimeLeft = '$rHour:$rMinute';
-    return formattedTimeLeft;
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   @override

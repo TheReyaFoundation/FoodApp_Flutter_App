@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 class Payment {
   Future<Map> generateOrderId(int gst) async {
+    print('generate order');
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -32,16 +33,16 @@ class Payment {
         };
       }
     });
-    print('amount: ${prefs.getDouble('localCartValue')}');
     Map baseBody = {
-      "amount": (((prefs.getDouble('localCartValue') * gst) / 100) +
-              prefs.getDouble('localCartValue')) *
-          100,
+      "amount":
+          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
+              100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": "INR",
       "userId": prefs.getString('customerId'),
       "products": orderBody,
     };
+
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
     if (response != null) {
@@ -50,6 +51,11 @@ class Payment {
     } else {
       return null;
     }
+  }
+
+  double _calculateTotalPriceWithTax(double amount, int gst) {
+    double total = (((amount * gst) / 100) + amount);
+    return total;
   }
 
   Future<Map> confirmPayment(

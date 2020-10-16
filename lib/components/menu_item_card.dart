@@ -1,35 +1,40 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/order_time_left_text.dart';
+import 'package:foodapp_master/components/small_chip.dart';
+import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:intl/intl.dart';
 
 import 'dish_thumbnail_box.dart';
 
 class MenuItemCard extends StatelessWidget {
   MenuItemCard({
-    @required this.imagePath,
-    @required this.itemName,
-    @required this.isVeg,
-    @required this.isNonVeg,
     @required this.onPressed,
     @required this.onDelete,
     @required this.onUpdate,
-    @required this.supplyArea,
-    @required this.publishStatus,
     @required this.onPublishToggle,
+    @required this.dish,
   });
 
-  final String imagePath;
-  final String itemName;
-  final bool isVeg;
-  final bool isNonVeg;
+  final DishModel dish;
   final Function onPressed;
   final Function onDelete;
   final Function onUpdate;
-  final String supplyArea;
-  final String publishStatus;
   final Function(bool value) onPublishToggle;
+
+  bool _isClosed() {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    DateTime endTime = format.parse(dish.orderCloseDateTime);
+    if (timeNow.isBefore(endTime)) {
+      return false;
+    } else {
+      return true;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +44,10 @@ class MenuItemCard extends StatelessWidget {
         InkWell(
           onTap: onPressed,
           child: DishThumbnailBox(
-              imagePath: imagePath, isVeg: isVeg, isNonVeg: isNonVeg),
+            imagePath: dish.images.length > 0 ? dish.images[0] : null,
+            isVeg: dish.foodType == 'veg',
+            isNonVeg: dish.foodType == 'non-veg',
+          ),
         ),
         SizedBox(width: 10.0),
         Column(
@@ -48,9 +56,9 @@ class MenuItemCard extends StatelessWidget {
             InkWell(
               onTap: onPressed,
               child: Container(
-                width: pWidth - 200.0,
+                width: pWidth * 0.45,
                 child: Text(
-                  itemName ?? '',
+                  dish.productName ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: kMenuItemTitleStyle,
                 ),
@@ -58,41 +66,29 @@ class MenuItemCard extends StatelessWidget {
             ),
             Row(
               children: [
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 2.0),
-                  height: 10.0,
-                  decoration: BoxDecoration(
-                      color:
-                          supplyArea == 'local' ? Colors.cyan : Colors.purple,
-                      borderRadius: BorderRadius.circular(3.0)),
-                  child: Align(
-                      alignment: Alignment.center,
-                      child: Text(
-                        supplyArea.toUpperCase() ?? '',
-                        style: TextStyle(fontSize: 8.0, color: Colors.white),
-                      )),
+                SmallChip(
+                  label: dish.servingArea.toUpperCase(),
+                  color:
+                      dish.servingArea == 'local' ? Colors.cyan : Colors.purple,
                 ),
                 SizedBox(width: 5.0),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 2.0),
-                  height: 10.0,
-                  decoration: BoxDecoration(
-                      color: publishStatus == 'Published'
-                          ? Colors.green
-                          : Colors.red,
-                      borderRadius: BorderRadius.circular(3.0)),
-                  child: Align(
-                      alignment: Alignment.center,
-                      child: Text(
-                        publishStatus == 'Published' ? 'LIVE' : 'InActive',
-                        style: TextStyle(fontSize: 8.0, color: Colors.white),
-                      )),
+                SmallChip(
+                  label:
+                      dish.publishStatus == 'Published' ? 'LIVE' : 'InActive',
+                  color: dish.publishStatus == 'Published'
+                      ? Colors.green
+                      : Colors.red,
                 ),
               ],
             ),
-            Switch(
-              value: publishStatus == 'Published' ? true : false,
-              onChanged: onPublishToggle,
+            SizedBox(height: 10.0),
+            OrderTimeLeftText(dish: dish),
+            Container(
+              height: 20.0,
+              child: Switch(
+                value: dish.publishStatus == 'Published' ? true : false,
+                onChanged: onPublishToggle,
+              ),
             )
           ],
         ),

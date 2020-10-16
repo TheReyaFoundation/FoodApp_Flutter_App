@@ -8,6 +8,9 @@ import 'package:location/location.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class GlobalDishProvider extends ChangeNotifier {
+  GlobalDishProvider() {
+    fetchDishes();
+  }
   int _radius = 5;
   List<DishModel> _dishList = [];
   List<DishModel> _filteredDish;
@@ -20,10 +23,22 @@ class GlobalDishProvider extends ChangeNotifier {
   get userLatLong => _userLatLong;
   get radius => _radius;
 
-  void setRadius(value) {
+  void setRadius(value) async {
     _radius = value;
-    fetchDishes();
-    notifyListeners();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+    if (selectedLocation != null) {
+      if (_address == selectedLocation['Address']) {
+        fetchDishes(
+          lat: double.parse(selectedLocation['Lat']),
+          long: double.parse(selectedLocation['Long']),
+        );
+      } else {
+        fetchDishes();
+      }
+    } else {
+      fetchDishes();
+    }
   }
 
   void fetchDishes({double lat, double long}) async {

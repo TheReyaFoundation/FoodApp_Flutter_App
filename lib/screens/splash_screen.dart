@@ -1,10 +1,8 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'select_role_screen.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:foodapp_master/providers/country_data_provider.dart';
+import 'package:toast/toast.dart';
+import 'select_role_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -16,33 +14,22 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // fetchCountry();
-    Duration delaySeconds = Duration(seconds: 3);
-    Future.delayed(delaySeconds, () async {
+    _fetchCountry();
+  }
+
+  void _fetchCountry() async {
+    var countryData = await CountryDataProvider().getCountryData();
+    if (countryData != null) {
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
             builder: (context) => SelectRoleScreen(),
           ),
           (route) => false);
-    });
+    } else {
+      Toast.show('Failed to get country data', context, duration: 50);
+    }
   }
-
-  // void fetchCountry() async {
-  //   print('fetching country');
-  //   var countryData = await LocationHelper().fetchCountryFromGeoCode();
-  //   if (countryData != null) {
-  //     SharedPreferences prefs = await SharedPreferences.getInstance();
-  //     prefs.setString('countryCode', countryData['short_name']);
-  //     prefs.setString('countryName', countryData['long_name']);
-  //     Navigator.pushAndRemoveUntil(
-  //         context,
-  //         MaterialPageRoute(
-  //           builder: (context) => SelectRoleScreen(),
-  //         ),
-  //         (route) => false);
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +44,10 @@ class _SplashScreenState extends State<SplashScreen> {
               'assets/images/splash.png',
               fit: BoxFit.cover,
             ),
-            // SpinKitWanderingCubes(
-            //   color: Colors.white,
-            //   size: 50.0,
-            // )
+            SpinKitWanderingCubes(
+              color: Colors.white,
+              size: 50.0,
+            )
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/screens/customer/location_search.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -33,12 +34,14 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
   void _listen() async {
     if (!_isListening) {
       searchInput.text = 'listening...';
-      bool available = await speech.initialize(onStatus: (val) {
-        print(val);
-      }, onError: (val) {
-        print(val);
-        searchInput.text = '';
-      });
+      bool available = await speech.initialize(
+          onStatus: (val) {},
+          onError: (val) {
+            searchInput.text = '';
+            setState(() {
+              _isListening = false;
+            });
+          });
       if (available) {
         setState(() {
           _isListening = true;
@@ -46,16 +49,19 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
         speech.listen(onResult: (val) {
           searchInput.text = val.recognizedWords;
           widget.onSearch(val.recognizedWords);
+          setState(() {
+            _isListening = false;
+          });
         });
       } else {
         print("The user has denied the use of speech recognition.");
       }
     } else {
+      // some time later...
+      speech.stop();
       setState(() {
         _isListening = false;
       });
-      // some time later...
-      speech.stop();
     }
   }
 
@@ -112,10 +118,15 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
               margin: EdgeInsets.only(right: 10.0),
               child: IconButton(
                 onPressed: _listen,
-                icon: Icon(
-                  Icons.keyboard_voice,
-                  color: kBlackIconColor,
-                ),
+                icon: _isListening == false
+                    ? Icon(
+                        Icons.keyboard_voice,
+                        color: kBlackIconColor,
+                      )
+                    : SpinKitDoubleBounce(
+                        color: kCustomerPrimaryColor,
+                        size: 40.0,
+                      ),
               ),
             )
           ],
@@ -124,11 +135,3 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
     );
   }
 }
-
-// suffixIcon: IconButton(
-// onPressed: _listen,
-// icon: Icon(
-// Icons.keyboard_voice,
-// color: kBlackIconColor,
-// ),
-// ),

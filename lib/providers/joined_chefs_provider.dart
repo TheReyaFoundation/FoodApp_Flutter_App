@@ -1,0 +1,56 @@
+import 'package:flutter/foundation.dart';
+import 'package:foodapp_master/services/user_data.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class JoinedChefsProvider extends ChangeNotifier {
+  JoinedChefsProvider() {
+    getJoinedProviders();
+  }
+
+  List<Map> _chefs = [];
+  List<Map> _filteredChefs;
+
+  get chefs => _chefs;
+  get filteredChefs => _filteredChefs;
+
+  void getJoinedProviders() async {
+    _filteredChefs = null;
+    notifyListeners();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String getCurrentUserPhone = prefs.getString('customerPhone');
+    var userDetails =
+        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+    if (userDetails != null) {
+      List joinedProviderIds = userDetails['User']['joinedProviderIds'];
+      if (joinedProviderIds != []) {
+        _chefs = [];
+        _filteredChefs = [];
+        for (var providerId in joinedProviderIds) {
+          Map userData = await UserData().getChefWithId(providerId);
+          if (userData != null) {
+            _chefs.add(userData['User']);
+            _filteredChefs.add(userData['User']);
+          }
+        }
+        notifyListeners();
+      } else {
+        _filteredChefs = null;
+        notifyListeners();
+      }
+    }
+  }
+
+  void searchJoinedChefs(String value) {
+    if (value.isNotEmpty) {
+      List<Map> newList = _chefs
+          .where((Map element) =>
+              element['fullName'].toLowerCase().contains(value.toLowerCase()))
+          .toList();
+      _filteredChefs = newList;
+      notifyListeners();
+    } else {
+      _filteredChefs = _chefs;
+      notifyListeners();
+    }
+  }
+}

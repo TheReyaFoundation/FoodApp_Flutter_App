@@ -1,28 +1,23 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 
 import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/top-app-bar.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
+import 'package:foodapp_master/providers/global_dish_provider.dart';
+import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
-import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/payment.dart';
 
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/user_location_data.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
-import 'package:http/http.dart' as http;
 
 class CustomerCartScreen extends StatefulWidget {
   CustomerCartScreen({this.tabController});
@@ -35,11 +30,9 @@ class CustomerCartScreen extends StatefulWidget {
 class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Razorpay _razorpay;
   bool _loading = false;
-  int gst;
   @override
   void initState() {
     super.initState();
-    getGstPercentage();
     //fetch local cart
     context.read<CartData>().fetchLocalCart();
     //Payment
@@ -47,23 +40,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
-  }
-
-  void getGstPercentage() async {
-    setState(() {
-      _loading = true;
-    });
-    String url = kApiBaseUrl + '/commission';
-    NetworkHelper networkHelper = NetworkHelper();
-
-    http.Response response = await networkHelper.getData(url);
-    if (response != null) {
-      var responseData = jsonDecode(response.body);
-      setState(() {
-        gst = responseData['GSTPercentage'];
-        _loading = false;
-      });
-    }
   }
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
@@ -83,12 +59,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       print('payment confirmed');
       Navigator.push(context,
           MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
-      // pushNewScreen(
-      //   context,
-      //   screen: CustomerOrdersScreen(),
-      //   withNavBar: true, // OPTIONAL VALUE. True by default.
-      //   pageTransitionAnimation: PageTransitionAnimation.cupertino,
-      // );
     }
   }
 
@@ -108,7 +78,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    var createOrder = await payment.generateOrderId(gst);
+    int gstPercentage = context.read<GstAndCommissionProvider>().gst;
+    var createOrder = await payment.generateOrderId(gstPercentage);
     setState(() {
       _loading = false;
     });
@@ -149,6 +120,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final Size screenSize = MediaQuery.of(context).size;
     final CountryDataModel currencyModel =
         Provider.of<CountryDataModel>(context);
+    final int gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -162,7 +134,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         inAsyncCall: _loading,
         child: Column(
           children: [
-            // TopAppBar(title: 'Cart', icon: Icons.shopping_cart),
             SingleChildScrollView(
               child: Consumer<CartData>(
                 builder: (context, _cartData, child) {
@@ -189,8 +160,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                           dish: DishModel.fromJson(
                                               cart[index]['dish']),
                                           userLocation: context
-                                              .watch<UserLocationData>()
-                                              .userCurrentLatLong,
+                                              .watch<GlobalDishProvider>()
+                                              .userLatLong,
                                         ),
                                         Padding(
                                           padding: EdgeInsets.symmetric(
@@ -241,52 +212,59 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                 ),
                               ),
                               SizedBox(height: 30.0),
-                              Row(
-                                children: [
-                                  Spacer(),
-                                  Text(
-                                    'Cart Value:',
-                                    style: kSecondaryLabelStyle,
-                                  ),
-                                  SizedBox(width: 20.0),
-                                  Text(
-                                    '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toString()}',
-                                    style: kSecondaryLabelStyle,
-                                  )
-                                ],
-                              ),
-                              if (gst != null)
-                                Row(
-                                  children: [
-                                    Spacer(),
-                                    Text(
-                                      'GST (${gst ?? ''}%):',
-                                      style: kSecondaryLabelStyle,
-                                    ),
-                                    SizedBox(width: 20.0),
-                                    Text(
-                                      '${currencyModel?.currency} ${(_cartData.totalSavedCartValue * gst) / 100}' ??
-                                          '',
-                                      style: kSecondaryLabelStyle,
+                              gst != null
+                                  ? Column(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Spacer(),
+                                            Text(
+                                              'Cart Value:',
+                                              style: kSecondaryLabelStyle,
+                                            ),
+                                            SizedBox(width: 20.0),
+                                            Text(
+                                              '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toString()}',
+                                              style: kSecondaryLabelStyle,
+                                            )
+                                          ],
+                                        ),
+                                        if (gst != null)
+                                          Row(
+                                            children: [
+                                              Spacer(),
+                                              Text(
+                                                'GST (${gst ?? ''}%):',
+                                                style: kSecondaryLabelStyle,
+                                              ),
+                                              SizedBox(width: 20.0),
+                                              Text(
+                                                '${currencyModel?.currency} ${(_cartData.totalSavedCartValue * gst) / 100}' ??
+                                                    '',
+                                                style: kSecondaryLabelStyle,
+                                              )
+                                            ],
+                                          ),
+                                        if (gst != null && _cartData != null)
+                                          Row(
+                                            children: [
+                                              Spacer(),
+                                              Text(
+                                                'Total Amount:',
+                                                style: kHeadTextStyle,
+                                              ),
+                                              SizedBox(width: 20.0),
+                                              Text(
+                                                '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
+                                                    '',
+                                                style: kHeadTextStyle,
+                                              )
+                                            ],
+                                          ),
+                                      ],
                                     )
-                                  ],
-                                ),
-                              if (gst != null && _cartData != null)
-                                Row(
-                                  children: [
-                                    Spacer(),
-                                    Text(
-                                      'Total Amount:',
-                                      style: kHeadTextStyle,
-                                    ),
-                                    SizedBox(width: 20.0),
-                                    Text(
-                                      '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
-                                          '',
-                                      style: kHeadTextStyle,
-                                    )
-                                  ],
-                                ),
+                                  : CircularProgressIndicator(),
+
                               SizedBox(height: 30.0),
                               // TextField(
                               //   maxLines: 2,
@@ -296,11 +274,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                               //       border: OutlineInputBorder()),
                               // ),
                               // SizedBox(height: 30.0),
-                              LargeButton(
-                                text: 'CHECKOUT',
-                                color: kCustomerPrimaryColor,
-                                onPressed: _initiatePayment,
-                              ),
+                              if (gst != null)
+                                LargeButton(
+                                  text: 'MAKE PAYMENT',
+                                  color: kCustomerPrimaryColor,
+                                  onPressed: _initiatePayment,
+                                ),
                               SizedBox(height: 10.0),
                               FlatButton(
                                 onPressed: () {

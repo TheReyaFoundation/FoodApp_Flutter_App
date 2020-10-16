@@ -34,12 +34,16 @@ class IconTextDataCard extends StatelessWidget {
                   fontSize: 15.0,
                 ),
               ),
-              Text(
-                bottomText ?? '',
-                style: TextStyle(
-                  fontFamily: 'Calibre',
-                  fontWeight: FontWeight.w500,
-                  fontSize: 17.0,
+              Container(
+                width: pWidth * 0.7,
+                child: Text(
+                  bottomText ?? '',
+                  style: TextStyle(
+                    fontFamily: 'Calibre',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 17.0,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

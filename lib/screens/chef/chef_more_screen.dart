@@ -12,18 +12,12 @@ import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
 import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:share/share.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:foodapp_master/screens/contact_us_page.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -36,6 +30,7 @@ class ChefMoreScreen extends StatefulWidget {
 }
 
 class _ChefMoreScreenState extends State<ChefMoreScreen> {
+  bool _disposed = false;
   bool _loading = false;
   User _userData;
   String _profileImageUrl;
@@ -47,225 +42,52 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   }
 
   void _getUserData() async {
-    setState(() => _loading = true);
+    if (!_disposed) {
+      setState(() => _loading = true);
+    }
     String getCurrentUserPhone = await UserData().getCurrentUserPhone();
     var userDetails =
         await UserData().getChefData(phoneNumber: getCurrentUserPhone);
     if (userDetails != null) {
-      setState(() {
-        _userData = userDetails.user;
-        _loading = false;
-      });
+      if (!_disposed) {
+        setState(() {
+          _userData = userDetails.user;
+          _loading = false;
+        });
+      }
+      _getImageUrl();
     }
-    _getImageUrl();
   }
 
   void _getImageUrl() async {
-    if (_userData != null && _userData.profileImage != null) {
-      ProvideImage provideImage = ProvideImage();
-      String url = await provideImage.getImageUrl(_userData.profileImage);
-      setState(() {
-        _profileImageUrl = url;
-      });
+    if (_userData != null) {
+      if (_userData.profileImage != '') {
+        print(_userData.profileImage);
+        ProvideImage provideImage = ProvideImage();
+        String url = await provideImage.getImageUrl(_userData.profileImage);
+        if (!_disposed) {
+          setState(() {
+            _profileImageUrl = url;
+          });
+        }
+      } else {
+        if (!_disposed) {
+          setState(() {
+            _profileImageUrl = null;
+          });
+        }
+      }
     }
-  }
-
-  void _sendInvite() {
-    Share.share('check out my website https://example.com',
-        subject: 'Look what I\'ve made!');
   }
 
   void _logOut(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('userPhone', null);
-    // pushNewScreen(
-    //   context,
-    //   screen: SelectRoleScreen(),
-    //   withNavBar: false, // OPTIONAL VALUE. True by default.
-    //   pageTransitionAnimation: PageTransitionAnimation.cupertino,
-    // );
     Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => SelectRoleScreen()),
         (route) => false);
-    // pushDynamicScreen(
-    //   context,
-    //   withNavBar: false,
-    //   screen: Navigator.pushReplacement(
-    //       context, MaterialPageRoute(builder: (context) => SelectRoleScreen())),
-    // );
-    // pushNewScreenWithRouteSettings(context,
-    //     withNavBar: false,
-    //     screen: SelectRoleScreen(),
-    //     settings: RouteSettings(
-    //         name: SelectRoleScreen.id,
-    //         arguments: (Route<dynamic> route) => false));
-    // Navigator.pushAndRemoveUntil(
-    //     context,
-    //     MaterialPageRoute(builder: (context) => SelectRoleScreen()),
-    //     (route) => false);
   }
-
-  Future<void> _showEditKitchenDialog(context) async {
-    return showDialog<void>(
-      context: context,
-      barrierDismissible: false, // user must tap button!
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('PERSONALIZED KITCHEN'),
-          content: SingleChildScrollView(
-            child: Column(
-              children: [
-                Container(
-                  height: 80.0,
-                  width: 80.0,
-                  child: CircleAvatar(
-                    backgroundColor: kUploadBackgroundColor,
-                    child: Icon(
-                      Icons.add,
-                      color: kPrimaryColor,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 20.0),
-                Text(
-                  'ADD KITCHEN PHOTO',
-                  style: kPrimaryLabelStyle,
-                ),
-                SizedBox(height: 20.0),
-                TextField(
-                  decoration: InputStyle.textFieldStyle(
-                      labelTextStr: "Kitchen Name",
-                      hintTextStr: "Kitchen Name"),
-                ),
-              ],
-            ),
-          ),
-          actions: <Widget>[
-            FlatButton(
-              child: Text(
-                'CANCEL',
-                style: TextStyle(color: kPrimaryColor),
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            FlatButton(
-              child: Text(
-                'ADD',
-                style: TextStyle(color: kPrimaryColor),
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Future<void> _showAddKitchenDialog(context) async {
-    final _formKey = GlobalKey<FormState>();
-    String pickupAddress;
-    return showDialog<void>(
-      context: context,
-      barrierDismissible: false, // user must tap button!
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('ADD PICKUP LOCATION'),
-          content: SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(height: 20.0),
-                Form(
-                  key: _formKey,
-                  child: TextFormField(
-                    validator: (value) {
-                      if (value.isEmpty) {
-                        return 'Please enter a pickup address';
-                      }
-                      return null;
-                    },
-                    onSaved: (value) {
-                      setState(() {
-                        pickupAddress = value;
-                      });
-                    },
-                    decoration: InputStyle.textFieldStyle(
-                        labelTextStr: "Enter Pickup Address",
-                        hintTextStr: "Enter Pickup Address"),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          actions: <Widget>[
-            FlatButton(
-              child: Text(
-                'CANCEL',
-                style: TextStyle(color: kPrimaryColor),
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            FlatButton(
-              child: Text(
-                'ADD',
-                style: TextStyle(color: kPrimaryColor),
-              ),
-              onPressed: () async {
-                if (_formKey.currentState.validate()) {
-                  _formKey.currentState.save();
-                  Navigator.of(context).pop();
-                  // bool addAddress = await _addPickUpLocation(pickupAddress);
-                  // if (addAddress == true) {
-                  //   _getUserData();
-                  // }
-                }
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  // Future<bool> _addPickUpLocation(String address) async {
-  //   setState(() => _loading = true);
-  //   List<Address> addresses = _userData.addresses ?? [];
-  //   String chefId = _userData.userId;
-  //
-  //   var latLongFromAddress =
-  //       await LocationHelper().getLatLong(address: address);
-  //
-  //   if (latLongFromAddress != null) {
-  //     var addressNo = addresses.length + 1;
-  //
-  //     String baseAddressId = _userData.addresses[0].addressId;
-  //     String newAddressId =
-  //         baseAddressId.substring(0, baseAddressId.length - 2) +
-  //             addressNo.toString();
-  //     Address newAddress = Address(
-  //         addressId: newAddressId,
-  //         address: address,
-  //         pickupLocation: PickupLocation(
-  //             lat: latLongFromAddress['Lat'],
-  //             long: latLongFromAddress['Long']));
-  //     addresses.add(newAddress);
-  //     bool addAddresses = await UserAccount()
-  //         .addPickUpAddress(addressList: addresses, userId: chefId);
-  //     setState(() => _loading = false);
-  //     addresses = [];
-  //     //returns true or false
-  //     return addAddresses;
-  //   } else {
-  //     setState(() => _loading = false);
-  //     return false;
-  //   }
-  // }
 
   Future<bool> _addPickUpLocation(LocationResult addressData) async {
     setState(() => _loading = true);
@@ -304,6 +126,12 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     } else {
       throw 'Could not launch $url';
     }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   @override

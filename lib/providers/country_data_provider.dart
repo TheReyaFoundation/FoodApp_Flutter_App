@@ -1,5 +1,4 @@
 import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 
 class CountryDataProvider {
