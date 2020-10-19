@@ -30,8 +30,6 @@
 	<string>Permission required to capture image from camera</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSMicrophoneUsageDescription</key>

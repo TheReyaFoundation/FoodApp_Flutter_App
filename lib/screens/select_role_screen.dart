@@ -10,11 +10,22 @@ import 'package:easy_localization/easy_localization.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
+  final languages = ['English', 'Hindi'];
+
+  void changeLanguage(BuildContext context, String value) {
+    print(value);
+    if (value == 'English') {
+      context.locale = Locale('en', 'US');
+    } else if (value == "Hindi") {
+      context.locale = Locale('hi', 'IN');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
-    context.locale = Locale('en', 'US');
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: LayoutBuilder(
@@ -36,6 +47,27 @@ class SelectRoleScreen extends StatelessWidget {
                       width: pWidth,
                     ),
                   ),
+                  Positioned(
+                    right: 20.0,
+                    top: 40.0,
+                    child: DropdownButton(
+                      value: 'English',
+                      iconEnabledColor: Colors.white,
+                      dropdownColor: Colors.blueGrey,
+                      underline: SizedBox(),
+                      items: List.generate(
+                          languages.length,
+                          (index) => DropdownMenuItem(
+                              value: languages[index],
+                              child: Text(
+                                languages[index],
+                                style: kWhiteText,
+                              ))),
+                      onChanged: (value) {
+                        changeLanguage(context, value);
+                      },
+                    ),
+                  ),
                   Column(
                     children: <Widget>[
                       //header start
@@ -43,7 +75,7 @@ class SelectRoleScreen extends StatelessWidget {
                         height: pHeight * 0.125,
                       ),
                       Text(
-                        'Please Select Your Role'.tr(),
+                        'Please Select Your Role',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Calibre',
@@ -51,12 +83,12 @@ class SelectRoleScreen extends StatelessWidget {
                           fontWeight: FontWeight.w400,
                           color: Colors.white,
                         ),
-                      ),
+                      ).tr(),
                       SizedBox(
                         height: pHeight * 0.005,
                       ),
                       Text(
-                        'You want to continue as:'.tr(),
+                        'You want to continue as:',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Calibre',
@@ -64,7 +96,7 @@ class SelectRoleScreen extends StatelessWidget {
                           fontWeight: FontWeight.w300,
                           color: Colors.white,
                         ),
-                      ),
+                      ).tr(),
                       SizedBox(
                         height: pHeight * 0.025,
                       ),
@@ -84,7 +116,7 @@ class SelectRoleScreen extends StatelessWidget {
                               children: <Widget>[
                                 RoleSelectButton(
                                   imagePath: 'assets/images/customer@3x.png',
-                                  label: 'CUSTOMER',
+                                  label: 'CUSTOMER'.tr(),
                                   onPress: () async {
                                     String role = 'Customer';
 
@@ -136,7 +168,7 @@ class SelectRoleScreen extends StatelessWidget {
                                     ),
                                     SizedBox(width: pWidth * 0.05),
                                     Text(
-                                      'OR',
+                                      'OR'.tr(),
                                       style: TextStyle(
                                         fontFamily: 'Calibre',
                                         fontWeight: FontWeight.bold,
@@ -161,7 +193,7 @@ class SelectRoleScreen extends StatelessWidget {
                                 SizedBox(height: pHeight * 0.03),
                                 RoleSelectButton(
                                   imagePath: 'assets/images/chef@3x.png',
-                                  label: 'CHEF',
+                                  label: 'CHEF'.tr(),
                                   onPress: () async {
                                     String role = 'Chef';
                                     // bool hasSeenChefIntro = await getChefIntroFlag();

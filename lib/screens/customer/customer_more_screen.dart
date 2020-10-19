@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
+import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
@@ -116,6 +117,16 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 horizontal: 20, vertical: 5.0),
                             child: Column(
                               children: [
+                                OptionTextLink(
+                                  onPressed: () {
+                                    Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (context) =>
+                                                CustomerReferralEarningScreen()));
+                                  },
+                                  text: 'My Referrals',
+                                ),
                                 OptionTextLink(
                                   onPressed: () {
                                     _sendInvite(

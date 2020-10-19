@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,10 +9,9 @@ import 'package:foodapp_master/screens/otp_screen.dart';
 import 'package:foodapp_master/components/login_screen_header.dart';
 import 'package:foodapp_master/utilities/country_phone_codes.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:foodapp_master/utilities/country_phone_codes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sms_autofill/sms_autofill.dart';
-import 'package:toast/toast.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class LoginScreen extends StatefulWidget {
   LoginScreen({@required this.role});
@@ -31,7 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String phoneNumber;
   String _message;
   bool _isError;
-  String _selectedPhoneCode = countryPhoneCodes[95];
+  String _selectedPhoneCode = countryPhoneCodes[94];
 
   initState() {
     super.initState();
@@ -83,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
       focusNode: myFocusNode,
       style: kInputTextStyle,
       decoration: InputDecoration(
-        hintText: 'Mobile Number',
+        hintText: 'Mobile Number'.tr(),
         hintStyle: kSecondaryTextStyle,
       ),
       keyboardType: TextInputType.phone,
@@ -98,21 +95,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildSubmitButton(context) {
     return LargeButton(
-      text: 'SEND OTP',
+      text: 'SEND OTP'.tr(),
       onPressed: () async {
         if (_otpFormKey.currentState.validate()) {
           _otpFormKey.currentState.save();
           if (phoneNumber.length < 12) {
             Scaffold.of(context).showSnackBar(SnackBar(
               backgroundColor: Colors.red,
-              content:
-                  Container(child: Text('Please enter a valid phone number')),
+              content: Container(
+                  child: Text('Please enter a valid phone number').tr()),
             ));
           } else if (phoneNumber != null && phoneNumber.length > 16) {
             Scaffold.of(context).showSnackBar(SnackBar(
               backgroundColor: Colors.red,
-              content:
-                  Container(child: Text('Please enter a valid phone number')),
+              content: Container(
+                  child: Text('Please enter a valid phone number').tr()),
             ));
           } else {
             SharedPreferences prefs = await SharedPreferences.getInstance();

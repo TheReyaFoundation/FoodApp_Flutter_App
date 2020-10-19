@@ -8,6 +8,7 @@ import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
+import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
@@ -304,6 +305,15 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                               'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: ${_userData.referralCode}');
                         },
                         text: 'Send Invitation',
+                      ),
+                      OptionTextLink(
+                        onPressed: () {
+                          Navigator.push((context),
+                              CupertinoPageRoute(builder: (context) {
+                            return CustomerReferralEarningScreen();
+                          }));
+                        },
+                        text: 'My Referral',
                       ),
                     ],
                   ),

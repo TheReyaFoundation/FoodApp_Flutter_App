@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ShowMessage extends StatelessWidget {
   ShowMessage({this.message, this.isError});
@@ -20,6 +21,6 @@ class ShowMessage extends StatelessWidget {
       message ?? '',
       textAlign: TextAlign.center,
       style: TextStyle(color: calculateColor()),
-    );
+    ).tr();
   }
 }

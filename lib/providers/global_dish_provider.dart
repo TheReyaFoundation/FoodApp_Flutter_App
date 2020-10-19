@@ -11,7 +11,7 @@ class GlobalDishProvider extends ChangeNotifier {
   GlobalDishProvider() {
     fetchDishes();
   }
-  int _radius = 5;
+  int _radius = 6;
   List<DishModel> _dishList = [];
   List<DishModel> _filteredDish;
   String _address;
@@ -25,9 +25,14 @@ class GlobalDishProvider extends ChangeNotifier {
 
   void setRadius(value) async {
     _radius = value;
+    notifyListeners();
+  }
+
+  void fetchDishesByRadius() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
-    if (selectedLocation != null) {
+    String searchedLocation = prefs.getString('searchedLocation');
+    if (searchedLocation != null) {
+      Map selectedLocation = jsonDecode(searchedLocation);
       if (_address == selectedLocation['Address']) {
         fetchDishes(
           lat: double.parse(selectedLocation['Lat']),
@@ -66,6 +71,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
+    print('dishes: $dishes');
 
     if (dishes != null) {
       if (dishes.length > 0) {
@@ -81,6 +87,10 @@ class GlobalDishProvider extends ChangeNotifier {
         _filteredDish = [];
         notifyListeners();
       }
+    } else {
+      _dishList = [];
+      _filteredDish = [];
+      notifyListeners();
     }
   }
 

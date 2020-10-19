@@ -4,19 +4,16 @@ import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/services/auth.dart';
 import 'package:foodapp_master/services/otp.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:otp_text_field/otp_field.dart';
-import 'package:otp_text_field/style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 import 'chef/chef_join_screen.dart';
-import 'customer/customer_home_screen.dart';
 import 'customer/customer_join_screen.dart';
 import 'customer/customer_main_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class OTPScreen extends StatefulWidget {
   OTPScreen({@required this.phoneNumber, @required this.role});
@@ -206,7 +203,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('Verification'),
+        title: Text('Verification').tr(),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -221,7 +218,8 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20.0, vertical: 20.0),
                       child: Text(
-                        'Please enter OTP, you have received on\n ${widget.phoneNumber}',
+                        "Please enter OTP, you have received on".tr() +
+                            '\n ${widget.phoneNumber}',
                         textAlign: TextAlign.center,
                         style: kSecondaryTextStyle,
                       ),
@@ -272,7 +270,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                         onPressed: () {
                           _validateOtp();
                         },
-                        text: 'LOGIN',
+                        text: 'LOGIN'.tr(),
                       ),
                     ),
                     SizedBox(height: 20.0),
@@ -285,7 +283,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Text(
-                          'Didn\'t get OTP?',
+                          'Didn\'t get OTP?'.tr(),
                           style: kBodyTextStyle,
                         ),
                         SizedBox(width: 10.0),
@@ -296,7 +294,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                             }
                           },
                           child: Text(
-                            'RESEND',
+                            'RESEND'.tr(),
                             style: _otpResent
                                 ? TextStyle(
                                     color: Colors.grey,

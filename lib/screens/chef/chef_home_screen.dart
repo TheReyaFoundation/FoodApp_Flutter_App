@@ -8,7 +8,6 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/my_flutter_app_icons.dart';
 import 'chef_my_kitchen_screen.dart';
 
-// ignore: must_be_immutable
 class ChefHomeScreen extends StatefulWidget {
   @override
   _ChefHomeScreenState createState() => _ChefHomeScreenState();

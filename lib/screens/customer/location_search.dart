@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,7 +33,8 @@ class LocationSearch extends SearchDelegate {
 
   @override
   Widget buildResults(BuildContext context) {
-    throw UnimplementedError();
+    // throw UnimplementedError();
+    return SizedBox();
   }
 
   @override

@@ -4,7 +4,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
+import 'package:foodapp_master/components/customer_image_slider.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
+import 'package:foodapp_master/components/image_slider.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -117,6 +119,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(height: 5.0),
+                  ImageSlider(),
                   SizedBox(height: 18.0),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,12 +192,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             value: globalDishProvider.radius.toDouble(),
                             min: 1,
                             max: 20,
-                            label: 10.toString(),
                             onChanged: (double value) {
                               globalDishProvider.setRadius(value.round());
                             },
                             onChangeEnd: (value) {
-                              // _fetchDishesByRadius();
+                              globalDishProvider.fetchDishesByRadius();
                             },
                           ),
                         )
