@@ -125,6 +125,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   Widget buildPinCodeInput() {
     return TextFormField(
       maxLength: 6,
+      onTap: () {
+        if (_stateInput.text == '') {
+          _fetchAddressData();
+        }
+      },
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {

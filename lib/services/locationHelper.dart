@@ -4,6 +4,7 @@ import 'package:foodapp_master/models/geo_code_model.dart';
 import 'package:foodapp_master/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart' as gps;
+import 'package:toast/toast.dart';
 
 // AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4
 class LocationHelper {
@@ -100,20 +101,27 @@ class LocationHelper {
     gps.LocationData _locationData;
 
     _serviceEnabled = await location.serviceEnabled();
-    if (!_serviceEnabled) {
+    while (_serviceEnabled == false) {
       _serviceEnabled = await location.requestService();
-      if (!_serviceEnabled) {
-        return null;
-      }
     }
+    // if (!_serviceEnabled) {
+    //   _serviceEnabled = await location.requestService();
+    //   if (!_serviceEnabled) {
+    //     return null;
+    //   }
+    // }
 
     _permissionGranted = await location.hasPermission();
-    if (_permissionGranted == gps.PermissionStatus.denied) {
+    while (_permissionGranted == gps.PermissionStatus.denied ||
+        _permissionGranted == gps.PermissionStatus.deniedForever) {
       _permissionGranted = await location.requestPermission();
-      if (_permissionGranted != gps.PermissionStatus.granted) {
-        return null;
-      }
     }
+    // if (_permissionGranted == gps.PermissionStatus.denied) {
+    //   _permissionGranted = await location.requestPermission();
+    //   if (_permissionGranted != gps.PermissionStatus.granted) {
+    //     return null;
+    //   }
+    // }
 
     _locationData = await location.getLocation();
     if (_locationData != null) {

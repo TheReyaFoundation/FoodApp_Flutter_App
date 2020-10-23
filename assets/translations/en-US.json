@@ -1,3 +1,22 @@
 {
-  "Please Select Your Role": "Please Select Your Role"
+  "Please Select Your Role": "Please Select Your Role",
+  "You want to continue as:": "You want to continue as:",
+  "CUSTOMER": "CUSTOMER",
+  "CHEF": "CHEF",
+  "OR": "OR",
+  "Login As Customer": "Login As Customer",
+  "Login As Chef": "Login As Chef",
+  "Please enter your phone number and we will \n send you an “OTP” to continue": "Please enter your phone number and we will \n send you an “OTP” to continue",
+  "Mobile Number": "Mobile Number",
+  "SEND OTP": "SEND OTP",
+  "OTP sent": "OTP sent",
+  "RESEND": "RESEND",
+  "OTP was sent successfully": "OTP was sent successfully",
+  "Verification": "Verification",
+  "Please enter the OTP": "Please enter the OTP",
+  "Please enter a valid phone number": "Please enter a valid phone number",
+  "Something went wrong, please try again": "Something went wrong, please try again",
+  "Didn\\'t get OTP?'": "Didn\\'t get OTP?'",
+  "LOGIN": "LOGIN"
+
 }

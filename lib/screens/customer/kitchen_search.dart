@@ -38,7 +38,8 @@ class KitchenSearch extends SearchDelegate {
 
   @override
   Widget buildResults(BuildContext context) {
-    throw UnimplementedError();
+    // throw UnimplementedError();
+    return SizedBox();
   }
 
   @override

@@ -18,8 +18,10 @@ class GstAndCommissionProvider extends ChangeNotifier {
   void getData() async {
     String url = kApiBaseUrl + '/commission';
     NetworkHelper networkHelper = NetworkHelper();
+    Map putBody = {'reqType': 'commission'};
 
-    http.Response response = await networkHelper.getData(url);
+    http.Response response =
+        await networkHelper.putData(url: url, putBody: putBody);
     if (response != null) {
       var responseData = jsonDecode(response.body);
       _gst = responseData['GSTPercentage'];

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
+import 'package:foodapp_master/components/kitchen_card.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/joined_chefs_provider.dart';
 import 'package:foodapp_master/screens/customer/kitchen_search.dart';
@@ -213,72 +214,6 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class KitchenCard extends StatelessWidget {
-  const KitchenCard({
-    @required this.name,
-    @required this.location,
-    @required this.chefId,
-    @required this.chefPhone,
-    Key key,
-  }) : super(key: key);
-
-  final String name;
-  final String location;
-  final String chefId;
-  final String chefPhone;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 70.0,
-          height: 70.0,
-          child: CircleAvatar(
-            backgroundImage: AssetImage('assets/images/chef_avatar.jpg'),
-          ),
-        ),
-        SizedBox(width: 15.0),
-        Expanded(
-          child: Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${name.substring(0, 1).toUpperCase() + name.substring(1, name.length)}\'s Kitchen',
-                    style: kDishTitleTextStyle,
-                  ),
-                ],
-              ),
-              Spacer(),
-              Column(
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => KitchenScreen(
-                                    chefId: chefId,
-                                    chefPhone: chefPhone,
-                                  )));
-                    },
-                    icon: Icon(
-                      Icons.arrow_forward,
-                      color: kCustomerPrimaryColor,
-                    ),
-                  )
-                ],
-              )
-            ],
-          ),
-        )
-      ],
     );
   }
 }

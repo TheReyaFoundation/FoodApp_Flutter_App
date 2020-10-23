@@ -97,7 +97,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                   selectedDate != null
                       ? DateFormat('MMM').format(selectedDate) +
                           ' ' +
-                          currentYear
+                          selectedDate.year.toString()
                       : DateFormat('MMM').format(DateTime.now()) +
                           ' ' +
                           currentYear,

@@ -3,6 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/providers/country_data_provider.dart';
 import 'package:toast/toast.dart';
 import 'select_role_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -33,6 +34,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // List deviceLanguage = Localizations.localeOf(context).toString().split('_');
+    // context.locale = Locale(deviceLanguage[0], deviceLanguage[1]);
     return Scaffold(
       body: Container(
         height: double.infinity,
