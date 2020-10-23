@@ -24,12 +24,7 @@ class CustomerDishItemCard extends StatefulWidget {
 }
 
 class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
-  bool _disposed = false;
   String currency;
-  initState() {
-    super.initState();
-    // _currency();
-  }
 
   int _calculateDistance() {
     final Distance distance = new Distance();
@@ -55,14 +50,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   }
 
   @override
-  void dispose() {
-    super.dispose();
-    _disposed = true;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final pWidth = MediaQuery.of(context).size.width;
     final CountryDataModel currencyModel =
         Provider.of<CountryDataModel>(context);
     return GestureDetector(
@@ -93,7 +81,6 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                // width: pWidth - 250.0,
                 child: Text(
                   widget.dish.productName ?? '',
                   overflow: TextOverflow.ellipsis,
@@ -106,7 +93,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
               ),
               Text(
                 'ORDER BEFORE: ${widget.dish.orderCloseDateTime}',
-                style: TextStyle(fontSize: 8),
+                style: TextStyle(fontSize: 7),
               ),
               SizedBox(height: 5.0),
               OrderTimeLeftText(dish: widget.dish)
@@ -121,7 +108,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 text: TextSpan(
                   style: TextStyle(color: Colors.black, fontSize: 15.0),
                   text:
-                      '${currencyModel != null ? currencyModel.currency : ''} ${widget.dish.price}',
+                      '${currencyModel != null ? currencyModel.currency : ''} ${widget.dish.priceWithCommission}',
                   children: <TextSpan>[
                     TextSpan(
                         text: '\n per serve', style: TextStyle(fontSize: 10.0))

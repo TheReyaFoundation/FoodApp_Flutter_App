@@ -59,32 +59,32 @@ class ReferralDetailScreen extends StatelessWidget {
             SizedBox(height: 20.0),
             Column(
               children: [
-                // Container(
-                //   height: 50.0,
-                //   child: ListTile(
-                //     contentPadding: EdgeInsets.symmetric(vertical: 2.0),
-                //     leading:
-                //         Icon(Icons.date_range, color: kCustomerPrimaryColor),
-                //     title: Text('15 Sept 2020'),
-                //     trailing: Text(
-                //       '${countryDataModel.currency} 250',
-                //       style: TextStyle(color: kCustomerPrimaryColor),
-                //     ),
-                //   ),
-                // ),
-                // Container(
-                //   height: 50.0,
-                //   child: ListTile(
-                //     contentPadding: EdgeInsets.symmetric(vertical: 2.0),
-                //     leading:
-                //         Icon(Icons.date_range, color: kCustomerPrimaryColor),
-                //     title: Text('15 Sept 2020'),
-                //     trailing: Text(
-                //       '${countryDataModel.currency} 250',
-                //       style: TextStyle(color: kCustomerPrimaryColor),
-                //     ),
-                //   ),
-                // ),
+                Container(
+                  height: 50.0,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.symmetric(vertical: 2.0),
+                    leading:
+                        Icon(Icons.date_range, color: kCustomerPrimaryColor),
+                    title: Text('15 Sept 2020'),
+                    trailing: Text(
+                      '${countryDataModel.currency} 250',
+                      style: TextStyle(color: kCustomerPrimaryColor),
+                    ),
+                  ),
+                ),
+                Container(
+                  height: 50.0,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.symmetric(vertical: 2.0),
+                    leading:
+                        Icon(Icons.date_range, color: kCustomerPrimaryColor),
+                    title: Text('15 Sept 2020'),
+                    trailing: Text(
+                      '${countryDataModel.currency} 250',
+                      style: TextStyle(color: kCustomerPrimaryColor),
+                    ),
+                  ),
+                ),
               ],
             )
           ],

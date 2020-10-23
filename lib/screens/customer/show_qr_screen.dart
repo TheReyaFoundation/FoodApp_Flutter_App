@@ -3,8 +3,8 @@ import 'package:foodapp_master/components/order_item_card.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/order.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ShowQRScreen extends StatelessWidget {
   final String userOrderId;
@@ -33,7 +33,7 @@ class ShowQRScreen extends StatelessWidget {
                         fontSize: 15.0,
                         fontFamily: 'Calibre',
                         fontWeight: FontWeight.w500),
-                  ),
+                  ).tr(),
                   SizedBox(height: 20.0),
                   QrImage(
                     data: userOrderId,

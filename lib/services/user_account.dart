@@ -190,11 +190,26 @@ class UserAccount {
       'street': addressDetails['street'],
       'pincode': addressDetails['pin'],
       'profileImage': documentDetails['profileImage'],
-      'vodeos': documentDetails['videos'],
+      'videos': documentDetails['videos'],
       'bankname': bankDetails['bankname'],
       'accountNumber': bankDetails['accountNumber'],
       'ifsc_code': bankDetails['ifsc_code'],
     };
+    var response = await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      _resetSharedPrefsForUserUpdate();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future updateCustomerBank(Map putBody) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('customerId');
+    String url = kApiBaseUrl + '/user/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       _resetSharedPrefsForUserUpdate();

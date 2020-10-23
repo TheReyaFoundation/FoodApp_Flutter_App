@@ -12,6 +12,7 @@ import 'package:foodapp_master/components/menu_item_card.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'chef_edit_dish_item_screen.dart';
 
@@ -171,10 +172,10 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             Text(
               'No Item added yet',
               style: kPrimaryLabelStyle,
-            ),
+            ).tr(),
             SizedBox(height: 5),
             SmallButton(
-              text: 'ADD ITEM',
+              text: 'ADD ITEM'.tr(),
               onPressed: () async {
                 List<DishModel> addedDishes = await Navigator.push(
                   context,
@@ -209,7 +210,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
         title: Text(
           'My Kitchen',
           style: kWhiteText,
-        ),
+        ).tr(),
         backgroundColor: kPrimaryColor,
       ),
       body: ModalProgressHUD(
@@ -229,7 +230,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                       Text(
                         'All Added Items',
                         style: kPrimaryLabelStyle,
-                      ),
+                      ).tr(),
                       Spacer(),
                       InkWell(
                         onTap: () {

@@ -1,16 +1,12 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
 import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/utilities/chef_join_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'customer_main_screen.dart';
 
@@ -45,12 +41,12 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter your name';
+          return 'Please enter your name'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Full Name", hintTextStr: "Full Name"),
+          labelTextStr: "Full Name".tr(), hintTextStr: "Full Name".tr()),
       onSaved: (value) {
         setState(() {
           _name = value;
@@ -65,7 +61,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
       initialValue: widget.phoneNumber,
       style: kInputTextStyle,
       decoration: InputDecoration(
-        hintText: 'Mobile Number',
+        hintText: 'Mobile Number'.tr(),
         hintStyle: kInputTextStyle,
         // prefix: Text('+91 ', style: kInputPrefixTextStyle),
       ),
@@ -85,12 +81,12 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
         if (!RegExp(
                 r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
             .hasMatch(value)) {
-          return 'Please enter a valid email';
+          return 'Please enter a valid email'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Email", hintTextStr: "Email"),
+          labelTextStr: "Email".tr(), hintTextStr: "Email".tr()),
       onSaved: (value) {
         setState(() {
           _email = value;
@@ -103,7 +99,8 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
     return TextFormField(
       style: kInputTextStyle,
       decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Referral Code", hintTextStr: "Referral Code"),
+          labelTextStr: "Referral Code".tr(),
+          hintTextStr: "Referral Code".tr()),
       onSaved: (value) {
         setState(() {
           _referralCode = value;
@@ -143,7 +140,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
           }
         }
       },
-      text: 'JOIN',
+      text: 'JOIN'.tr(),
     );
   }
 
@@ -154,7 +151,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          'Join As Customer',
+          'Join As Customer'.tr(),
           style: kWhiteText,
         ),
         backgroundColor: kPrimaryColor,
@@ -185,7 +182,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
                   SizedBox(height: 20.0),
                   Column(
                     children: [
-                      Text('By joining, you are agreeing to our'),
+                      Text('By joining, you are agreeing to our').tr(),
                       SizedBox(height: 5.0),
                       InkWell(
                         onTap: () {
@@ -202,9 +199,9 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
                             }));
                           },
                           child: Text(
-                            'Terms & Conditions',
+                            'Terms & Conditions'.tr(),
                             style: TextStyle(color: kPrimaryColor),
-                          ),
+                          ).tr(),
                         ),
                       )
                     ],

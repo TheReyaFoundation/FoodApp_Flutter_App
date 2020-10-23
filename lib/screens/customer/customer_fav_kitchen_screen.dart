@@ -12,8 +12,7 @@ import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:provider/provider.dart';
-
-import 'kitchen_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerFavKitchenScreen extends StatefulWidget {
   @override
@@ -57,12 +56,11 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
     bool joinProvider = await UserAccount().joinProvider(chefId);
     if (joinProvider) {
       setState(() => _loading = false);
-      print('joined');
       context.read<JoinedChefsProvider>().getJoinedProviders();
       return true;
     } else {
       setState(() => _loading = false);
-      Toast.show("Something went wrong, please try again", context,
+      Toast.show("Something went wrong, please try again".tr(), context,
           duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
       return false;
     }
@@ -96,7 +94,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         title: Text(
           'My Fav Kitchens',
           style: kWhiteText,
-        ),
+        ).tr(),
         backgroundColor: kCustomerPrimaryColor,
         actions: [
           GestureDetector(
@@ -112,7 +110,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
                   ),
-                ),
+                ).tr(),
               ],
             ),
           ),
@@ -149,7 +147,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                         fontWeight: FontWeight.w500,
                         fontSize: screenSize.width * 0.05,
                       ),
-                    ),
+                    ).tr(),
                     Text(
                       'Your handpicked chefs',
                       style: TextStyle(
@@ -157,7 +155,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                           fontFamily: 'Calibre',
                           fontWeight: FontWeight.w500,
                           color: Color.fromRGBO(147, 159, 174, 1)),
-                    ),
+                    ).tr(),
                     SizedBox(height: 20.0),
                   ],
                 ),
@@ -204,7 +202,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                   Text(
                                     'No Chefs Added',
                                     style: kSecondaryLabelStyle,
-                                  )
+                                  ).tr()
                                 ],
                               ),
                             ),

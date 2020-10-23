@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 enum Area { local, global }
 
@@ -72,10 +73,10 @@ class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
                           child: Row(
                             children: [
                               Expanded(
-                                child: Center(child: Text('Local')),
+                                child: Center(child: Text('Local').tr()),
                               ),
                               Expanded(
-                                child: Center(child: Text('Global')),
+                                child: Center(child: Text('Global').tr()),
                               )
                             ],
                           ),
@@ -98,7 +99,7 @@ class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
                               child: Text(
                             (_selectedPage == Area.local) ? 'Local' : 'Global',
                             style: kButtonTextStyle,
-                          )),
+                          ).tr()),
                         ),
                       ),
                     ],

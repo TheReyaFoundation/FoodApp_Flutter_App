@@ -1,13 +1,13 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
-import 'package:foodapp_master/utilities/chef_join_data.dart';
+
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefJoinBasicForm extends StatefulWidget {
   ChefJoinBasicForm({
@@ -43,12 +43,12 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter your name';
+          return 'Please enter your name'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Full Name", hintTextStr: "Full Name"),
+          labelTextStr: "Full Name".tr(), hintTextStr: "Full Name"),
       onSaved: (value) {
         setState(() {
           _name = value;
@@ -63,7 +63,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       initialValue: widget.phoneNumber,
       style: kInputTextStyle,
       decoration: InputDecoration(
-        hintText: 'Mobile Number',
+        hintText: 'Mobile Number'.tr(),
         hintStyle: kInputTextStyle,
         // prefix: Text('+91 ', style: kInputPrefixTextStyle),
       ),
@@ -83,12 +83,12 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
         if (!RegExp(
                 r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
             .hasMatch(value)) {
-          return 'Please enter a valid email';
+          return 'Please enter a valid email'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Email", hintTextStr: "Email"),
+          labelTextStr: "Email".tr(), hintTextStr: "Email"),
       onSaved: (value) {
         setState(() {
           _email = value;
@@ -101,7 +101,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
     return TextFormField(
       style: kInputTextStyle,
       decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Referral Code", hintTextStr: "Referral Code"),
+          labelTextStr: "Referral Code".tr(), hintTextStr: "Referral Code"),
       onSaved: (value) {
         setState(() {
           _referralCode = value;
@@ -137,7 +137,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
           widget.tabController.animateTo(widget.tabController.index + 1);
         }
       },
-      text: 'NEXT',
+      text: 'NEXT'.tr(),
     );
   }
 
@@ -168,7 +168,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
                     SizedBox(height: 20.0),
                     Column(
                       children: [
-                        Text('By joining, you are agreeing to our'),
+                        Text('By joining, you are agreeing to our').tr(),
                         SizedBox(height: 5.0),
                         InkWell(
                           onTap: () {
@@ -179,7 +179,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
                                         TermsAndConditions()));
                           },
                           child: Text(
-                            'Terms & Conditions',
+                            'Terms & Conditions'.tr(),
                             style: TextStyle(color: kPrimaryColor),
                           ),
                         )

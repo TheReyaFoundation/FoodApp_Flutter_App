@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/custom_card.dart';
+import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
@@ -22,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import '../help_screen.dart';
 
@@ -194,7 +196,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             child: Row(
                               children: [
                                 Text(
-                                  'EDIT PROFILE',
+                                  'EDIT PROFILE'.tr(),
                                   style: TextStyle(
                                     fontSize: 15.0,
                                     letterSpacing: 1.0,
@@ -227,7 +229,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                       Row(
                         children: [
                           Text(
-                            'PICKUP LOCATIONS',
+                            'PICKUP LOCATIONS'.tr(),
                             style: kDashboardHeadingTextStyle,
                           ),
                           Spacer(),
@@ -297,23 +299,42 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             return ChefInvitedMembersPage();
                           }));
                         },
-                        text: 'Members',
+                        text: 'Members'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
                           Share.share(
                               'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: ${_userData.referralCode}');
                         },
-                        text: 'Send Invitation',
+                        text: 'Send Invitation'.tr(),
                       ),
-                      OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return CustomerReferralEarningScreen();
-                          }));
-                        },
-                        text: 'My Referral',
+                      // OptionTextLink(
+                      //   onPressed: () {
+                      //     Navigator.push((context),
+                      //         CupertinoPageRoute(builder: (context) {
+                      //       return CustomerReferralEarningScreen();
+                      //     }));
+                      //   },
+                      //   text: 'My Referral',
+                      // ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 12.0),
+              CustomCard(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                  child: Row(
+                    children: [
+                      Text(
+                        'Language',
+                        style: kOptionLinkTextStyle,
+                      ).tr(),
+                      Spacer(),
+                      LanguageDropdown(
+                        textColor: Colors.black,
+                        dropdownColor: Colors.white,
                       ),
                     ],
                   ),
@@ -339,7 +360,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                           // }));
                           _openEmail();
                         },
-                        text: 'Contact Us',
+                        text: 'Contact Us'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
@@ -348,7 +369,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             return TermsAndConditions();
                           }));
                         },
-                        text: 'Term’s & Conditions',
+                        text: 'Term’s & Conditions'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
@@ -357,7 +378,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             return PrivacyPolicy();
                           }));
                         },
-                        text: 'Privacy Policy',
+                        text: 'Privacy Policy'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
@@ -366,13 +387,13 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             return HelpScreen();
                           }));
                         },
-                        text: 'Help',
+                        text: 'Help'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
                           _logOut(context);
                         },
-                        text: 'Log out',
+                        text: 'Log out'.tr(),
                       ),
                     ],
                   ),

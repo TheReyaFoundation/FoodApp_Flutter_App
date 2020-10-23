@@ -47,6 +47,7 @@ class GlobalDishProvider extends ChangeNotifier {
   }
 
   void fetchDishes({double lat, double long}) async {
+    print('Fetching local dishes');
     _filteredDish = null;
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -83,8 +84,53 @@ class GlobalDishProvider extends ChangeNotifier {
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
         notifyListeners();
       } else {
+        // _dishList = [];
+        // _filteredDish = [];
+        //temporary solution
+        fetchAllDishesIfEmpty();
+        // notifyListeners();
+      }
+    } else {
+      _dishList = [];
+      _filteredDish = [];
+      notifyListeners();
+    }
+  }
+
+//temporary
+  void fetchAllDishesIfEmpty() async {
+    print('Fetching all dishes');
+    _radius = 20000;
+    _filteredDish = null;
+    notifyListeners();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String customerId = prefs.getString('customerId');
+
+    Map userLocation;
+    _userLatLong = await _getCurrentLatLong();
+    _address = await _getCustomerAddress(_userLatLong);
+    userLocation = {
+      'Lat': _userLatLong.latitude,
+      'Long': _userLatLong.longitude,
+    };
+
+    List<DishModel> dishes = await Dish().nearByDishList(
+        customerId: customerId, radius: _radius, userLocation: userLocation);
+    print('dishes: $dishes');
+
+    if (dishes != null) {
+      if (dishes.length > 0) {
+        List<DishModel> globalDishes = dishes
+            .where((DishModel element) => element.servingArea == 'global')
+            .toList();
+        _dishList = globalDishes;
+        _filteredDish = globalDishes;
+        _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        notifyListeners();
+      } else {
         _dishList = [];
         _filteredDish = [];
+        //temporary solution
         notifyListeners();
       }
     } else {

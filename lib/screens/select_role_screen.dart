@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_intro.dart';
 import 'package:foodapp_master/screens/login_screen.dart';
@@ -10,30 +11,18 @@ import 'package:easy_localization/easy_localization.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
-  final languages = ['English', 'Hindi'];
-
-  void changeLanguage(BuildContext context, String value) {
-    print(value);
-    if (value == 'English') {
-      context.locale = Locale('en', 'US');
-    } else if (value == "Hindi") {
-      context.locale = Locale('hi', 'IN');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    Intl.defaultLocale = 'en_US';
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
             child: Container(
-              height: pHeight,
-              width: double.infinity,
+              width: pWidth,
               child: Stack(
                 alignment: Alignment.center,
                 children: <Widget>[
@@ -49,24 +38,8 @@ class SelectRoleScreen extends StatelessWidget {
                   ),
                   Positioned(
                     right: 20.0,
-                    top: 40.0,
-                    child: DropdownButton(
-                      value: 'English',
-                      iconEnabledColor: Colors.white,
-                      dropdownColor: Colors.blueGrey,
-                      underline: SizedBox(),
-                      items: List.generate(
-                          languages.length,
-                          (index) => DropdownMenuItem(
-                              value: languages[index],
-                              child: Text(
-                                languages[index],
-                                style: kWhiteText,
-                              ))),
-                      onChanged: (value) {
-                        changeLanguage(context, value);
-                      },
-                    ),
+                    top: 30.0,
+                    child: LanguageDropdown(),
                   ),
                   Column(
                     children: <Widget>[

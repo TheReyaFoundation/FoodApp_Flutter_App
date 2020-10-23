@@ -25,6 +25,7 @@ class DishModel {
     this.foodType,
     this.description,
     this.price,
+    this.priceWithCommission,
     this.dishSupplyStartDateTime,
     this.productOfferingId,
     this.servingCount,
@@ -49,6 +50,7 @@ class DishModel {
   String foodType;
   String description;
   String price;
+  String priceWithCommission;
   String dishSupplyStartDateTime;
   String productOfferingId;
   int servingCount;
@@ -72,6 +74,7 @@ class DishModel {
         foodType: json["foodType"] ?? '',
         description: json["description"] ?? '',
         price: json["price"] ?? '',
+        priceWithCommission: json["priceWithCommission"] ?? '',
         dishSupplyStartDateTime: json["dishSupplyStartDateTime"] ?? '',
         productOfferingId: json["productOfferingId"] ?? '',
         servingCount: json["servingCount"] ?? '',
@@ -97,6 +100,7 @@ class DishModel {
         "foodType": foodType,
         "description": description,
         "price": price,
+        "priceWithCommission": priceWithCommission,
         "dishSupplyStartDateTime": dishSupplyStartDateTime,
         "productOfferingId": productOfferingId,
         "servingCount": servingCount,

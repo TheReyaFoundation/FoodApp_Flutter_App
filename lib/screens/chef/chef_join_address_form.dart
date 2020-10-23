@@ -10,6 +10,7 @@ import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
   ChefJoinAddressForm({@required this.tabController});
@@ -47,12 +48,12 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'please enter your address';
+          return 'please enter your address'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        labelTextStr: "Address",
+        labelTextStr: "Address".tr(),
         hintTextStr: "Address",
         // suffixIcon: Icons.gps_fixed,
       ),
@@ -106,12 +107,12 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'please enter your street name';
+          return 'please enter your street name'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        labelTextStr: "Street",
+        labelTextStr: "Street".tr(),
         hintTextStr: "Street",
       ),
       onSaved: (value) {
@@ -133,18 +134,18 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'please enter your pincode';
+          return 'please enter your pincode'.tr();
         }
         if (value.isNotEmpty) {
           if (value.length < 5 || value.length > 6) {
-            return 'Please enter a valid pincode';
+            return 'Please enter a valid pincode'.tr();
           }
         }
 
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        labelTextStr: "Pin",
+        labelTextStr: "Pin".tr(),
         hintTextStr: "Pin",
       ),
       onSaved: (value) {
@@ -161,12 +162,12 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'please enter your state name';
+          return 'please enter your state name'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        labelTextStr: "State",
+        labelTextStr: "State".tr(),
         hintTextStr: "State",
       ),
       onSaved: (value) {
@@ -198,7 +199,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           widget.tabController.animateTo(widget.tabController.index + 1);
         }
       },
-      text: 'NEXT',
+      text: 'NEXT'.tr(),
     );
   }
 
@@ -233,13 +234,14 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
                     SizedBox(height: 30.0),
                     if (_address != '')
                       FlatButton.icon(
-                          onPressed: () async {
-                            LocationResult result = await showLocationPicker(
-                                context, kGoogleApiKey);
-                          },
-                          icon: Icon(Icons.location_on),
-                          label:
-                              Text('Use this as pickup location'.toUpperCase()))
+                        onPressed: () async {
+                          LocationResult result =
+                              await showLocationPicker(context, kGoogleApiKey);
+                        },
+                        icon: Icon(Icons.location_on),
+                        label: Text('Use this as pickup location'.toUpperCase())
+                            .tr(),
+                      )
                   ],
                 ),
               ),

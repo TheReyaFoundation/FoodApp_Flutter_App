@@ -3,11 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/services/order.dart' as order;
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
   String _orderStatus(String status) {
@@ -31,7 +30,7 @@ class CustomerOrdersScreen extends StatelessWidget {
         title: Text(
           'Orders',
           style: kWhiteText,
-        ),
+        ).tr(),
         backgroundColor: kCustomerPrimaryColor,
       ),
       body: Column(
@@ -43,7 +42,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                 Text(
                   'Orders History',
                   style: kPrimaryLabelStyle,
-                ),
+                ).tr(),
               ],
             ),
           ),
@@ -175,7 +174,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                 Text(
                                   'No Orders Yet',
                                   style: kSecondaryLabelStyle,
-                                )
+                                ).tr()
                               ],
                             ),
                           ),

@@ -13,8 +13,8 @@ import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/user_location_data.dart';
 import 'package:provider/provider.dart';
-
 import 'customer_orders_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerMainScreen extends StatefulWidget {
   @override
@@ -78,23 +78,23 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
           showSelectedLabels: true,
           items: [
             BottomNavigationBarItem(
-              label: 'Home',
+              label: 'Home'.tr(),
               icon: Icon(Icons.home),
             ),
             BottomNavigationBarItem(
-              label: 'Kitchens',
+              label: 'Kitchens'.tr(),
               icon: Icon(Icons.restaurant),
             ),
             BottomNavigationBarItem(
-              label: 'Cart',
+              label: 'Cart'.tr(),
               icon: Icon(Icons.shopping_cart),
             ),
             BottomNavigationBarItem(
-              label: 'Orders',
+              label: 'Orders'.tr(),
               icon: Icon(Icons.history),
             ),
             BottomNavigationBarItem(
-              label: 'More',
+              label: 'More'.tr(),
               icon: Icon(Icons.dehaze),
             )
           ],

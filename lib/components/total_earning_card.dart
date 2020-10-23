@@ -3,6 +3,7 @@ import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:provider/provider.dart';
 
 import 'color_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class TotalEarningCard extends StatelessWidget {
   TotalEarningCard({this.amount});
@@ -45,7 +46,7 @@ class TotalEarningCard extends StatelessWidget {
             ),
             SizedBox(height: 20.0),
             Text(
-              'Total Earnings',
+              'Total Earnings'.tr(),
               style: TextStyle(
                 fontFamily: 'Calibre-Medium',
                 fontSize: screenSize.width * 0.04,

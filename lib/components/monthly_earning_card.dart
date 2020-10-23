@@ -6,6 +6,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class MonthlyEarningCard extends StatefulWidget {
   MonthlyEarningCard({
@@ -51,7 +52,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
               Text(
                 'MONTHLY',
                 style: kDashboardHeadingTextStyle,
-              ),
+              ).tr(),
               Spacer(),
               Icon(
                 Icons.calendar_today,
@@ -87,9 +88,6 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                               .substring(0, 10);
                         });
                       }
-                      print(
-                          'startDate: ${selectedDate.toIso8601String().substring(0, 10)}');
-                      print('endDate: $endDate');
                     }
                   });
                 },
@@ -135,7 +133,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Total Orders',
+                              'Total Orders'.tr(),
                               style: TextStyle(
                                 fontFamily: 'Calibre',
                                 fontSize: 18.0,
@@ -157,7 +155,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Total Earnings',
+                              'Total Earnings'.tr(),
                               style: TextStyle(
                                 fontFamily: 'Calibre',
                                 fontSize: 18.0,

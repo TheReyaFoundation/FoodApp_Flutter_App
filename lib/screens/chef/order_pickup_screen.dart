@@ -11,6 +11,7 @@ import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:toast/toast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:barcode_scan/barcode_scan.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class OrderPickupScreen extends StatefulWidget {
   @override
@@ -82,7 +83,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       setState(() {
         _loading = false;
       });
-      Toast.show("Order was picked", context,
+      Toast.show("Order was picked".tr(), context,
           duration: Toast.LENGTH_LONG,
           gravity: Toast.BOTTOM,
           backgroundColor: Colors.green);
@@ -107,7 +108,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
           });
         }
       },
-      text: 'SEARCH',
+      text: 'SEARCH'.tr(),
     );
   }
 
@@ -117,11 +118,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         if (orderStatus == 'created') {
           updateOrder(userOrderId);
         } else {
-          Toast.show('This order is already picked by the customer', context,
+          Toast.show(
+              'This order is already picked by the customer'.tr(), context,
               duration: Toast.LENGTH_LONG);
         }
       },
-      text: 'CONFIRM PICKUP',
+      text: 'CONFIRM PICKUP'.tr(),
     );
   }
 
@@ -139,7 +141,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         title: Text(
           'Confirm Pickup',
           style: kWhiteText,
-        ),
+        ).tr(),
         backgroundColor: kPrimaryColor,
         iconTheme: IconThemeData(color: Colors.white),
       ),
@@ -176,7 +178,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
               Text(
                 'CONFIRM PICKUP',
                 style: kHeadTextStyle,
-              ),
+              ).tr(),
               Container(
                 padding: EdgeInsets.all(20.0),
                 child: TextField(
@@ -186,7 +188,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                       contentPadding: EdgeInsets.symmetric(
                           vertical: 20.0, horizontal: 10.0),
                       filled: true,
-                      hintText: 'Enter Order ID Here'),
+                      hintText: 'Enter Order ID Here'.tr()),
                   onChanged: (value) {
                     setState(() {
                       userOrderId = value;

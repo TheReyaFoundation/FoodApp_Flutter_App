@@ -8,7 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 
 class UploadS3 {
-  Future<String> uploadFile({@required PickedFile filePicked}) async {
+  Future<String> uploadFile({@required filePicked}) async {
     var fileName = basename(filePicked.path);
     Uint8List byteData = await filePicked.readAsBytes();
     String url =

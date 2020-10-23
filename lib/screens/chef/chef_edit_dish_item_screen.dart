@@ -15,6 +15,7 @@ import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
@@ -142,11 +143,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
         String uploadedImage =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         setState(() {
           _imagesList.add(uploadedImage);
           _loading = false;
@@ -162,11 +164,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.camera);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
         String uploadedImage =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         print('uploaded successfully1');
         setState(() {
           _imagesList.add(uploadedImage);

@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,20 +13,21 @@ import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
-import 'package:http/http.dart' as http;
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefAddMenuItemScreen extends StatefulWidget {
   @override
@@ -73,11 +74,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String url =
       'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
 
-  CountryDataModel countryDataModel;
-
   initState() {
     super.initState();
-    countryDataModel = context.read<CountryDataModel>();
     _getUserData();
     _getTemplates();
   }
@@ -143,11 +141,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
         String uploadedImage =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         setState(() {
           _imagesList.add(uploadedImage);
           _loading = false;
@@ -163,11 +162,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.camera);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
         String uploadedImage =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         setState(() {
           _imagesList.add(uploadedImage);
           _loading = false;
@@ -218,18 +218,18 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                     child: Text(
                       'UPLOAD DISH IMAGES',
                       style: kWhiteText,
-                    ),
+                    ).tr(),
                   ),
                 ),
                 SizedBox(height: 10.0),
                 ButtonListTile(
                   icon: Icons.insert_photo,
-                  text: 'Gallery',
+                  text: 'Gallery'.tr(),
                   onPressed: _pickGalleryImage,
                 ),
                 ButtonListTile(
                   icon: Icons.camera_alt,
-                  text: 'Camera',
+                  text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
                 ),
               ],
@@ -251,8 +251,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Dish Name',
-        labelTextStr: 'Dish Name',
+        hintTextStr: 'Dish Name'.tr(),
+        labelTextStr: 'Dish Name'.tr(),
       ),
       onSaved: (value) {
         setState(() {
@@ -262,7 +262,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishPriceInput() {
+  TextFormField _buildDishPriceInput(CountryDataModel countryDataModel) {
     return TextFormField(
       controller: _priceInput,
       style: kInputTextStyle,
@@ -273,8 +273,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Price',
-          labelTextStr: 'Dish Price',
+          hintTextStr: 'Dish Price'.tr(),
+          labelTextStr: 'Dish Price'.tr(),
           prefixText: '${countryDataModel?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -308,7 +308,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           ),
         );
       }).toList(),
-      decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'),
+      decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'.tr()),
       onSaved: (value) {
         setState(() {
           _selectedPriceType = value;
@@ -391,8 +391,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Weight',
-        labelTextStr: 'In 1 Serving',
+        hintTextStr: 'Weight'.tr(),
+        labelTextStr: 'Weight'.tr(),
       ),
       keyboardType: TextInputType.number,
       onSaved: (value) {
@@ -406,7 +406,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   DropdownButtonFormField<String> _buildUnitTypeDropdownInput() {
     return DropdownButtonFormField(
       hint: Text(
-        'Select unit',
+        'Select unit'.tr(),
         style: kInputTextStyle,
       ),
       value: _selectedUnitType ?? _unitType[0],
@@ -445,8 +445,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time',
-          labelTextStr: 'Order Close Date & Time',
+          hintTextStr: 'Order Close Date & Time'.tr(),
+          labelTextStr: 'Order Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         DateTime today = DateTime.now();
@@ -488,8 +488,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Start Date & Time',
-          labelTextStr: 'Dish Supply Start Date & Time',
+          hintTextStr: 'Dish Supply Start Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Start Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         if (_orderCloseDate != null) {
@@ -512,7 +512,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             });
           }, currentTime: DateTime.now(), locale: LocaleType.en);
         } else {
-          Toast.show("Please select order close date & time", context,
+          Toast.show("Please select order close date & time".tr(), context,
               duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
         }
       },
@@ -536,8 +536,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Close Date & Time',
-          labelTextStr: 'Dish Supply Close Date & Time',
+          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         if (_pickedSupplyStartDate != null) {
@@ -557,7 +557,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             });
           }, currentTime: DateTime.now(), locale: LocaleType.en);
         } else {
-          Toast.show("Please select order supply start time", context,
+          Toast.show("Please select order supply start time".tr(), context,
               duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
         }
       },
@@ -573,12 +573,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return DropdownButtonFormField<Address>(
       isExpanded: true,
       hint: Text(
-        'Select unit',
+        'Select unit'.tr(),
         style: kInputTextStyle,
       ),
       validator: (value) {
         if (value == null) {
-          return 'Please select pickup location';
+          return 'Please select pickup location'.tr();
         }
         return null;
       },
@@ -622,8 +622,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Description',
-        labelTextStr: 'Description',
+        hintTextStr: 'Description'.tr(),
+        labelTextStr: 'Description'.tr(),
       ),
       onSaved: (value) {
         setState(() {
@@ -648,7 +648,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           ),
         ),
         SizedBox(height: 10.0),
-        Text('Veg'),
+        Text('Veg').tr(),
         Spacer(),
         IconButton(
           onPressed: () {
@@ -662,7 +662,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           ),
         ),
         SizedBox(height: 10.0),
-        Text('Non Veg')
+        Text('Non Veg').tr()
       ],
     );
   }
@@ -678,7 +678,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
-    double dishPrice = ((int.parse(_dishPrice) *
+    double dishPriceWithCommission = ((int.parse(_dishPrice) *
                 context.read<GstAndCommissionProvider>().commission) /
             100) +
         int.parse(_dishPrice);
@@ -686,7 +686,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'userId': prefs.getString('userId'),
       'phoneNumber': prefs.getString('userPhone'),
       'productName': _dishName,
-      'price': dishPrice.toString(),
+      'price': _dishPrice,
+      'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': servingArea,
       'servingCount': servingCount,
@@ -721,9 +722,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       items: _publish
           .map(
             (String data) => DropdownMenuItem(
-              value: data,
+              value: data.tr(),
               child: Text(
-                data == 'Published' ? 'Activate My Dish' : 'Save My Dish',
+                data == 'Published'
+                    ? 'Activate My Dish'.tr()
+                    : 'Save My Dish'.tr(),
                 style: kInputTextStyle,
               ),
             ),
@@ -759,7 +762,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
             if (_userData.userStatus == 'InActive' &&
                 publishStatus == 'Published') {
-              Toast.show('Your account is pending for approval', context,
+              Toast.show('Your account is pending for approval'.tr(), context,
                   duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
             } else {
               List<DishModel> addedDishes = [];
@@ -768,10 +771,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                 Map postBody = await _postBody(isLocal: true);
                 setState(() => _loading = true);
                 DishModel newDish = await Dish().addDish(postBody: postBody);
-                print('postBody: $postBody');
-                print('localDish: $newDish');
                 if (newDish != null) {
-                  print('local dish added successfully');
                   addedDishes.add(newDish);
                   setState(() {
                     _loading = false;
@@ -807,7 +807,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           });
         }
       },
-      text: 'ADD DISH',
+      text: 'ADD DISH'.tr(),
     );
   }
 
@@ -839,9 +839,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     final int commission = context.watch<GstAndCommissionProvider>().commission;
+    CountryDataModel countryDataModel = context.watch<CountryDataModel>();
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Menu Item'),
+        title: Text('Add Menu Item').tr(),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -896,14 +897,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         _buildDishNameInput(),
                         SizedBox(height: 20.0),
                         _dishPrice != null
-                            ? Text(
-                                'Total Price: ${countryDataModel?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
+                            ? Text('Total Price:'.tr() +
+                                ' ${countryDataModel?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
                             : Text(''),
                         SizedBox(height: 5.0),
                         Row(
                           children: [
                             Expanded(
-                              child: _buildDishPriceInput(),
+                              child: _buildDishPriceInput(countryDataModel),
                             ),
                             SizedBox(width: 10.0),
                             SizedBox(
@@ -914,7 +915,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         ),
                         SizedBox(height: 30.0),
                         Text(
-                          'Total Serving Count: ${_calculateTotal()}',
+                          'Total Serving Count:'.tr() +
+                              ' ' +
+                              '${_calculateTotal()}',
                           style: kInputTextStyle,
                         ),
                         SizedBox(height: 20.0),
@@ -939,7 +942,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                                   Text(
                                     'Local',
                                     style: kInputTextStyle,
-                                  ),
+                                  ).tr(),
                                   SizedBox(width: 20.0),
                                   Expanded(
                                     child: Container(
@@ -968,7 +971,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                                   Text(
                                     'Global',
                                     style: kInputTextStyle,
-                                  ),
+                                  ).tr(),
                                   SizedBox(width: 20.0),
                                   Expanded(
                                     child: Container(
@@ -1002,7 +1005,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         _buildDishSupplyCloseDateTime(context),
                         SizedBox(height: 30.0),
                         Text(
-                          'Select Supply Location:',
+                          'Select Supply Location:'.tr(),
                           style: kInputTextStyle,
                         ),
                         SizedBox(height: 10.0),
@@ -1015,11 +1018,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         Text(
                           'ADD DISH IMAGES',
                           style: kPrimaryLabelStyle,
-                        ),
+                        ).tr(),
                         Text(
                           'Upload high resolution images only',
                           style: kSecondaryLabelStyle,
-                        ),
+                        ).tr(),
                         SizedBox(height: 20.0),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,

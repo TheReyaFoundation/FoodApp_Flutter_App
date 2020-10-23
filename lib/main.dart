@@ -6,14 +6,21 @@ import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
   runApp(
     EasyLocalization(
-        supportedLocales: [Locale('en', 'US'), Locale('hi', 'IN')],
+        supportedLocales: [
+          Locale('en', 'US'),
+          Locale('hi', 'IN'),
+          Locale('kn', 'IN'),
+          Locale('te', 'IN'),
+          Locale('ml', 'IN'),
+          Locale('ta', 'IN'),
+          Locale('gu', 'IN'),
+          Locale('bn', 'IN'),
+        ],
         path: 'assets/translations', // <-- change patch to your
-        // startLocale: Locale('hi', 'IN'),
         fallbackLocale: Locale('en', 'US'),
         saveLocale: true,
         child: MyApp()),

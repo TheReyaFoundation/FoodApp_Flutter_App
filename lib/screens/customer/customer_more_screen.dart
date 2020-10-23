@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/custom_card.dart';
+import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
+import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
@@ -13,9 +15,9 @@ import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:url_launcher/url_launcher.dart';
-
 import '../help_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -36,7 +38,6 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
     prefs.setString('customerId', null);
     prefs.setString('customerPhone', null);
     prefs.setString('customerEmail', null);
-    // Navigator.popUntil(context, ModalRoute.withName('/'));
 
     Navigator.pushAndRemoveUntil(
         context,
@@ -125,14 +126,44 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                             builder: (context) =>
                                                 CustomerReferralEarningScreen()));
                                   },
-                                  text: 'My Referrals',
+                                  text: 'My Referrals'.tr(),
                                 ),
                                 OptionTextLink(
                                   onPressed: () {
                                     _sendInvite(
                                         _userData['referralCode'] ?? '');
                                   },
-                                  text: 'Send Invitation',
+                                  text: 'Send Invitation'.tr(),
+                                ),
+                                OptionTextLink(
+                                  onPressed: () {
+                                    Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (context) =>
+                                                UpdateBankDetailsScreen()));
+                                  },
+                                  text: 'Update Bank Details'.tr(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 12.0),
+                        CustomCard(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 5.0),
+                            child: Row(
+                              children: [
+                                Text(
+                                  'Language',
+                                  style: kOptionLinkTextStyle,
+                                ).tr(),
+                                Spacer(),
+                                LanguageDropdown(
+                                  textColor: Colors.black,
+                                  dropdownColor: Colors.white,
                                 ),
                               ],
                             ),
@@ -150,7 +181,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   onPressed: () {
                                     _openEmail();
                                   },
-                                  text: 'Contact Us',
+                                  text: 'Contact Us'.tr(),
                                 ),
                                 OptionTextLink(
                                   onPressed: () {
@@ -159,7 +190,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                       return TermsAndConditions();
                                     }));
                                   },
-                                  text: 'Term’s & Conditions',
+                                  text: 'Term’s & Conditions'.tr(),
                                 ),
                                 OptionTextLink(
                                   onPressed: () {
@@ -168,7 +199,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                       return PrivacyPolicy();
                                     }));
                                   },
-                                  text: 'Privacy Policy',
+                                  text: 'Privacy Policy'.tr(),
                                 ),
                                 OptionTextLink(
                                   onPressed: () {
@@ -177,13 +208,13 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                       return HelpScreen();
                                     }));
                                   },
-                                  text: 'Help',
+                                  text: 'Help'.tr(),
                                 ),
                                 OptionTextLink(
                                   onPressed: () {
                                     _logOut(context);
                                   },
-                                  text: 'Log out',
+                                  text: 'Log out'.tr(),
                                 ),
                               ],
                             ),
