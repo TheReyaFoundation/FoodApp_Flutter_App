@@ -11,6 +11,8 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'order_pickup_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class ChefOrdersPage extends StatefulWidget {
   @override
@@ -18,6 +20,8 @@ class ChefOrdersPage extends StatefulWidget {
 }
 
 class _ChefOrdersPageState extends State<ChefOrdersPage> {
+  RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
   bool _disposed = false;
   String orderId;
   List<Map> orderPickupList = [];
@@ -63,6 +67,7 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
   @override
   void dispose() {
     _disposed = true;
+    _refreshController.dispose();
     super.dispose();
   }
 
@@ -72,37 +77,45 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
         title: Text(
-          'Orders',
+          'Orders'.tr(),
           style: kWhiteText,
         ),
         backgroundColor: kPrimaryColor,
       ),
-      body: ModalProgressHUD(
-        inAsyncCall: _loading,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth > 700) {
-              return ChefOrderScreenForWeb();
-            } else {
-              return Column(
-                children: [
-                  // TopAppBar(
-                  //   title: 'Orders',
-                  //   icon: Icons.insert_chart,
-                  //   color: kPrimaryColor,
-                  // ),
-                  LocalGlobalTogglePage(
-                    pageOne: ChefLocalOrdersPage(
-                      dishList: _dishList,
+      body: SmartRefresher(
+        controller: _refreshController,
+        enablePullDown: true,
+        onRefresh: () {
+          _fetchDishes();
+          _refreshController.refreshCompleted();
+        },
+        child: ModalProgressHUD(
+          inAsyncCall: _loading,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              if (constraints.maxWidth > 700) {
+                return ChefOrderScreenForWeb();
+              } else {
+                return Column(
+                  children: [
+                    // TopAppBar(
+                    //   title: 'Orders',
+                    //   icon: Icons.insert_chart,
+                    //   color: kPrimaryColor,
+                    // ),
+                    LocalGlobalTogglePage(
+                      pageOne: ChefLocalOrdersPage(
+                        dishList: _dishList,
+                      ),
+                      pageTwo: ChefGlobalOrdersPage(
+                        dishList: _dishList,
+                      ),
                     ),
-                    pageTwo: ChefGlobalOrdersPage(
-                      dishList: _dishList,
-                    ),
-                  ),
-                ],
-              );
-            }
-          },
+                  ],
+                );
+              }
+            },
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(

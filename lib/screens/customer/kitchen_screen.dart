@@ -11,6 +11,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class KitchenScreen extends StatefulWidget {
   KitchenScreen({@required this.chefId, @required this.chefPhone});
@@ -172,7 +173,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Text('Veg Only'),
+                                  Text('Veg Only').tr(),
                                   Switch(
                                       value: _veg,
                                       onChanged: (value) {
@@ -258,7 +259,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             Text(
                                               'No Chefs Added',
                                               style: kSecondaryLabelStyle,
-                                            )
+                                            ).tr()
                                           ],
                                         ),
                                       ),
@@ -268,7 +269,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                               Text(
                                 'Our Measure for your Safety',
                                 style: kHeadTextStyle,
-                              ),
+                              ).tr(),
                               SizedBox(height: 10.0),
                               SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
@@ -281,6 +282,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                               BorderRadius.circular(10.0)),
                                       height: 100.0,
                                       width: 200.0,
+                                      child: Image.asset(
+                                        'assets/images/safety1.png',
+                                        fit: BoxFit.fill,
+                                      ),
                                     ),
                                     SizedBox(width: 20.0),
                                     Container(
@@ -290,15 +295,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                               BorderRadius.circular(10.0)),
                                       height: 100.0,
                                       width: 200.0,
-                                    ),
-                                    SizedBox(width: 20.0),
-                                    Container(
-                                      decoration: BoxDecoration(
-                                          color: Colors.blueGrey,
-                                          borderRadius:
-                                              BorderRadius.circular(10.0)),
-                                      height: 100.0,
-                                      width: 200.0,
+                                      child: Image.asset(
+                                        'assets/images/safety2.png',
+                                        fit: BoxFit.fill,
+                                      ),
                                     ),
                                   ],
                                 ),

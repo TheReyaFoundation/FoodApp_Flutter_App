@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 enum Area { local, global }
 
@@ -66,7 +67,7 @@ class _ChefOrderScreenForWebState extends State<ChefOrderScreenForWeb> {
                   Text(
                     'All Orders',
                     style: kHeadTextStyle,
-                  ),
+                  ).tr(),
                   Row(
                     children: [
                       FlatButton(

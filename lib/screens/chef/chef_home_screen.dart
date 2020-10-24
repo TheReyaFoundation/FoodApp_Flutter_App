@@ -7,6 +7,7 @@ import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/my_flutter_app_icons.dart';
 import 'chef_my_kitchen_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefHomeScreen extends StatefulWidget {
   @override
@@ -48,21 +49,21 @@ class _ChefHomeScreenState extends State<ChefHomeScreen> {
           type: BottomNavigationBarType.fixed,
           items: [
             BottomNavigationBarItem(
-              label: 'Orders',
+              label: 'Orders'.tr(),
               icon: Icon(
                 MyFlutterApp.orders,
               ),
             ),
             BottomNavigationBarItem(
-              label: 'My Kitchen',
+              label: 'My Kitchen'.tr(),
               icon: Icon(MyFlutterApp.my_kitchen),
             ),
             BottomNavigationBarItem(
-              label: 'Dashboard',
+              label: 'Dashboard'.tr(),
               icon: Icon(MyFlutterApp.dashboard),
             ),
             BottomNavigationBarItem(
-              label: 'More',
+              label: 'More'.tr(),
               icon: Icon(Icons.dehaze),
             )
           ],

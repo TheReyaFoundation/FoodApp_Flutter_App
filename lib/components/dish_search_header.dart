@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/screens/customer/location_search.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'package:easy_localization/easy_localization.dart';
 
 class DishSearchHeader extends StatefulWidget {
   DishSearchHeader(
@@ -71,7 +71,7 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
       style: kInputTextStyle,
       decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 15.0),
-          hintText: 'Search',
+          hintText: 'Search'.tr(),
           prefixIcon: GestureDetector(
             onTap: widget.onVoiceSearch,
             child: Icon(

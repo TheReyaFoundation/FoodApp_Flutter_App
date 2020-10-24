@@ -3,19 +3,17 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/big_button.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
-import 'package:foodapp_master/components/upload_box_two.dart';
-import 'package:foodapp_master/screens/chef/chef_id_upload_dialog.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 // ignore: must_be_immutable
 class ChefJoinDocumentForm extends StatefulWidget {
@@ -42,11 +40,12 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         setState(() => _loading = true);
         //upload image
         String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         setState(() {
           _profileImage = uploadedImageUrl;
           _loading = false;
@@ -66,11 +65,12 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         setState(() => _loading = true);
         //upload document
         String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         setState(() {
           _document = uploadedImageUrl;
           _loading = false;
@@ -225,7 +225,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           Text(
                             'ADD PROFILE PHOTO',
                             style: kPrimaryLabelStyle,
-                          ),
+                          ).tr(),
                         ],
                       ),
                     ),
@@ -240,11 +240,11 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           Text(
                             'ADD DOCUMENT',
                             style: kPrimaryLabelStyle,
-                          ),
+                          ).tr(),
                           Text(
-                            'Make sure your id proof should not be blured.',
+                            'Make sure your id proof should not be blured',
                             style: kSecondaryLabelStyle,
-                          ),
+                          ).tr(),
                           SizedBox(height: 10.0),
                           Column(
                             children: [
@@ -298,7 +298,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                           style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: kPrimaryColor),
-                                        ),
+                                        ).tr(),
                                       ),
                                     )
                                   : SizedBox.shrink(),
@@ -323,11 +323,11 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           Text(
                             'ADD KITCHEN VIDEO',
                             style: kPrimaryLabelStyle,
-                          ),
+                          ).tr(),
                           Text(
                             'File size should be 5 MB max.',
                             style: kSecondaryLabelStyle,
-                          ),
+                          ).tr(),
                           SizedBox(height: 10.0),
                           InkWell(
                               onTap: _pickVideo,

@@ -7,6 +7,7 @@ import 'package:foodapp_master/utilities/chef_join_tabs.dart';
 import 'chef_join_address_form.dart';
 import 'chef_join_bank_form.dart';
 import 'chef_join_document_form.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefJoinScreen extends StatefulWidget {
   ChefJoinScreen(
@@ -51,21 +52,19 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
 
   @override
   Widget build(BuildContext context) {
-    final pWidth = MediaQuery.of(context).size.width;
-    final pHeight = MediaQuery.of(context).size.height;
     return WillPopScope(
       onWillPop: () => showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('Warning'),
-          content: Text('Do you really want to exit'),
+          title: Text('Warning').tr(),
+          content: Text(''),
           actions: [
             FlatButton(
-              child: Text('Yes'),
+              child: Text('Yes').tr(),
               onPressed: () => Navigator.pop(c, true),
             ),
             FlatButton(
-              child: Text('No'),
+              child: Text('No').tr(),
               onPressed: () => Navigator.pop(c, false),
             ),
           ],
@@ -80,7 +79,7 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
             title: Text(
               'Join As Chef',
               style: kWhiteText,
-            ),
+            ).tr(),
             backgroundColor: kPrimaryColor,
             iconTheme: kWhiteAppBarIconColor,
             bottom: TabBar(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:intl/intl.dart';
 
 class MenuItemDetails extends StatelessWidget {
@@ -65,7 +66,7 @@ class MenuItemDetails extends StatelessWidget {
               Text(
                 'Total Qty',
                 style: kMenuItemDetailsStyle,
-              ),
+              ).tr(),
               Text(
                 '$totalQty',
                 style: kMenuItemDetailsStyle,
@@ -79,7 +80,7 @@ class MenuItemDetails extends StatelessWidget {
               Text(
                 'Order Placed',
                 style: kMenuItemDetailsStyle,
-              ),
+              ).tr(),
               Text(
                 '$orderPlaced',
                 style: kMenuItemDetailsStyle,
@@ -93,7 +94,7 @@ class MenuItemDetails extends StatelessWidget {
               Text(
                 'Picked-Up',
                 style: kMenuItemDetailsStyle,
-              ),
+              ).tr(),
               Text(
                 '$pickedUp',
                 style: kMenuItemDetailsStyle,
@@ -107,7 +108,7 @@ class MenuItemDetails extends StatelessWidget {
               Text(
                 'Order Close Time',
                 style: kMenuItemDetailsStyle,
-              ),
+              ).tr(),
               isClosed() != true
                   ? Text(
                       '$orderCloseTime',

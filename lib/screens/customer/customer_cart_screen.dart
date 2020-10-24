@@ -18,11 +18,12 @@ import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CustomerCartScreen extends StatefulWidget {
   CustomerCartScreen({this.tabController});
 
-  PersistentTabController tabController;
+  final PersistentTabController tabController;
   @override
   _CustomerCartScreenState createState() => _CustomerCartScreenState();
 }
@@ -64,7 +65,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   void _handlePaymentError(PaymentFailureResponse response) {
     print('payment was unsuccessful');
-    Toast.show("Payment was unsuccessful", context,
+    Toast.show("Payment was unsuccessful".tr(), context,
         duration: Toast.LENGTH_LONG,
         gravity: Toast.BOTTOM,
         backgroundColor: Colors.red);
@@ -78,8 +79,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    int gstPercentage = context.read<GstAndCommissionProvider>().gst;
+    int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateOrderId(gstPercentage);
+    print('createOrder: $createOrder');
     setState(() {
       _loading = false;
     });
@@ -127,7 +129,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         title: Text(
           'Cart',
           style: kWhiteText,
-        ),
+        ).tr(),
         backgroundColor: kCustomerPrimaryColor,
       ),
       body: ModalProgressHUD(
@@ -187,7 +189,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             horizontal: 10.0),
                                         child: TextFormField(
                                           decoration: InputDecoration(
-                                            hintText: 'Enter Coupon Code',
+                                            hintText: 'Enter Coupon Code'.tr(),
                                             border: InputBorder.none,
                                           ),
                                         ),
@@ -202,7 +204,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             'APPLY',
                                             style:
                                                 TextStyle(color: Colors.white),
-                                          ),
+                                          ).tr(),
                                           color: Colors.blueGrey,
                                           onPressed: () {},
                                         ),
@@ -221,7 +223,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             Text(
                                               'Cart Value:',
                                               style: kSecondaryLabelStyle,
-                                            ),
+                                            ).tr(),
                                             SizedBox(width: 20.0),
                                             Text(
                                               '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toString()}',
@@ -252,7 +254,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               Text(
                                                 'Total Amount:',
                                                 style: kHeadTextStyle,
-                                              ),
+                                              ).tr(),
                                               SizedBox(width: 20.0),
                                               Text(
                                                 '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
@@ -276,7 +278,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                               // SizedBox(height: 30.0),
                               if (gst != null)
                                 LargeButton(
-                                  text: 'MAKE PAYMENT',
+                                  text: 'MAKE PAYMENT'.tr(),
                                   color: kCustomerPrimaryColor,
                                   onPressed: _initiatePayment,
                                 ),
@@ -285,7 +287,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                 onPressed: () {
                                   context.read<CartData>().resetCart();
                                 },
-                                child: Text('CLEAR CART'),
+                                child: Text('CLEAR CART').tr(),
                               ),
                               SizedBox(height: 30.0),
                             ],
@@ -305,7 +307,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                 Text(
                                   'Your cart is empty',
                                   style: TextStyle(fontSize: 20.0),
-                                ),
+                                ).tr(),
                                 SizedBox(height: 20.0),
                                 // FlatButton(
                                 //   onPressed: () {

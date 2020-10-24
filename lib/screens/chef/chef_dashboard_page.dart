@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/chef_earning_referral_earning_toggle.dart';
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
-import 'package:foodapp_master/components/top-app-bar.dart';
-import 'package:foodapp_master/screens/chef/chef_global_dashboard_page.dart';
+import 'package:foodapp_master/screens/chef/chef_referral_dashboard_page.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'chef_local_dashboard_page.dart';
 
@@ -15,7 +16,7 @@ class ChefDashboardPage extends StatelessWidget {
         title: Text(
           'Dashboard',
           style: kWhiteText,
-        ),
+        ).tr(),
         backgroundColor: kPrimaryColor,
       ),
       body: Container(
@@ -27,11 +28,16 @@ class ChefDashboardPage extends StatelessWidget {
             //   icon: Icons.insert_chart,
             //   color: kPrimaryColor,
             // ),
-            LocalGlobalTogglePage(
+            ChefEarningReferralEarningToggle(
               bgColor: Colors.white,
               pageOne: ChefLocalDashboardPage(),
               pageTwo: ChefGlobalDashboardPage(),
             )
+            // LocalGlobalTogglePage(
+            //   bgColor: Colors.white,
+            //   pageOne: ChefLocalDashboardPage(),
+            //   pageTwo: ChefGlobalDashboardPage(),
+            // )
           ],
         ),
       ),

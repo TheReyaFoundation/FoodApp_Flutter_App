@@ -13,6 +13,7 @@ class CartData extends ChangeNotifier {
   Map savedCart = {};
 
   void addToCart({DishModel dish}) {
+    print('adding to cart');
     if (!cart.containsKey(dish.productOfferingId)) {
       cart[dish.productOfferingId] = {'dish': dish, 'count': 1};
     } else {
@@ -24,20 +25,23 @@ class CartData extends ChangeNotifier {
   }
 
   void removeFromCart({DishModel dish}) {
+    print('remove from cart');
+    print(dish);
     if (cart.length > 0) {
       var cartItemList = cart.values.toList();
       if (cart.containsKey(dish.productOfferingId)) {
         if (cart[dish.productOfferingId]['count'] > 1) {
           cart[dish.productOfferingId]['count'] -= 1;
+          calculateTotalCartValue();
+          saveCartLocally();
           notifyListeners();
         } else {
           cart.remove(dish.productOfferingId);
+          calculateTotalCartValue();
+          saveCartLocally();
           notifyListeners();
         }
       }
-      calculateTotalCartValue();
-      saveCartLocally();
-      notifyListeners();
     }
   }
 
@@ -68,8 +72,15 @@ class CartData extends ChangeNotifier {
 
   void fetchLocalCart() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map localCart = jsonDecode(prefs.getString('cart'));
-    savedCart = localCart;
+    String cartData = prefs.getString('cart');
+    if (cartData == null) {
+      savedCart = {};
+    } else {
+      Map localCart = jsonDecode(cartData);
+      savedCart = localCart;
+    }
+    // Map localCart = jsonDecode(cartData);
+    // savedCart = localCart;
     double totalValue = prefs.getDouble('localCartValue');
     totalSavedCartValue = totalValue;
     notifyListeners();
@@ -81,7 +92,7 @@ class CartData extends ChangeNotifier {
       var cartItemList = cart.values.toList();
       for (var item in cartItemList) {
         DishModel dish = item['dish'];
-        double price = double.parse(dish.price);
+        double price = double.parse(dish.priceWithCommission ?? '0');
         int count = item['count'];
         double totalPrice = price * count;
         totalCartValue += totalPrice;

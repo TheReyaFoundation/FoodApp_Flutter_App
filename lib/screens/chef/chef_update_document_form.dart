@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/big_button.dart';
@@ -7,6 +8,7 @@ import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,10 +63,11 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      if (pickedImage != null) {
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
         setState(() => _loading = true);
         String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: pickedImage);
+            await UploadS3().uploadFile(filePicked: croppedFile);
         if (uploadedImageUrl != null) {
           setState(() {
             _profileImage = uploadedImageUrl;

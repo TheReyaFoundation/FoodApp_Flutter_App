@@ -6,6 +6,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 const labelTextStyle = TextStyle(
     fontFamily: 'Calibre', fontWeight: FontWeight.w500, fontSize: 18.0);
@@ -18,73 +19,30 @@ class CustomerReferralEarningScreen extends StatefulWidget {
 
 class _CustomerReferralEarningScreenState
     extends State<CustomerReferralEarningScreen> {
-  DateTime dateToday = DateTime.now();
-  String currentMonth = DateTime.now().toIso8601String().substring(5, 7);
-  String currentYear = DateTime.now().year.toString();
-
-  String startDate;
-  String endDate = DateTime.now().toIso8601String().substring(0, 10);
-  DateTime selectedDate;
+  DateFormat formatDate = DateFormat('yyyy-MM-dd');
+  DateTime _startDate = DateTime.now().subtract(Duration(days: 30));
+  DateTime _lastDate = DateTime.now();
   CountryDataModel countryDataModel;
 
   @override
-  void initState() {
-    if (selectedDate == null) {
-      startDate = '$currentYear-$currentMonth-01';
-    }
-    countryDataModel = context.read<CountryDataModel>();
-    super.initState();
-  }
-
-  void selectStartMonth() {
-    showMonthPicker(
-      context: context,
-      firstDate: DateTime(DateTime.now().year - 1, 5),
-      lastDate: DateTime.now(),
-      initialDate: selectedDate ?? DateTime.now(),
-      locale: Locale("en"),
-    ).then((date) {
-      if (date != null) {
-        setState(() {
-          selectedDate = date;
-        });
-        if (selectedDate.month != dateToday.month) {
-          setState(() {
-            endDate = selectedDate
-                .add(Duration(days: 30))
-                .toIso8601String()
-                .substring(0, 10);
-          });
-          print(endDate);
-        } else {
-          setState(() {
-            endDate = selectedDate
-                .add(Duration(days: dateToday.day))
-                .toIso8601String()
-                .substring(0, 10);
-          });
-        }
-        // print('startDate: ${selectedDate.toIso8601String().substring(0, 10)}');
-        // print('endDate: $endDate');
-      }
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    countryDataModel = context.watch<CountryDataModel>();
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
         title: Text(
-          'My Referrals',
+          'My Referrals'.tr(),
           style: kWhiteText,
         ),
         backgroundColor: kCustomerPrimaryColor,
       ),
       body: FutureBuilder(
-        future: Referral().fetchReferredUsers(),
+        future: Referral().fetchReferredUsers(
+            startDate: formatDate.format(_startDate),
+            lastDate: formatDate.format(_lastDate)),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
+            var data = snapshot.data;
             return Container(
               padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
               child: Column(
@@ -106,10 +64,10 @@ class _CustomerReferralEarningScreenState
                                   color: kCustomerPrimaryColor,
                                   fontFamily: 'Calibre',
                                   fontWeight: FontWeight.w500),
-                            ),
+                            ).tr(),
                             SizedBox(height: 10.0),
                             Text(
-                              '${countryDataModel.currency} 0',
+                              '${countryDataModel.currency} ${data['earnings']['totalReferralEarningTillDate']}',
                               style: kHeadTextStyle,
                             ),
                           ],
@@ -121,56 +79,157 @@ class _CustomerReferralEarningScreenState
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text(
+                        'Select Time Duration',
+                        style: labelTextStyle,
+                      ).tr(),
+                      Divider(),
                       Row(
                         children: [
-                          Text(
-                            'Select Month',
-                            style: labelTextStyle,
-                          ),
+                          Text('From'),
                           Spacer(),
-                          GestureDetector(
+                          InkWell(
                             onTap: () {
-                              selectStartMonth();
+                              showDatePicker(
+                                context: context,
+                                initialDate: _startDate ?? DateTime.now(),
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime.now(),
+                              ).then((value) {
+                                setState(() {
+                                  _startDate = value;
+                                });
+                              });
                             },
-                            child: Text(
-                              selectedDate != null
-                                  ? DateFormat('MMM').format(selectedDate) +
-                                      ' ' +
-                                      selectedDate.year.toString()
-                                  : DateFormat('MMM').format(DateTime.now()) +
-                                      ' ' +
-                                      currentYear,
-                              style: TextStyle(
-                                color: kPrimaryColor,
-                                fontWeight: FontWeight.w400,
-                                fontSize: 16.0,
-                              ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.date_range,
+                                  color: kPrimaryColor,
+                                ),
+                                SizedBox(width: 5.0),
+                                Text(
+                                  formatDate.format(_startDate) ?? '',
+                                  style:
+                                      TextStyle(color: kCustomerPrimaryColor),
+                                ),
+                              ],
                             ),
-                          )
+                          ),
                         ],
                       ),
                       Divider(),
+                      Row(
+                        children: [
+                          Text('To'),
+                          Spacer(),
+                          InkWell(
+                            onTap: () {
+                              showDatePicker(
+                                context: context,
+                                initialDate: _lastDate ?? DateTime.now(),
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime.now(),
+                              ).then((value) {
+                                setState(() {
+                                  _lastDate = value;
+                                });
+                              });
+                            },
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.date_range,
+                                  color: kPrimaryColor,
+                                ),
+                                SizedBox(width: 5.0),
+                                Text(
+                                  formatDate.format(_lastDate) ?? '',
+                                  style:
+                                      TextStyle(color: kCustomerPrimaryColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      )
                     ],
                   ),
-                  SizedBox(height: 20.0),
+                  SizedBox(height: 30.0),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Card(
+                          elevation: 5.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'EARNINGS',
+                                  style: TextStyle(
+                                      fontSize: 16.0,
+                                      color: kCustomerPrimaryColor,
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500),
+                                ).tr(),
+                                SizedBox(height: 10.0),
+                                Text(
+                                  '${countryDataModel.currency} ${data['earnings']['totalReferralEarning']}',
+                                  style: kHeadTextStyle,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Card(
+                          elevation: 5.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'PAID',
+                                  style: TextStyle(
+                                      fontSize: 16.0,
+                                      color: kCustomerPrimaryColor,
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500),
+                                ).tr(),
+                                SizedBox(height: 10.0),
+                                Text(
+                                  '${countryDataModel.currency} ${data['earnings']['totalReferralPaid']}',
+                                  style: kHeadTextStyle,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  SizedBox(height: 30.0),
                   Text(
                     'All Referrals',
                     style: labelTextStyle,
-                  ),
+                  ).tr(),
                   SizedBox(height: 20.0),
-                  Column(
-                    children: [
-                      // ReferredUserCard(
-                      //   name: 'Amit Desai',
-                      //   amount: '1,297',
-                      // ),
-                      // Divider(),
-                      // ReferredUserCard(
-                      //   name: 'Kumar Arun',
-                      //   amount: '1,297',
-                      // ),
-                    ],
-                  )
+                  if (data['earnings']['referredUsers'].length > 0)
+                    Column(
+                      children: List.generate(
+                        data['earnings']['referredUsers'].length,
+                        (index) => ReferredUserCard(
+                          name:
+                              '${data['earnings']['referredUsers'][index]['userName']}',
+                          amount:
+                              '${data['earnings']['referredUsers'][index]['totalReferralAmount']}',
+                        ),
+                      ),
+                    ),
                 ],
               ),
             );

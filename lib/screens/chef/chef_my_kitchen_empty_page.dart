@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/app_bar_white.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-
+import 'package:easy_localization/easy_localization.dart';
 import 'chef_add_menu_item_screen.dart';
 
 class ChefMyKitchenEmptyPage extends StatelessWidget {
@@ -25,10 +24,10 @@ class ChefMyKitchenEmptyPage extends StatelessWidget {
                 Text(
                   'No Item added yet',
                   style: kPrimaryLabelStyle,
-                ),
+                ).tr(),
                 SizedBox(height: 5),
                 SmallButton(
-                  text: 'ADD ITEM',
+                  text: 'ADD ITEM'.tr(),
                   onPressed: () {
                     Navigator.push(
                       context,

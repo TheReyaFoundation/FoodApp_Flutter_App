@@ -3,6 +3,7 @@ import 'package:foodapp_master/components/total_earning_card.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 
 import 'dashboard_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class DailyOrderEarningCard extends StatelessWidget {
   DailyOrderEarningCard({@required this.orders, @required this.earning});
@@ -25,7 +26,7 @@ class DailyOrderEarningCard extends StatelessWidget {
           Text(
             'TODAYS',
             style: kDashboardHeadingTextStyle,
-          ),
+          ).tr(),
           SizedBox(height: 15.0),
           Row(
             children: [
@@ -33,7 +34,7 @@ class DailyOrderEarningCard extends StatelessWidget {
                 child: DashboardCard(
                   color: Color(0xffffa43d),
                   topText: orders ?? '0',
-                  bottomText: 'Total Orders',
+                  bottomText: 'Total Orders'.tr(),
                 ),
               ),
               SizedBox(width: 10.0),
