@@ -93,6 +93,43 @@ class LocationHelper {
     }
   }
 
+  // Future<gps.LocationData> getUserLatLong() async {
+  //   gps.Location location = new gps.Location();
+  //
+  //   bool _serviceEnabled;
+  //   gps.PermissionStatus _permissionGranted;
+  //   gps.LocationData _locationData;
+  //
+  //   _serviceEnabled = await location.serviceEnabled();
+  //   while (_serviceEnabled == false) {
+  //     _serviceEnabled = await location.requestService();
+  //   }
+  //   // if (!_serviceEnabled) {
+  //   //   _serviceEnabled = await location.requestService();
+  //   //   if (!_serviceEnabled) {
+  //   //     return null;
+  //   //   }
+  //   // }
+  //
+  //   _permissionGranted = await location.hasPermission();
+  //   while (_permissionGranted == gps.PermissionStatus.denied ||
+  //       _permissionGranted == gps.PermissionStatus.deniedForever) {
+  //     _permissionGranted = await location.requestPermission();
+  //   }
+  //   // if (_permissionGranted == gps.PermissionStatus.denied) {
+  //   //   _permissionGranted = await location.requestPermission();
+  //   //   if (_permissionGranted != gps.PermissionStatus.granted) {
+  //   //     return null;
+  //   //   }
+  //   // }
+  //
+  //   _locationData = await location.getLocation();
+  //   if (_locationData != null) {
+  //     return _locationData;
+  //   } else {
+  //     return null;
+  //   }
+  // }
   Future<gps.LocationData> getUserLatLong() async {
     gps.Location location = new gps.Location();
 
@@ -101,27 +138,20 @@ class LocationHelper {
     gps.LocationData _locationData;
 
     _serviceEnabled = await location.serviceEnabled();
-    while (_serviceEnabled == false) {
+    if (!_serviceEnabled) {
       _serviceEnabled = await location.requestService();
+      if (!_serviceEnabled) {
+        return null;
+      }
     }
-    // if (!_serviceEnabled) {
-    //   _serviceEnabled = await location.requestService();
-    //   if (!_serviceEnabled) {
-    //     return null;
-    //   }
-    // }
 
     _permissionGranted = await location.hasPermission();
-    while (_permissionGranted == gps.PermissionStatus.denied ||
-        _permissionGranted == gps.PermissionStatus.deniedForever) {
+    if (_permissionGranted == gps.PermissionStatus.denied) {
       _permissionGranted = await location.requestPermission();
+      if (_permissionGranted != gps.PermissionStatus.granted) {
+        return null;
+      }
     }
-    // if (_permissionGranted == gps.PermissionStatus.denied) {
-    //   _permissionGranted = await location.requestPermission();
-    //   if (_permissionGranted != gps.PermissionStatus.granted) {
-    //     return null;
-    //   }
-    // }
 
     _locationData = await location.getLocation();
     if (_locationData != null) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/chef_earning_referral_earning_toggle.dart';
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
+import 'package:foodapp_master/components/referral_earning_card.dart';
 import 'package:foodapp_master/screens/chef/chef_referral_dashboard_page.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -31,7 +32,7 @@ class ChefDashboardPage extends StatelessWidget {
             ChefEarningReferralEarningToggle(
               bgColor: Colors.white,
               pageOne: ChefLocalDashboardPage(),
-              pageTwo: ChefGlobalDashboardPage(),
+              pageTwo: ReferralEarningCard(),
             )
             // LocalGlobalTogglePage(
             //   bgColor: Colors.white,

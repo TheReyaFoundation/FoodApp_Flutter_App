@@ -28,10 +28,12 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Permission required to capture image from camera</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>We need access to your location to track orders and delivery.</string>
-	<key>NSLocationUsageDescription</key>
-	<string>We need access to your location to track orders and delivery.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+    <string>We need access to your location to track orders and delivery.</string>
+    <key>NSLocationUsageDescription</key>
+    <string>We need access to your location to track orders and delivery.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>We need access to your location to track orders and delivery.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This application needs to access your microphone</string>
 	<key>NSPhotoLibraryUsageDescription</key>
