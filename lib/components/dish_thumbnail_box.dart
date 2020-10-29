@@ -27,6 +27,7 @@ class DishThumbnailBox extends StatefulWidget {
 class _DishThumbnailBoxState extends State<DishThumbnailBox> {
   String imageUrl;
   Uint8List _image;
+  bool _disposed = false;
 
   @override
   void initState() {
@@ -34,9 +35,38 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
     _getImageUrl();
   }
 
+  // void _getImageUrl() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   if (prefs.getString(widget.imagePath) == null) {
+  //     NetworkHelper networkHelper = NetworkHelper();
+  //     if (widget.imagePath != null) {
+  //       ProvideImage provideImage = ProvideImage();
+  //       String url = await provideImage.getImageUrl(widget.imagePath);
+  //       http.Response response = await networkHelper.getData(url);
+  //       if (response != null) {
+  //         //save image in local
+  //         prefs.setString(widget.imagePath, base64Encode(response.bodyBytes));
+  //         setState(() {
+  //           _image = response.bodyBytes.buffer.asUint8List();
+  //         });
+  //       }
+  //     }
+  //   } else {
+  //     setState(() {
+  //       _image = base64Decode(prefs.getString(widget.imagePath));
+  //     });
+  //   }
+  // }
+
   void _getImageUrl() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    if (prefs.getString(widget.imagePath) == null) {
+    String dishImages = prefs.getString('dishImages');
+
+    if (dishImages == null) {
+      prefs.setString('dishImages', jsonEncode({}));
+    }
+    Map savedDishImages = jsonDecode(prefs.getString('dishImages'));
+    if (!savedDishImages.containsKey(widget.imagePath)) {
       NetworkHelper networkHelper = NetworkHelper();
       if (widget.imagePath != null) {
         ProvideImage provideImage = ProvideImage();
@@ -44,32 +74,30 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
         http.Response response = await networkHelper.getData(url);
         if (response != null) {
           //save image in local
-          prefs.setString(widget.imagePath, base64Encode(response.bodyBytes));
-          setState(() {
-            _image = response.bodyBytes.buffer.asUint8List();
-          });
+          savedDishImages[widget.imagePath] = base64Encode(response.bodyBytes);
+          prefs.setString('dishImages', jsonEncode(savedDishImages));
+          if (!_disposed) {
+            setState(() {
+              _image = response.bodyBytes.buffer.asUint8List();
+            });
+          }
         }
       }
-
-      // if (widget.imagePath != null) {
-      //   ProvideImage provideImage = ProvideImage();
-      //   String url = await provideImage.getImageUrl(widget.imagePath);
-      //   setState(() {
-      //     imageUrl = url;
-      //   });
-      // }
-      // if (widget.imagePath != null) {
-      //   ProvideImage provideImage = ProvideImage();
-      //   String url = await provideImage.getImageUrl(widget.imagePath);
-      //   setState(() {
-      //     imageUrl = url;
-      //   });
-      // }
     } else {
-      setState(() {
-        _image = base64Decode(prefs.getString(widget.imagePath));
-      });
+      String dishImages = prefs.getString('dishImages');
+      Map savedDishImages = jsonDecode(dishImages);
+      if (!_disposed) {
+        setState(() {
+          _image = base64Decode(savedDishImages[widget.imagePath]);
+        });
+      }
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _disposed = true;
   }
 
   @override
@@ -83,7 +111,11 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5.0),
             child: _image != null
-                ? Image.memory(_image, fit: BoxFit.cover)
+                ? FadeInImage(
+                    fit: BoxFit.cover,
+                    placeholder: AssetImage('assets/images/no-image.png'),
+                    image: MemoryImage(_image),
+                  )
                 : Image.asset('assets/images/no-image.png', fit: BoxFit.cover),
           ),
         ),

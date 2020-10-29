@@ -38,4 +38,20 @@ class Dashboard {
       return null;
     }
   }
+
+  Future<DashboardModel> getAllEarning(String startDate, String endDate) async {
+    NetworkHelper networkHelper = NetworkHelper();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String chefId = prefs.getString('userId');
+    String url = kApiBaseUrl +
+        '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
+    http.Response response = await networkHelper.getData(url);
+
+    if (response.statusCode == 200) {
+      DashboardModel data = DashboardModel.fromJson(jsonDecode(response.body));
+      return data;
+    } else {
+      return null;
+    }
+  }
 }

@@ -49,6 +49,16 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
+  bool _isSold() {
+    int totalQty = widget.dish.servingCount;
+    int orderSold = widget.dish.totalQuantitySold;
+    if ((totalQty - orderSold) == 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final CountryDataModel currencyModel =
@@ -116,9 +126,13 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 ),
               ),
               SizedBox(height: 5.0),
-              _isClosed() == false
-                  ? OrderCountButton(dish: widget.dish)
-                  : Container(),
+              if (_isSold() == false && _isClosed() == false)
+                OrderCountButton(dish: widget.dish),
+              if (_isSold() == true)
+                Text(
+                  'Sold Out',
+                  style: TextStyle(fontSize: 10.0, color: Colors.grey),
+                )
             ],
           ),
           SizedBox(width: 1),

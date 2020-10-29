@@ -172,7 +172,7 @@ class LocationHelper {
       var responseData = jsonDecode(response.body);
       if (responseData['status'] != 'ZERO_RESULTS') {
         var searchedAddress =
-            responseData['results'][0]['address_components'][0]['short_name'];
+            responseData['results'][0]['address_components'][0]['long_name'];
         var searchedLatLong =
             responseData['results'][0]['geometry']['location'];
         Map addressWithLatLong = {

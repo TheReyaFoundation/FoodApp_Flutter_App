@@ -33,6 +33,7 @@ class Payment {
         };
       }
     });
+    DateTime today = DateTime.now();
     Map baseBody = {
       "amount":
           _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
@@ -41,6 +42,7 @@ class Payment {
       "currency": "INR",
       "userId": prefs.getString('customerId'),
       "products": orderBody,
+      "createdOn": today.toString(),
     };
 
     http.Response response =

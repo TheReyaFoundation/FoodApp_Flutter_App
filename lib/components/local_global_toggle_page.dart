@@ -73,10 +73,20 @@ class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
                           child: Row(
                             children: [
                               Expanded(
-                                child: Center(child: Text('Local').tr()),
+                                child: Center(
+                                    child: Text(
+                                  'My Clients',
+                                  style: TextStyle(
+                                      fontSize: screenSize.width * 0.035),
+                                ).tr()),
                               ),
                               Expanded(
-                                child: Center(child: Text('Global').tr()),
+                                child: Center(
+                                    child: Text(
+                                  'All Users',
+                                  style: TextStyle(
+                                      fontSize: screenSize.width * 0.035),
+                                ).tr()),
                               )
                             ],
                           ),
@@ -89,7 +99,7 @@ class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
                             ? Alignment.centerLeft
                             : Alignment.centerRight,
                         child: Container(
-                          width: 200.0,
+                          width: screenSize.width * 0.5,
                           height: 40.0,
                           decoration: BoxDecoration(
                             color: kPrimaryColor,
@@ -97,7 +107,9 @@ class _LocalGlobalTogglePageState extends State<LocalGlobalTogglePage> {
                           ),
                           child: Center(
                               child: Text(
-                            (_selectedPage == Area.local) ? 'Local' : 'Global',
+                            (_selectedPage == Area.local)
+                                ? 'My Clients'
+                                : 'All Users',
                             style: kButtonTextStyle,
                           ).tr()),
                         ),

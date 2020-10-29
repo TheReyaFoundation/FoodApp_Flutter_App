@@ -49,7 +49,7 @@ class TotalEarningCard extends StatelessWidget {
               'Total Earnings'.tr(),
               style: TextStyle(
                 fontFamily: 'Calibre-Medium',
-                fontSize: screenSize.width * 0.04,
+                fontSize: screenSize.width * 0.035,
                 color: Colors.white,
               ),
             ),

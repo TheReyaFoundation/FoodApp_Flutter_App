@@ -1,21 +1,40 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:foodapp_master/models/order_model.dart';
+import 'package:foodapp_master/providers/customer_orders_provider.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
 import 'package:foodapp_master/services/order.dart' as order;
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
+  final refreshController = RefreshController();
   String _orderStatus(String status) {
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'picked') {
       return 'Order Picked';
+    } else if (status == 'created') {
+      return 'Processing Payment';
     } else {
       return 'Payment Failed';
+    }
+  }
+
+  Color _getStatusColor(status) {
+    if (status == 'captured') {
+      return Colors.green;
+    } else if (status == 'picked') {
+      return Colors.grey;
+    } else if (status == 'created') {
+      return Colors.blue;
+    } else {
+      return Colors.red;
     }
   }
 
@@ -33,159 +52,121 @@ class CustomerOrdersScreen extends StatelessWidget {
         ).tr(),
         backgroundColor: kCustomerPrimaryColor,
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20.0, 20.0, 10.0, 0),
-            child: Row(
-              children: [
-                Text(
-                  'Orders History',
-                  style: kPrimaryLabelStyle,
-                ).tr(),
-              ],
+      body: ChangeNotifierProvider(
+        create: (_) => CustomerOrdersProvider(),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20.0, 20.0, 10.0, 0),
+              child: Row(
+                children: [
+                  Text(
+                    'Orders History',
+                    style: kPrimaryLabelStyle,
+                  ).tr(),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: FutureBuilder(
-              future: order.Order().consumerOrders(),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.done) {
-                  ConsumerOrders data = snapshot.data;
-                  if (data != null) {
-                    data.orders
-                        .sort((a, b) => b.createdAt.compareTo(a.createdAt));
+            Expanded(
+              child: Consumer<CustomerOrdersProvider>(
+                builder: (context, orderData, _) {
+                  List<OrderModel> data = orderData.orders;
+                  if (data != null && data.length > 0) {
+                    data.sort((a, b) {
+                      try {
+                        return DateTime.parse(b.createdOn)
+                            .compareTo(DateTime.parse(a.createdOn));
+                      } catch (e) {
+                        return b.createdAt.compareTo(a.createdAt);
+                      }
+                      if (a.createdOn != null) {
+                        return a.createdOn.compareTo(b.createdOn);
+                      } else {
+                        return a.createdAt.compareTo(b.createdAt);
+                      }
+                    });
                   }
-                  return data != null && data.orders.length > 0
-                      ? ListView.builder(
-                          itemCount: data.orders.length,
-                          itemBuilder: (context, index) {
-                            return Column(
-                              children: [
-                                ListTile(
-                                  onTap: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => ShowQRScreen(
-                                                  userOrderId: data
-                                                      .orders[index]
-                                                      .userOrderId,
-                                                  orderId: data
-                                                      .orders[index].orderId,
-                                                )));
-                                  },
-                                  leading: Icon(Icons.fastfood),
-                                  title: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      SizedBox(height: 5.0),
-                                      RichText(
-                                        text: TextSpan(
-                                          text: 'Order ID: ',
-                                          style: DefaultTextStyle.of(context)
-                                              .style,
-                                          children: <TextSpan>[
-                                            TextSpan(
-                                              text:
-                                                  '${data.orders[index].userOrderId}',
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.bold),
+                  return SmartRefresher(
+                    controller: refreshController,
+                    onRefresh: () {
+                      orderData.fetchOrders();
+                      refreshController.refreshCompleted();
+                    },
+                    child: data != null
+                        ? ListView.builder(
+                            itemCount: data.length,
+                            itemBuilder: (context, index) {
+                              return Column(
+                                children: [
+                                  ListTile(
+                                    onTap: () {
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  ShowQRScreen(
+                                                      userOrderId: data[index]
+                                                          .userOrderId,
+                                                      orderId:
+                                                          data[index].orderId,
+                                                      status: data[index]
+                                                          .orderStatus)));
+                                    },
+                                    leading: Icon(Icons.fastfood),
+                                    title: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        SizedBox(height: 5.0),
+                                        RichText(
+                                          text: TextSpan(
+                                            text: 'Order ID: ',
+                                            style: DefaultTextStyle.of(context)
+                                                .style,
+                                            children: <TextSpan>[
+                                              TextSpan(
+                                                text:
+                                                    '${data[index].userOrderId}',
+                                                style: TextStyle(
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(height: 5.0),
+                                        Row(
+                                          children: [
+                                            Text(
+                                              '${data[index].createdAt.day}/${data[index].createdAt.month}/${data[index].createdAt.year}',
+                                              style: TextStyle(fontSize: 10.0),
                                             ),
+                                            SizedBox(width: 5.0),
+                                            SmallChip(
+                                                label: _orderStatus(
+                                                    data[index].orderStatus),
+                                                color: _getStatusColor(
+                                                    data[index].orderStatus))
                                           ],
                                         ),
-                                      ),
-                                      // Text(
-                                      //   'ORDER ID: ${data.orders[index].userOrderId}',
-                                      //   style: TextStyle(
-                                      //       fontFamily: 'Calibre',
-                                      //       fontSize: 15,
-                                      //       fontWeight: FontWeight.w500),
-                                      // ),
-                                      SizedBox(height: 5.0),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            '${data.orders[index].createdAt.day}/${data.orders[index].createdAt.month}/${data.orders[index].createdAt.year}',
-                                            style: TextStyle(fontSize: 10.0),
-                                          ),
-                                          SizedBox(width: 5.0),
-                                          Container(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 2.0),
-                                            height: 10.0,
-                                            decoration: BoxDecoration(
-                                                color: data.orders[index]
-                                                            .orderStatus ==
-                                                        'captured'
-                                                    ? Colors.green
-                                                    : Colors.red,
-                                                borderRadius:
-                                                    BorderRadius.circular(3.0)),
-                                            child: Align(
-                                              alignment: Alignment.center,
-                                              child: Text(
-                                                _orderStatus(data
-                                                    .orders[index].orderStatus),
-                                                style: TextStyle(
-                                                    fontSize: 8.0,
-                                                    color: Colors.white),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(height: 5.0),
-                                    ],
+                                        SizedBox(height: 5.0),
+                                      ],
+                                    ),
+                                    trailing: Text(
+                                        '${currencyModel?.currency} ${data[index].amount}'),
                                   ),
-                                  trailing: Text(
-                                      '${currencyModel?.currency} ${data.orders[index].amount}'),
-                                ),
-                                Divider(),
-                                // IconButton(
-                                //   onPressed: () {
-                                //     Navigator.push(
-                                //         context,
-                                //         MaterialPageRoute(
-                                //             builder: (context) => ShowQRScreen(
-                                //               userOrderId: data
-                                //                   .orders[index].userOrderId,
-                                //             )));
-                                //   },
-                                //   icon: data.orders[index].orderStatus != 'picked'
-                                //       ? FaIcon(FontAwesomeIcons.qrcode)
-                                //       : FaIcon(FontAwesomeIcons.check),
-                                // )
-                              ],
-                            );
-                          },
-                        )
-                      : Center(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 50.0),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  Icons.restaurant_menu,
-                                  color: Colors.black12,
-                                  size: 100.0,
-                                ),
-                                Text(
-                                  'No Orders Yet',
-                                  style: kSecondaryLabelStyle,
-                                ).tr()
-                              ],
-                            ),
-                          ),
-                        );
-                } else {
-                  return Center(child: CircularProgressIndicator());
-                }
-              },
+                                  Divider(),
+                                ],
+                              );
+                            },
+                          )
+                        : Center(child: CircularProgressIndicator()),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

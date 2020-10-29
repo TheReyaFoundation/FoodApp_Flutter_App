@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
@@ -13,6 +15,7 @@ import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/user_location_data.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'customer_orders_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -26,7 +29,13 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
 
   initState() {
     super.initState();
+    resetDishImages();
     GlobalDishProvider().fetchDishes();
+  }
+
+  void resetDishImages() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString('dishImages', jsonEncode({}));
   }
 
   List<Widget> _buildScreens() {
@@ -41,6 +50,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    int cartItemCount = context.watch<CartData>().cartItemCount;
     return WillPopScope(
       onWillPop: () {
         if (Navigator.canPop(context)) {
@@ -62,7 +72,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
               create: (_) => NearbyDishProvider(),
             ),
             ChangeNotifierProvider(create: (_) => UserLocationData()),
-            ChangeNotifierProvider(create: (_) => CartData()),
+            // ChangeNotifierProvider(create: (_) => CartData()),
             ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
             ChangeNotifierProvider(create: (_) => JoinedChefsProvider()),
             ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
@@ -87,7 +97,34 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
             ),
             BottomNavigationBarItem(
               label: 'Cart'.tr(),
-              icon: Icon(Icons.shopping_cart),
+              icon: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(Icons.shopping_cart),
+                  if (cartItemCount > 0)
+                    Positioned(
+                      top: -5.0,
+                      right: -5.0,
+                      child: Container(
+                        width: 15.0,
+                        height: 15.0,
+                        decoration: BoxDecoration(
+                            color: kCustomerPrimaryColor,
+                            shape: BoxShape.circle),
+                        child: Center(
+                          child: Text(
+                            cartItemCount.toString(),
+                            style: TextStyle(
+                                fontSize: 8.0,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    )
+                ],
+              ),
             ),
             BottomNavigationBarItem(
               label: 'Orders'.tr(),

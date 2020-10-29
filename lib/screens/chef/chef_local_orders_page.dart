@@ -15,7 +15,6 @@ class ChefLocalOrdersPage extends StatelessWidget {
       child: Column(
         children: [
           SizedBox(height: 10.0),
-
           dishList.length > 0
               ? Column(
                   children: List.generate(dishList.length, (index) {
@@ -24,9 +23,12 @@ class ChefLocalOrdersPage extends StatelessWidget {
                         title: dishList[index].productName,
                         totalQty: '${dishList[index].servingCount} ' +
                             'Servings'.tr(),
-                        orderPlaced: '0/${dishList[index].servingCount} ' +
-                            'Servings'.tr(),
-                        pickedUp: '0/0 ' + 'Items'.tr(),
+                        orderPlaced:
+                            '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} ' +
+                                'Servings'.tr(),
+                        pickedUp:
+                            '${dishList[index].pickedQuantity}/${dishList[index].totalQuantitySold} ' +
+                                'Items'.tr(),
                         orderCloseTime: '${dishList[index].orderCloseDateTime}',
                       );
                     } else {
@@ -52,21 +54,9 @@ class ChefLocalOrdersPage extends StatelessWidget {
                     ),
                   ),
                 ),
-
-          // MenuItemDetails(
-          //   title: 'Chicken Masala',
-          //   totalQty: '50 Servings',
-          //   orderPlaced: '30/50 Servings',
-          //   pickedUp: '20/30 Items',
-          //   orderCloseTime: '5 hrs 20 mins',
-          // ),
-          // MenuItemDetails(
-          //   title: 'Goan Fish Thali',
-          //   totalQty: '50 Servings',
-          //   orderPlaced: '30/50 Servings',
-          //   pickedUp: '20/30 Items',
-          //   orderCloseTime: '5 hrs 20 mins',
-          // ),
+          SizedBox(
+            height: 300.0,
+          )
         ],
       ),
     );

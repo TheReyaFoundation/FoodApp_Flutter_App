@@ -102,6 +102,17 @@ class _KitchenScreenState extends State<KitchenScreen> {
     }
   }
 
+  bool _isClosed(DishModel dish) {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    DateTime endTime = format.parse(dish.orderCloseDateTime);
+    if (timeNow.isBefore(endTime)) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final pHeight = MediaQuery.of(context).size.height;
@@ -135,100 +146,92 @@ class _KitchenScreenState extends State<KitchenScreen> {
             ),
             SliverFillRemaining(
               hasScrollBody: false,
-              child: ChangeNotifierProvider(
-                create: (_) => CartData(),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(20.0),
-                      child: Row(
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                _chefData != null
-                                    ? _chefData['fullName']
-                                            .substring(0, 1)
-                                            .toUpperCase() +
-                                        _chefData['fullName'].substring(
-                                            1, _chefData['fullName'].length)
-                                    : '',
-                                style: kHeadTextStyle,
-                              ),
-                              Text(
-                                _chefData != null &&
-                                        _chefData['address'] != null
-                                    ? _chefData['address']
-                                    : '',
-                                style: kSecondaryLabelStyle,
-                              ),
-                              // DishRatingIconText(),
-                            ],
-                          ),
-                          Spacer(),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Text('Veg Only').tr(),
-                                  Switch(
-                                      value: _veg,
-                                      onChanged: (value) {
-                                        var dishList = [];
-                                        if (value == true) {
-                                          dishList = _filteredDishList
-                                              .where((element) =>
-                                                  element.foodType == 'veg')
-                                              .toList();
-                                          setState(() {
-                                            _veg = value;
-                                            _filteredDishList = dishList;
-                                          });
-                                        } else {
-                                          setState(() {
-                                            _veg = value;
-                                            _filteredDishList = _dishList;
-                                          });
-                                        }
-                                      }),
-                                ],
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(20.0),
+                    child: Row(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _chefData != null
+                                  ? _chefData['fullName']
+                                          .substring(0, 1)
+                                          .toUpperCase() +
+                                      _chefData['fullName'].substring(
+                                          1, _chefData['fullName'].length)
+                                  : '',
+                              style: kHeadTextStyle,
+                            ),
+                            Text(
+                              _chefData != null && _chefData['address'] != null
+                                  ? _chefData['address']
+                                  : '',
+                              style: kSecondaryLabelStyle,
+                            ),
+                            // DishRatingIconText(),
+                          ],
+                        ),
+                        Spacer(),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text('Veg Only').tr(),
+                                Switch(
+                                    value: _veg,
+                                    onChanged: (value) {
+                                      var dishList = [];
+                                      if (value == true) {
+                                        dishList = _filteredDishList
+                                            .where((element) =>
+                                                element.foodType == 'veg')
+                                            .toList();
+                                        setState(() {
+                                          _veg = value;
+                                          _filteredDishList = dishList;
+                                        });
+                                      } else {
+                                        setState(() {
+                                          _veg = value;
+                                          _filteredDishList = _dishList;
+                                        });
+                                      }
+                                    }),
+                              ],
+                            ),
+                          ],
+                        )
+                      ],
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.0),
-                      child: Divider(),
-                    ),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Container(
-                          padding: EdgeInsets.all(20.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: 20.0),
-                              // CustomerDishItemCard(),
-                              // Padding(
-                              //   padding: EdgeInsets.symmetric(vertical: 5.0),
-                              //   child: Divider(),
-                              // ),
-                              // CustomerDishItemCard(),
-                              _filteredDishList != null
-                                  ? Column(
-                                      children: _filteredDishList.length > 0 &&
-                                              userLatLong != null
-                                          ? List.generate(
-                                              _filteredDishList.length,
-                                              (index) {
-                                              if (_filteredDishList[index]
-                                                      .servingArea ==
-                                                  'local') {
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Divider(),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Container(
+                        padding: EdgeInsets.all(20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 20.0),
+                            _filteredDishList != null
+                                ? Column(
+                                    children: _filteredDishList.length > 0 &&
+                                            userLatLong != null
+                                        ? List.generate(
+                                            _filteredDishList.length, (index) {
+                                            if (_filteredDishList[index]
+                                                    .servingArea ==
+                                                'local') {
+                                              if (!_isClosed(
+                                                  _filteredDishList[index])) {
                                                 return Column(
                                                   children: [
                                                     CustomerDishItemCard(
@@ -242,75 +245,76 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                               } else {
                                                 return SizedBox();
                                               }
-                                            })
-                                          : [],
-                                    )
-                                  : Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                            top: 10.0, bottom: 20.0),
-                                        child: Column(
-                                          children: [
-                                            Icon(
-                                              Icons.restaurant_menu,
-                                              color: Colors.black12,
-                                              size: 100.0,
-                                            ),
-                                            Text(
-                                              'No Chefs Added',
-                                              style: kSecondaryLabelStyle,
-                                            ).tr()
-                                          ],
-                                        ),
+                                            } else {
+                                              return SizedBox();
+                                            }
+                                          })
+                                        : [],
+                                  )
+                                : Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 10.0, bottom: 20.0),
+                                      child: Column(
+                                        children: [
+                                          Icon(
+                                            Icons.restaurant_menu,
+                                            color: Colors.black12,
+                                            size: 100.0,
+                                          ),
+                                          Text(
+                                            'No Chefs Added',
+                                            style: kSecondaryLabelStyle,
+                                          ).tr()
+                                        ],
                                       ),
                                     ),
-
-                              SizedBox(height: 20.0),
-                              Text(
-                                'Our Measure for your Safety',
-                                style: kHeadTextStyle,
-                              ).tr(),
-                              SizedBox(height: 10.0),
-                              SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      decoration: BoxDecoration(
-                                          color: Colors.blueGrey,
-                                          borderRadius:
-                                              BorderRadius.circular(10.0)),
-                                      height: 100.0,
-                                      width: 200.0,
-                                      child: Image.asset(
-                                        'assets/images/safety1.png',
-                                        fit: BoxFit.fill,
-                                      ),
+                                  ),
+                            SizedBox(height: 20.0),
+                            Text(
+                              'Our Measure for your Safety',
+                              style: kHeadTextStyle,
+                            ).tr(),
+                            SizedBox(height: 10.0),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        color: Colors.blueGrey,
+                                        borderRadius:
+                                            BorderRadius.circular(10.0)),
+                                    height: 100.0,
+                                    width: 200.0,
+                                    child: Image.asset(
+                                      'assets/images/safety1.png',
+                                      fit: BoxFit.fill,
                                     ),
-                                    SizedBox(width: 20.0),
-                                    Container(
-                                      decoration: BoxDecoration(
-                                          color: Colors.blueGrey,
-                                          borderRadius:
-                                              BorderRadius.circular(10.0)),
-                                      height: 100.0,
-                                      width: 200.0,
-                                      child: Image.asset(
-                                        'assets/images/safety2.png',
-                                        fit: BoxFit.fill,
-                                      ),
+                                  ),
+                                  SizedBox(width: 20.0),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        color: Colors.blueGrey,
+                                        borderRadius:
+                                            BorderRadius.circular(10.0)),
+                                    height: 100.0,
+                                    width: 200.0,
+                                    child: Image.asset(
+                                      'assets/images/safety2.png',
+                                      fit: BoxFit.fill,
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                              SizedBox(height: 40.0),
-                            ],
-                          ),
+                            ),
+                            SizedBox(height: 40.0),
+                          ],
                         ),
                       ),
-                    )
-                  ],
-                ),
+                    ),
+                  )
+                ],
               ),
             ),
           ],

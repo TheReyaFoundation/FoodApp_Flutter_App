@@ -34,7 +34,7 @@ class DashboardCard extends StatelessWidget {
               '$bottomText',
               style: TextStyle(
                 fontFamily: 'Calibre-Medium',
-                fontSize: screenSize.width * 0.04,
+                fontSize: screenSize.width * 0.035,
                 color: Colors.white,
               ),
             ),

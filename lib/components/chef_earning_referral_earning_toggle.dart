@@ -74,10 +74,20 @@ class _LocalGlobalTogglePageState
                           child: Row(
                             children: [
                               Expanded(
-                                child: Center(child: Text('Earning').tr()),
+                                child: Center(
+                                    child: Text(
+                                  'Earnings',
+                                  style: TextStyle(
+                                      fontSize: screenSize.width * 0.035),
+                                ).tr()),
                               ),
                               Expanded(
-                                child: Center(child: Text('Referral').tr()),
+                                child: Center(
+                                    child: Text(
+                                  'Referral Earnings',
+                                  style: TextStyle(
+                                      fontSize: screenSize.width * 0.035),
+                                ).tr()),
                               )
                             ],
                           ),
@@ -90,7 +100,7 @@ class _LocalGlobalTogglePageState
                             ? Alignment.centerLeft
                             : Alignment.centerRight,
                         child: Container(
-                          width: 200.0,
+                          width: screenSize.width * 0.5,
                           height: 40.0,
                           decoration: BoxDecoration(
                             color: kPrimaryColor,
@@ -99,9 +109,12 @@ class _LocalGlobalTogglePageState
                           child: Center(
                               child: Text(
                             (_selectedPage == Earning.chef)
-                                ? 'Earning'
-                                : 'Referral',
-                            style: kButtonTextStyle,
+                                ? 'Earnings'
+                                : 'Referral Earnings',
+                            style: TextStyle(
+                                fontSize: screenSize.width * 0.04,
+                                color: Colors.white,
+                                letterSpacing: 1.5),
                           ).tr()),
                         ),
                       ),

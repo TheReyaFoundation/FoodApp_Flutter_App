@@ -60,14 +60,27 @@ class MenuItemCard extends StatelessWidget {
                 child: Text(
                   dish.productName ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: kMenuItemTitleStyle,
+                  style: TextStyle(
+                    fontFamily: 'Calibre',
+                    fontSize: pWidth * 0.045,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.black87,
+                  ),
                 ),
               ),
             ),
+            SizedBox(height: 1.0),
             Row(
               children: [
                 SmallChip(
-                  label: dish.servingArea.toUpperCase(),
+                  label:
+                      dish.servingArea == 'local' ? 'My Clients' : 'All Users',
+                  color:
+                      dish.servingArea == 'local' ? Colors.cyan : Colors.purple,
+                ),
+                SizedBox(width: 5.0),
+                SmallChip(
+                  label: 'Qty: ${dish.servingCount}',
                   color:
                       dish.servingArea == 'local' ? Colors.cyan : Colors.purple,
                 ),
@@ -93,22 +106,24 @@ class MenuItemCard extends StatelessWidget {
           ],
         ),
         SizedBox(width: 5.0),
-        Spacer(),
-        InkWell(
-          onTap: onUpdate,
-          child: Icon(
-            Icons.border_color,
-            size: 17.0,
+        if (dish != null && dish.totalQuantitySold < 1) Spacer(),
+        if (dish != null && dish.totalQuantitySold < 1)
+          InkWell(
+            onTap: onUpdate,
+            child: Icon(
+              Icons.border_color,
+              size: 17.0,
+            ),
           ),
-        ),
         SizedBox(width: 20.0),
-        InkWell(
-          onTap: onDelete,
-          child: Icon(
-            Icons.delete,
-            color: kPrimaryColor,
+        if (dish != null && dish.totalQuantitySold < 1)
+          InkWell(
+            onTap: onDelete,
+            child: Icon(
+              Icons.delete,
+              color: kPrimaryColor,
+            ),
           ),
-        ),
       ],
     );
   }

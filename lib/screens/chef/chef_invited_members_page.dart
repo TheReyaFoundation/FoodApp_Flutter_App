@@ -71,7 +71,6 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                         children: [
                           InvitedMemberCard(
                             name: filteredMembers[index]['fullName'],
-                            phone: filteredMembers[index]['phoneNumber'],
                           ),
                           SizedBox(height: 20.0),
                         ],
@@ -96,34 +95,6 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                       ),
                     ),
                   ),
-            // child: Column(
-            //   children: [
-            //     InvitedMemberCard(
-            //       name: 'Arun Kumar',
-            //       phone: '+91 9827654498',
-            //     ),
-            //     SizedBox(height: 20.0),
-            //     InvitedMemberCard(
-            //       name: 'Arun Kumar',
-            //       phone: '+91 9827654498',
-            //     ),
-            //     SizedBox(height: 20.0),
-            //     InvitedMemberCard(
-            //       name: 'Arun Kumar',
-            //       phone: '+91 9827654498',
-            //     ),
-            //     SizedBox(height: 20.0),
-            //     InvitedMemberCard(
-            //       name: 'Arun Kumar',
-            //       phone: '+91 9827654498',
-            //     ),
-            //     SizedBox(height: 20.0),
-            //     InvitedMemberCard(
-            //       name: 'Arun Kumar',
-            //       phone: '+91 9827654498',
-            //     ),
-            //   ],
-            // ),
           ),
         ),
       ),

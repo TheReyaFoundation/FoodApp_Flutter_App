@@ -23,16 +23,27 @@ class IntroSlide extends StatelessWidget {
               ),
             ),
             SizedBox(height: 40.0),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: kHeadTextStyle,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: kPrimaryColor,
+                  fontFamily: 'Calibre',
+                  fontWeight: FontWeight.w500,
+                  fontSize: 20.0,
+                ),
+              ),
             ),
             SizedBox(height: 10.0),
-            Text(
-              description,
-              style: kSecondaryTextStyle,
-              textAlign: TextAlign.center,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text(
+                description,
+                style: kSecondaryTextStyle,
+                textAlign: TextAlign.center,
+              ),
             ),
           ],
         ),

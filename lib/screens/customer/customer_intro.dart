@@ -22,7 +22,7 @@ void _setHasSeenCustomerIntroFlag() async {
 class _ConsumerIntroState extends State<ConsumerIntro> {
   PageController _controller = PageController();
   int _currentPage = 0;
-  int _lastSlideIndex = ChefIntroSlides().slides.length - 1;
+  int _lastSlideIndex = OnBoardingSlides().slides.length - 1;
 
   @override
   void dispose() {
@@ -45,9 +45,9 @@ class _ConsumerIntroState extends State<ConsumerIntro> {
                   });
                 },
                 controller: _controller,
-                itemCount: ChefIntroSlides().slides.length,
+                itemCount: OnBoardingSlides().slides.length,
                 itemBuilder: (context, int index) {
-                  return ChefIntroSlides().slides[index];
+                  return OnBoardingSlides().slides[index];
                 },
               ),
             ),
@@ -55,7 +55,8 @@ class _ConsumerIntroState extends State<ConsumerIntro> {
             //Rounded scroll indicator
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(ChefIntroSlides().slides.length, (index) {
+              children:
+                  List.generate(OnBoardingSlides().slides.length, (index) {
                 return AnimatedContainer(
                   curve: Curves.easeIn,
                   margin: EdgeInsets.all(5.0),

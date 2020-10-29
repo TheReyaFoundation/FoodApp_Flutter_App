@@ -29,6 +29,7 @@ class CustomerCartScreen extends StatefulWidget {
 }
 
 class _CustomerCartScreenState extends State<CustomerCartScreen> {
+  bool _isClearCart = false;
   Razorpay _razorpay;
   bool _loading = false;
   @override
@@ -111,6 +112,44 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
+  void _clearCart(screenContext) {
+    showDialog<void>(
+      context: screenContext,
+      barrierDismissible: false, // user must tap button!
+      builder: (screenContext) {
+        return ChangeNotifierProvider(
+          create: (screenContext) => CartData(),
+          child: AlertDialog(
+            title: Text('Are you sure?').tr(),
+            content: SingleChildScrollView(
+              child: ListBody(
+                children: <Widget>[
+                  Text(
+                      'If confirmed all the dishes in the cart will be removed.'),
+                ],
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: Text('Cancel').tr(),
+                onPressed: () {
+                  Navigator.of(screenContext).pop();
+                },
+              ),
+              TextButton(
+                child: Text('Confirm').tr(),
+                onPressed: () {
+                  context.read<CartData>().resetCart();
+                  Navigator.of(screenContext).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _razorpay.clear();
@@ -120,6 +159,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    final cart = context.watch<CartData>().savedCart.values.toList();
     final CountryDataModel currencyModel =
         Provider.of<CountryDataModel>(context);
     final int gst = context.watch<GstAndCommissionProvider>().gst;
@@ -131,204 +171,232 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
           style: kWhiteText,
         ).tr(),
         backgroundColor: kCustomerPrimaryColor,
+        actions: [
+          if (cart.length > 0)
+            IconButton(
+              onPressed: () {
+                _clearCart(context);
+              },
+              icon: Icon(Icons.delete_forever),
+            )
+        ],
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
-        child: Column(
-          children: [
-            SingleChildScrollView(
-              child: Consumer<CartData>(
-                builder: (context, _cartData, child) {
-                  var cart = [];
-                  if (_cartData == null) {
-                    cart = [];
-                  } else {
-                    cart = _cartData.savedCart.values.toList();
-                  }
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                child: Consumer<CartData>(
+                  builder: (context, _cartData, child) {
+                    var cart = [];
+                    if (_cartData == null) {
+                      cart = [];
+                    } else {
+                      cart = _cartData.savedCart.values.toList();
+                    }
 
-                  return cart.length > 0
-                      ? Container(
-                          padding: EdgeInsets.symmetric(
-                              vertical: 20.0, horizontal: 20.0),
-                          child: Column(
-                            children: [
-                              Column(
-                                children: List.generate(
-                                  cart.length,
-                                  (index) {
-                                    return Column(
-                                      children: [
-                                        CustomerDishItemCard(
-                                          dish: DishModel.fromJson(
-                                              cart[index]['dish']),
-                                          userLocation: context
-                                              .watch<GlobalDishProvider>()
-                                              .userLatLong,
-                                        ),
-                                        Padding(
+                    return cart.length > 0
+                        ? Container(
+                            padding: EdgeInsets.symmetric(
+                                vertical: 20.0, horizontal: 20.0),
+                            child: Column(
+                              children: [
+                                Column(
+                                  children: List.generate(
+                                    cart.length,
+                                    (index) {
+                                      return Column(
+                                        children: [
+                                          CustomerDishItemCard(
+                                            dish: DishModel.fromJson(
+                                                cart[index]['dish']),
+                                            userLocation: context
+                                                .watch<GlobalDishProvider>()
+                                                .userLatLong,
+                                          ),
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: 5.0),
+                                            child: Divider(),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                ),
+                                SizedBox(height: 20.0),
+                                Container(
+                                  decoration: BoxDecoration(
+                                      border: Border.all(),
+                                      borderRadius: BorderRadius.circular(5.0)),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: Container(
                                           padding: EdgeInsets.symmetric(
-                                              vertical: 5.0),
-                                          child: Divider(),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                ),
-                              ),
-                              SizedBox(height: 20.0),
-                              Container(
-                                decoration: BoxDecoration(
-                                    border: Border.all(),
-                                    borderRadius: BorderRadius.circular(5.0)),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      flex: 2,
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 10.0),
-                                        child: TextFormField(
-                                          decoration: InputDecoration(
-                                            hintText: 'Enter Coupon Code'.tr(),
-                                            border: InputBorder.none,
+                                              horizontal: 10.0),
+                                          child: TextFormField(
+                                            decoration: InputDecoration(
+                                              hintText:
+                                                  'Enter Coupon Code'.tr(),
+                                              border: InputBorder.none,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                        color: Colors.blueGrey,
-                                        child: FlatButton(
-                                          padding: EdgeInsets.all(15.0),
-                                          child: Text(
-                                            'APPLY',
-                                            style:
-                                                TextStyle(color: Colors.white),
-                                          ).tr(),
+                                      Expanded(
+                                        child: Container(
                                           color: Colors.blueGrey,
-                                          onPressed: () {},
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: 30.0),
-                              gst != null
-                                  ? Column(
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Spacer(),
-                                            Text(
-                                              'Cart Value:',
-                                              style: kSecondaryLabelStyle,
+                                          child: FlatButton(
+                                            padding: EdgeInsets.all(15.0),
+                                            child: Text(
+                                              'APPLY',
+                                              style: TextStyle(
+                                                  color: Colors.white),
                                             ).tr(),
-                                            SizedBox(width: 20.0),
-                                            Text(
-                                              '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toString()}',
-                                              style: kSecondaryLabelStyle,
-                                            )
-                                          ],
-                                        ),
-                                        if (gst != null)
-                                          Row(
-                                            children: [
-                                              Spacer(),
-                                              Text(
-                                                'GST (${gst ?? ''}%):',
-                                                style: kSecondaryLabelStyle,
-                                              ),
-                                              SizedBox(width: 20.0),
-                                              Text(
-                                                '${currencyModel?.currency} ${(_cartData.totalSavedCartValue * gst) / 100}' ??
-                                                    '',
-                                                style: kSecondaryLabelStyle,
-                                              )
-                                            ],
+                                            color: Colors.blueGrey,
+                                            onPressed: () {},
                                           ),
-                                        if (gst != null && _cartData != null)
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(height: 30.0),
+                                gst != null
+                                    ? Column(
+                                        children: [
                                           Row(
                                             children: [
                                               Spacer(),
                                               Text(
-                                                'Total Amount:',
-                                                style: kHeadTextStyle,
+                                                'Cart Value:',
+                                                style: kSecondaryLabelStyle,
                                               ).tr(),
                                               SizedBox(width: 20.0),
                                               Text(
-                                                '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue}' ??
-                                                    '',
-                                                style: kHeadTextStyle,
+                                                '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toStringAsFixed(2)}',
+                                                style: kSecondaryLabelStyle,
                                               )
                                             ],
                                           ),
-                                      ],
-                                    )
-                                  : CircularProgressIndicator(),
-
-                              SizedBox(height: 30.0),
-                              // TextField(
-                              //   maxLines: 2,
-                              //   style: kInputTextStyle,
-                              //   decoration: InputDecoration(
-                              //       hintText: 'ADD COMMENTS  (optional)',
-                              //       border: OutlineInputBorder()),
-                              // ),
-                              // SizedBox(height: 30.0),
-                              if (gst != null)
-                                LargeButton(
-                                  text: 'MAKE PAYMENT'.tr(),
-                                  color: kCustomerPrimaryColor,
-                                  onPressed: _initiatePayment,
-                                ),
-                              SizedBox(height: 10.0),
-                              FlatButton(
-                                onPressed: () {
-                                  context.read<CartData>().resetCart();
-                                },
-                                child: Text('CLEAR CART').tr(),
-                              ),
-                              SizedBox(height: 30.0),
-                            ],
-                          ),
-                        )
-                      : Center(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 50.0),
-                            child: Column(
-                              children: [
-                                Container(
-                                  width: screenSize.width * 0.7,
-                                  child: Image.asset(
-                                      'assets/images/empty_cart.png'),
-                                ),
-                                SizedBox(height: 20.0),
-                                Text(
-                                  'Your cart is empty',
-                                  style: TextStyle(fontSize: 20.0),
-                                ).tr(),
-                                SizedBox(height: 20.0),
-                                // FlatButton(
+                                          if (gst != null)
+                                            Row(
+                                              children: [
+                                                Spacer(),
+                                                Text(
+                                                  'GST (${gst ?? ''}%):',
+                                                  style: kSecondaryLabelStyle,
+                                                ),
+                                                SizedBox(width: 20.0),
+                                                Text(
+                                                  '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
+                                                      '',
+                                                  style: kSecondaryLabelStyle,
+                                                )
+                                              ],
+                                            ),
+                                          if (gst != null && _cartData != null)
+                                            Row(
+                                              children: [
+                                                Spacer(),
+                                                Text(
+                                                  'Total Amount:',
+                                                  style: kHeadTextStyle,
+                                                ).tr(),
+                                                SizedBox(width: 20.0),
+                                                Text(
+                                                  '${currencyModel?.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
+                                                      '',
+                                                  style: kHeadTextStyle,
+                                                )
+                                              ],
+                                            ),
+                                        ],
+                                      )
+                                    : CircularProgressIndicator(),
+                                SizedBox(height: 30.0),
+                                if (gst != null)
+                                  LargeButton(
+                                    text: 'MAKE PAYMENT'.tr(),
+                                    color: kCustomerPrimaryColor,
+                                    onPressed: _initiatePayment,
+                                  ),
+                                // TextButton(
                                 //   onPressed: () {
-                                //     CustomerMainScreen();
+                                //     // _cartData.resetCart();
                                 //   },
-                                //   child: Text(
-                                //     'SHOP NOW',
-                                //     style: kWhiteText,
-                                //   ),
-                                //   color: kCustomerPrimaryColor,
-                                // )
+                                //   child: Text('clear'),
+                                // ),
+                                SizedBox(height: 30.0),
                               ],
                             ),
-                          ),
-                        );
-                },
+                          )
+                        : Center(
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 50.0),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: screenSize.width * 0.7,
+                                    child: Image.asset(
+                                        'assets/images/empty_cart.png'),
+                                  ),
+                                  SizedBox(height: 20.0),
+                                  Text(
+                                    'Your cart is empty',
+                                    style: TextStyle(fontSize: 20.0),
+                                  ).tr(),
+                                  SizedBox(height: 20.0),
+                                ],
+                              ),
+                            ),
+                          );
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
+  }
+}
+
+class ClearCartAlert extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Provider<CartData>(
+        create: (context) => CartData(),
+        builder: (context, _) {
+          return AlertDialog(
+            title: Text('Are you sure?'),
+            content: SingleChildScrollView(
+              child: ListBody(
+                children: <Widget>[
+                  Text(
+                      'If confirmed all the data in the cart will be removed.'),
+                ],
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: Text('Cancel'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+              TextButton(
+                child: Text('Confirm'),
+                onPressed: () {
+                  context.read<CartData>().resetCart();
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          );
+        });
   }
 }

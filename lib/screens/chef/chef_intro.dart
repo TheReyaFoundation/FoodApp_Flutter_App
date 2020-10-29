@@ -17,7 +17,7 @@ class ChefIntro extends StatefulWidget {
 class _ChefIntroState extends State<ChefIntro> {
   PageController _controller = PageController();
   int _currentPage = 0;
-  int _lastSlideIndex = ChefIntroSlides().slides.length - 1;
+  int _lastSlideIndex = OnBoardingSlides().slides.length - 1;
 
   _setHasSeenChefIntroFlag() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -45,9 +45,9 @@ class _ChefIntroState extends State<ChefIntro> {
                   });
                 },
                 controller: _controller,
-                itemCount: ChefIntroSlides().slides.length,
+                itemCount: OnBoardingSlides().slides.length,
                 itemBuilder: (context, int index) {
-                  return ChefIntroSlides().slides[index];
+                  return OnBoardingSlides().slides[index];
                 },
               ),
             ),
@@ -55,7 +55,8 @@ class _ChefIntroState extends State<ChefIntro> {
             //Rounded scroll indicator
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(ChefIntroSlides().slides.length, (index) {
+              children:
+                  List.generate(OnBoardingSlides().slides.length, (index) {
                 return AnimatedContainer(
                   curve: Curves.easeIn,
                   margin: EdgeInsets.all(5.0),

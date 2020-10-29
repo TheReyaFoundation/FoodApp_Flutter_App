@@ -18,6 +18,7 @@ class ReferralEarningCard extends StatefulWidget {
 
 class _ReferralEarningCardState extends State<ReferralEarningCard> {
   DateFormat formatDate = DateFormat('yyyy-MM-dd');
+  String _appStartDate = '2020-10-10';
   DateTime _startDate = DateTime.now().subtract(Duration(days: 30));
   DateTime _lastDate = DateTime.now();
   CountryDataModel countryDataModel;
@@ -32,197 +33,246 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           var data = snapshot.data;
-          return Container(
-            padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: double.infinity,
-                  child: Card(
-                    elevation: 5.0,
-                    child: Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+          return SingleChildScrollView(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FutureBuilder(
+                    future: Referral().fetchReferredUsers(
+                        startDate: _appStartDate,
+                        lastDate: formatDate.format(_lastDate)),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        var allReferralEarningData = snapshot.data;
+                        return Container(
+                          width: double.infinity,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Card(
+                                  elevation: 5.0,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(20.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'TOTAL REFERRAL \nEARNINGS',
+                                          style: TextStyle(
+                                              fontSize: 16.0,
+                                              color: kPrimaryColor,
+                                              fontFamily: 'Calibre',
+                                              fontWeight: FontWeight.w500),
+                                        ).tr(),
+                                        SizedBox(height: 10.0),
+                                        Text(
+                                          '${countryDataModel.currency} ${allReferralEarningData['earnings']['totalReferralEarning']}',
+                                          style: kHeadTextStyle,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Card(
+                                  elevation: 5.0,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(20.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'TOTAL REFERRAL \nPAID',
+                                          style: TextStyle(
+                                              fontSize: 16.0,
+                                              color: kPrimaryColor,
+                                              fontFamily: 'Calibre',
+                                              fontWeight: FontWeight.w500),
+                                        ).tr(),
+                                        SizedBox(height: 10.0),
+                                        Text(
+                                          '${countryDataModel.currency} ${allReferralEarningData['earnings']['totalReferralPaid']}',
+                                          style: kHeadTextStyle,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      } else {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                    },
+                  ),
+                  SizedBox(height: 30.0),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Select Time Duration',
+                        style: labelTextStyle,
+                      ).tr(),
+                      Divider(),
+                      Row(
                         children: [
-                          Text(
-                            'TOTAL REFERRAL EARNINGS',
-                            style: TextStyle(
-                                fontSize: 16.0,
-                                color: kPrimaryColor,
-                                fontFamily: 'Calibre',
-                                fontWeight: FontWeight.w500),
-                          ).tr(),
-                          SizedBox(height: 10.0),
-                          Text(
-                            '${countryDataModel.currency} ${data['earnings']['totalReferralEarningTillDate']}',
-                            style: kHeadTextStyle,
+                          Text('From'),
+                          Spacer(),
+                          InkWell(
+                            onTap: () {
+                              showDatePicker(
+                                context: context,
+                                initialDate: _startDate ?? DateTime.now(),
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime.now(),
+                              ).then((value) {
+                                print(value);
+                                if (value != null) {
+                                  setState(() {
+                                    _startDate = value;
+                                  });
+                                }
+                              });
+                            },
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.date_range,
+                                  color: kPrimaryColor,
+                                ),
+                                SizedBox(width: 5.0),
+                                Text(
+                                  formatDate.format(_startDate) ?? '',
+                                  style: TextStyle(color: kPrimaryColor),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                    ),
+                      Divider(),
+                      Row(
+                        children: [
+                          Text('To'),
+                          Spacer(),
+                          InkWell(
+                            onTap: () {
+                              showDatePicker(
+                                context: context,
+                                initialDate: _lastDate ?? DateTime.now(),
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime.now(),
+                              ).then((value) {
+                                if (value != null) {
+                                  setState(() {
+                                    _lastDate = value;
+                                  });
+                                }
+                              });
+                            },
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.date_range,
+                                  color: kPrimaryColor,
+                                ),
+                                SizedBox(width: 5.0),
+                                Text(
+                                  formatDate.format(_lastDate) ?? '',
+                                  style: TextStyle(color: kPrimaryColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
                   ),
-                ),
-                SizedBox(height: 30.0),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Select Time Duration',
-                      style: labelTextStyle,
-                    ).tr(),
-                    Divider(),
-                    Row(
-                      children: [
-                        Text('From'),
-                        Spacer(),
-                        InkWell(
-                          onTap: () {
-                            showDatePicker(
-                              context: context,
-                              initialDate: _startDate ?? DateTime.now(),
-                              firstDate: DateTime(2020),
-                              lastDate: DateTime.now(),
-                            ).then((value) {
-                              print(value);
-                              if (value != null) {
-                                setState(() {
-                                  _startDate = value;
-                                });
-                              }
-                            });
-                          },
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.date_range,
-                                color: kPrimaryColor,
-                              ),
-                              SizedBox(width: 5.0),
-                              Text(
-                                formatDate.format(_startDate) ?? '',
-                                style: TextStyle(color: kPrimaryColor),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    Divider(),
-                    Row(
-                      children: [
-                        Text('To'),
-                        Spacer(),
-                        InkWell(
-                          onTap: () {
-                            showDatePicker(
-                              context: context,
-                              initialDate: _lastDate ?? DateTime.now(),
-                              firstDate: DateTime(2020),
-                              lastDate: DateTime.now(),
-                            ).then((value) {
-                              if (value != null) {
-                                setState(() {
-                                  _lastDate = value;
-                                });
-                              }
-                            });
-                          },
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.date_range,
-                                color: kPrimaryColor,
-                              ),
-                              SizedBox(width: 5.0),
-                              Text(
-                                formatDate.format(_lastDate) ?? '',
-                                style: TextStyle(color: kPrimaryColor),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-                SizedBox(height: 30.0),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Card(
-                        elevation: 5.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'EARNINGS',
-                                style: TextStyle(
-                                    fontSize: 16.0,
-                                    color: kPrimaryColor,
-                                    fontFamily: 'Calibre',
-                                    fontWeight: FontWeight.w500),
-                              ).tr(),
-                              SizedBox(height: 10.0),
-                              Text(
-                                '${countryDataModel.currency} ${data['earnings']['totalReferralEarning']}',
-                                style: kHeadTextStyle,
-                              ),
-                            ],
+                  SizedBox(height: 30.0),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Card(
+                          elevation: 5.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'EARNINGS',
+                                  style: TextStyle(
+                                      fontSize: 16.0,
+                                      color: kPrimaryColor,
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500),
+                                ).tr(),
+                                SizedBox(height: 10.0),
+                                Text(
+                                  '${countryDataModel.currency} ${data['earnings']['totalReferralEarning']}',
+                                  style: kHeadTextStyle,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Card(
-                        elevation: 5.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'PAID',
-                                style: TextStyle(
-                                    fontSize: 16.0,
-                                    color: kPrimaryColor,
-                                    fontFamily: 'Calibre',
-                                    fontWeight: FontWeight.w500),
-                              ).tr(),
-                              SizedBox(height: 10.0),
-                              Text(
-                                '${countryDataModel.currency} ${data['earnings']['totalReferralPaid']}',
-                                style: kHeadTextStyle,
-                              ),
-                            ],
+                      Expanded(
+                        child: Card(
+                          elevation: 5.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'PAID',
+                                  style: TextStyle(
+                                      fontSize: 16.0,
+                                      color: kPrimaryColor,
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500),
+                                ).tr(),
+                                SizedBox(height: 10.0),
+                                Text(
+                                  '${countryDataModel.currency} ${data['earnings']['totalReferralPaid']}',
+                                  style: kHeadTextStyle,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    )
-                  ],
-                ),
-                SizedBox(height: 30.0),
-                Text(
-                  'All Referrals',
-                  style: labelTextStyle,
-                ).tr(),
-                SizedBox(height: 20.0),
-                if (data['earnings']['referredUsers'].length > 0)
-                  Column(
-                    children: List.generate(
-                      data['earnings']['referredUsers'].length,
-                      (index) => ReferredUserCard(
-                        name:
-                            '${data['earnings']['referredUsers'][index]['userName']}',
-                        amount:
-                            '${data['earnings']['referredUsers'][index]['totalReferralAmount']}',
-                      ),
-                    ),
+                      )
+                    ],
                   ),
-              ],
+                  SizedBox(height: 30.0),
+                  Text(
+                    'All Referrals',
+                    style: labelTextStyle,
+                  ).tr(),
+                  SizedBox(height: 20.0),
+                  if (data['earnings']['allReferrals'].length > 0)
+                    Column(
+                      children: List.generate(
+                        data['earnings']['allReferrals'].length,
+                        (index) => ReferredUserCard(
+                          userId:
+                              '${data['earnings']['allReferrals'][index]['userId']}',
+                          name:
+                              '${data['earnings']['allReferrals'][index]['fullName']}',
+                          amount: '',
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           );
         } else {

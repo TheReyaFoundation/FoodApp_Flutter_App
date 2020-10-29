@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
+import 'package:toast/toast.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class OrderCountButton extends StatefulWidget {
   OrderCountButton({@required this.dish});
@@ -12,17 +13,124 @@ class OrderCountButton extends StatefulWidget {
 }
 
 class _OrderCountButtonState extends State<OrderCountButton> {
-  @override
-  void initState() {
-    super.initState();
+  int _count = 0;
+
+  void _addToCart(DishModel dish) {
+    int itemRemaining = dish.servingCount - dish.totalQuantitySold;
+    if (itemRemaining > 0 && _count < itemRemaining) {
+      if (_canAddDish(dish)) {
+        context.read<CartData>().addToCart(dish: dish);
+        Toast.show('Item added to cart'.tr(), context,
+            duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        _count++;
+      } else {
+        Toast.show(
+            'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
+                .tr(),
+            context,
+            duration: Toast.LENGTH_LONG);
+      }
+    } else {
+      Toast.show('Out of stock'.tr(), context, duration: Toast.LENGTH_LONG);
+    }
   }
 
-  void _addToCart(dish) {
-    context.read<CartData>().addToCart(dish: dish);
+  // void _addToCart(DishModel dish) {
+  //   int itemRemaining = dish.servingCount - dish.totalQuantitySold;
+  //   if (itemRemaining > 0 && _count < itemRemaining) {
+  //     context.read<CartData>().addToCart(dish: dish);
+  //     Toast.show('Item added to cart'.tr(), context,
+  //         duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+  //     _count++;
+  //   } else {
+  //     Toast.show('Out of stock'.tr(), context, duration: Toast.LENGTH_LONG);
+  //   }
+  // }
+
+  //dish supply time has to be same or near 10 min in order to add multiple dishes
+  bool _canAddDish(DishModel dish) {
+    Map cart = context.read<CartData>().cart;
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    DateTime currentDishSupplyStartTime =
+        format.parse(dish.dishSupplyStartDateTime);
+    String currentDishId = dish.productOfferingId;
+    if (cart != null && cart.length > 0) {
+      for (Map cartDish in cart.values) {
+        var format = DateFormat("h:mma, dd MMMM yyyy");
+        DateTime supplyStartTime =
+            format.parse(cartDish['dish'].dishSupplyStartDateTime);
+        if (cartDish['dish'].userId != dish.userId) {
+          return true;
+        }
+        if (cartDish['dish'].productOfferingId == currentDishId) {
+          return true;
+        }
+        if (currentDishSupplyStartTime.isAtSameMomentAs(supplyStartTime)) {
+          if (cartDish['dish'].userId == dish.userId) {
+            return true;
+          }
+        }
+      }
+      return false;
+    } else {
+      return true;
+    }
   }
 
-  void _removeFromCart(dish) {
-    context.read<CartData>().removeFromCart(dish: dish);
+  void _removeFromCart(screenContext, dish) {
+    var count = context
+        .read<CartData>()
+        .savedCart[widget.dish.productOfferingId]['count'];
+    if (count <= 1) {
+      _removeDish(screenContext, dish);
+    } else {
+      context.read<CartData>().removeFromCart(dish: dish);
+      Toast.show('Item removed from cart'.tr(), screenContext,
+          duration: Toast.LENGTH_LONG, backgroundColor: Colors.orange);
+      _count--;
+    }
+  }
+
+  void _removeDish(screenContext, dish) {
+    showDialog<void>(
+      context: screenContext,
+      barrierDismissible: false, // user must tap button!
+      builder: (screenContext) {
+        return ChangeNotifierProvider(
+          create: (screenContext) => CartData(),
+          child: AlertDialog(
+            title: Text('Are you sure?').tr(),
+            content: SingleChildScrollView(
+              child: ListBody(
+                children: <Widget>[
+                  Text('If confirmed this dish will be removed from the cart.')
+                      .tr(),
+                ],
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: Text('Cancel'),
+                onPressed: () {
+                  Navigator.of(screenContext).pop();
+                },
+              ),
+              TextButton(
+                child: Text('Confirm'),
+                onPressed: () {
+                  context.read<CartData>().removeFromCart(dish: dish);
+                  Toast.show('Item removed from cart'.tr(), screenContext,
+                      duration: Toast.LENGTH_LONG,
+                      backgroundColor: Colors.orange);
+                  _count = 0;
+                  Navigator.of(screenContext).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -36,7 +144,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         children: [
           InkWell(
             onTap: () {
-              _removeFromCart(widget.dish);
+              _removeFromCart(context, widget.dish);
             },
             child: Container(
               padding: EdgeInsets.all(4.0),

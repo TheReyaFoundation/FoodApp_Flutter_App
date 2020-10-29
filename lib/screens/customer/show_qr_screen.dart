@@ -1,18 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/order_item_card.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/order.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+import 'package:map_launcher/map_launcher.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 class ShowQRScreen extends StatelessWidget {
   final String userOrderId;
   final String orderId;
+  final String status;
 
   const ShowQRScreen(
-      {Key key, @required this.userOrderId, @required this.orderId})
+      {Key key,
+      @required this.userOrderId,
+      @required this.orderId,
+      @required this.status})
       : super(key: key);
+
+  void _openMap(DishModel dish) async {
+    final availableMaps = await MapLauncher.installedMaps;
+
+    await availableMaps.first.showMarker(
+      coords: Coords(double.parse(dish.pickupLocation.lat),
+          double.parse(dish.pickupLocation.long)),
+      title: dish.supplyLocation,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
@@ -54,10 +72,10 @@ class ShowQRScreen extends StatelessWidget {
                       future: Order().getOrderDetailForConsumer(orderId),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
+                          print(snapshot.data);
                           Map data = snapshot.data['products'];
                           List orders = data.values.toList();
                           List orderIds = orders[0].keys.toList();
-                          print(orders[0].values.toList());
                           return Column(
                             children: List.generate(orderIds.length, (index) {
                               print(index);
@@ -69,15 +87,29 @@ class ShowQRScreen extends StatelessWidget {
                                     DishModel dish = snapshot.data;
                                     var dishData = orders[0].values.toList();
                                     return Container(
-                                      width: screenSize.width * 0.7,
+                                      width: screenSize.width * 0.8,
                                       child: Column(
                                         children: [
-                                          OrderItemCard(
-                                            dish: dish,
-                                            price: dishData[index]['price']
-                                                .toString(),
-                                            count: dishData[index]['count']
-                                                .toString(),
+                                          Row(
+                                            children: [
+                                              OrderItemCard(
+                                                dish: dish,
+                                                price: dishData[index]['price']
+                                                    .toString(),
+                                                count: dishData[index]['count']
+                                                    .toString(),
+                                                status: status,
+                                              ),
+                                              IconButton(
+                                                icon: FaIcon(
+                                                  FontAwesomeIcons.directions,
+                                                  color: kCustomerPrimaryColor,
+                                                ),
+                                                onPressed: () {
+                                                  _openMap(dish);
+                                                },
+                                              )
+                                            ],
                                           ),
                                           Divider(),
                                         ],
