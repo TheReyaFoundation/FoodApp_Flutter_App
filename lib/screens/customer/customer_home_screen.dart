@@ -241,26 +241,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       children: List.generate(
                                           globalDishProvider
                                               .filteredDish.length, (index) {
-                                        return _isClosed(globalDishProvider
-                                                .filteredDish[index])
-                                            ? Column(
-                                                children: [
-                                                  CustomerDishItemCard(
-                                                    dish: globalDishProvider
-                                                        .filteredDish[index],
-                                                    userLocation:
-                                                        globalDishProvider
-                                                            .userLatLong,
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                            vertical: 5.0),
-                                                    child: Divider(),
-                                                  ),
-                                                ],
-                                              )
-                                            : SizedBox();
+                                        return Column(
+                                          children: [
+                                            CustomerDishItemCard(
+                                              dish: globalDishProvider
+                                                  .filteredDish[index],
+                                              userLocation: globalDishProvider
+                                                  .userLatLong,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                  vertical: 5.0),
+                                              child: Divider(),
+                                            ),
+                                          ],
+                                        );
                                       }),
                                     ),
                                   )
