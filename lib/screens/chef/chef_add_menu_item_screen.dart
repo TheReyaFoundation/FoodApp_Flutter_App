@@ -49,7 +49,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   User _userData;
   String _message;
   List<String> _priceTypeList = ['Per Unit', 'Per Serve'];
-  List<String> _unitType = ['gm', 'kg'];
+  List<String> _unitType = ['gm', 'kg', 'lb', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;

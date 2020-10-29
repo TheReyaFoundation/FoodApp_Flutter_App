@@ -265,7 +265,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                   ),
                                 ),
                                 SizedBox(height: 30.0),
-                                gst != null
+                                currencyModel != null && gst != null
                                     ? Column(
                                         children: [
                                           Row(

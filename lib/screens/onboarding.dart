@@ -16,15 +16,15 @@ class OnBoarding extends StatefulWidget {
   _OnBoardingState createState() => _OnBoardingState();
 }
 
-void _setHasSeenCustomerIntroFlag() async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  prefs.setBool('hasSeenOnBoarding', true);
-}
-
 class _OnBoardingState extends State<OnBoarding> {
   PageController _controller = PageController();
   int _currentPage = 0;
   int _lastSlideIndex = OnBoardingSlides().slides.length - 1;
+
+  void _setHasSeenCustomerIntroFlag() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool('hasSeenOnBoarding', true);
+  }
 
   @override
   void dispose() {

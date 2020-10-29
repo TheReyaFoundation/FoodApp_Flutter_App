@@ -79,11 +79,6 @@ class CustomerOrdersScreen extends StatelessWidget {
                       } catch (e) {
                         return b.createdAt.compareTo(a.createdAt);
                       }
-                      if (a.createdOn != null) {
-                        return a.createdOn.compareTo(b.createdOn);
-                      } else {
-                        return a.createdAt.compareTo(b.createdAt);
-                      }
                     });
                   }
                   return SmartRefresher(
@@ -93,72 +88,101 @@ class CustomerOrdersScreen extends StatelessWidget {
                       refreshController.refreshCompleted();
                     },
                     child: data != null
-                        ? ListView.builder(
-                            itemCount: data.length,
-                            itemBuilder: (context, index) {
-                              return Column(
-                                children: [
-                                  ListTile(
-                                    onTap: () {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  ShowQRScreen(
-                                                      userOrderId: data[index]
-                                                          .userOrderId,
-                                                      orderId:
-                                                          data[index].orderId,
-                                                      status: data[index]
-                                                          .orderStatus)));
-                                    },
-                                    leading: Icon(Icons.fastfood),
-                                    title: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        SizedBox(height: 5.0),
-                                        RichText(
-                                          text: TextSpan(
-                                            text: 'Order ID: ',
-                                            style: DefaultTextStyle.of(context)
-                                                .style,
-                                            children: <TextSpan>[
-                                              TextSpan(
-                                                text:
-                                                    '${data[index].userOrderId}',
-                                                style: TextStyle(
-                                                    fontWeight:
-                                                        FontWeight.bold),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        SizedBox(height: 5.0),
-                                        Row(
-                                          children: [
-                                            Text(
-                                              '${data[index].createdAt.day}/${data[index].createdAt.month}/${data[index].createdAt.year}',
-                                              style: TextStyle(fontSize: 10.0),
+                        ? Container(
+                            child: data.length > 0
+                                ? ListView.builder(
+                                    itemCount: data.length,
+                                    itemBuilder: (context, index) {
+                                      return Column(
+                                        children: [
+                                          ListTile(
+                                            onTap: () {
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          ShowQRScreen(
+                                                              userOrderId: data[
+                                                                      index]
+                                                                  .userOrderId,
+                                                              orderId:
+                                                                  data[index]
+                                                                      .orderId,
+                                                              status: data[
+                                                                      index]
+                                                                  .orderStatus)));
+                                            },
+                                            leading: Icon(Icons.fastfood),
+                                            title: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                SizedBox(height: 5.0),
+                                                RichText(
+                                                  text: TextSpan(
+                                                    text: 'Order ID: ',
+                                                    style: DefaultTextStyle.of(
+                                                            context)
+                                                        .style,
+                                                    children: <TextSpan>[
+                                                      TextSpan(
+                                                        text:
+                                                            '${data[index].userOrderId}',
+                                                        style: TextStyle(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .bold),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                SizedBox(height: 5.0),
+                                                Row(
+                                                  children: [
+                                                    Text(
+                                                      '${data[index].createdAt.day}/${data[index].createdAt.month}/${data[index].createdAt.year}',
+                                                      style: TextStyle(
+                                                          fontSize: 10.0),
+                                                    ),
+                                                    SizedBox(width: 5.0),
+                                                    SmallChip(
+                                                        label: _orderStatus(
+                                                            data[index]
+                                                                .orderStatus),
+                                                        color: _getStatusColor(
+                                                            data[index]
+                                                                .orderStatus))
+                                                  ],
+                                                ),
+                                                SizedBox(height: 5.0),
+                                              ],
                                             ),
-                                            SizedBox(width: 5.0),
-                                            SmallChip(
-                                                label: _orderStatus(
-                                                    data[index].orderStatus),
-                                                color: _getStatusColor(
-                                                    data[index].orderStatus))
-                                          ],
-                                        ),
-                                        SizedBox(height: 5.0),
-                                      ],
+                                            trailing: Text(
+                                                '${currencyModel?.currency} ${data[index].amount}'),
+                                          ),
+                                          Divider(),
+                                        ],
+                                      );
+                                    },
+                                  )
+                                : Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 50.0),
+                                      child: Column(
+                                        children: [
+                                          Icon(
+                                            Icons.restaurant_menu,
+                                            color: Colors.black12,
+                                            size: 100.0,
+                                          ),
+                                          Text(
+                                            'No Orders Yet',
+                                            style: kSecondaryLabelStyle,
+                                          ).tr()
+                                        ],
+                                      ),
                                     ),
-                                    trailing: Text(
-                                        '${currencyModel?.currency} ${data[index].amount}'),
                                   ),
-                                  Divider(),
-                                ],
-                              );
-                            },
                           )
                         : Center(child: CircularProgressIndicator()),
                   );

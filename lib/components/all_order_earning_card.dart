@@ -24,7 +24,7 @@ class AllOrderEarningCard extends StatelessWidget {
         children: [
           //daily earning
           Text(
-            'TOTAL EARNING',
+            'LIFETIME EARNINGS',
             style: kDashboardHeadingTextStyle,
           ).tr(),
           SizedBox(height: 15.0),

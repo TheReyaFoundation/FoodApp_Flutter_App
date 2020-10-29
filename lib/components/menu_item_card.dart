@@ -39,92 +39,108 @@ class MenuItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pWidth = MediaQuery.of(context).size.width;
-    return Row(
-      children: [
-        InkWell(
-          onTap: onPressed,
-          child: DishThumbnailBox(
-            imagePath: dish.images.length > 0 ? dish.images[0] : null,
-            isVeg: dish.foodType == 'veg',
-            isNonVeg: dish.foodType == 'non-veg',
+    return Container(
+      width: pWidth * 0.9,
+      child: Row(
+        children: [
+          InkWell(
+            onTap: onPressed,
+            child: DishThumbnailBox(
+              imagePath: dish.images.length > 0 ? dish.images[0] : null,
+              isVeg: dish.foodType == 'veg',
+              isNonVeg: dish.foodType == 'non-veg',
+            ),
           ),
-        ),
-        SizedBox(width: 10.0),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              onTap: onPressed,
-              child: Container(
-                width: pWidth * 0.45,
-                child: Text(
-                  dish.productName ?? '',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontSize: pWidth * 0.045,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black87,
+          SizedBox(width: 10.0),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: onPressed,
+                child: Container(
+                  width: pWidth * 0.68,
+                  child: Text(
+                    dish.productName ?? '',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Calibre',
+                      fontSize: pWidth * 0.040,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black87,
+                    ),
                   ),
                 ),
               ),
-            ),
-            SizedBox(height: 1.0),
-            Row(
-              children: [
-                SmallChip(
-                  label:
-                      dish.servingArea == 'local' ? 'My Clients' : 'All Users',
-                  color:
-                      dish.servingArea == 'local' ? Colors.cyan : Colors.purple,
-                ),
-                SizedBox(width: 5.0),
-                SmallChip(
-                  label: 'Qty: ${dish.servingCount}',
-                  color:
-                      dish.servingArea == 'local' ? Colors.cyan : Colors.purple,
-                ),
-                SizedBox(width: 5.0),
-                SmallChip(
-                  label:
-                      dish.publishStatus == 'Published' ? 'LIVE' : 'InActive',
-                  color: dish.publishStatus == 'Published'
-                      ? Colors.green
-                      : Colors.red,
-                ),
-              ],
-            ),
-            SizedBox(height: 10.0),
-            OrderTimeLeftText(dish: dish),
-            Container(
-              height: 20.0,
-              child: Switch(
-                value: dish.publishStatus == 'Published' ? true : false,
-                onChanged: onPublishToggle,
+              SizedBox(height: 5.0),
+              Row(
+                children: [
+                  SmallChip(
+                    label: dish.servingArea == 'local'
+                        ? 'My Clients'
+                        : 'All Users',
+                    color: dish.servingArea == 'local'
+                        ? Colors.cyan
+                        : Colors.purple,
+                  ),
+                  SizedBox(width: 5.0),
+                  SmallChip(
+                    label: 'Qty: ${dish.servingCount}',
+                    color: dish.servingArea == 'local'
+                        ? Colors.cyan
+                        : Colors.purple,
+                  ),
+                  SizedBox(width: 5.0),
+                  SmallChip(
+                    label:
+                        dish.publishStatus == 'Published' ? 'LIVE' : 'InActive',
+                    color: dish.publishStatus == 'Published'
+                        ? Colors.green
+                        : Colors.red,
+                  ),
+                ],
               ),
-            )
-          ],
-        ),
-        SizedBox(width: 5.0),
-        if (dish != null && dish.totalQuantitySold < 1) Spacer(),
-        if (dish != null && dish.totalQuantitySold < 1)
-          InkWell(
-            onTap: onUpdate,
-            child: Icon(
-              Icons.border_color,
-              size: 17.0,
-            ),
-          ),
-        SizedBox(width: 20.0),
-        if (dish != null && dish.totalQuantitySold < 1)
-          InkWell(
-            onTap: onDelete,
-            child: Icon(
-              Icons.delete,
-              color: kPrimaryColor,
-            ),
-          ),
-      ],
+              SizedBox(height: 10.0),
+              OrderTimeLeftText(dish: dish),
+              Container(
+                width: pWidth * 0.68,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      height: 20.0,
+                      child: Switch(
+                        value: dish.publishStatus == 'Published' ? true : false,
+                        onChanged: onPublishToggle,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        if (dish != null && dish.totalQuantitySold < 1)
+                          InkWell(
+                            onTap: onUpdate,
+                            child: Icon(
+                              Icons.border_color,
+                              size: 17.0,
+                            ),
+                          ),
+                        SizedBox(width: 20.0),
+                        if (dish != null && dish.totalQuantitySold < 1)
+                          InkWell(
+                            onTap: onDelete,
+                            child: Icon(
+                              Icons.delete,
+                              color: kPrimaryColor,
+                            ),
+                          ),
+                      ],
+                    )
+                  ],
+                ),
+              )
+            ],
+          )
+        ],
+      ),
     );
   }
 }

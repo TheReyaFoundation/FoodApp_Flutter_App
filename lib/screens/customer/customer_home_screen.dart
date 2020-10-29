@@ -6,6 +6,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/image_slider.dart';
+import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -63,6 +64,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
           );
+    }
+  }
+
+  bool _isClosed(DishModel dish) {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    DateTime endTime = format.parse(dish.orderCloseDateTime);
+    if (timeNow.isBefore(endTime)) {
+      return false;
+    } else {
+      return true;
     }
   }
 
@@ -229,21 +241,26 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       children: List.generate(
                                           globalDishProvider
                                               .filteredDish.length, (index) {
-                                        return Column(
-                                          children: [
-                                            CustomerDishItemCard(
-                                              dish: globalDishProvider
-                                                  .filteredDish[index],
-                                              userLocation: globalDishProvider
-                                                  .userLatLong,
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: 5.0),
-                                              child: Divider(),
-                                            ),
-                                          ],
-                                        );
+                                        return _isClosed(globalDishProvider
+                                                .filteredDish[index])
+                                            ? Column(
+                                                children: [
+                                                  CustomerDishItemCard(
+                                                    dish: globalDishProvider
+                                                        .filteredDish[index],
+                                                    userLocation:
+                                                        globalDishProvider
+                                                            .userLatLong,
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            vertical: 5.0),
+                                                    child: Divider(),
+                                                  ),
+                                                ],
+                                              )
+                                            : SizedBox();
                                       }),
                                     ),
                                   )

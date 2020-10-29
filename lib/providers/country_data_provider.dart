@@ -6,12 +6,18 @@ class CountryDataProvider {
     var countryData = await LocationHelper().fetchCountryFromGeoCode();
     if (countryData != null) {
       String countryCode = countryData['short_name'];
+      print(countryData['long_name']);
       if (countryCode == 'IN') {
         CountryDataModel countryData = CountryDataModel(
             currency: '₹', countryCode: 'IN', countryName: 'India');
         return countryData;
+      } else if (countryCode == 'CA') {
+        CountryDataModel countryData = CountryDataModel(
+            currency: 'CAD', countryCode: 'CA', countryName: 'Canada');
+        return countryData;
       } else {
-        CountryDataModel countryData = CountryDataModel(currency: '\$');
+        CountryDataModel countryData = CountryDataModel(
+            currency: 'USD', countryCode: countryCode, countryName: '');
         return countryData;
       }
     } else {

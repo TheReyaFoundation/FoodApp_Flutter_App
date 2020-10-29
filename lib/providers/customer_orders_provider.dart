@@ -15,8 +15,11 @@ class CustomerOrdersProvider extends ChangeNotifier {
     _orders = null;
     notifyListeners();
     List<OrderModel> orders = await Order().consumerOrders();
-    if (orders != null && orders.length > 0) {
+    if (orders != null) {
       _orders = orders;
+      notifyListeners();
+    } else {
+      _orders = [];
       notifyListeners();
     }
   }

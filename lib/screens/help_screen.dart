@@ -14,7 +14,7 @@ class _HelpScreenState extends State<HelpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Help'),
+        title: Text('FAQs'),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,

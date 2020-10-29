@@ -8,6 +8,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ChefJoinBasicForm extends StatefulWidget {
   ChefJoinBasicForm({
@@ -141,6 +142,15 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
     );
   }
 
+  _launchTermsAndConditionsURL() async {
+    const url = 'https://fac1world.com/terms-and-conditions.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -172,11 +182,12 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
                         SizedBox(height: 5.0),
                         InkWell(
                           onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        TermsAndConditions()));
+                            // Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //         builder: (context) =>
+                            //             TermsAndConditions()));
+                            _launchTermsAndConditionsURL();
                           },
                           child: Text(
                             'Terms & Conditions'.tr(),

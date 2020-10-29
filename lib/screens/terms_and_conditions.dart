@@ -14,7 +14,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Term\'s & Conditions').tr(),
+        title: Text('Terms & Conditions').tr(),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,

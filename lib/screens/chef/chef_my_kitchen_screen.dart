@@ -180,19 +180,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             SizedBox(height: 5),
             SmallButton(
               text: 'ADD ITEM'.tr(),
-              onPressed: () async {
-                List<DishModel> addedDishes = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ChefAddMenuItemScreen(),
-                  ),
-                );
-                if (addedDishes != null) {
-                  setState(() {
-                    _dishList += addedDishes;
-                  });
-                }
-              },
+              onPressed: _addDish,
             )
           ],
         ),
@@ -209,6 +197,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print('dishList: $_dishList');
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -242,7 +231,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                 ).tr(),
               ),
               Expanded(
-                child: _dishList.length > 0
+                child: _dishList != null && _dishList.length > 0
                     ? ListView.builder(
                         key: UniqueKey(),
                         itemCount: _dishList.length,

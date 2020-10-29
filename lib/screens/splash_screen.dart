@@ -25,17 +25,21 @@ class _SplashScreenState extends State<SplashScreen> {
     if (countryData != null) {
       bool hasOnBoardingSeen = await _hasSeenOnBoarding();
       if (!hasOnBoardingSeen) {
-        Navigator.pushAndRemoveUntil(
-            context,
-            CupertinoPageRoute(builder: (context) => OnBoarding()),
-            (route) => false);
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              CupertinoPageRoute(builder: (context) => OnBoarding()),
+              (route) => false);
+        });
       } else {
-        Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (context) => SelectRoleScreen(),
-            ),
-            (route) => false);
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SelectRoleScreen(),
+              ),
+              (route) => false);
+        });
       }
     } else {
       Toast.show('Failed to get country data', context, duration: 50);
@@ -62,8 +66,8 @@ class _SplashScreenState extends State<SplashScreen> {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'assets/images/splash.png',
-              fit: BoxFit.cover,
+              'assets/images/splash_screen.jpg',
+              fit: BoxFit.fill,
             ),
             SpinKitWanderingCubes(
               color: Colors.white,

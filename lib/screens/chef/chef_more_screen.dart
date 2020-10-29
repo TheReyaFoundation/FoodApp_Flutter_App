@@ -10,6 +10,7 @@ import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
 import 'package:foodapp_master/screens/onboarding.dart';
+import 'package:foodapp_master/screens/onboarding_help.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
@@ -151,6 +152,33 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
         );
       },
     );
+  }
+
+  void _launchFaq() async {
+    const url = 'https://fac1world.com/faq.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  void _launchPrivacyPolicy() async {
+    const url = 'https://fac1world.com/privacy-policy.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  void _launchTerms() async {
+    const url = 'https://fac1world.com/terms-and-conditions.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 
   @override
@@ -382,37 +410,31 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         text: 'Contact Us'.tr(),
                       ),
                       OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return TermsAndConditions();
-                          }));
-                        },
-                        text: 'Term’s & Conditions'.tr(),
+                        onPressed: _launchTerms,
+                        text: 'Terms & Conditions'.tr(),
                       ),
                       OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return PrivacyPolicy();
-                          }));
-                        },
+                        onPressed: _launchPrivacyPolicy,
                         text: 'Privacy Policy'.tr(),
                       ),
+                      // OptionTextLink(
+                      //   onPressed: () {
+                      //     Navigator.push((context),
+                      //         CupertinoPageRoute(builder: (context) {
+                      //       return HelpScreen();
+                      //     }));
+                      //   },
+                      //   text: 'FAQs'.tr(),
+                      // ),
                       OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return HelpScreen();
-                          }));
-                        },
-                        text: 'FAQ'.tr(),
+                        onPressed: _launchFaq,
+                        text: 'FAQs'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
                           Navigator.push((context),
                               CupertinoPageRoute(builder: (context) {
-                            return OnBoarding();
+                            return OnBoardingHelp();
                           }));
                         },
                         text: 'Help'.tr(),

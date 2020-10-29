@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
+import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:strings/strings.dart';
 
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
@@ -59,6 +64,15 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
+  Future<Map> _getUserData(String chefPhone) async {
+    var userDetails = await UserData().getCustomerData(phoneNumber: chefPhone);
+    if (userDetails != null) {
+      return userDetails['User'];
+    } else {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final CountryDataModel currencyModel =
@@ -92,14 +106,37 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             children: [
               Container(
                 child: Text(
-                  widget.dish.productName ?? '',
+                  camelize(widget.dish.productName) ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: kDishTitleTextStyle,
                 ),
               ),
-              Text(
-                '${_calculateDistance()} KM',
-                style: kSecondaryLabelStyle,
+              Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 5.0),
+                    child: FutureBuilder(
+                      future: _getUserData(widget.dish.phoneNumber),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          return SmallChip(
+                              label: camelize(snapshot.data['fullName']),
+                              color: kCustomerPrimaryColor);
+                        } else {
+                          return SpinKitThreeBounce(
+                            color: Colors.blue,
+                            size: 10.0,
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                  SizedBox(width: 10.0),
+                  Text(
+                    '${_calculateDistance()} KM',
+                    style: kSecondaryLabelStyle,
+                  ),
+                ],
               ),
               Text(
                 'ORDER BEFORE: ${widget.dish.orderCloseDateTime}',
