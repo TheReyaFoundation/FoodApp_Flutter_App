@@ -148,27 +148,93 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
     );
   }
 
-  Widget _buildSubmitButton() {
+  Future<void> _showNoticeDialog({context, bool isSkip}) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Confirm Registration'),
+          content: SingleChildScrollView(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: Colors.blueGrey),
+              child: Text(
+                'Submit FSSAI registration details within two weeks at info@fackitchen.com to become a confirmed Chef!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Calibre',
+                  fontSize: 15.0,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
+              ).tr(),
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('Register'),
+              onPressed: () async {
+                Navigator.of(context).pop();
+                if (isSkip) {
+                  _skip();
+                } else {
+                  SharedPreferences prefs =
+                      await SharedPreferences.getInstance();
+                  Map userJoinBankData = {
+                    'bankname': _bankName,
+                    'accountNumber': _accountNumber,
+                    'ifsc_code': _IFSCCode,
+                  };
+                  prefs.setString(
+                      'userJoinBankData', jsonEncode(userJoinBankData));
+                  print(widget.isCustomer);
+                  if (widget.isCustomer == true) {
+                    print('converting customer');
+                    _convertToChef();
+                  } else {
+                    print('new chef');
+                    _registerChef();
+                  }
+                }
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildSubmitButton(context) {
     return LargeButton(
       onPressed: () async {
         if (_bankFormKey.currentState.validate()) {
           _bankFormKey.currentState.save();
+          _showNoticeDialog(context: context, isSkip: false);
 
-          SharedPreferences prefs = await SharedPreferences.getInstance();
-          Map userJoinBankData = {
-            'bankname': _bankName,
-            'accountNumber': _accountNumber,
-            'ifsc_code': _IFSCCode,
-          };
-          prefs.setString('userJoinBankData', jsonEncode(userJoinBankData));
-          print(widget.isCustomer);
-          if (widget.isCustomer == true) {
-            print('converting customer');
-            _convertToChef();
-          } else {
-            print('new chef');
-            _registerChef();
-          }
+          // SharedPreferences prefs = await SharedPreferences.getInstance();
+          // Map userJoinBankData = {
+          //   'bankname': _bankName,
+          //   'accountNumber': _accountNumber,
+          //   'ifsc_code': _IFSCCode,
+          // };
+          // prefs.setString('userJoinBankData', jsonEncode(userJoinBankData));
+          // print(widget.isCustomer);
+          // if (widget.isCustomer == true) {
+          //   print('converting customer');
+          //   _convertToChef();
+          // } else {
+          //   print('new chef');
+          //   _registerChef();
+          // }
         }
       },
       text: 'SUBMIT',
@@ -191,9 +257,9 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       prefs.setString('userPhone', userData.user.phoneNumber);
       prefs.setString('userId', userData.user.userId);
       prefs.setString('userEmail', userData.user.email);
-      prefs.setString('customerPhone', userData.user.phoneNumber);
-      prefs.setString('customerId', userData.user.userId);
-      prefs.setString('customerEmail', userData.user.email);
+      // prefs.setString('customerPhone', userData.user.phoneNumber);
+      // prefs.setString('customerId', userData.user.userId);
+      // prefs.setString('customerEmail', userData.user.email);
 
       Navigator.push(
         context,
@@ -294,24 +360,7 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
                       SizedBox(
                         height: 25.0,
                       ),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 20.0, vertical: 20.0),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.blueGrey),
-                        child: Text(
-                          'Submit FSSAI registration details within two weeks at info@fackitchen.com to become a confirmed Chef!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'Calibre',
-                            fontSize: 15.0,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
-                        ).tr(),
-                      ),
-                      SizedBox(height: 20.0),
+
                       ShowMessage(
                         message: _message,
                         isError: true,
@@ -327,9 +376,13 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
             padding: EdgeInsets.symmetric(horizontal: 20.0),
             child: Column(
               children: [
-                _buildSubmitButton(),
+                _buildSubmitButton(context),
                 SizedBox(width: 5.0),
-                FlatButton(onPressed: _skip, child: Text('SKIP & SUBMIT'))
+                FlatButton(
+                    onPressed: () {
+                      _showNoticeDialog(context: context, isSkip: true);
+                    },
+                    child: Text('SKIP & SUBMIT'))
               ],
             ),
           ),

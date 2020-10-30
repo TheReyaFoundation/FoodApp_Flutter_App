@@ -25,7 +25,9 @@ class ChefDashboardPage extends StatelessWidget {
             ChefEarningReferralEarningToggle(
               bgColor: Colors.white,
               pageOne: ChefLocalDashboardPage(),
-              pageTwo: ReferralEarningCard(),
+              pageTwo: ReferralEarningCard(
+                userType: 'chef',
+              ),
             )
           ],
         ),

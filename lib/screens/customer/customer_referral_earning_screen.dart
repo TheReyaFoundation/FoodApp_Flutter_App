@@ -34,7 +34,9 @@ class _CustomerReferralEarningScreenState
         ),
         backgroundColor: kCustomerPrimaryColor,
       ),
-      body: ReferralEarningCard(),
+      body: ReferralEarningCard(
+        userType: 'customer',
+      ),
     );
   }
 }

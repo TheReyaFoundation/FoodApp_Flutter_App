@@ -83,6 +83,20 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           OrderTimeLeftText(
                             dish: widget.dish,
                           ),
+                          SizedBox(height: 20.0),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Order Before:',
+                                style: kPrimaryLabelStyle,
+                              ),
+                              Text(
+                                '${widget.dish.orderCloseDateTime}',
+                                style: kSecondaryLabelStyle,
+                              )
+                            ],
+                          )
                         ],
                       ),
                       Spacer(),

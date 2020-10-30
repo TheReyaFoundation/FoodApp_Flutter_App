@@ -3,6 +3,7 @@ import 'package:foodapp_master/components/menu_item_details.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:strings/strings.dart';
 
 class ChefLocalOrdersPage extends StatelessWidget {
   ChefLocalOrdersPage({@required this.dishList});
@@ -20,7 +21,7 @@ class ChefLocalOrdersPage extends StatelessWidget {
                   children: List.generate(dishList.length, (index) {
                     if (dishList[index].servingArea == 'local') {
                       return MenuItemDetails(
-                        title: dishList[index].productName,
+                        title: camelize(dishList[index].productName),
                         totalQty: '${dishList[index].servingCount} ' +
                             'Servings'.tr(),
                         orderPlaced:

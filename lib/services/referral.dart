@@ -10,11 +10,16 @@ class Referral {
     String url = kApiBaseUrl + '/commission';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
-    String chefId = prefs.getString('userId');
+
+    String userId;
+    if (userType == 'customer') {
+      userId = prefs.getString('customerId');
+    } else if (userType == 'chef') {
+      userId = prefs.getString('userId');
+    }
     Map putBody = {
       "reqType": "referralEarnings",
-      "userId": userType == 'chef' ? chefId : customerId,
+      "userId": userId,
       "startDate": startDate,
       "endDate": lastDate
     };
