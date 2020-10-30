@@ -242,6 +242,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                           globalDishProvider
                                               .filteredDish.length, (index) {
                                         return Column(
+                                          key: UniqueKey(),
                                           children: [
                                             CustomerDishItemCard(
                                               dish: globalDishProvider

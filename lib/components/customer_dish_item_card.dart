@@ -180,7 +180,9 @@ class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
   void _getUserData(String chefPhone) async {
     var userDetails = await UserData().getCustomerData(phoneNumber: chefPhone);
     if (userDetails != null) {
-      customerNameController.add(userDetails['User']);
+      if (!customerNameController.isClosed) {
+        customerNameController.add(userDetails['User']);
+      }
     } else {
       return null;
     }

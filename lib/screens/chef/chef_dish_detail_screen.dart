@@ -14,6 +14,7 @@ import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/inr_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:strings/strings.dart';
 
 // ignore: must_be_immutable
 class ChefDishDetailScreen extends StatefulWidget {
@@ -55,15 +56,16 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                      iconTheme: IconThemeData(
-                        color: Colors.white,
-                      ),
-                      pinned: true,
-                      title: Text(''),
-                      expandedHeight: pHeight * 0.35,
-                      flexibleSpace: ImageSlider(
-                        images: _dish.images ?? [],
-                      )),
+                    iconTheme: IconThemeData(
+                      color: Colors.white,
+                    ),
+                    pinned: true,
+                    title: Text(''),
+                    expandedHeight: pHeight * 0.35,
+                    flexibleSpace: ImageSlider(
+                      images: _dish.images ?? [],
+                    ),
+                  ),
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: Column(
@@ -86,7 +88,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                   ),
                                   SizedBox(width: 10.0),
                                   Text(
-                                    _dish.productName ?? '',
+                                    camelize(_dish.productName) ?? '',
                                     style: TextStyle(
                                       fontSize: 20.0,
                                       fontWeight: FontWeight.w400,
@@ -115,7 +117,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                               SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.access_time,
-                                topText: 'Order Close Date & Time',
+                                topText: 'Dish Supply Close Date & Time',
                                 bottomText: _dish.dishSupplyCloseDateTime ?? '',
                               ),
                               SizedBox(height: 15),

@@ -7,6 +7,7 @@ import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
+import 'package:strings/strings.dart';
 
 import 'dish_thumbnail_box.dart';
 
@@ -60,7 +61,7 @@ class MenuItemCard extends StatelessWidget {
                 child: Container(
                   width: pWidth * 0.68,
                   child: Text(
-                    dish.productName ?? '',
+                    camelize(dish.productName) ?? '',
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'Calibre',

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
@@ -12,6 +13,7 @@ import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:strings/strings.dart';
 
 class KitchenScreen extends StatefulWidget {
   KitchenScreen({@required this.chefId, @required this.chefPhone});
@@ -153,28 +155,28 @@ class _KitchenScreenState extends State<KitchenScreen> {
                     padding: EdgeInsets.all(20.0),
                     child: Row(
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _chefData != null
-                                  ? _chefData['fullName']
-                                          .substring(0, 1)
-                                          .toUpperCase() +
-                                      _chefData['fullName'].substring(
-                                          1, _chefData['fullName'].length)
-                                  : '',
-                              style: kHeadTextStyle,
-                            ),
-                            Text(
-                              _chefData != null && _chefData['address'] != null
-                                  ? _chefData['address']
-                                  : '',
-                              style: kSecondaryLabelStyle,
-                            ),
-                            // DishRatingIconText(),
-                          ],
-                        ),
+                        _chefData != null
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    camelize(_chefData['fullName']),
+                                    style: kHeadTextStyle,
+                                  ),
+                                  Text(
+                                    _chefData != null &&
+                                            _chefData['address'] != null
+                                        ? _chefData['address']
+                                        : '',
+                                    style: kSecondaryLabelStyle,
+                                  ),
+                                  // DishRatingIconText(),
+                                ],
+                              )
+                            : SpinKitThreeBounce(
+                                color: Colors.blue,
+                                size: 30.0,
+                              ),
                         Spacer(),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -233,6 +235,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                               if (!_isClosed(
                                                   _filteredDishList[index])) {
                                                 return Column(
+                                                  key: UniqueKey(),
                                                   children: [
                                                     CustomerDishItemCard(
                                                       userLocation: userLatLong,

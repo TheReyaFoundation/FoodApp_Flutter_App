@@ -11,6 +11,7 @@ import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:provider/provider.dart';
+import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -76,7 +77,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.dish.productName ?? '',
+                            camelize(widget.dish.productName) ?? '',
                             style: kHeadTextStyle,
                           ),
                           OrderTimeLeftText(

@@ -539,8 +539,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time'.tr(),
-          labelTextStr: 'Order Close Date & Time'.tr(),
+          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         DateTime today = DateTime.now();
