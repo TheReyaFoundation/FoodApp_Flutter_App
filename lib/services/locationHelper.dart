@@ -62,9 +62,7 @@ class LocationHelper {
   }
 
   Future fetchCountryFromGeoCode() async {
-    print('fetchCountryGeoCode');
     gps.LocationData locationData = await getUserLatLong();
-    print(locationData);
     String latLong = '${locationData.latitude},${locationData.longitude}';
 
     String url =
