@@ -3,6 +3,7 @@ import 'package:foodapp_master/components/menu_item_details.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
+import 'package:strings/strings.dart';
 
 class ChefGlobalOrdersPage extends StatelessWidget {
   final List<DishModel> dishList;
@@ -19,7 +20,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                   children: List.generate(dishList.length, (index) {
                     if (dishList[index].servingArea == 'global') {
                       return MenuItemDetails(
-                        title: dishList[index].productName,
+                        title: camelize(dishList[index].productName),
                         totalQty: '${dishList[index].servingCount} Servings',
                         orderPlaced:
                             '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} Servings',

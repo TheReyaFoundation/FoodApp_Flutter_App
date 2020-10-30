@@ -12,6 +12,8 @@ const labelTextStyle = TextStyle(
     fontFamily: 'Calibre', fontWeight: FontWeight.w500, fontSize: 18.0);
 
 class ReferralEarningCard extends StatefulWidget {
+  ReferralEarningCard({@required this.userType});
+  final String userType;
   @override
   _ReferralEarningCardState createState() => _ReferralEarningCardState();
 }
@@ -30,7 +32,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
       future: Referral().fetchReferredUsers(
           startDate: formatDate.format(_startDate),
           lastDate: formatDate.format(_lastDate),
-          userType: 'chef'),
+          userType: widget.userType),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           var data = snapshot.data;
@@ -46,7 +48,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       future: Referral().fetchReferredUsers(
                           startDate: _appStartDate,
                           lastDate: formatDate.format(_lastDate),
-                          userType: 'chef'),
+                          userType: widget.userType),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           var allReferralEarningData = snapshot.data;

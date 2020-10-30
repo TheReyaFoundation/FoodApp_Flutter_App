@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
@@ -15,6 +16,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:strings/strings.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 import '../help_screen.dart';
@@ -121,16 +123,19 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           //Name
-                          Text(
-                            _userData != null
-                                ? _userData['fullName']
-                                : 'loading...',
-                            style: TextStyle(
-                                fontFamily: 'Calibre',
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
-                                fontSize: 22.0),
-                          ),
+                          _userData != null
+                              ? Text(
+                                  camelize(_userData['fullName']),
+                                  style: TextStyle(
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                      fontSize: 22.0),
+                                )
+                              : SpinKitThreeBounce(
+                                  color: Colors.white,
+                                  size: 30.0,
+                                )
                         ],
                       )
                     ],
