@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
@@ -26,8 +28,7 @@ class CustomerPickupTimeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding:
-          EdgeInsets.only(top: 15.0, bottom: 10.0, right: 20.0, left: 20.0),
+      padding: EdgeInsets.only(top: 10.0, bottom: 5.0, right: 20.0, left: 20.0),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: kBoxShadow,
@@ -38,7 +39,7 @@ class CustomerPickupTimeCard extends StatelessWidget {
             'Time'.toUpperCase(),
             style: TextStyle(
                 fontFamily: 'Calibre',
-                fontSize: 20.0,
+                fontSize: 15.0,
                 fontWeight: FontWeight.w500,
                 color: kCustomerPrimaryColor),
           ),
@@ -55,7 +56,7 @@ class CustomerPickupTimeCard extends StatelessWidget {
             _formattedPickUpTime(),
             style: TextStyle(
               fontFamily: 'Calibre',
-              fontSize: 20.0,
+              fontSize: 15.0,
               fontWeight: FontWeight.w500,
             ),
           ),

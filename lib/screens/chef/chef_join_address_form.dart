@@ -224,13 +224,13 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
                   children: [
                     buildAddressInput(),
                     SizedBox(height: 25.0),
-                    buildCountryInput(),
-                    SizedBox(height: 25.0),
                     buildStreetInput(),
                     SizedBox(height: 25.0),
                     buildPinCodeInput(),
                     SizedBox(height: 10.0),
                     buildStateInput(),
+                    SizedBox(height: 25.0),
+                    buildCountryInput(),
                     SizedBox(height: 30.0),
                     if (_address != '')
                       FlatButton.icon(
@@ -249,9 +249,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           ),
         ),
         SizedBox(height: 5.0),
-        Container(
-          child: submitButton(),
-        ),
+        Container(child: submitButton()),
         SizedBox(height: 15.0),
       ],
     );

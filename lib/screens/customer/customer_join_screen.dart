@@ -7,6 +7,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'customer_main_screen.dart';
 
@@ -144,6 +145,15 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
     );
   }
 
+  void _launchTermsAndConditionsURL() async {
+    const url = 'https://fac1world.com/terms-and-conditions.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -192,12 +202,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
                                   builder: (context) => TermsAndConditions()));
                         },
                         child: GestureDetector(
-                          onTap: () {
-                            Navigator.push(context,
-                                MaterialPageRoute(builder: (context) {
-                              return TermsAndConditions();
-                            }));
-                          },
+                          onTap: _launchTermsAndConditionsURL,
                           child: Text(
                             'Terms & Conditions'.tr(),
                             style: TextStyle(color: kPrimaryColor),

@@ -1,12 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/user_data_provider_with_phone.dart';
 import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
+import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
 import 'package:provider/provider.dart';
+import 'package:strings/strings.dart';
 
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
@@ -49,6 +56,16 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
+  bool _isSold() {
+    int totalQty = widget.dish.servingCount;
+    int orderSold = widget.dish.totalQuantitySold;
+    if ((totalQty - orderSold) == 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final CountryDataModel currencyModel =
@@ -82,14 +99,25 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             children: [
               Container(
                 child: Text(
-                  widget.dish.productName ?? '',
+                  camelize(widget.dish.productName) ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: kDishTitleTextStyle,
                 ),
               ),
-              Text(
-                '${_calculateDistance()} KM',
-                style: kSecondaryLabelStyle,
+              Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 5.0),
+                    child: CustomerNameFromDish(
+                      phoneNumber: widget.dish.phoneNumber,
+                    ),
+                  ),
+                  SizedBox(width: 10.0),
+                  Text(
+                    '${_calculateDistance()} KM',
+                    style: kSecondaryLabelStyle,
+                  ),
+                ],
               ),
               Text(
                 'ORDER BEFORE: ${widget.dish.orderCloseDateTime}',
@@ -116,14 +144,72 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 ),
               ),
               SizedBox(height: 5.0),
-              _isClosed() == false
-                  ? OrderCountButton(dish: widget.dish)
-                  : Container(),
+              if (_isSold() == false && _isClosed() == false)
+                OrderCountButton(dish: widget.dish),
+              if (_isSold() == true)
+                Text(
+                  'Sold Out',
+                  style: TextStyle(fontSize: 10.0, color: Colors.grey),
+                )
             ],
           ),
           SizedBox(width: 1),
         ],
       ),
+    );
+  }
+}
+
+class CustomerNameFromDish extends StatefulWidget {
+  CustomerNameFromDish({@required this.phoneNumber});
+
+  final String phoneNumber;
+
+  @override
+  _CustomerNameFromDishState createState() => _CustomerNameFromDishState();
+}
+
+class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
+  StreamController<Map> customerNameController = StreamController<Map>();
+
+  initState() {
+    super.initState();
+    _getUserData(widget.phoneNumber);
+  }
+
+  void _getUserData(String chefPhone) async {
+    var userDetails = await UserData().getCustomerData(phoneNumber: chefPhone);
+    if (userDetails != null) {
+      if (!customerNameController.isClosed) {
+        customerNameController.add(userDetails['User']);
+      }
+    } else {
+      return null;
+    }
+  }
+
+  @override
+  void dispose() {
+    customerNameController.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder(
+      stream: customerNameController.stream,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return SmallChip(
+              label: camelize(snapshot.data['fullName']),
+              color: kCustomerPrimaryColor);
+        } else {
+          return SpinKitThreeBounce(
+            color: Colors.blue,
+            size: 10.0,
+          );
+        }
+      },
     );
   }
 }

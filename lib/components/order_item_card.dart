@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
+import 'package:strings/strings.dart';
 
 import 'dish_thumbnail_box.dart';
 
@@ -11,67 +14,125 @@ class OrderItemCard extends StatelessWidget {
     @required this.dish,
     @required this.count,
     @required this.price,
+    @required this.status,
   });
 
   final DishModel dish;
   final String count;
   final String price;
+  final String status;
+
+  String _calculatePrice(
+      String price, GstAndCommissionProvider gstAndCommission) {
+    try {
+      if (gstAndCommission != null && price != null) {
+        print('price: $price');
+        double priceWithCommission = double.tryParse(price.toString());
+        int gst = int.parse(gstAndCommission.gst.toString());
+        double priceWithGst = ((priceWithCommission * gst) / 100).toDouble() +
+            priceWithCommission;
+        return priceWithGst.toString();
+      }
+    } catch (e) {
+      return '';
+    }
+  }
+
+  Color _getColor(String status) {
+    if (status == 'captured') {
+      return Colors.green;
+    } else if (status == 'picked') {
+      return Colors.grey;
+    } else if (status == 'created') {
+      return Colors.blue;
+    } else {
+      return Colors.red;
+    }
+  }
+
+  String _getStatus(String status) {
+    if (status == 'captured') {
+      return 'Order Placed';
+    } else if (status == 'created') {
+      return 'Processing Payment';
+    } else if (status == 'picked') {
+      return 'PICKED';
+    } else {
+      return '';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final CountryDataModel currencyModel =
-        Provider.of<CountryDataModel>(context);
+    final CountryDataModel countryData = Provider.of<CountryDataModel>(context);
+    final gstAndCommission = Provider.of<GstAndCommissionProvider>(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.0),
-      child: Row(
-        children: [
-          DishThumbnailBox(
-              imagePath: dish.images.length > 0 ? dish.images[0] : null,
-              isVeg: true,
-              isNonVeg: false),
-          SizedBox(width: 10.0),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                child: Text(
-                  dish.productName,
-                  overflow: TextOverflow.ellipsis,
-                  style: kOrderItemTitleStyle,
+      child: gstAndCommission != null && CountryDataModel != null
+          ? Row(
+              children: [
+                DishThumbnailBox(
+                    imagePath: dish.images.length > 0 ? dish.images[0] : null,
+                    isVeg: true,
+                    isNonVeg: false),
+                SizedBox(width: 10.0),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      child: Text(
+                        camelize(dish.productName),
+                        overflow: TextOverflow.ellipsis,
+                        style: kOrderItemTitleStyle,
+                      ),
+                    ),
+                    Text(
+                      'Supply Starts: ${dish.dishSupplyStartDateTime}',
+                      style: TextStyle(fontSize: 8.0),
+                    ),
+                    Text(
+                      'Supply Ends: ${dish.dishSupplyCloseDateTime}',
+                      style: TextStyle(fontSize: 8.0),
+                    ),
+                    SizedBox(height: 5.0),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Qty: $count',
+                          style: kOrderItemSubtextStyle,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                              bottom: 4.0, left: 5.0, right: 5.0),
+                          child: Icon(Icons.adjust, size: 5.0),
+                        ),
+                        Text(
+                          '${countryData?.currency} ${_calculatePrice(dish.priceWithCommission ?? '0', gstAndCommission)}',
+                          style: kOrderItemSubtextStyle,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                              bottom: 4.0, left: 5.0, right: 5.0),
+                          child: Icon(Icons.adjust, size: 5.0),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 5.0),
+                          child: SmallChip(
+                            label: _getStatus(status).toUpperCase(),
+                            color: _getColor(status),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
                 ),
-              ),
-              Text(
-                'Supply Starts: ${dish.dishSupplyStartDateTime}',
-                style: TextStyle(fontSize: 10.0),
-              ),
-              Text(
-                'Supply Ends: ${dish.dishSupplyCloseDateTime}',
-                style: TextStyle(fontSize: 10.0),
-              ),
-              SizedBox(height: 5.0),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    'Qty: $count',
-                    style: kOrderItemSubtextStyle,
-                  ),
-                  Padding(
-                    padding:
-                        EdgeInsets.only(bottom: 4.0, left: 5.0, right: 5.0),
-                    child: Icon(Icons.adjust, size: 5.0),
-                  ),
-                  Text(
-                    '${currencyModel?.currency} $price',
-                    style: kOrderItemSubtextStyle,
-                  )
-                ],
-              )
-            ],
-          ),
-          SizedBox(width: 5.0),
-        ],
-      ),
+                SizedBox(width: 5.0),
+              ],
+            )
+          : Center(
+              child: CircularProgressIndicator(),
+            ),
     );
   }
 }

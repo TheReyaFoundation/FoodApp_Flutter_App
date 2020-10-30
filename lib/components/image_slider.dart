@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ImageSlider extends StatefulWidget {
   @override
@@ -17,6 +18,15 @@ class _ImageSliderState extends State<ImageSlider> {
   int _currentPage = 0;
 
   bool _hidden = false;
+
+  void _launchWebsite() async {
+    const url = 'https://fackitchen.com/';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +49,13 @@ class _ImageSliderState extends State<ImageSlider> {
                       controller: _sliderController,
                       itemCount: _images.length,
                       itemBuilder: (context, int index) {
-                        return Container(
-                          child: Image.asset(
-                            _images[index],
-                            fit: BoxFit.cover,
+                        return GestureDetector(
+                          onTap: _launchWebsite,
+                          child: Container(
+                            child: Image.asset(
+                              _images[index],
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         );
                       })

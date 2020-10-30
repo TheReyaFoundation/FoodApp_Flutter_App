@@ -1,25 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/classes/intro_slides.dart';
 
-class ChefIntroSlides {
+class OnBoardingSlides {
   List<Widget> slides = [
     IntroSlide(
-      imagePath: 'assets/images/chef_intro/slider1.png',
-      title: 'CREATE YOUR PROFILE FOR SELLING DISH',
+      imagePath: 'assets/images/onboarding/Onbarding1@3x.gif',
+      title: 'Homemade Food',
       description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'Discover local homebased Star Chefs in your neighborhood & let them do the cooking for you!',
     ),
     IntroSlide(
-      imagePath: 'assets/images/chef_intro/slider2.png',
-      title: 'TRACK YOUR EARNING & EXPENSE',
+      imagePath: 'assets/images/onboarding/Onbarding2@3x.gif',
+      title: 'Curbside Pickup',
       description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'Browse unique menus, order, pickup and sell food in your local community.',
     ),
     IntroSlide(
-      imagePath: 'assets/images/chef_intro/slider3.png',
-      title: 'SHARE YOUR MENU WITH YOUR FAVOURITE',
+      imagePath: 'assets/images/onboarding/Onbarding3@3x.gif',
+      title: 'Safety Precautions for you',
       description:
-          'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    )
+          'Eat Healthy & Eat Safe! Highly sanitized kitchens for a great meal!',
+    ),
+    IntroSlide(
+      imagePath: 'assets/images/onboarding/Onbarding4@3x.gif',
+      title: 'Unlimited Income',
+      description:
+          'Make Unlimited income by referring Chef’s, foodie\'s in your social network!',
+    ),
   ];
 }

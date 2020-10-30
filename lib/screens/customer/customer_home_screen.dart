@@ -6,7 +6,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/image_slider.dart';
+import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
+import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
@@ -62,6 +64,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
           );
+    }
+  }
+
+  bool _isClosed(DishModel dish) {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    DateTime endTime = format.parse(dish.orderCloseDateTime);
+    if (timeNow.isBefore(endTime)) {
+      return false;
+    } else {
+      return true;
     }
   }
 
@@ -194,13 +207,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               Text('Distance: ').tr(),
                               SizedBox(width: 5.0),
                               InkWell(
-                                  onTap: _toggleKMSlider,
-                                  child: Row(
-                                    children: [
-                                      Text('${globalDishProvider.radius} km'),
-                                      Icon(Icons.arrow_drop_down)
-                                    ],
-                                  )),
+                                onTap: _toggleKMSlider,
+                                child: Row(
+                                  children: [
+                                    Text('${globalDishProvider.radius} km'),
+                                    Icon(Icons.arrow_drop_down)
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         if (_showKMSlider)
@@ -208,7 +222,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             child: Slider(
                               value: globalDishProvider.radius.toDouble(),
                               min: 1.0,
-                              max: (globalDishProvider.radius + 20).toDouble(),
+                              max: 20.0,
                               onChanged: (double value) {
                                 globalDishProvider.setRadius(value.round());
                               },
@@ -222,27 +236,30 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     globalDishProvider.filteredDish != null
                         ? Expanded(
                             child: globalDishProvider.filteredDish.length > 0
-                                ? ListView.builder(
-                                    key: UniqueKey(),
-                                    itemCount:
-                                        globalDishProvider.filteredDish.length,
-                                    itemBuilder: (context, index) {
-                                      return Column(
-                                        children: [
-                                          CustomerDishItemCard(
-                                            dish: globalDishProvider
-                                                .filteredDish[index],
-                                            userLocation:
-                                                globalDishProvider.userLatLong,
-                                          ),
-                                          Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5.0),
-                                            child: Divider(),
-                                          ),
-                                        ],
-                                      );
-                                    })
+                                ? SingleChildScrollView(
+                                    child: Column(
+                                      children: List.generate(
+                                          globalDishProvider
+                                              .filteredDish.length, (index) {
+                                        return Column(
+                                          key: UniqueKey(),
+                                          children: [
+                                            CustomerDishItemCard(
+                                              dish: globalDishProvider
+                                                  .filteredDish[index],
+                                              userLocation: globalDishProvider
+                                                  .userLatLong,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                  vertical: 5.0),
+                                              child: Divider(),
+                                            ),
+                                          ],
+                                        );
+                                      }),
+                                    ),
+                                  )
                                 : SingleChildScrollView(
                                     child: Center(
                                       child: Padding(

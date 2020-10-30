@@ -42,20 +42,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   void getOrders(String userOrderId) async {
     setState(() {
       _loading = true;
+      _message = '';
     });
     Map userOrders = await Order().getOrderDetailForChef(userOrderId);
     if (userOrders != null) {
       orderStatus = userOrders['orderStatus'];
-    }
-    Map orders = userOrders['productOfferingIds'];
-    if (orders == null) {
-      setState(() {
-        orderPickupList = null;
-      });
-    } else {
-      setState(() {
-        orderId = userOrders['orderId'];
-      });
+      Map orders = userOrders['productOfferingIds'];
       List<Map> ordersData = [];
       orders.forEach((key, value) async {
         DishModel dish = await Dish().getDish(key);
@@ -67,9 +59,15 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         ordersData.add(singleOrder);
         print(ordersData);
         setState(() {
+          orderId = userOrders['orderId'];
           orderPickupList = ordersData;
           _loading = false;
         });
+      });
+    } else {
+      setState(() {
+        _loading = false;
+        _message = 'Something went wrong, please try again';
       });
     }
   }
@@ -99,9 +97,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget _buildOrderSearchButton() {
     return LargeButton(
       onPressed: () {
+        FocusScope.of(context).unfocus();
         if (userOrderId != null) {
           getOrders(userOrderId);
-          print(orderPickupList);
         } else {
           setState(() {
             _message = 'Please enter a valid order id';
@@ -160,15 +158,13 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                       fit: BoxFit.cover,
                     ),
                   ),
-                  SafeArea(
-                    child: Positioned(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Container(
-                          width: screenSize.height / 14,
-                          padding: EdgeInsets.only(top: 40.0),
-                          child: Image.asset('assets/images/logo-white@3x.png'),
-                        ),
+                  Positioned(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(
+                        width: screenSize.height / 14,
+                        padding: EdgeInsets.only(top: 40.0),
+                        child: Image.asset('assets/images/logo-white@3x.png'),
                       ),
                     ),
                   ),
@@ -211,6 +207,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                                           .toString(),
                                       count: orderPickupList[index]['count']
                                           .toString(),
+                                      status: orderStatus,
                                     ),
                                     Divider()
                                   ],
@@ -234,10 +231,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           var result = await BarcodeScanner.scan();
-          setState(() {
-            userOrderId = result.rawContent;
-            getOrders(userOrderId);
-          });
+          if (result.rawContent != '') {
+            setState(() {
+              userOrderId = result.rawContent;
+              getOrders(userOrderId);
+            });
+          }
         },
         child: FaIcon(FontAwesomeIcons.qrcode),
         backgroundColor: kPrimaryColor,

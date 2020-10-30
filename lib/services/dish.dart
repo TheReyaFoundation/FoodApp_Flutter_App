@@ -133,6 +133,7 @@ class Dish {
             productName: dish["productName"],
             createdAt: DateTime.parse(dish["createdAt"]),
             orderCloseDateTime: dish["orderCloseDateTime"],
+            totalQuantitySold: dish["totalQuantitySold"],
           );
           listDish.add(listItem);
         }
@@ -205,6 +206,7 @@ class Dish {
             createdAt: DateTime.parse(dishData["createdAt"]),
             publishStatus: dishData["publishStatus"],
             orderCloseDateTime: dishData["orderCloseDateTime"],
+            totalQuantitySold: dishData["totalQuantitySold"],
           );
           return updatedDish;
         } else {

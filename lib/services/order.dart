@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
+import 'package:foodapp_master/models/order_model.dart';
 import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
@@ -35,11 +36,15 @@ class Order {
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
-    print('Orders for Chef: $response');
+    print('Orders for Chef: ${response.body}');
 
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      return responseData['orders'][0];
+      if (responseData['orders'].length > 0) {
+        return responseData['orders'][0];
+      } else {
+        return null;
+      }
     } else {
       return null;
     }
@@ -86,7 +91,7 @@ class Order {
     }
   }
 
-  Future<ConsumerOrders> consumerOrders() async {
+  Future<List<OrderModel>> consumerOrders() async {
     String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
@@ -97,7 +102,14 @@ class Order {
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       if (responseData['orders'].length > 0) {
-        return ConsumerOrders.fromJson(responseData);
+        // print('orderData: ${responseData['orders']}');
+        List<OrderModel> ordersList = [];
+        for (var order in responseData['orders']) {
+          OrderModel orderModel = OrderModel.fromJson(order);
+          ordersList.add(orderModel);
+        }
+        print(ordersList);
+        return ordersList;
       } else {
         return null;
       }
@@ -105,4 +117,28 @@ class Order {
       return null;
     }
   }
+
+  // Future<CustomerOrders> consumerOrders() async {
+  //   String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   NetworkHelper networkHelper = NetworkHelper();
+  //   Map putBody = {"userId": prefs.getString('customerId')};
+  //
+  //   http.Response response =
+  //       await networkHelper.putData(url: url, putBody: putBody);
+  //   if (response.statusCode == 200) {
+  //     var responseData = jsonDecode(response.body);
+  //     var data = CustomerOrders.fromJson(responseData);
+  //     if (data.orders.length > 0) {
+  //       print('orders found');
+  //       var data = CustomerOrders.fromJson(responseData);
+  //       print(data);
+  //       return data;
+  //     } else {
+  //       return null;
+  //     }
+  //   } else {
+  //     return null;
+  //   }
+  // }
 }

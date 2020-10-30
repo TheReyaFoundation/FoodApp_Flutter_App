@@ -1,8 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:strings/strings.dart';
 
 class KitchenSearch extends SearchDelegate {
   KitchenSearch({this.chefs, this.userData});
@@ -57,9 +55,9 @@ class KitchenSearch extends SearchDelegate {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(chefsList[index]['fullName'] ?? ''),
+              Text(camelize(chefsList[index]['fullName']) ?? ''),
               Text(
-                chefsList[index]['street'] ?? '',
+                camelize(chefsList[index]['street']) ?? '',
                 style: TextStyle(fontSize: 10.0),
               )
             ],

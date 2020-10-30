@@ -8,8 +8,10 @@ import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
@@ -21,6 +23,8 @@ import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
   ChefEditDishItemScreen({@required this.dishData});
@@ -70,7 +74,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   final _updateDishFormKey = GlobalKey<FormState>();
   String _message;
   List<String> _priceTypeList = ['Per Unit', 'Per Serve'];
-  List<String> _unitType = ['gm', 'kg'];
+  List<String> _unitType = ['gm', 'kg', 'lb', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;
@@ -170,7 +174,6 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         setState(() => _loading = true);
         String uploadedImage =
             await UploadS3().uploadFile(filePicked: croppedFile);
-        print('uploaded successfully1');
         setState(() {
           _imagesList.add(uploadedImage);
           _loading = false;
@@ -222,18 +225,18 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     child: Text(
                       'UPLOAD DISH IMAGES',
                       style: kWhiteText,
-                    ),
+                    ).tr(),
                   ),
                 ),
                 SizedBox(height: 10.0),
                 ButtonListTile(
                   icon: Icons.insert_photo,
-                  text: 'Gallery',
+                  text: 'Gallery'.tr(),
                   onPressed: _pickGalleryImage,
                 ),
                 ButtonListTile(
                   icon: Icons.camera_alt,
-                  text: 'Camera',
+                  text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
                 ),
               ],
@@ -250,13 +253,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the dish name';
+          return 'Please enter the dish name'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Dish Name',
-        labelTextStr: 'Dish Name',
+        hintTextStr: 'Dish Name'.tr(),
+        labelTextStr: 'Dish Name'.tr(),
       ),
       onSaved: (value) {
         setState(() {
@@ -266,22 +269,27 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     );
   }
 
-  TextFormField _buildDishPriceInput() {
+  TextFormField _buildDishPriceInput(CountryDataModel countryDataModel) {
     return TextFormField(
       initialValue: dish.price,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the dish amount';
+          return 'Please enter the dish amount'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Price',
-          labelTextStr: 'Dish Price',
-          prefixText: 'Rs. '),
+          hintTextStr: 'Dish Price'.tr(),
+          labelTextStr: 'Dish Price'.tr(),
+          prefixText: '${countryDataModel?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          _dishPrice = value;
+        });
+      },
       onSaved: (value) {
         setState(() {
           _dishPrice = value;
@@ -307,7 +315,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           ),
         );
       }).toList(),
-      decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'),
+      decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'.tr()),
       onSaved: (value) {
         setState(() {
           _selectedPriceType = value;
@@ -323,7 +331,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       validator: (value) {
         if (_isLocalSelected == true) {
           if (value.isEmpty || value == '0') {
-            return 'Required';
+            return 'Required'.tr();
           }
         }
         return null;
@@ -355,7 +363,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       validator: (value) {
         if (_isGlobalSelected == true) {
           if (value.isEmpty || value == '0') {
-            return 'Required';
+            return 'Required'.tr();
           }
         }
         return null;
@@ -386,13 +394,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter serving weight';
+          return 'Please enter serving weight'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Weight',
-        labelTextStr: 'In 1 Serving',
+        hintTextStr: 'Weight'.tr(),
+        labelTextStr: 'Weight'.tr(),
       ),
       keyboardType: TextInputType.number,
       onSaved: (value) {
@@ -406,10 +414,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   DropdownButtonFormField<String> _buildUnitTypeDropdownInput() {
     return DropdownButtonFormField(
       hint: Text(
-        'Select unit',
+        'Select unit'.tr(),
         style: kInputTextStyle,
       ),
-      value: dish.unitType,
+      value: dish.unitType.tr(),
       onChanged: (value) {
         setState(() {
           _selectedUnitType = value;
@@ -440,13 +448,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please select supply start date & time';
+          return 'Please select supply start date & time'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time',
-          labelTextStr: 'Order Close Date & Time',
+          hintTextStr: 'Order Close Date & Time'.tr(),
+          labelTextStr: 'Order Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         DateTime today = DateTime.now();
@@ -483,13 +491,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please select supply start date & time';
+          return 'Please select supply start date & time'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Date & Time',
-          labelTextStr: 'Dish Supply Date & Time',
+          hintTextStr: 'Dish Supply Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         DateTime today = DateTime.now();
@@ -526,13 +534,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please select supply close date & time';
+          return 'Please select supply close date & time'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time',
-          labelTextStr: 'Order Close Date & Time',
+          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
         DateTime today = DateTime.now();
@@ -570,10 +578,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
     return DropdownButtonFormField<Address>(
       isExpanded: true,
-      hint: Text('Select Pickup Location'),
+      hint: Text('Select Pickup Location').tr(),
       validator: (value) {
         if (value == null) {
-          return 'Please select pickup location';
+          return 'Please select pickup location'.tr();
         }
         return null;
       },
@@ -609,13 +617,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter a dish description';
+          return 'Please enter a dish description'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Description',
-        labelTextStr: 'Description',
+        hintTextStr: 'Description'.tr(),
+        labelTextStr: 'Description'.tr(),
       ),
       onSaved: (value) {
         setState(() {
@@ -640,7 +648,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           ),
         ),
         SizedBox(height: 10.0),
-        Text('Veg'),
+        Text('Veg').tr(),
         Spacer(),
         IconButton(
           onPressed: () {
@@ -654,7 +662,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           ),
         ),
         SizedBox(height: 10.0),
-        Text('Non Veg')
+        Text('Non Veg').tr()
       ],
     );
   }
@@ -668,6 +676,11 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       servingCount = _localServeCount;
     }
 
+    double dishPriceWithCommission = ((int.parse(_dishPrice) *
+                context.read<GstAndCommissionProvider>().commission) /
+            100) +
+        int.parse(_dishPrice);
+
     Map postBody = {
       "productOfferingId": dish.productOfferingId,
       'userId': dish.userId,
@@ -675,6 +688,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       "productStatus": dish.productStatus,
       'productName': _dishName,
       'price': _dishPrice,
+      'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': dish.servingArea,
       'servingCount': servingCount,
@@ -766,7 +780,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           });
         }
       },
-      text: 'UPDATE DISH',
+      text: 'UPDATE DISH'.tr(),
     );
   }
 
@@ -806,6 +820,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final int commission = context.watch<GstAndCommissionProvider>().commission;
+    CountryDataModel countryDataModel = context.watch<CountryDataModel>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Menu Item'),
@@ -826,10 +842,15 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildDishNameInput(),
+                    SizedBox(height: 20.0),
+                    if (_dishPrice != null)
+                      Text('Total Price:'.tr() +
+                          ' ${countryDataModel?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}'),
+                    SizedBox(height: 5.0),
                     Row(
                       children: [
                         Expanded(
-                          child: _buildDishPriceInput(),
+                          child: _buildDishPriceInput(countryDataModel),
                         ),
                         SizedBox(width: 10.0),
                         SizedBox(
@@ -948,7 +969,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                       style: kPrimaryLabelStyle,
                     ),
                     Text(
-                      'Upload high resolution images only',
+                      'Upload clear images taken under good lighting.',
                       style: kSecondaryLabelStyle,
                     ),
                     SizedBox(height: 20.0),

@@ -9,7 +9,8 @@ import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
-import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
+import 'package:foodapp_master/screens/onboarding.dart';
+import 'package:foodapp_master/screens/onboarding_help.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
@@ -21,7 +22,6 @@ import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -37,6 +37,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   bool _loading = false;
   User _userData;
   String _profileImageUrl;
+  String _address;
 
   @override
   void initState() {
@@ -92,7 +93,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
         (route) => false);
   }
 
-  Future<bool> _addPickUpLocation(LocationResult addressData) async {
+  Future<bool> _addPickUpLocation(
+      LocationResult addressData, String address) async {
     setState(() => _loading = true);
     List<Address> addresses = _userData.addresses ?? [];
     String chefId = _userData.userId;
@@ -105,7 +107,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
               addressNo.toString();
       Address newAddress = Address(
           addressId: newAddressId,
-          address: addressData.address,
+          address: address,
           pickupLocation: PickupLocation(
               lat: addressData.latLng.latitude.toString(),
               long: addressData.latLng.longitude.toString()));
@@ -126,6 +128,54 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     const url = 'mailto:support@fac1world.com?subject=Contact From FOOD APP';
     if (await canLaunch(url)) {
       await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  void _showAddressConfirmDialog(context, LocationResult addressData) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return ConfirmAddressDialogue(
+          addressData: addressData,
+          userData: _userData,
+          onUpdated: (value, address) async {
+            if (value == true) {
+              bool addAddress = await _addPickUpLocation(addressData, address);
+              if (addAddress == true) {
+                _getUserData();
+              }
+            }
+          },
+        );
+      },
+    );
+  }
+
+  void _launchFaq() async {
+    const url = 'https://fac1world.com/faq.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  void _launchPrivacyPolicy() async {
+    const url = 'https://fac1world.com/privacy-policy.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+
+  void _launchTerms() async {
+    const url = 'https://fac1world.com/terms-and-conditions.html';
+    if (await canLaunch(url)) {
+      await launch(url, forceWebView: true, enableJavaScript: true);
     } else {
       throw 'Could not launch $url';
     }
@@ -242,11 +292,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                                 LocationResult result =
                                     await showLocationPicker(
                                         context, kGoogleApiKey);
-
-                                bool addAddress =
-                                    await _addPickUpLocation(result);
-                                if (addAddress == true) {
-                                  _getUserData();
+                                if (result != null) {
+                                  _showAddressConfirmDialog(context, result);
                                 }
                               },
                               child: Icon(Icons.add),
@@ -363,28 +410,31 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         text: 'Contact Us'.tr(),
                       ),
                       OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return TermsAndConditions();
-                          }));
-                        },
-                        text: 'Term’s & Conditions'.tr(),
+                        onPressed: _launchTerms,
+                        text: 'Terms & Conditions'.tr(),
                       ),
                       OptionTextLink(
-                        onPressed: () {
-                          Navigator.push((context),
-                              CupertinoPageRoute(builder: (context) {
-                            return PrivacyPolicy();
-                          }));
-                        },
+                        onPressed: _launchPrivacyPolicy,
                         text: 'Privacy Policy'.tr(),
                       ),
+                      // OptionTextLink(
+                      //   onPressed: () {
+                      //     Navigator.push((context),
+                      //         CupertinoPageRoute(builder: (context) {
+                      //       return HelpScreen();
+                      //     }));
+                      //   },
+                      //   text: 'FAQs'.tr(),
+                      // ),
+                      OptionTextLink(
+                        onPressed: _launchFaq,
+                        text: 'FAQs'.tr(),
+                      ),
                       OptionTextLink(
                         onPressed: () {
                           Navigator.push((context),
                               CupertinoPageRoute(builder: (context) {
-                            return HelpScreen();
+                            return OnBoardingHelp();
                           }));
                         },
                         text: 'Help'.tr(),
@@ -404,6 +454,71 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class ConfirmAddressDialogue extends StatefulWidget {
+  final LocationResult addressData;
+  final User userData;
+  final Function(bool value, String address) onUpdated;
+
+  const ConfirmAddressDialogue(
+      {this.addressData, @required this.userData, this.onUpdated});
+  @override
+  _ConfirmAddressDialogueState createState() => _ConfirmAddressDialogueState();
+}
+
+class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
+  String _address;
+  initState() {
+    super.initState();
+    _address = widget.addressData.address;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text('Confirm Address').tr(),
+      content: SingleChildScrollView(
+        child: Column(
+          children: [
+            TextFormField(
+              initialValue: _address,
+              minLines: 2,
+              maxLines: 3,
+              onChanged: (value) {
+                setState(() {
+                  _address = value;
+                });
+              },
+              decoration: InputDecoration(
+                filled: true,
+                border: InputBorder.none,
+              ),
+            )
+          ],
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          child: Text('Cancel').tr(),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        if (_address != null && _address.length > 20)
+          TextButton(
+            child: Text('Confirm').tr(),
+            onPressed: () async {
+              Navigator.of(context).pop();
+              widget.onUpdated(true, _address);
+              setState(() {
+                _address = null;
+              });
+            },
+          ),
+      ],
     );
   }
 }

@@ -4,13 +4,13 @@
 
 import 'dart:convert';
 
-ConsumerOrders consumerOrdersFromJson(String str) =>
-    ConsumerOrders.fromJson(json.decode(str));
+CustomerOrders consumerOrdersFromJson(String str) =>
+    CustomerOrders.fromJson(json.decode(str));
 
-String consumerOrdersToJson(ConsumerOrders data) => json.encode(data.toJson());
+String consumerOrdersToJson(CustomerOrders data) => json.encode(data.toJson());
 
-class ConsumerOrders {
-  ConsumerOrders({
+class CustomerOrders {
+  CustomerOrders({
     this.message,
     this.orders,
   });
@@ -18,7 +18,7 @@ class ConsumerOrders {
   String message;
   List<Order> orders;
 
-  factory ConsumerOrders.fromJson(Map<String, dynamic> json) => ConsumerOrders(
+  factory CustomerOrders.fromJson(Map<String, dynamic> json) => CustomerOrders(
         message: json["message"],
         orders: List<Order>.from(json["orders"].map((x) => Order.fromJson(x))),
       );
@@ -55,20 +55,20 @@ class Order {
   String userOrderId;
 
   factory Order.fromJson(Map<String, dynamic> json) => Order(
-        currency: json["currency"],
-        orderStatus: json["orderStatus"],
+        currency: json["currency"] ?? '',
+        orderStatus: json["orderStatus"] ?? '',
         products: Map.from(json["products"]).map((k, v) =>
             MapEntry<String, Map<String, Product>>(
                 k,
                 Map.from(v).map((k, v) =>
                     MapEntry<String, Product>(k, Product.fromJson(v))))),
-        userId: json["userId"],
-        orderId: json["orderId"],
-        status: json["status"],
-        createdAt: DateTime.parse(json["createdAt"]),
-        amount: json["amount"],
-        razorpayOrderId: json["razorpayOrderId"],
-        userOrderId: json["userOrderId"],
+        userId: json["userId"] ?? '',
+        orderId: json["orderId"] ?? '',
+        status: json["status"] ?? '',
+        createdAt: DateTime.parse(json["createdAt"]) ?? '',
+        amount: json["amount"] ?? '',
+        razorpayOrderId: json["razorpayOrderId"] ?? '',
+        userOrderId: json["userOrderId"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {

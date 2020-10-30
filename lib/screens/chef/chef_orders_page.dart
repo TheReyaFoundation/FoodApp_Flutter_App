@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/image_slider.dart';
 import 'package:foodapp_master/components/local_global_toggle_page.dart';
 import 'package:foodapp_master/components/pickup_icon.dart';
 import 'package:foodapp_master/models/dish_model.dart';
@@ -27,7 +28,8 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
   List<Map> orderPickupList = [];
   bool _loading = false;
   DateTime dateTime = DateTime.now();
-  List<DishModel> _dishList = [];
+  List<DishModel> _localDishList = [];
+  List<DishModel> _globalDishList = [];
 
   @override
   void initState() {
@@ -46,12 +48,24 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
     if (dishes != null) {
       if (dishes.length > 0) {
         if (!_disposed) {
+          List<DishModel> activeLocalDishes = [];
+          List<DishModel> activeGlobalDishes = [];
+          for (DishModel d in dishes) {
+            if (d.publishStatus == 'Published' && d.servingArea == 'local') {
+              activeLocalDishes.add(d);
+            }
+            if (d.publishStatus == 'Published' && d.servingArea == 'global') {
+              activeGlobalDishes.add(d);
+            }
+          }
           setState(() {
-            _dishList = dishes;
+            _localDishList = activeLocalDishes;
+            _globalDishList = activeGlobalDishes;
             _loading = false;
           });
         }
-        _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        _localDishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        _globalDishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
         if (!_disposed) {
           setState(() => _loading = false);
@@ -98,17 +112,14 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
               } else {
                 return Column(
                   children: [
-                    // TopAppBar(
-                    //   title: 'Orders',
-                    //   icon: Icons.insert_chart,
-                    //   color: kPrimaryColor,
-                    // ),
+                    ImageSlider(),
+                    SizedBox(height: 18.0),
                     LocalGlobalTogglePage(
                       pageOne: ChefLocalOrdersPage(
-                        dishList: _dishList,
+                        dishList: _localDishList,
                       ),
                       pageTwo: ChefGlobalOrdersPage(
-                        dishList: _dishList,
+                        dishList: _globalDishList,
                       ),
                     ),
                   ],

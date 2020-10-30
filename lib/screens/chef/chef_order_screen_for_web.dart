@@ -5,9 +5,6 @@ import 'package:easy_localization/easy_localization.dart';
 enum Area { local, global }
 
 class ChefOrderScreenForWeb extends StatefulWidget {
-  ChefOrderScreenForWeb({@required this.dishList});
-  final dishList;
-
   @override
   _ChefOrderScreenForWebState createState() => _ChefOrderScreenForWebState();
 }

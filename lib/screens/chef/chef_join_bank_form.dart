@@ -14,6 +14,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 // ignore: must_be_immutable
 class ChefJoinBankForm extends StatefulWidget {
@@ -290,6 +291,26 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
                       // SizedBox(height: 30.0),
                       // bank submit button
                       // _buildSubmitButton(),
+                      SizedBox(
+                        height: 25.0,
+                      ),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 20.0, vertical: 20.0),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.blueGrey),
+                        child: Text(
+                          'Submit FSSAI registration details within two weeks at info@fackitchen.com to become a confirmed Chef!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Calibre',
+                            fontSize: 15.0,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.white,
+                          ),
+                        ).tr(),
+                      ),
                       SizedBox(height: 20.0),
                       ShowMessage(
                         message: _message,

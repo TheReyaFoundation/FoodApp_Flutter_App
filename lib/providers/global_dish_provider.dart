@@ -72,7 +72,6 @@ class GlobalDishProvider extends ChangeNotifier {
 
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
-    print('dishes: $dishes');
 
     if (dishes != null) {
       if (dishes.length > 0) {
@@ -86,8 +85,8 @@ class GlobalDishProvider extends ChangeNotifier {
       } else {
         // _dishList = [];
         // _filteredDish = [];
-        //temporary solution
-        fetchAllDishesIfEmpty();
+        //   //temporary solution
+        fetchAllDishesIfEmpty(lat: lat, long: long);
         // notifyListeners();
       }
     } else {
@@ -98,25 +97,33 @@ class GlobalDishProvider extends ChangeNotifier {
   }
 
 //temporary
-  void fetchAllDishesIfEmpty() async {
-    print('Fetching all dishes');
-    _radius = 20000;
+  void fetchAllDishesIfEmpty({double lat, double long}) async {
+    print('Fetching local dishes');
     _filteredDish = null;
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String customerId = prefs.getString('customerId');
 
     Map userLocation;
-    _userLatLong = await _getCurrentLatLong();
-    _address = await _getCustomerAddress(_userLatLong);
-    userLocation = {
-      'Lat': _userLatLong.latitude,
-      'Long': _userLatLong.longitude,
-    };
+    if (lat != null && long != null) {
+      print('latlong provided: $lat, $long');
+      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+      _address = selectedLocation['Address'];
+      userLocation = {
+        'Lat': lat,
+        'Long': long,
+      };
+    } else {
+      _userLatLong = await _getCurrentLatLong();
+      _address = await _getCustomerAddress(_userLatLong);
+      userLocation = {
+        'Lat': _userLatLong.latitude,
+        'Long': _userLatLong.longitude,
+      };
+    }
 
     List<DishModel> dishes = await Dish().nearByDishList(
-        customerId: customerId, radius: _radius, userLocation: userLocation);
-    print('dishes: $dishes');
+        customerId: customerId, radius: 20000, userLocation: userLocation);
 
     if (dishes != null) {
       if (dishes.length > 0) {
@@ -130,7 +137,6 @@ class GlobalDishProvider extends ChangeNotifier {
       } else {
         _dishList = [];
         _filteredDish = [];
-        //temporary solution
         notifyListeners();
       }
     } else {

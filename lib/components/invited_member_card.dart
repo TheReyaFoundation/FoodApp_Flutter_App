@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/constants.dart';
+import 'package:strings/strings.dart';
 
 class InvitedMemberCard extends StatelessWidget {
-  InvitedMemberCard({@required this.name, @required this.phone});
+  InvitedMemberCard({@required this.name});
 
   final String name;
-  final String phone;
 
   @override
   Widget build(BuildContext context) {
@@ -26,19 +26,9 @@ class InvitedMemberCard extends StatelessWidget {
                 ),
               )),
           SizedBox(width: 10.0),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name[0].toUpperCase() + name.substring(1, name.length),
-                style: kPrimaryLabelStyle,
-              ),
-              SizedBox(height: 4.0),
-              Text(
-                phone,
-                style: kSecondaryLabelStyle,
-              ),
-            ],
+          Text(
+            camelize(name),
+            style: kPrimaryLabelStyle,
           ),
           Spacer(),
           InkWell(

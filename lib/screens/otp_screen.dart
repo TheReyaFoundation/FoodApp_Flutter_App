@@ -130,9 +130,9 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
           prefs.setString('userPhone', userData.phoneNumber);
           prefs.setString('userId', userData.userId);
           prefs.setString('userEmail', userData.email);
-          prefs.setString('customerPhone', userData.phoneNumber);
-          prefs.setString('customerId', userData.userId);
-          prefs.setString('customerEmail', userData.email);
+          // prefs.setString('customerPhone', userData.phoneNumber);
+          // prefs.setString('customerId', userData.userId);
+          // prefs.setString('customerEmail', userData.email);
 
           Navigator.push(
             context,

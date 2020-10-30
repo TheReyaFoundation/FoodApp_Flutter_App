@@ -93,6 +93,43 @@ class LocationHelper {
     }
   }
 
+  // Future<gps.LocationData> getUserLatLong() async {
+  //   gps.Location location = new gps.Location();
+  //
+  //   bool _serviceEnabled;
+  //   gps.PermissionStatus _permissionGranted;
+  //   gps.LocationData _locationData;
+  //
+  //   _serviceEnabled = await location.serviceEnabled();
+  //   while (_serviceEnabled == false) {
+  //     _serviceEnabled = await location.requestService();
+  //   }
+  //   // if (!_serviceEnabled) {
+  //   //   _serviceEnabled = await location.requestService();
+  //   //   if (!_serviceEnabled) {
+  //   //     return null;
+  //   //   }
+  //   // }
+  //
+  //   _permissionGranted = await location.hasPermission();
+  //   while (_permissionGranted == gps.PermissionStatus.denied ||
+  //       _permissionGranted == gps.PermissionStatus.deniedForever) {
+  //     _permissionGranted = await location.requestPermission();
+  //   }
+  //   // if (_permissionGranted == gps.PermissionStatus.denied) {
+  //   //   _permissionGranted = await location.requestPermission();
+  //   //   if (_permissionGranted != gps.PermissionStatus.granted) {
+  //   //     return null;
+  //   //   }
+  //   // }
+  //
+  //   _locationData = await location.getLocation();
+  //   if (_locationData != null) {
+  //     return _locationData;
+  //   } else {
+  //     return null;
+  //   }
+  // }
   Future<gps.LocationData> getUserLatLong() async {
     gps.Location location = new gps.Location();
 
@@ -135,7 +172,7 @@ class LocationHelper {
       var responseData = jsonDecode(response.body);
       if (responseData['status'] != 'ZERO_RESULTS') {
         var searchedAddress =
-            responseData['results'][0]['address_components'][0]['short_name'];
+            responseData['results'][0]['address_components'][0]['long_name'];
         var searchedLatLong =
             responseData['results'][0]['geometry']['location'];
         Map addressWithLatLong = {

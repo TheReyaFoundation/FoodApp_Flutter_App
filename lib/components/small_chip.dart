@@ -12,16 +12,18 @@ class SmallChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 2.0),
-      height: 10.0,
+      height: screenSize.width * 0.03,
       decoration:
           BoxDecoration(color: color, borderRadius: BorderRadius.circular(3.0)),
       child: Align(
         alignment: Alignment.center,
         child: Text(
           label ?? '',
-          style: TextStyle(fontSize: 8.0, color: Colors.white),
+          style:
+              TextStyle(fontSize: screenSize.width * 0.02, color: Colors.white),
         ),
       ),
     );

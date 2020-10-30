@@ -6,17 +6,19 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Referral {
-  Future<Map> fetchReferredUsers({startDate, lastDate}) async {
+  Future<Map> fetchReferredUsers({startDate, lastDate, String userType}) async {
     String url = kApiBaseUrl + '/commission';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('customerId');
+    String customerId = prefs.getString('customerId');
+    String chefId = prefs.getString('userId');
     Map putBody = {
       "reqType": "referralEarnings",
-      "userId": userId,
+      "userId": userType == 'chef' ? chefId : customerId,
       "startDate": startDate,
       "endDate": lastDate
     };
+    print('putBody: $putBody');
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);

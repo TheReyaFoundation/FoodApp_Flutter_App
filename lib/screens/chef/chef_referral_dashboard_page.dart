@@ -86,9 +86,12 @@ class _ChefGlobalDashboardPageState extends State<ChefGlobalDashboardPage> {
                               firstDate: DateTime(2020),
                               lastDate: DateTime.now(),
                             ).then((value) {
-                              setState(() {
-                                _startDate = value;
-                              });
+                              print(value);
+                              if (value != null) {
+                                setState(() {
+                                  _startDate = value;
+                                });
+                              }
                             });
                           },
                           child: Row(
@@ -120,9 +123,11 @@ class _ChefGlobalDashboardPageState extends State<ChefGlobalDashboardPage> {
                               firstDate: DateTime(2020),
                               lastDate: DateTime.now(),
                             ).then((value) {
-                              setState(() {
-                                _lastDate = value;
-                              });
+                              if (value != null) {
+                                setState(() {
+                                  _lastDate = value;
+                                });
+                              }
                             });
                           },
                           child: Row(

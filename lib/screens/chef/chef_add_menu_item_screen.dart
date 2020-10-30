@@ -37,6 +37,9 @@ class ChefAddMenuItemScreen extends StatefulWidget {
 class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   var _dishNameInput = TextEditingController();
   var _priceInput = TextEditingController();
+  var _dishWeightInput = TextEditingController();
+  var _descriptionInput = TextEditingController();
+
   final _orderCloseDateTimeInput = TextEditingController();
   final _supplyStartDateTimeInput = TextEditingController();
   DateTime _orderCloseDate;
@@ -46,7 +49,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   User _userData;
   String _message;
   List<String> _priceTypeList = ['Per Unit', 'Per Serve'];
-  List<String> _unitType = ['gm', 'kg'];
+  List<String> _unitType = ['gm', 'kg', 'lb', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;
@@ -240,6 +243,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  static final validCharacters = RegExp(r'^[A-Za-z0-9 ]+$');
+
   TextFormField _buildDishNameInput() {
     return TextFormField(
       controller: _dishNameInput,
@@ -248,6 +253,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         if (value.isEmpty) {
           return 'Please enter the dish name';
         }
+        // if (!validCharacters.hasMatch(value)) {
+        //   return 'Please enter a valid dish name';
+        // }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
@@ -383,6 +391,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   TextFormField _buildIn1ServingInput() {
     return TextFormField(
+      controller: _dishWeightInput,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -613,6 +622,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   TextFormField _buildDescriptionInput() {
     return TextFormField(
+      controller: _descriptionInput,
       maxLines: 4,
       style: kInputTextStyle,
       validator: (value) {
@@ -833,6 +843,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _supplyCloseDateTimeInput.dispose();
     _dishNameInput.dispose();
     _priceInput.dispose();
+    _dishWeightInput.dispose();
+    _descriptionInput.dispose();
   }
 
   @override
@@ -868,6 +880,23 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                             InkWell(
                               onTap: () {
                                 _dishNameInput.text = dishTemplate.productName;
+                                _priceInput.text = dishTemplate.price;
+                                _dishPrice = dishTemplate.price;
+                                _dishWeightInput.text = dishTemplate.dishWeight;
+                                _descriptionInput.text =
+                                    dishTemplate.description;
+                                _isVeg = dishTemplate.foodType == 'veg'
+                                    ? true
+                                    : false;
+                                _imagesList = dishTemplate.images ?? [];
+                                if (_imagesList != null &&
+                                    _imagesList.length > 0) {
+                                  _getImageUrl();
+                                }
+
+                                _selectedUnitType = dishTemplate.unitType;
+                                _selectedPriceType = dishTemplate.dishPriceType;
+                                setState(() {});
                                 // double deductCommission =
                                 //     double.parse(dishTemplate.price) -
                                 //         ((double.parse(dishTemplate.price) *
@@ -923,64 +952,68 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         SizedBox(height: 20.0),
                         Row(
                           children: [
-                            Expanded(
-                              child: Row(
-                                children: [
-                                  IconButton(
-                                    icon: Padding(
-                                      padding: EdgeInsets.only(bottom: 3.0),
-                                      child: Icon(
-                                        Icons.check_circle,
-                                        color: (_isLocalSelected == true)
-                                            ? kPrimaryColor
-                                            : Colors.black45,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    IconButton(
+                                      icon: Padding(
+                                        padding: EdgeInsets.only(bottom: 3.0),
+                                        child: Icon(
+                                          Icons.check_circle,
+                                          color: (_isLocalSelected == true)
+                                              ? kPrimaryColor
+                                              : Colors.black45,
+                                        ),
+                                      ),
+                                      onPressed: _toggleIsLocal,
+                                    ),
+                                    Text(
+                                      'My Clients',
+                                      style: kInputTextStyle,
+                                    ).tr(),
+                                  ],
+                                ),
+                                SizedBox(height: 5.0),
+                                Row(
+                                  children: [
+                                    IconButton(
+                                      onPressed: _toggleIsGlobal,
+                                      icon: Padding(
+                                        padding: EdgeInsets.only(bottom: 3.0),
+                                        child: Icon(
+                                          Icons.check_circle,
+                                          color: (_isGlobalSelected == true)
+                                              ? kPrimaryColor
+                                              : Colors.black45,
+                                        ),
                                       ),
                                     ),
-                                    onPressed: _toggleIsLocal,
+                                    Text(
+                                      'All Users',
+                                      style: kInputTextStyle,
+                                    ).tr(),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 10.0),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: screenSize.width * 0.3,
+                                    child: _buildLocalServeInput(),
                                   ),
-                                  SizedBox(height: 10.0),
-                                  Text(
-                                    'Local',
-                                    style: kInputTextStyle,
-                                  ).tr(),
-                                  SizedBox(width: 20.0),
-                                  Expanded(
-                                    child: Container(
-                                      child: _buildLocalServeInput(),
-                                    ),
-                                  )
+                                  SizedBox(height: 5.0),
+                                  Container(
+                                    width: screenSize.width * 0.3,
+                                    child: _buildGlobalServeInput(),
+                                  ),
                                 ],
                               ),
                             ),
-                            Expanded(
-                              child: Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: _toggleIsGlobal,
-                                    icon: Padding(
-                                      padding: EdgeInsets.only(bottom: 3.0),
-                                      child: Icon(
-                                        Icons.check_circle,
-                                        color: (_isGlobalSelected == true)
-                                            ? kPrimaryColor
-                                            : Colors.black45,
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(height: 10.0),
-                                  Text(
-                                    'Global',
-                                    style: kInputTextStyle,
-                                  ).tr(),
-                                  SizedBox(width: 20.0),
-                                  Expanded(
-                                    child: Container(
-                                      child: _buildGlobalServeInput(),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            )
                           ],
                         ),
                         SizedBox(height: 15.0),
@@ -1020,7 +1053,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           style: kPrimaryLabelStyle,
                         ).tr(),
                         Text(
-                          'Upload high resolution images only',
+                          'Upload clear images taken under good lighting.',
                           style: kSecondaryLabelStyle,
                         ).tr(),
                         SizedBox(height: 20.0),

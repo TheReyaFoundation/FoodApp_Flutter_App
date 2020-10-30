@@ -1,9 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/providers/country_data_provider.dart';
+import 'package:foodapp_master/screens/onboarding.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'select_role_screen.dart';
-import 'package:easy_localization/easy_localization.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -21,21 +23,41 @@ class _SplashScreenState extends State<SplashScreen> {
   void _fetchCountry() async {
     var countryData = await CountryDataProvider().getCountryData();
     if (countryData != null) {
-      Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => SelectRoleScreen(),
-          ),
-          (route) => false);
+      bool hasOnBoardingSeen = await _hasSeenOnBoarding();
+      if (!hasOnBoardingSeen) {
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              CupertinoPageRoute(builder: (context) => OnBoarding()),
+              (route) => false);
+        });
+      } else {
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SelectRoleScreen(),
+              ),
+              (route) => false);
+        });
+      }
     } else {
       Toast.show('Failed to get country data', context, duration: 50);
     }
   }
 
+  Future<bool> _hasSeenOnBoarding() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool('hasSeenOnBoarding') != null &&
+        prefs.getBool('hasSeenOnBoarding') == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    // List deviceLanguage = Localizations.localeOf(context).toString().split('_');
-    // context.locale = Locale(deviceLanguage[0], deviceLanguage[1]);
     return Scaffold(
       body: Container(
         height: double.infinity,
@@ -44,8 +66,8 @@ class _SplashScreenState extends State<SplashScreen> {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'assets/images/splash.png',
-              fit: BoxFit.cover,
+              'assets/images/splash_screen.jpg',
+              fit: BoxFit.fill,
             ),
             SpinKitWanderingCubes(
               color: Colors.white,

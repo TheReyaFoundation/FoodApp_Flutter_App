@@ -1,11 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/all_order_earning_card.dart';
 import 'package:foodapp_master/components/daily_order_earning_card.dart';
 import 'package:foodapp_master/components/monthly_earning_card.dart';
 import 'package:foodapp_master/models/dashboard_model.dart';
 import 'package:foodapp_master/services/dashboard.dart';
+import 'package:intl/intl.dart';
 
 class ChefLocalDashboardPage extends StatelessWidget {
+  DateFormat formatDate = DateFormat('yyyy-MM-dd');
+  String appStartDate = '2020-10-10';
+  DateTime today = DateTime.now();
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -19,6 +24,25 @@ class ChefLocalDashboardPage extends StatelessWidget {
             return Container(
               child: Column(
                 children: [
+                  SizedBox(height: 5.0),
+                  //today's details
+                  FutureBuilder(
+                    future: Dashboard()
+                        .getAllEarning(appStartDate, formatDate.format(today)),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        DashboardModel allData = snapshot.data;
+                        return AllOrderEarningCard(
+                          orders: allData.totalProviderOrdersCount.toString(),
+                          earning: allData.totalEarningOfProvider.toString(),
+                        );
+                      } else {
+                        return Center(
+                          child: CircularProgressIndicator(),
+                        );
+                      }
+                    },
+                  ),
                   SizedBox(height: 5.0),
                   //today's details
                   DailyOrderEarningCard(

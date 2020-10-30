@@ -10,6 +10,7 @@ import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/menu_item_card.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -22,6 +23,9 @@ class ChefMyKitchenScreen extends StatefulWidget {
 }
 
 class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
+  RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
+
   bool _disposed = false;
   List<DishModel> _dishList = [];
   bool _loading = false;
@@ -176,19 +180,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             SizedBox(height: 5),
             SmallButton(
               text: 'ADD ITEM'.tr(),
-              onPressed: () async {
-                List<DishModel> addedDishes = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ChefAddMenuItemScreen(),
-                  ),
-                );
-                if (addedDishes != null) {
-                  setState(() {
-                    _dishList += addedDishes;
-                  });
-                }
-              },
+              onPressed: _addDish,
             )
           ],
         ),
@@ -198,12 +190,14 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
 
   @override
   void dispose() {
-    _disposed = true;
     super.dispose();
+    _refreshController.dispose();
+    _disposed = true;
   }
 
   @override
   Widget build(BuildContext context) {
+    print('dishList: $_dishList');
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -212,6 +206,12 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
           style: kWhiteText,
         ).tr(),
         backgroundColor: kPrimaryColor,
+        actions: [
+          IconButton(
+            onPressed: _addDish,
+            icon: Icon(Icons.add),
+          )
+        ],
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -222,32 +222,16 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                  margin: EdgeInsets.only(bottom: 5.0),
-                  padding: EdgeInsets.only(
-                      top: 20.0, left: 20.0, bottom: 10.0, right: 10.0),
-                  child: Row(
-                    children: [
-                      Text(
-                        'All Added Items',
-                        style: kPrimaryLabelStyle,
-                      ).tr(),
-                      Spacer(),
-                      InkWell(
-                        onTap: () {
-                          _fetchDishes();
-                          setState(() {});
-                        },
-                        child: Icon(Icons.refresh),
-                      ),
-                      SizedBox(width: 20.0),
-                      InkWell(
-                        onTap: _addDish,
-                        child: Icon(Icons.add),
-                      ),
-                    ],
-                  )),
+                margin: EdgeInsets.only(bottom: 5.0),
+                padding: EdgeInsets.only(
+                    top: 20.0, left: 20.0, bottom: 10.0, right: 10.0),
+                child: Text(
+                  'All Added Items',
+                  style: kPrimaryLabelStyle,
+                ).tr(),
+              ),
               Expanded(
-                child: _dishList.length > 0
+                child: _dishList != null && _dishList.length > 0
                     ? ListView.builder(
                         key: UniqueKey(),
                         itemCount: _dishList.length,

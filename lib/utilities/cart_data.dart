@@ -12,12 +12,18 @@ class CartData extends ChangeNotifier {
   double totalSavedCartValue = 0;
   Map savedCart = {};
 
+  int _cartItemCount = 0;
+
+  get cartItemCount => _cartItemCount;
+
   void addToCart({DishModel dish}) {
     print('adding to cart');
     if (!cart.containsKey(dish.productOfferingId)) {
       cart[dish.productOfferingId] = {'dish': dish, 'count': 1};
+      _cartItemCount++;
     } else {
       cart[dish.productOfferingId]['count'] += 1;
+      _cartItemCount++;
     }
     calculateTotalCartValue();
     saveCartLocally();
@@ -25,18 +31,18 @@ class CartData extends ChangeNotifier {
   }
 
   void removeFromCart({DishModel dish}) {
-    print('remove from cart');
-    print(dish);
     if (cart.length > 0) {
       var cartItemList = cart.values.toList();
       if (cart.containsKey(dish.productOfferingId)) {
         if (cart[dish.productOfferingId]['count'] > 1) {
           cart[dish.productOfferingId]['count'] -= 1;
+          _cartItemCount--;
           calculateTotalCartValue();
           saveCartLocally();
           notifyListeners();
         } else {
           cart.remove(dish.productOfferingId);
+          _cartItemCount--;
           calculateTotalCartValue();
           saveCartLocally();
           notifyListeners();
@@ -45,9 +51,14 @@ class CartData extends ChangeNotifier {
     }
   }
 
+  void getCartItemCount() {}
+
   void resetCart() {
+    totalCartValue = 0;
     totalSavedCartValue = 0;
     cart = {};
+    savedCart = {};
+    _cartItemCount = 0;
     saveCartLocally();
     notifyListeners();
   }

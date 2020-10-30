@@ -158,11 +158,11 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
             children: [
               buildAddressInput(),
               SizedBox(height: 25.0),
-              buildCountryInput(),
-              SizedBox(height: 25.0),
               buildStreetInput(),
               SizedBox(height: 25.0),
               buildPinCodeInput(),
+              SizedBox(height: 25.0),
+              buildCountryInput(),
               SizedBox(height: 30.0),
               submitButton(),
             ],
