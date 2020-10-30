@@ -327,7 +327,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   TextFormField _buildLocalServeInput() {
     return TextFormField(
-      readOnly: !_isLocalSelected,
+      onTap: () {
+        setState(() {
+          if (_isLocalSelected == false) {
+            _isLocalSelected = true;
+          }
+        });
+      },
+      // readOnly: !_isLocalSelected,
       initialValue: '0',
       validator: (value) {
         if (_isLocalSelected == true) {
@@ -359,7 +366,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   TextFormField _buildGlobalServeInput() {
     return TextFormField(
-      readOnly: !_isGlobalSelected,
+      onTap: () {
+        setState(() {
+          if (_isGlobalSelected == false) {
+            _isGlobalSelected = true;
+          }
+        });
+      },
+      // readOnly: !_isGlobalSelected,
       initialValue: '0',
       validator: (value) {
         if (_isGlobalSelected == true) {
