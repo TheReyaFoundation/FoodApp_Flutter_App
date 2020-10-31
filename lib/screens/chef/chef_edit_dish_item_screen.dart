@@ -326,7 +326,14 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   TextFormField _buildLocalServeInput() {
     return TextFormField(
-      readOnly: !_isLocalSelected,
+      onTap: () {
+        setState(() {
+          if (_isLocalSelected == false) {
+            _isLocalSelected = true;
+          }
+        });
+      },
+      // readOnly: !_isLocalSelected,
       initialValue: dish.servingCount.toString(),
       validator: (value) {
         if (_isLocalSelected == true) {
@@ -358,7 +365,14 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   TextFormField _buildGlobalServeInput() {
     return TextFormField(
-      readOnly: !_isGlobalSelected,
+      onTap: () {
+        setState(() {
+          if (_isGlobalSelected == false) {
+            _isGlobalSelected = true;
+          }
+        });
+      },
+      // readOnly: !_isGlobalSelected,
       initialValue: dish.servingCount.toString(),
       validator: (value) {
         if (_isGlobalSelected == true) {
