@@ -32,6 +32,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
   List<DishModel> _filteredDishList;
   String _profileImageUrl;
   LocationData userLatLong;
+  bool isRefresh = false;
   @override
   void initState() {
     _getChefData();
@@ -104,16 +105,16 @@ class _KitchenScreenState extends State<KitchenScreen> {
     }
   }
 
-  bool _isClosed(DishModel dish) {
-    DateTime timeNow = DateTime.now();
-    var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(dish.orderCloseDateTime);
-    if (timeNow.isBefore(endTime)) {
-      return false;
-    } else {
-      return true;
-    }
-  }
+  // bool _isClosed(DishModel dish) {
+  //   DateTime timeNow = DateTime.now();
+  //   var format = DateFormat("h:mma, dd MMMM yyyy");
+  //   DateTime endTime = format.parse(dish.orderCloseDateTime);
+  //   if (timeNow.isBefore(endTime)) {
+  //     return false;
+  //   } else {
+  //     return true;
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -187,6 +188,13 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                 Switch(
                                     value: _veg,
                                     onChanged: (value) {
+                                      setState(() {
+                                        if (value == true) {
+                                          isRefresh = true;
+                                        } else {
+                                          isRefresh = false;
+                                        }
+                                      });
                                       var dishList = [];
                                       if (value == true) {
                                         dishList = _filteredDishList
@@ -232,22 +240,19 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             if (_filteredDishList[index]
                                                     .servingArea ==
                                                 'local') {
-                                              if (!_isClosed(
-                                                  _filteredDishList[index])) {
-                                                return Column(
-                                                  key: UniqueKey(),
-                                                  children: [
-                                                    CustomerDishItemCard(
-                                                      userLocation: userLatLong,
-                                                      dish: _filteredDishList[
-                                                          index],
-                                                    ),
-                                                    CustomDivider(),
-                                                  ],
-                                                );
-                                              } else {
-                                                return SizedBox();
-                                              }
+                                              return Column(
+                                                key: isRefresh
+                                                    ? UniqueKey()
+                                                    : null,
+                                                children: [
+                                                  CustomerDishItemCard(
+                                                    userLocation: userLatLong,
+                                                    dish: _filteredDishList[
+                                                        index],
+                                                  ),
+                                                  CustomDivider(),
+                                                ],
+                                              );
                                             } else {
                                               return SizedBox();
                                             }
@@ -266,7 +271,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             size: 100.0,
                                           ),
                                           Text(
-                                            'No Chefs Added',
+                                            'No Active Dishes Found',
                                             style: kSecondaryLabelStyle,
                                           ).tr()
                                         ],

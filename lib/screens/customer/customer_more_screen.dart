@@ -165,7 +165,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             onPressed: () {
                               _sendInvite(_userData['referralCode'] ?? '');
                             },
-                            text: 'Send Invitation'.tr(),
+                            text: 'Refer & Earn'.tr(),
                           ),
                           OptionTextLink(
                             onPressed: () {

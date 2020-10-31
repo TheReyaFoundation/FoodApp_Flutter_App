@@ -13,16 +13,29 @@ class OrderCountButton extends StatefulWidget {
 }
 
 class _OrderCountButtonState extends State<OrderCountButton> {
-  int _count = 0;
+  int _getAddedItemCount(DishModel dish) {
+    Map cart = context.read<CartData>().cart;
+    if (cart != null && cart.length > 0) {
+      var cartItems = cart.values;
+      for (Map dishItem in cartItems) {
+        if (dishItem['dish'].productOfferingId == dish.productOfferingId) {
+          return dishItem['count'];
+        }
+      }
+      return 0;
+    } else {
+      return 0;
+    }
+  }
 
   void _addToCart(DishModel dish) {
     int itemRemaining = dish.servingCount - dish.totalQuantitySold;
-    if (itemRemaining > 0 && _count < itemRemaining) {
+    int _count = _getAddedItemCount(dish);
+    if (_count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
         Toast.show('Item added to cart'.tr(), context,
             duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
-        _count++;
       } else {
         Toast.show(
             'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
@@ -78,16 +91,19 @@ class _OrderCountButtonState extends State<OrderCountButton> {
   }
 
   void _removeFromCart(screenContext, dish) {
-    var count = context
-        .read<CartData>()
-        .savedCart[widget.dish.productOfferingId]['count'];
-    if (count <= 1) {
-      _removeDish(screenContext, dish);
-    } else {
-      context.read<CartData>().removeFromCart(dish: dish);
-      Toast.show('Item removed from cart'.tr(), screenContext,
-          duration: Toast.LENGTH_LONG, backgroundColor: Colors.orange);
-      _count--;
+    var cartItem =
+        context.read<CartData>().savedCart[widget.dish.productOfferingId];
+    if (cartItem != null) {
+      var count = context
+          .read<CartData>()
+          .savedCart[widget.dish.productOfferingId]['count'];
+      if (count == 1) {
+        _removeDish(screenContext, dish);
+      } else {
+        context.read<CartData>().removeFromCart(dish: dish);
+        Toast.show('Item removed from cart'.tr(), screenContext,
+            duration: Toast.LENGTH_LONG, backgroundColor: Colors.orange);
+      }
     }
   }
 
@@ -122,7 +138,6 @@ class _OrderCountButtonState extends State<OrderCountButton> {
                   Toast.show('Item removed from cart'.tr(), screenContext,
                       duration: Toast.LENGTH_LONG,
                       backgroundColor: Colors.orange);
-                  _count = 0;
                   Navigator.of(screenContext).pop();
                 },
               ),

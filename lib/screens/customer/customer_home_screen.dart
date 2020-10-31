@@ -28,6 +28,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   bool _showFilter = false;
   bool _showKMSlider = false;
   bool _isOnlyVeg = false;
+  bool isRefresh = false;
 
   void _toggleFilters() {
     if (_showFilter == true) {
@@ -134,161 +135,183 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           context.read<GlobalDishProvider>().fetchDishes();
           _refreshController.refreshCompleted();
         },
-        child: Column(
-          children: [
-            SizedBox(height: 10.0),
-            DishSearchHeader(
-              onSearch: (value) {
-                globalDishProvider.searchDish(value);
-              },
-            ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                    left: 20.0, top: 10.0, bottom: 20.0, right: 20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 5.0),
-                    ImageSlider(),
-                    SizedBox(height: 18.0),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: true,
+              child: Column(
+                children: [
+                  SizedBox(height: 10.0),
+                  DishSearchHeader(
+                    onSearch: (value) {
+                      globalDishProvider.searchDish(value);
+                    },
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            left: 20.0, top: 10.0, bottom: 20.0, right: 20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'Nearby Delicacies',
-                              style: TextStyle(
-                                fontFamily: 'Calibre',
-                                fontWeight: FontWeight.w500,
-                                fontSize: screenSize.width * 0.05,
-                              ),
-                            ).tr(),
-                            Spacer(),
-                            InkWell(
-                              onTap: _toggleFilters,
-                              child: Icon(
-                                Icons.sort,
-                                color: kBlackIconColor,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          'Discover unique tastes near you',
-                          style: TextStyle(
-                              fontSize: screenSize.width * 0.045,
-                              fontFamily: 'Calibre',
-                              fontWeight: FontWeight.w500,
-                              color: Color.fromRGBO(147, 159, 174, 1)),
-                        ).tr(),
-                        SizedBox(height: 8.0),
-                        if (_showFilter)
-                          Row(
-                            children: [
-                              Row(
-                                children: [
-                                  Text('Veg Only').tr(),
-                                  SizedBox(width: 5.0),
-                                  Switch(
-                                    value: _isOnlyVeg,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _isOnlyVeg = value;
-                                      });
-                                      context
-                                          .read<GlobalDishProvider>()
-                                          .vegOnlyFilter(value);
-                                    },
-                                  ),
-                                ],
-                              ),
-                              Text('Distance: ').tr(),
-                              SizedBox(width: 5.0),
-                              InkWell(
-                                onTap: _toggleKMSlider,
-                                child: Row(
+                            SizedBox(height: 5.0),
+                            ImageSlider(),
+                            SizedBox(height: 18.0),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
                                   children: [
-                                    Text('${globalDishProvider.radius} km'),
-                                    Icon(Icons.arrow_drop_down)
+                                    Text(
+                                      'Nearby Delicacies',
+                                      style: TextStyle(
+                                        fontFamily: 'Calibre',
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: screenSize.width * 0.05,
+                                      ),
+                                    ).tr(),
+                                    Spacer(),
+                                    InkWell(
+                                      onTap: _toggleFilters,
+                                      child: Icon(
+                                        Icons.sort,
+                                        color: kBlackIconColor,
+                                      ),
+                                    ),
                                   ],
                                 ),
-                              ),
-                            ],
-                          ),
-                        if (_showKMSlider)
-                          Container(
-                            child: Slider(
-                              value: globalDishProvider.radius.toDouble(),
-                              min: 1.0,
-                              max: 20.0,
-                              onChanged: (double value) {
-                                globalDishProvider.setRadius(value.round());
-                              },
-                              onChangeEnd: (value) {
-                                globalDishProvider.fetchDishesByRadius();
-                              },
-                            ),
-                          )
-                      ],
-                    ),
-                    globalDishProvider.filteredDish != null
-                        ? Expanded(
-                            child: globalDishProvider.filteredDish.length > 0
-                                ? SingleChildScrollView(
-                                    child: Column(
-                                      children: List.generate(
-                                          globalDishProvider
-                                              .filteredDish.length, (index) {
-                                        return Column(
-                                          key: UniqueKey(),
+                                Text(
+                                  'Discover unique tastes near you',
+                                  style: TextStyle(
+                                      fontSize: screenSize.width * 0.045,
+                                      fontFamily: 'Calibre',
+                                      fontWeight: FontWeight.w500,
+                                      color: Color.fromRGBO(147, 159, 174, 1)),
+                                ).tr(),
+                                SizedBox(height: 8.0),
+                                if (_showFilter)
+                                  Row(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text('Veg Only').tr(),
+                                          SizedBox(width: 5.0),
+                                          Switch(
+                                            value: _isOnlyVeg,
+                                            onChanged: (value) {
+                                              setState(() {
+                                                _isOnlyVeg = value;
+                                                if (value == true) {
+                                                  isRefresh = true;
+                                                } else {
+                                                  isRefresh = false;
+                                                }
+                                              });
+                                              context
+                                                  .read<GlobalDishProvider>()
+                                                  .vegOnlyFilter(value);
+                                              setState(() {});
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                      Text('Distance: ').tr(),
+                                      SizedBox(width: 5.0),
+                                      InkWell(
+                                        onTap: _toggleKMSlider,
+                                        child: Row(
                                           children: [
-                                            CustomerDishItemCard(
-                                              dish: globalDishProvider
-                                                  .filteredDish[index],
-                                              userLocation: globalDishProvider
-                                                  .userLatLong,
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: 5.0),
-                                              child: Divider(),
-                                            ),
-                                          ],
-                                        );
-                                      }),
-                                    ),
-                                  )
-                                : SingleChildScrollView(
-                                    child: Center(
-                                      child: Padding(
-                                        padding:
-                                            const EdgeInsets.only(top: 50.0),
-                                        child: Column(
-                                          children: [
-                                            Icon(
-                                              Icons.restaurant_menu,
-                                              color: Colors.black12,
-                                              size: 100.0,
-                                            ),
                                             Text(
-                                              'No Dishes Found Near You',
-                                              style: kSecondaryLabelStyle,
-                                            ).tr(),
+                                                '${globalDishProvider.radius} km'),
+                                            Icon(Icons.arrow_drop_down)
                                           ],
                                         ),
                                       ),
-                                    ),
+                                    ],
                                   ),
-                          )
-                        : Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                  ],
-                ),
+                                if (_showKMSlider)
+                                  Container(
+                                    child: Slider(
+                                      value:
+                                          globalDishProvider.radius.toDouble(),
+                                      min: 1.0,
+                                      max: 20.0,
+                                      onChanged: (double value) {
+                                        globalDishProvider
+                                            .setRadius(value.round());
+                                      },
+                                      onChangeEnd: (value) {
+                                        globalDishProvider
+                                            .fetchDishesByRadius();
+                                      },
+                                    ),
+                                  )
+                              ],
+                            ),
+                            globalDishProvider.filteredDish != null
+                                ? Container(
+                                    child: globalDishProvider
+                                                .filteredDish.length >
+                                            0
+                                        ? Column(
+                                            children: List.generate(
+                                                globalDishProvider.filteredDish
+                                                    .length, (index) {
+                                              return Column(
+                                                key: isRefresh
+                                                    ? UniqueKey()
+                                                    : null,
+                                                children: [
+                                                  CustomerDishItemCard(
+                                                    isRefresh: isRefresh,
+                                                    dish: globalDishProvider
+                                                        .filteredDish[index],
+                                                    userLocation:
+                                                        globalDishProvider
+                                                            .userLatLong,
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            vertical: 5.0),
+                                                    child: Divider(),
+                                                  ),
+                                                ],
+                                              );
+                                            }),
+                                          )
+                                        : Center(
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  top: 50.0),
+                                              child: Column(
+                                                children: [
+                                                  Icon(
+                                                    Icons.restaurant_menu,
+                                                    color: Colors.black12,
+                                                    size: 100.0,
+                                                  ),
+                                                  Text(
+                                                    'No Dishes Found Near You',
+                                                    style: kSecondaryLabelStyle,
+                                                  ).tr(),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                  )
+                                : Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
+            )
           ],
         ),
       ),

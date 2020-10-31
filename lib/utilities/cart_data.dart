@@ -27,7 +27,7 @@ class CartData extends ChangeNotifier {
     }
     calculateTotalCartValue();
     saveCartLocally();
-    notifyListeners();
+    // notifyListeners();
   }
 
   void removeFromCart({DishModel dish}) {

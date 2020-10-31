@@ -21,10 +21,11 @@ import 'order_time_left_text.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
-      {@required this.dish, @required this.userLocation});
+      {@required this.dish, @required this.userLocation, this.isRefresh});
 
   final DishModel dish;
   final LocationData userLocation;
+  final bool isRefresh;
 
   @override
   _CustomerDishItemCardState createState() => _CustomerDishItemCardState();
@@ -32,6 +33,12 @@ class CustomerDishItemCard extends StatefulWidget {
 
 class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   String currency;
+  bool _isRefresh = false;
+
+  initState() {
+    super.initState();
+    _isRefresh = widget.isRefresh;
+  }
 
   int _calculateDistance() {
     final Distance distance = new Distance();
@@ -59,7 +66,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   bool _isSold() {
     int totalQty = widget.dish.servingCount;
     int orderSold = widget.dish.totalQuantitySold;
-    if ((totalQty - orderSold) == 0) {
+    if ((totalQty - orderSold) <= 0) {
       return true;
     } else {
       return false;
