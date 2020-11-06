@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/network_helper.dart';
@@ -10,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class UserAccount {
-  Future registerChef() async {
+  Future registerChef(CountryDataModel countryData) async {
     String url = kApiBaseUrl + '/registerUser';
 
     NetworkHelper networkHelper = NetworkHelper();
@@ -34,6 +35,7 @@ class UserAccount {
     };
 
     Map postBody = {
+      'currency': countryData.currency,
       'fullName': basicDetails['fullName'],
       'phoneNumber': '${basicDetails['phoneNumber']}',
       'otpValue': basicDetails['otpValue'],
@@ -50,11 +52,12 @@ class UserAccount {
       'profileImage': documentDetails['profileImage'],
       'document': documentDetails['document'],
       'documentType': documentDetails['documentType'],
-      'vodeos': documentDetails['videos'],
+      'videos': documentDetails['videos'],
       'bankname': bankDetails['bankname'],
       'accountNumber': bankDetails['accountNumber'],
       'ifsc_code': bankDetails['ifsc_code'],
       'addresses': [formattedAddress],
+      'banks': [],
     };
     print(postBody);
     var response = await networkHelper.postData(url: url, postBody: postBody);
@@ -66,10 +69,12 @@ class UserAccount {
     }
   }
 
-  Future<bool> registerCustomer(Map userData) async {
+  Future<bool> registerCustomer(
+      Map userData, CountryDataModel countryData) async {
     String url = kApiBaseUrl + '/registerUser';
     NetworkHelper networkHelper = NetworkHelper();
     Map postBody = {
+      'currency': countryData.currency,
       'fullName': userData['fullName'],
       'phoneNumber': '${userData['phoneNumber']}',
       'otpValue': userData['otpValue'],
@@ -77,6 +82,7 @@ class UserAccount {
       'userType': userData['type'],
       'email': userData['email'],
       'referredBy': userData['referredBy'],
+      'banks': [],
     };
     print('preRegisterResponse: $postBody');
 
@@ -149,7 +155,7 @@ class UserAccount {
       'accountNumber': bankDetails['accountNumber'],
       'ifsc_code': bankDetails['ifsc_code'],
       'addresses': [formattedAddress],
-      "userStatus": "InActive"
+      // "userStatus": "InActive"
     };
 
     //change user type
@@ -172,32 +178,83 @@ class UserAccount {
     }
   }
 
-  Future update(String userId) async {
+  // Future update(String userId) async {
+  //   String url = kApiBaseUrl + '/user/$userId';
+  //   NetworkHelper networkHelper = NetworkHelper();
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   Map basicDetails = jsonDecode(prefs.getString('userUpdateBasic'));
+  //   Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress'));
+  //   Map bankDetails = jsonDecode(prefs.getString('userUpdateBank'));
+  //   Map documentDetails = jsonDecode(prefs.getString('userUpdateDocuments'));
+  //
+  //   Map putBody = {
+  //     'fullName': basicDetails['name'],
+  //     'phoneNumber': basicDetails['phone'],
+  //     'email': basicDetails['email'],
+  //     'address': addressDetails['address'],
+  //     'country': addressDetails['country'],
+  //     'street': addressDetails['street'],
+  //     'pincode': addressDetails['pin'],
+  //     'profileImage': documentDetails['profileImage'],
+  //     'videos': documentDetails['videos'],
+  //     'bankname': bankDetails['bankname'],
+  //     'accountNumber': bankDetails['accountNumber'],
+  //     'ifsc_code': bankDetails['ifsc_code'],
+  //   };
+  //   var response = await networkHelper.putData(url: url, putBody: putBody);
+  //   if (response.statusCode == 200) {
+  //     _resetSharedPrefsForUserUpdate();
+  //     return true;
+  //   } else {
+  //     return false;
+  //   }
+  // }
+
+  Future updateBasicAndAddress() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     Map basicDetails = jsonDecode(prefs.getString('userUpdateBasic'));
     Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress'));
-    Map bankDetails = jsonDecode(prefs.getString('userUpdateBank'));
-    Map documentDetails = jsonDecode(prefs.getString('userUpdateDocuments'));
 
     Map putBody = {
       'fullName': basicDetails['name'],
-      'phoneNumber': basicDetails['phone'],
       'email': basicDetails['email'],
       'address': addressDetails['address'],
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pin'],
-      'profileImage': documentDetails['profileImage'],
-      'videos': documentDetails['videos'],
-      'bankname': bankDetails['bankname'],
-      'accountNumber': bankDetails['accountNumber'],
-      'ifsc_code': bankDetails['ifsc_code'],
     };
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       _resetSharedPrefsForUserUpdate();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future updateBankDetails(Map putBody) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
+    String url = kApiBaseUrl + '/user/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+    var response = await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future updateDocuments(Map putBody) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
+    String url = kApiBaseUrl + '/user/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+    var response = await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
       return true;
     } else {
       return false;

@@ -52,7 +52,7 @@ class SelectRoleScreen extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Calibre',
-                          fontSize: pHeight * 0.04,
+                          fontSize: pHeight * 0.035,
                           fontWeight: FontWeight.w400,
                           color: Colors.white,
                         ),
@@ -60,16 +60,16 @@ class SelectRoleScreen extends StatelessWidget {
                       SizedBox(
                         height: pHeight * 0.005,
                       ),
-                      Text(
-                        'You want to continue as:',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: pHeight * 0.035,
-                          fontWeight: FontWeight.w300,
-                          color: Colors.white,
-                        ),
-                      ).tr(),
+                      // Text(
+                      //   'You want to continue as:',
+                      //   textAlign: TextAlign.center,
+                      //   style: TextStyle(
+                      //     fontFamily: 'Calibre',
+                      //     fontSize: pHeight * 0.035,
+                      //     fontWeight: FontWeight.w300,
+                      //     color: Colors.white,
+                      //   ),
+                      // ).tr(),
                       SizedBox(
                         height: pHeight * 0.025,
                       ),

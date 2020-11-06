@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/referred_user_card.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:foodapp_master/services/referral.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -23,11 +24,10 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
   String _appStartDate = '2020-10-10';
   DateTime _startDate = DateTime.now().subtract(Duration(days: 30));
   DateTime _lastDate = DateTime.now();
-  CountryDataModel countryDataModel;
 
   @override
   Widget build(BuildContext context) {
-    countryDataModel = context.watch<CountryDataModel>();
+    final userData = context.watch<ChefDataProvider>().chefData;
     return FutureBuilder(
       future: Referral().fetchReferredUsers(
           startDate: formatDate.format(_startDate),
@@ -76,7 +76,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                             ).tr(),
                                             SizedBox(height: 10.0),
                                             Text(
-                                              '${countryDataModel.currency} ${allReferralEarningData['earnings']['totalReferralEarning']}',
+                                              '${userData != null ? userData['currency'] : '...'} ${allReferralEarningData['earnings']['totalReferralEarning']}',
                                               style: kHeadTextStyle,
                                             ),
                                           ],
@@ -103,7 +103,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                             ).tr(),
                                             SizedBox(height: 10.0),
                                             Text(
-                                              '${countryDataModel.currency} ${allReferralEarningData['earnings']['totalReferralPaid']}',
+                                              '${userData != null ? userData['currency'] : '...'} ${allReferralEarningData['earnings']['totalReferralPaid']}',
                                               style: kHeadTextStyle,
                                             ),
                                           ],
@@ -226,7 +226,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                   ).tr(),
                                   SizedBox(height: 10.0),
                                   Text(
-                                    '${countryDataModel.currency} ${data['earnings']['totalReferralEarning']}',
+                                    '${userData != null ? userData['currency'] : '...'} ${data['earnings']['totalReferralEarning']}',
                                     style: kHeadTextStyle,
                                   ),
                                 ],
@@ -252,7 +252,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                   ).tr(),
                                   SizedBox(height: 10.0),
                                   Text(
-                                    '${countryDataModel.currency} ${data['earnings']['totalReferralPaid']}',
+                                    '${userData != null ? userData['currency'] : '...'} ${data['earnings']['totalReferralPaid']}',
                                     style: kHeadTextStyle,
                                   ),
                                 ],

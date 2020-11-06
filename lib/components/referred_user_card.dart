@@ -22,7 +22,6 @@ class ReferredUserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CountryDataModel countryDataModel = context.watch<CountryDataModel>();
     return Row(
       children: [
         Container(

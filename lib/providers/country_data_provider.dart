@@ -9,7 +9,7 @@ class CountryDataProvider {
       print(countryData['long_name']);
       if (countryCode == 'IN') {
         CountryDataModel countryData = CountryDataModel(
-            currency: '₹', countryCode: 'IN', countryName: 'India');
+            currency: 'INR', countryCode: 'IN', countryName: 'India');
         return countryData;
       } else if (countryCode == 'CA') {
         CountryDataModel countryData = CountryDataModel(

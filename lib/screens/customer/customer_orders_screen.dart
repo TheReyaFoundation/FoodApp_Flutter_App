@@ -4,6 +4,7 @@ import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/order_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/customer_orders_provider.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
 import 'package:foodapp_master/services/order.dart' as order;
@@ -41,8 +42,7 @@ class CustomerOrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final CountryDataModel currencyModel =
-        Provider.of<CountryDataModel>(context);
+    final userData = Provider.of<CustomerDataProvider>(context).customerData;
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -158,7 +158,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                               ],
                                             ),
                                             trailing: Text(
-                                                '${currencyModel?.currency} ${data[index].amount}'),
+                                                '${userData != null ? userData['currency'] : '...'} ${data[index].amount}'),
                                           ),
                                           Divider(),
                                         ],

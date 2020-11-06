@@ -37,6 +37,16 @@ class MenuItemCard extends StatelessWidget {
     }
   }
 
+  bool _isSold() {
+    int totalQty = dish.servingCount;
+    int orderSold = dish.totalQuantitySold;
+    if ((totalQty - orderSold) <= 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final pWidth = MediaQuery.of(context).size.width;
@@ -101,7 +111,12 @@ class MenuItemCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 10.0),
-              OrderTimeLeftText(dish: dish),
+              (_isSold() == false)
+                  ? OrderTimeLeftText(dish: dish)
+                  : Text(
+                      'Sold Out',
+                      style: TextStyle(fontSize: 10.0, color: Colors.grey),
+                    ),
               Container(
                 width: pWidth * 0.68,
                 child: Row(

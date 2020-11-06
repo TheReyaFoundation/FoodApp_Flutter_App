@@ -11,13 +11,13 @@ class ChefJoinTabs {
       stepNumber: '2',
       stepTitle: 'ADD ADDRESS'.tr(),
     ),
-    StepTab(
-      stepNumber: '3',
-      stepTitle: 'ADD DOCUMENTS'.tr(),
-    ),
-    StepTab(
-      stepNumber: '4',
-      stepTitle: 'ADD BANK DETAILS'.tr(),
-    ),
+    // StepTab(
+    //   stepNumber: '3',
+    //   stepTitle: 'ADD DOCUMENTS'.tr(),
+    // ),
+    // StepTab(
+    //   stepNumber: '4',
+    //   stepTitle: 'ADD BANK DETAILS'.tr(),
+    // ),
   ];
 }

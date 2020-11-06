@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:foodapp_master/providers/chef_data_provider.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:provider/provider.dart';
 
 import 'color_card.dart';
@@ -13,8 +15,9 @@ class TotalEarningCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final CountryDataModel countryDataModel =
-        Provider.of<CountryDataModel>(context);
+    // final CountryDataModel countryDataModel =
+    //     Provider.of<CountryDataModel>(context);
+    final userData = Provider.of<ChefDataProvider>(context).chefData;
     return ColorCard(
       color: Color(0xff2accac),
       child: Padding(
@@ -26,20 +29,23 @@ class TotalEarningCard extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '${countryDataModel?.currency}',
+                  '${userData != null ? userData['currency'] : '...'}',
                   style: TextStyle(
                     fontSize: 25.0,
                     color: Colors.white,
                   ),
                 ),
                 SizedBox(width: 5.0),
-                Text(
-                  '$amount',
-                  style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontSize: 30.0,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    '$amount',
+                    style: TextStyle(
+                      fontFamily: 'Calibre',
+                      fontSize: 30.0,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ],

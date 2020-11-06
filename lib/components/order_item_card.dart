@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
@@ -26,7 +27,6 @@ class OrderItemCard extends StatelessWidget {
       String price, GstAndCommissionProvider gstAndCommission) {
     try {
       if (gstAndCommission != null && price != null) {
-        print('price: $price');
         double priceWithCommission = double.tryParse(price.toString());
         int gst = int.parse(gstAndCommission.gst.toString());
         double priceWithGst = ((priceWithCommission * gst) / 100).toDouble() +
@@ -64,7 +64,6 @@ class OrderItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CountryDataModel countryData = Provider.of<CountryDataModel>(context);
     final gstAndCommission = Provider.of<GstAndCommissionProvider>(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.0),
@@ -108,7 +107,7 @@ class OrderItemCard extends StatelessWidget {
                           child: Icon(Icons.adjust, size: 5.0),
                         ),
                         Text(
-                          '${countryData?.currency} ${_calculatePrice(dish.priceWithCommission ?? '0', gstAndCommission)}',
+                          '${dish.currency ?? '...'} ${_calculatePrice(dish.priceWithCommission ?? '0', gstAndCommission)}',
                           style: kOrderItemSubtextStyle,
                         ),
                         Padding(

@@ -25,6 +25,7 @@ import 'package:intl/intl.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:toast/toast.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
   ChefEditDishItemScreen({@required this.dishData});
@@ -73,8 +74,17 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   final _updateDishFormKey = GlobalKey<FormState>();
   String _message;
-  List<String> _priceTypeList = ['Per Unit', 'Per Serve'];
-  List<String> _unitType = ['gm', 'kg', 'lb', 'litre'];
+  List<String> _priceTypeList = [
+    'Per Unit',
+    'Per Serve',
+    'Per Piece',
+    'Per Plate',
+    'Full Plate',
+    'Half Plate',
+    'Qtr Plate',
+    'Per Dozen',
+  ];
+  List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;
@@ -92,6 +102,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   String publishStatus;
 
   String selectedUnit;
+
+  var format = DateFormat("h:mma, dd MMMM yyyy");
+  DateTime selectedOrderCloseTime;
+  DateTime selectedSupplyStartTime;
 
   void _getUserData() async {
     setState(() => _loading = true);
@@ -269,7 +283,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     );
   }
 
-  TextFormField _buildDishPriceInput(CountryDataModel countryDataModel) {
+  TextFormField _buildDishPriceInput() {
     return TextFormField(
       initialValue: dish.price,
       style: kInputTextStyle,
@@ -282,7 +296,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputStyle.textFieldStyle(
           hintTextStr: 'Dish Price'.tr(),
           labelTextStr: 'Dish Price'.tr(),
-          prefixText: '${countryDataModel?.currency} '),
+          prefixText: '${dish?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
@@ -486,6 +500,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+              selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
             });
           });
         }, currentTime: DateTime.now(), locale: LocaleType.en);
@@ -517,7 +532,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         DateTime today = DateTime.now();
         DatePicker.showDatePicker(context,
             showTitleActions: true,
-            minTime: DateTime(today.year, today.month, today.day),
+            minTime: _orderCloseDate,
             maxTime: DateTime(today.year, today.month, today.day + 5),
             onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
@@ -525,10 +540,21 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             _pickedSupplyStartDate = date;
           });
 
-          DatePicker.showTime12hPicker(context, onConfirm: (time) {
+          DatePicker.showTime12hPicker(context,
+              currentTime: selectedOrderCloseTime.add(Duration(minutes: 45)),
+              onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
-              _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+              selectedSupplyStartTime =
+                  format.parse('$pickedTime, $pickedDate');
+              if (selectedSupplyStartTime.difference(selectedOrderCloseTime) >=
+                  Duration(minutes: 45)) {
+                _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+              } else {
+                Toast.show(
+                    'Minimum time gap is 45 mins, Please choose again', context,
+                    duration: Toast.LENGTH_LONG);
+              }
             });
           });
         }, currentTime: DateTime.now(), locale: LocaleType.en);
@@ -566,10 +592,21 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
 
-          DatePicker.showTime12hPicker(context, onConfirm: (time) {
+          DatePicker.showTime12hPicker(context,
+              currentTime: selectedSupplyStartTime.add(Duration(minutes: 45)),
+              onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
-              _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+              if (format
+                      .parse('$pickedTime, $pickedDate')
+                      .difference(selectedSupplyStartTime) >=
+                  Duration(minutes: 45)) {
+                _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+              } else {
+                Toast.show(
+                    'Minimum time gap is 45 mins, Please choose again', context,
+                    duration: Toast.LENGTH_LONG);
+              }
             });
           });
         }, currentTime: DateTime.now(), locale: LocaleType.en);
@@ -835,7 +872,6 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   @override
   Widget build(BuildContext context) {
     final int commission = context.watch<GstAndCommissionProvider>().commission;
-    CountryDataModel countryDataModel = context.watch<CountryDataModel>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Menu Item'),
@@ -859,12 +895,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     SizedBox(height: 20.0),
                     if (_dishPrice != null)
                       Text('Total Price:'.tr() +
-                          ' ${countryDataModel?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}'),
+                          ' ${dish?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}'),
                     SizedBox(height: 5.0),
                     Row(
                       children: [
                         Expanded(
-                          child: _buildDishPriceInput(countryDataModel),
+                          child: _buildDishPriceInput(),
                         ),
                         SizedBox(width: 10.0),
                         SizedBox(

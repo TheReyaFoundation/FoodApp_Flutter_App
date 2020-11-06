@@ -74,26 +74,25 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   void _handleExternalWallet(ExternalWalletResponse response) {}
 
-  void _initiatePayment() async {
+  void _initiatePayment(String currency) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Payment payment = Payment();
     setState(() {
       _loading = true;
     });
     int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
-    var createOrder = await payment.generateOrderId(gstPercentage);
+    var createOrder = await payment.generateOrderId(gstPercentage, currency);
     print('createOrder: $createOrder');
     setState(() {
       _loading = false;
     });
     String customerPhone = prefs.getString('customerPhone');
     String customerEmail = prefs.getString('customerEmail');
-    print('user order id');
     print(createOrder['orderDetails']['userOrderId']);
     var options = {
       'key': 'rzp_live_6sNP2CzTwYhLOG',
       'order_id': createOrder['orderDetails']['razorpayOrderId'],
-      'currency': 'INR',
+      'currency': currency,
       'prefill': {
         'contact': customerPhone ?? '',
         'email': customerEmail,
@@ -160,8 +159,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     final cart = context.watch<CartData>().savedCart.values.toList();
-    final CountryDataModel currencyModel =
-        Provider.of<CountryDataModel>(context);
     final int gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
@@ -265,7 +262,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                   ),
                                 ),
                                 SizedBox(height: 30.0),
-                                currencyModel != null && gst != null
+                                _cartData.currency != null && gst != null
                                     ? Column(
                                         children: [
                                           Row(
@@ -277,7 +274,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               ).tr(),
                                               SizedBox(width: 20.0),
                                               Text(
-                                                '${currencyModel?.currency} ${_cartData.totalSavedCartValue.toStringAsFixed(2)}',
+                                                '${_cartData.currency} ${_cartData.totalSavedCartValue.toStringAsFixed(2)}',
                                                 style: kSecondaryLabelStyle,
                                               )
                                             ],
@@ -292,7 +289,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 ),
                                                 SizedBox(width: 20.0),
                                                 Text(
-                                                  '${currencyModel?.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
+                                                  '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
                                                       '',
                                                   style: kSecondaryLabelStyle,
                                                 )
@@ -308,7 +305,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 ).tr(),
                                                 SizedBox(width: 20.0),
                                                 Text(
-                                                  '${currencyModel?.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
+                                                  '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
                                                       '',
                                                   style: kHeadTextStyle,
                                                 )
@@ -322,7 +319,16 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                   LargeButton(
                                     text: 'MAKE PAYMENT'.tr(),
                                     color: kCustomerPrimaryColor,
-                                    onPressed: _initiatePayment,
+                                    onPressed: () {
+                                      if (_cartData.currency != null) {
+                                        _initiatePayment(_cartData.currency);
+                                      } else {
+                                        Toast.show(
+                                            'Something went wrong, please clear the cart and try again',
+                                            context,
+                                            duration: Toast.LENGTH_LONG);
+                                      }
+                                    },
                                   ),
                                 // TextButton(
                                 //   onPressed: () {

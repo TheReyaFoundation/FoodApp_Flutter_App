@@ -3,6 +3,7 @@ import 'package:foodapp_master/classes/steps_tab.dart';
 import 'package:foodapp_master/components/circle_tab_indicator.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_update_basic_form.dart';
+import 'package:foodapp_master/utilities/chef_update_tabs.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/chef_join_tabs.dart';
 
@@ -26,7 +27,7 @@ class _ChefEditProfileScreenState extends State<ChefEditProfileScreen>
   void initState() {
     super.initState();
     _tabController =
-        TabController(vsync: this, length: ChefJoinTabs().tabs.length);
+        TabController(vsync: this, length: ChefUpdateTabs().tabs.length);
   }
 
   @override
@@ -50,30 +51,25 @@ class _ChefEditProfileScreenState extends State<ChefEditProfileScreen>
           backgroundColor: kPrimaryColor,
           iconTheme: kWhiteAppBarIconColor,
           bottom: TabBar(
-            onTap: (index) {
-              setState(() {
-                _tabController.index = _tabController.previousIndex;
-              });
-            },
+            // onTap: (index) {
+            //   setState(() {
+            //     _tabController.index = _tabController.previousIndex;
+            //   });
+            // },
             controller: _tabController,
             isScrollable: true,
-            tabs: List<StepTab>.generate(ChefJoinTabs().tabs.length, (index) {
-              return ChefJoinTabs().tabs[index];
+            tabs: List<StepTab>.generate(ChefUpdateTabs().tabs.length, (index) {
+              return ChefUpdateTabs().tabs[index];
             }),
             indicatorWeight: 5.0,
             indicator: CircleTabIndicator(color: Colors.white, radius: 4),
           ),
         ),
         body: TabBarView(
-          physics: NeverScrollableScrollPhysics(),
+          // physics: NeverScrollableScrollPhysics(),
           controller: _tabController,
           children: [
-            //Basic Details Form
-            ChefUpdateBasicForm(
-              tabController: _tabController,
-              userData: widget.userData,
-            ),
-            ChefUpdateAddressForm(
+            ChefUpdateBankForm(
               tabController: _tabController,
               userData: widget.userData,
             ),
@@ -81,8 +77,12 @@ class _ChefEditProfileScreenState extends State<ChefEditProfileScreen>
               tabController: _tabController,
               userData: widget.userData,
             ),
-
-            ChefUpdateBankForm(
+            //Basic Details Form
+            ChefUpdateBasicForm(
+              tabController: _tabController,
+              userData: widget.userData,
+            ),
+            ChefUpdateAddressForm(
               tabController: _tabController,
               userData: widget.userData,
             ),

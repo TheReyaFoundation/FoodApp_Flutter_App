@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/language_dropdown.dart';
@@ -35,6 +36,10 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   void _sendInvite(String referralCode) {
     Share.share(
         'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: $referralCode');
+  }
+
+  void _sendReferralCode(String referralCode) {
+    Share.share('$referralCode');
   }
 
   void _logOut(context) async {
@@ -124,13 +129,26 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                         children: [
                           //Name
                           _userData != null
-                              ? Text(
-                                  camelize(_userData['fullName']),
-                                  style: TextStyle(
-                                      fontFamily: 'Calibre',
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                      fontSize: 22.0),
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      camelize(_userData['fullName']),
+                                      style: TextStyle(
+                                          fontFamily: 'Calibre',
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white,
+                                          fontSize: 22.0),
+                                    ),
+                                    Text(
+                                      camelize(_userData['phoneNumber']),
+                                      style: TextStyle(
+                                          fontFamily: 'Calibre',
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white,
+                                          fontSize: 14.0),
+                                    ),
+                                  ],
                                 )
                               : SpinKitThreeBounce(
                                   color: Colors.white,
@@ -166,6 +184,47 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               _sendInvite(_userData['referralCode'] ?? '');
                             },
                             text: 'Refer & Earn'.tr(),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Referral Code',
+                                style: kOptionLinkTextStyle,
+                              ),
+                              // Spacer(),
+                              InkWell(
+                                onTap: () {
+                                  _sendReferralCode(
+                                      _userData['referralCode'] ?? '');
+                                },
+                                onLongPress: () {
+                                  Clipboard.setData(new ClipboardData(
+                                          text:
+                                              _userData['referralCode'] ?? ''))
+                                      .then((_) {
+                                    Scaffold.of(context).showSnackBar(SnackBar(
+                                        content: Text(
+                                            "Referral code was copied to clipboard")));
+                                  });
+                                },
+                                child: _userData != null
+                                    ? Chip(
+                                        label: Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 4.0),
+                                          child: Text(
+                                            '${_userData['referralCode'].toString()}',
+                                            style: kPrimaryLabelStyle,
+                                          ),
+                                        ),
+                                      )
+                                    : SpinKitThreeBounce(
+                                        color: kCustomerPrimaryColor,
+                                        size: 30.0,
+                                      ),
+                              ),
+                            ],
                           ),
                           OptionTextLink(
                             onPressed: () {

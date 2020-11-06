@@ -5,6 +5,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/user_data_provider_with_phone.dart';
 import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
 import 'package:foodapp_master/services/user_data.dart';
@@ -75,8 +76,6 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 
   @override
   Widget build(BuildContext context) {
-    final CountryDataModel currencyModel =
-        Provider.of<CountryDataModel>(context);
     return GestureDetector(
       onTap: () {
         if (_isClosed() == false) {
@@ -143,10 +142,12 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 text: TextSpan(
                   style: TextStyle(color: Colors.black, fontSize: 15.0),
                   text:
-                      '${currencyModel != null ? currencyModel.currency : ''} ${widget.dish.priceWithCommission}',
+                      '${widget.dish.currency} ${widget.dish.priceWithCommission}',
                   children: <TextSpan>[
                     TextSpan(
-                        text: '\n per serve', style: TextStyle(fontSize: 10.0))
+                      text: '\n per serve',
+                      style: TextStyle(fontSize: 10.0),
+                    )
                   ],
                 ),
               ),

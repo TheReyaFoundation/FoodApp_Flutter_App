@@ -46,6 +46,22 @@ class UserData {
     }
   }
 
+  Future getJoinedUsers() async {
+    String url = kApiBaseUrl + '/commission';
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
+    NetworkHelper networkHelper = NetworkHelper();
+    Map putBody = {'reqType': 'getMembers', "userId": userId};
+    http.Response response =
+        await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      var joinedMembersJson = jsonDecode(response.body);
+      return joinedMembersJson;
+    } else {
+      return null;
+    }
+  }
+
   Future<Map> getChefWithId(String providerId) async {
     String url = kApiBaseUrl + '/user/$providerId';
     NetworkHelper networkHelper = NetworkHelper();

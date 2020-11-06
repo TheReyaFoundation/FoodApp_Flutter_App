@@ -108,8 +108,6 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
   Widget build(BuildContext context) {
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
-    final CountryDataModel countryDataModel =
-        Provider.of<CountryDataModel>(context);
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -166,7 +164,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           // DishRatingIconText(),
                           SizedBox(height: 10.0),
                           Text(
-                            '${countryDataModel?.currency} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
+                            '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
                             style: TextStyle(
                                 fontSize: 17.0, fontFamily: 'Calibre'),
                           ),

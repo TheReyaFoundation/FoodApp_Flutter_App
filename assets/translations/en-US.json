@@ -186,5 +186,13 @@
   "Submit FSSAI registration details within two weeks at info@fackitchen.com to become a confirmed Chef!": "Submit FSSAI registration details within two weeks at info@fackitchen.com to become a confirmed Chef!",
   "Pickup Time": "Pickup Time",
   "Refer & Earn": "Refer & Earn",
-  "No Active Dishes Found": "No Active Dishes Found"
+  "No Active Dishes Found": "No Active Dishes Found",
+  "The payment for this order is not confirmed": "The payment for this order is not confirmed",
+  "Can\\'t add multiple currencies to the cart": "Can\\'t add multiple currencies to the cart",
+  "Bank account was updated successfully!": "Bank account was updated successfully!",
+  "UPDATE BANK DETAILS": "UPDATE BANK DETAILS",
+  "UPDATE DOCUMENTS": "UPDATE DOCUMENTS",
+  "UPDATE ADDRESS": "UPDATE ADDRESS",
+  "Documents updated successfully!": "Documents updated successfully!",
+  "Minimum time gap is 45 mins, Please choose again": "Minimum time gap is 45 mins, Please choose again"
 }

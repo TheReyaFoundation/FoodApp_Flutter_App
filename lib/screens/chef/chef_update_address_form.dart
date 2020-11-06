@@ -3,10 +3,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/countries.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:toast/toast.dart';
 
 class ChefUpdateAddressForm extends StatefulWidget {
   ChefUpdateAddressForm(
@@ -26,6 +30,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
   String _country;
   String _street;
   String _pinCode;
+  bool _loading = false;
 
   initState() {
     super.initState();
@@ -134,38 +139,55 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
             'street': _street,
             'pin': _pinCode,
           };
-          print(userUpdateAddress);
 
           prefs.setString('userUpdateAddress', jsonEncode(userUpdateAddress));
-
-          isCompleted = true;
-          widget.tabController.animateTo(widget.tabController.index + 1);
+          _updateAddressAndBasic();
         }
       },
-      text: 'NEXT',
+      text: 'SUBMIT'.tr(),
     );
+  }
+
+  void _updateAddressAndBasic() async {
+    setState(() {
+      _loading = true;
+    });
+    var chefUpdate = await UserAccount().updateBasicAndAddress();
+    setState(() {
+      _loading = false;
+    });
+    if (chefUpdate == true) {
+      Navigator.pop(context, true);
+    } else {
+      Toast.show(
+          'Something went wrong, please check the forms & try again'.tr(),
+          context);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-        width: double.infinity,
-        child: Form(
-          key: _addressFormKey,
-          child: Column(
-            children: [
-              buildAddressInput(),
-              SizedBox(height: 25.0),
-              buildStreetInput(),
-              SizedBox(height: 25.0),
-              buildPinCodeInput(),
-              SizedBox(height: 25.0),
-              buildCountryInput(),
-              SizedBox(height: 30.0),
-              submitButton(),
-            ],
+    return ModalProgressHUD(
+      inAsyncCall: _loading,
+      child: SingleChildScrollView(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+          width: double.infinity,
+          child: Form(
+            key: _addressFormKey,
+            child: Column(
+              children: [
+                buildAddressInput(),
+                SizedBox(height: 25.0),
+                buildStreetInput(),
+                SizedBox(height: 25.0),
+                buildPinCodeInput(),
+                SizedBox(height: 25.0),
+                buildCountryInput(),
+                SizedBox(height: 30.0),
+                submitButton(),
+              ],
+            ),
           ),
         ),
       ),

@@ -11,13 +11,19 @@ class CartData extends ChangeNotifier {
 //saves cart to local storage
   double totalSavedCartValue = 0;
   Map savedCart = {};
+  String _currency;
 
   int _cartItemCount = 0;
 
   get cartItemCount => _cartItemCount;
+  get currency => _currency;
+
+  void setCurrency(String currency) {
+    _currency = currency;
+    notifyListeners();
+  }
 
   void addToCart({DishModel dish}) {
-    print('adding to cart');
     if (!cart.containsKey(dish.productOfferingId)) {
       cart[dish.productOfferingId] = {'dish': dish, 'count': 1};
       _cartItemCount++;

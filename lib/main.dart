@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        FutureProvider(create: (_) => CountryDataProvider().getCountryData()),
+        // FutureProvider(create: (_) => CountryDataProvider().getCountryData()),
         ChangeNotifierProvider(create: (_) => GstAndCommissionProvider()),
         ChangeNotifierProvider(create: (_) => CartData()),
       ],

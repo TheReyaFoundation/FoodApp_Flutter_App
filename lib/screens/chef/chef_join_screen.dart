@@ -108,15 +108,17 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
               ),
               ChefJoinAddressForm(
                 tabController: _tabController,
-              ),
-              ChefJoinDocumentForm(
-                tabController: _tabController,
-              ),
-              ChefJoinBankForm(
-                tabController: _tabController,
                 phoneNumber: widget.phoneNumber,
                 isCustomer: isCustomer,
               ),
+              // ChefJoinDocumentForm(
+              //   tabController: _tabController,
+              // ),
+              // ChefJoinBankForm(
+              //   tabController: _tabController,
+              //   phoneNumber: widget.phoneNumber,
+              //   isCustomer: isCustomer,
+              // ),
             ],
           ),
         ),

@@ -8,6 +8,7 @@ import 'package:foodapp_master/screens/terms_and_conditions.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefUpdateBasicForm extends StatefulWidget {
   ChefUpdateBasicForm({
@@ -108,7 +109,7 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
           widget.tabController.animateTo(widget.tabController.index + 1);
         }
       },
-      text: 'NEXT',
+      text: 'NEXT'.tr(),
     );
   }
 
@@ -132,25 +133,6 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
               buildSubmitButton(),
 
               SizedBox(height: 20.0),
-              Column(
-                children: [
-                  Text('By joining, you are agreeing to our'),
-                  SizedBox(height: 5.0),
-                  InkWell(
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => TermsAndConditions()));
-                    },
-                    child: Text(
-                      'Terms & Conditions',
-                      style: TextStyle(color: kPrimaryColor),
-                    ),
-                  )
-                ],
-              ),
-              SizedBox(height: 40.0),
             ],
           ),
         ),

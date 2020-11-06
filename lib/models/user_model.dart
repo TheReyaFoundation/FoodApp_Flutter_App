@@ -53,6 +53,8 @@ class User {
     this.state,
     this.joinedConsumerIds,
     this.joinedProviderIds,
+    this.currency,
+    this.banks,
   });
 
   String phoneNumber;
@@ -82,42 +84,47 @@ class User {
   String state;
   List<String> joinedConsumerIds;
   List<String> joinedProviderIds;
+  String currency;
+  var banks;
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-      phoneNumber: json["phoneNumber"] ?? '',
-      userType: json["userType"] ?? '',
-      pincode: json["pincode"] ?? '',
-      documentType: json["documentType"] ?? '',
-      otpValue: json["otpValue"] ?? '',
-      ifscCode: json["ifsc_code"] ?? '',
-      bankname: json["bankname"] ?? '',
-      createdAt: DateTime.parse(json["createdAt"]) ?? '',
-      address: json["address"] ?? '',
-      referralCode: json["referralCode"] ?? '',
-      fullName: json["fullName"] ?? '',
-      email: json["email"] ?? '',
-      country: json["country"] ?? '',
-      accountNumber: json["accountNumber"] ?? '',
-      profileImage: json["profileImage"] ?? '',
-      videos: json["videos"] != null
-          ? List<String>.from(json["videos"].map((x) => x))
-          : [],
-      requestType: json["requestType"] ?? '',
-      userId: json["userId"] ?? '',
-      appId: json["appId"] ?? '',
-      userStatus: json["userStatus"] ?? '',
-      document: json["document"] ?? '',
-      type: json["type"] ?? '',
-      street: json["street"] ?? '',
-      addresses:
-          List<Address>.from(json["addresses"].map((x) => Address.fromJson(x))),
-      state: json["'state"] ?? '',
-      joinedConsumerIds: json["joinedConsumerIds"] != null
-          ? List<String>.from(json["joinedConsumerIds"].map((x) => x))
-          : [],
-      joinedProviderIds: json["joinedProviderIds"] != null
-          ? List<String>.from(json["joinedProviderIds"].map((x) => x))
-          : []);
+        phoneNumber: json["phoneNumber"] ?? '',
+        userType: json["userType"] ?? '',
+        pincode: json["pincode"] ?? '',
+        documentType: json["documentType"] ?? '',
+        otpValue: json["otpValue"] ?? '',
+        ifscCode: json["ifsc_code"] ?? '',
+        bankname: json["bankname"] ?? '',
+        createdAt: DateTime.parse(json["createdAt"]) ?? '',
+        address: json["address"] ?? '',
+        referralCode: json["referralCode"] ?? '',
+        fullName: json["fullName"] ?? '',
+        email: json["email"] ?? '',
+        country: json["country"] ?? '',
+        accountNumber: json["accountNumber"] ?? '',
+        profileImage: json["profileImage"] ?? '',
+        videos: json["videos"] != null
+            ? List<String>.from(json["videos"].map((x) => x))
+            : [],
+        requestType: json["requestType"] ?? '',
+        userId: json["userId"] ?? '',
+        appId: json["appId"] ?? '',
+        userStatus: json["userStatus"] ?? '',
+        document: json["document"] ?? '',
+        type: json["type"] ?? '',
+        street: json["street"] ?? '',
+        addresses: List<Address>.from(
+            json["addresses"].map((x) => Address.fromJson(x))),
+        state: json["'state"] ?? '',
+        joinedConsumerIds: json["joinedConsumerIds"] != null
+            ? List<String>.from(json["joinedConsumerIds"].map((x) => x))
+            : [],
+        joinedProviderIds: json["joinedProviderIds"] != null
+            ? List<String>.from(json["joinedProviderIds"].map((x) => x))
+            : [],
+        currency: json["currency"] ?? '',
+        banks: json["banks"] ?? '',
+      );
 
   Map<String, dynamic> toJson() => {
         "phoneNumber": phoneNumber,
@@ -146,6 +153,8 @@ class User {
         "state": state,
         "joinedProviderIds": joinedProviderIds,
         "joinedConsumerIds": joinedConsumerIds,
+        "currency": currency,
+        'banks': banks,
       };
 }
 

@@ -25,7 +25,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
-  bool _showFilter = false;
+  bool _showFilter = true;
   bool _showKMSlider = false;
   bool _isOnlyVeg = false;
   bool isRefresh = false;
@@ -190,7 +190,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       color: Color.fromRGBO(147, 159, 174, 1)),
                                 ).tr(),
                                 SizedBox(height: 8.0),
-                                if (_showFilter)
+                                if (_showFilter == true)
                                   Row(
                                     children: [
                                       Row(

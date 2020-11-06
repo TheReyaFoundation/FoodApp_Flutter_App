@@ -3,10 +3,12 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
+import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
@@ -221,13 +223,43 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         children: [
                           //Name
                           _userData != null
-                              ? Text(
-                                  camelize(_userData.fullName),
-                                  style: TextStyle(
-                                      fontFamily: 'Calibre',
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                      fontSize: 22.0),
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      camelize(_userData.fullName),
+                                      style: TextStyle(
+                                          fontFamily: 'Calibre',
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white,
+                                          fontSize: 22.0),
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          camelize(_userData.phoneNumber),
+                                          style: TextStyle(
+                                              fontFamily: 'Calibre',
+                                              fontWeight: FontWeight.w500,
+                                              color: Colors.white,
+                                              fontSize: 14.0),
+                                        ),
+                                        SizedBox(width: 10.0),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 5.0),
+                                          child: SmallChip(
+                                            color:
+                                                _userData.userStatus == 'Active'
+                                                    ? Colors.green
+                                                    : Colors.grey,
+                                            label:
+                                                _userData.userStatus.toString(),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ],
                                 )
                               : SpinKitThreeBounce(
                                   color: Colors.white,
@@ -351,7 +383,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             return ChefInvitedMembersPage();
                           }));
                         },
-                        text: 'Members'.tr(),
+                        text: 'My Clients'.tr(),
                       ),
                       OptionTextLink(
                         onPressed: () {
@@ -359,6 +391,44 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                               'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: ${_userData.referralCode}');
                         },
                         text: 'Refer & Earn'.tr(),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Referral Code',
+                            style: kOptionLinkTextStyle,
+                          ),
+                          // Spacer(),
+                          InkWell(
+                            onTap: () {
+                              Share.share('${_userData.referralCode}');
+                            },
+                            onLongPress: () {
+                              Clipboard.setData(new ClipboardData(
+                                      text: _userData.referralCode ?? ''))
+                                  .then((_) {
+                                Scaffold.of(context).showSnackBar(SnackBar(
+                                    content: Text(
+                                        "Referral code was copied to clipboard")));
+                              });
+                            },
+                            child: _userData != null
+                                ? Chip(
+                                    label: Padding(
+                                      padding: const EdgeInsets.only(top: 4.0),
+                                      child: Text(
+                                        '${_userData.referralCode.toString()}',
+                                        style: kPrimaryLabelStyle,
+                                      ),
+                                    ),
+                                  )
+                                : SpinKitThreeBounce(
+                                    color: kCustomerPrimaryColor,
+                                    size: 30.0,
+                                  ),
+                          ),
+                        ],
                       ),
                       // OptionTextLink(
                       //   onPressed: () {

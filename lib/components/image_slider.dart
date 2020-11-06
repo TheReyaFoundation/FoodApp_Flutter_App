@@ -107,17 +107,7 @@ class _ImageSliderState extends State<ImageSlider> {
         ),
       );
     } else {
-      return Align(
-        alignment: Alignment.topRight,
-        child: GestureDetector(
-          onTap: () {
-            setState(() {
-              _hidden = false;
-            });
-          },
-          child: Icon(Icons.arrow_drop_down),
-        ),
-      );
+      return SizedBox();
     }
   }
 }

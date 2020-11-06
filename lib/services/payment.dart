@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 class Payment {
-  Future<Map> generateOrderId(int gst) async {
+  Future<Map> generateOrderId(int gst, String currency) async {
     print('generate order');
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
@@ -39,7 +39,7 @@ class Payment {
           _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
               100,
       // "amount": prefs.getDouble('localCartValue') * 100,
-      "currency": "INR",
+      "currency": currency,
       "userId": prefs.getString('customerId'),
       "products": orderBody,
       "createdOn": today.toString(),

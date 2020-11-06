@@ -3,7 +3,7 @@ description: A new Flutter application.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.10+11
+version: 1.0.11+12
 
 environment:
   sdk: ">=2.7.0 <3.0.0"
@@ -46,6 +46,7 @@ dependencies:
   pull_to_refresh: ^1.6.1
   strings: ^0.1.2
   map_launcher: ^0.12.2
+  in_app_update: ^1.1.14
 
 dev_dependencies:
   flutter_test:

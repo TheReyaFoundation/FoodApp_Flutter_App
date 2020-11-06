@@ -33,9 +33,16 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     int _count = _getAddedItemCount(dish);
     if (_count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
-        context.read<CartData>().addToCart(dish: dish);
-        Toast.show('Item added to cart'.tr(), context,
-            duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        context.read<CartData>().setCurrency(dish.currency);
+        String addedCurrency = context.read<CartData>().currency;
+        if (dish.currency == addedCurrency) {
+          context.read<CartData>().addToCart(dish: dish);
+          Toast.show('Item added to cart'.tr(), context,
+              duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        } else {
+          Toast.show('Can\'t add multiple currencies to the cart'.tr(), context,
+              duration: Toast.LENGTH_LONG);
+        }
       } else {
         Toast.show(
             'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'

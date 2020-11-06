@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:intl/intl.dart';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -48,8 +50,17 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   final _addDishFormKey = GlobalKey<FormState>();
   User _userData;
   String _message;
-  List<String> _priceTypeList = ['Per Unit', 'Per Serve'];
-  List<String> _unitType = ['gm', 'kg', 'lb', 'litre'];
+  List<String> _priceTypeList = [
+    'Per Unit',
+    'Per Serve',
+    'Per Piece',
+    'Per Plate',
+    'Full Plate',
+    'Half Plate',
+    'Qtr Plate',
+    'Per Dozen',
+  ];
+  List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;
@@ -66,13 +77,18 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String _orderCloseDateTime = '';
   Address _supplyLocation;
   String _description;
-  bool _isVeg = false;
+  bool _isVeg = true;
   String publishStatus;
 
   List<String> _imagesList = [];
 
   List<String> _imagesForDisplay = [];
   List<DishModel> templates = [];
+
+  var format = DateFormat("h:mma, dd MMMM yyyy");
+  //////////
+  DateTime selectedOrderCloseTime;
+  DateTime selectedSupplyStartTime;
 
   String url =
       'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
@@ -243,6 +259,29 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  DropdownButtonFormField<String> _buildDishTemplateDropDown() {
+    return DropdownButtonFormField(
+      // value: _selectedPriceType ?? _priceTypeList[0],
+      hint: Text(
+        'Auto fill the form (optional)',
+        style: kInputTextStyle,
+      ),
+      onChanged: (value) {},
+      items: templates.map((DishModel dish) {
+        return DropdownMenuItem<String>(
+          value: dish.productName,
+          onTap: () {
+            _dataPrefil(dish);
+          },
+          child: new Text(
+            dish.productName,
+            style: kInputTextStyle,
+          ),
+        );
+      }).toList(),
+    );
+  }
+
   static final validCharacters = RegExp(r'^[A-Za-z0-9 ]+$');
 
   TextFormField _buildDishNameInput() {
@@ -270,7 +309,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishPriceInput(CountryDataModel countryDataModel) {
+  TextFormField _buildDishPriceInput() {
     return TextFormField(
       controller: _priceInput,
       style: kInputTextStyle,
@@ -283,7 +322,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       decoration: InputStyle.textFieldStyle(
           hintTextStr: 'Dish Price'.tr(),
           labelTextStr: 'Dish Price'.tr(),
-          prefixText: '${countryDataModel?.currency} '),
+          prefixText: '${_userData?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
@@ -463,7 +502,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please select supply start date & time';
+          return 'Please select order close date & time';
         }
         return null;
       },
@@ -487,6 +526,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+              selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
             });
           });
         }, currentTime: DateTime.now(), locale: LocaleType.en);
@@ -527,13 +567,25 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               _pickedSupplyStartDate = date;
             });
 
-            DatePicker.showTime12hPicker(context, onConfirm: (time) {
+            DatePicker.showTime12hPicker(context,
+                currentTime: selectedOrderCloseTime.add(Duration(minutes: 45)),
+                onConfirm: (time) {
               String pickedTime = DateFormat("h:mma").format(time);
               setState(() {
-                _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+                selectedSupplyStartTime =
+                    format.parse('$pickedTime, $pickedDate');
+                if (selectedSupplyStartTime
+                        .difference(selectedOrderCloseTime) >=
+                    Duration(minutes: 45)) {
+                  _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+                } else {
+                  Toast.show('Minimum time gap is 45 mins, Please choose again',
+                      context,
+                      duration: Toast.LENGTH_LONG);
+                }
               });
             });
-          }, currentTime: DateTime.now(), locale: LocaleType.en);
+          }, locale: LocaleType.en);
         } else {
           Toast.show("Please select order close date & time".tr(), context,
               duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
@@ -572,10 +624,21 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               onChanged: (date) {}, onConfirm: (date) {
             String pickedDate = DateFormat("d MMMM y").format(date);
 
-            DatePicker.showTime12hPicker(context, onConfirm: (time) {
+            DatePicker.showTime12hPicker(context,
+                currentTime: selectedSupplyStartTime.add(Duration(minutes: 45)),
+                onConfirm: (time) {
               String pickedTime = DateFormat("h:mma").format(time);
               setState(() {
-                _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+                if (format
+                        .parse('$pickedTime, $pickedDate')
+                        .difference(selectedSupplyStartTime) >=
+                    Duration(minutes: 45)) {
+                  _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+                } else {
+                  Toast.show('Minimum time gap is 45 mins, Please choose again',
+                      context,
+                      duration: Toast.LENGTH_LONG);
+                }
               });
             });
           }, currentTime: DateTime.now(), locale: LocaleType.en);
@@ -711,6 +774,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'phoneNumber': prefs.getString('userPhone'),
       'productName': _dishName,
       'price': _dishPrice,
+      'currency': _userData.currency,
       'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': servingArea,
@@ -850,6 +914,29 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
+  void _dataPrefil(DishModel dishTemplate) {
+    _dishNameInput.text = dishTemplate.productName;
+    _priceInput.text = dishTemplate.price;
+    _dishPrice = dishTemplate.price;
+    _dishWeightInput.text = dishTemplate.dishWeight;
+    _descriptionInput.text = dishTemplate.description;
+    _isVeg = dishTemplate.foodType == 'veg' ? true : false;
+    _imagesList = dishTemplate.images ?? [];
+    if (_imagesList != null && _imagesList.length > 0) {
+      _getImageUrl();
+    }
+
+    _selectedUnitType = dishTemplate.unitType;
+    _selectedPriceType = dishTemplate.dishPriceType;
+    setState(() {});
+    // double deductCommission =
+    //     double.parse(dishTemplate.price) -
+    //         ((double.parse(dishTemplate.price) *
+    //                 20) /
+    //             100);
+    // _priceInput.text = deductCommission.toString();
+  }
+
   @override
   void dispose() {
     super.dispose();
@@ -865,7 +952,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     final int commission = context.watch<GstAndCommissionProvider>().commission;
-    CountryDataModel countryDataModel = context.watch<CountryDataModel>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Add Menu Item').tr(),
@@ -880,55 +966,37 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             },
             child: Column(
               children: [
+                // if (templates.length > 0)
+                //   Container(
+                //     padding: EdgeInsets.symmetric(horizontal: 20.0),
+                //     height: 50.0,
+                //     child: ListView.builder(
+                //       scrollDirection: Axis.horizontal,
+                //       itemCount: templates.length,
+                //       itemBuilder: (context, index) {
+                //         DishModel dishTemplate = templates[index];
+                //         return Row(
+                //           children: [
+                //             InkWell(
+                //               onTap: () {
+                //                 _dataPrefil(dishTemplate);
+                //               },
+                //               child: Chip(
+                //                 label: Text(dishTemplate.productName),
+                //               ),
+                //             ),
+                //             SizedBox(
+                //               width: 3.0,
+                //             ),
+                //           ],
+                //         );
+                //       },
+                //     ),
+                //   ),
                 if (templates.length > 0)
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20.0),
-                    height: 50.0,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: templates.length,
-                      itemBuilder: (context, index) {
-                        DishModel dishTemplate = templates[index];
-                        return Row(
-                          children: [
-                            InkWell(
-                              onTap: () {
-                                _dishNameInput.text = dishTemplate.productName;
-                                _priceInput.text = dishTemplate.price;
-                                _dishPrice = dishTemplate.price;
-                                _dishWeightInput.text = dishTemplate.dishWeight;
-                                _descriptionInput.text =
-                                    dishTemplate.description;
-                                _isVeg = dishTemplate.foodType == 'veg'
-                                    ? true
-                                    : false;
-                                _imagesList = dishTemplate.images ?? [];
-                                if (_imagesList != null &&
-                                    _imagesList.length > 0) {
-                                  _getImageUrl();
-                                }
-
-                                _selectedUnitType = dishTemplate.unitType;
-                                _selectedPriceType = dishTemplate.dishPriceType;
-                                setState(() {});
-                                // double deductCommission =
-                                //     double.parse(dishTemplate.price) -
-                                //         ((double.parse(dishTemplate.price) *
-                                //                 20) /
-                                //             100);
-                                // _priceInput.text = deductCommission.toString();
-                              },
-                              child: Chip(
-                                label: Text(dishTemplate.productName),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 3.0,
-                            ),
-                          ],
-                        );
-                      },
-                    ),
+                    padding: EdgeInsets.all(20.0),
+                    child: _buildDishTemplateDropDown(),
                   ),
                 Container(
                   padding: EdgeInsets.all(20.0),
@@ -941,13 +1009,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         SizedBox(height: 20.0),
                         _dishPrice != null
                             ? Text('Total Price:'.tr() +
-                                ' ${countryDataModel?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
+                                ' ${_userData?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
                             : Text(''),
                         SizedBox(height: 5.0),
                         Row(
                           children: [
                             Expanded(
-                              child: _buildDishPriceInput(countryDataModel),
+                              child: _buildDishPriceInput(),
                             ),
                             SizedBox(width: 10.0),
                             SizedBox(

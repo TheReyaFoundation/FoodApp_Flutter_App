@@ -113,11 +113,15 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget _buildOrderConfirmPickupButton() {
     return LargeButton(
       onPressed: () {
-        if (orderStatus == 'created') {
+        if (orderStatus == 'captured') {
           updateOrder(userOrderId);
-        } else {
+        } else if (orderStatus == 'picked') {
           Toast.show(
               'This order is already picked by the customer'.tr(), context,
+              duration: Toast.LENGTH_LONG);
+        } else {
+          Toast.show(
+              'The payment for this order is not confirmed'.tr(), context,
               duration: Toast.LENGTH_LONG);
         }
       },

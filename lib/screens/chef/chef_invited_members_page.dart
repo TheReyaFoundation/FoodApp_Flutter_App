@@ -13,71 +13,81 @@ class ChefInvitedMembersPage extends StatefulWidget {
 class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
   bool _loading = false;
   List<Map> members = [];
-  List<Map> filteredMembers = [];
+  // List<Map> filteredMembers = [];
 
   @override
   void initState() {
     super.initState();
 
-    _getJoinedMembers();
+    // _getJoinedMembers();
   }
 
-  void _getJoinedMembers() async {
-    setState(() {
-      _loading = true;
-      members = [];
-      filteredMembers = [];
-    });
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    String getCurrentUserPhone = prefs.getString('customerPhone');
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-
-    if (userDetails != null) {
-      List joinedProviderIds = userDetails['User']['joinedConsumerIds'];
-      if (joinedProviderIds != []) {
-        for (var providerId in joinedProviderIds) {
-          Map userData = await UserData().getChefWithId(providerId);
-          if (userData != null) {
-            setState(() {
-              members.add(userData['User']);
-              filteredMembers.add(userData['User']);
-            });
-          }
-        }
-      }
-      setState(() => _loading = false);
-    } else {
-      setState(() => _loading = false);
-    }
-  }
+  // void _getJoinedMembers() async {
+  //   setState(() {
+  //     _loading = true;
+  //     members = [];
+  //     filteredMembers = [];
+  //   });
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //
+  //   String getCurrentUserPhone = prefs.getString('customerPhone');
+  //   var userDetails =
+  //       await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+  //
+  //   if (userDetails != null) {
+  //     List joinedProviderIds = userDetails['User']['joinedConsumerIds'];
+  //     if (joinedProviderIds != []) {
+  //       for (var providerId in joinedProviderIds) {
+  //         Map userData = await UserData().getChefWithId(providerId);
+  //         if (userData != null) {
+  //           setState(() {
+  //             members.add(userData['User']);
+  //             filteredMembers.add(userData['User']);
+  //           });
+  //         }
+  //       }
+  //     }
+  //     setState(() => _loading = false);
+  //   } else {
+  //     setState(() => _loading = false);
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Members'),
+        title: Text('My Clients'),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: filteredMembers.length > 0
-                ? Column(
-                    children: List.generate(filteredMembers.length, (index) {
-                      return Column(
-                        children: [
-                          InvitedMemberCard(
-                            name: filteredMembers[index]['fullName'],
-                          ),
-                          SizedBox(height: 20.0),
-                        ],
-                      );
-                    }),
-                  )
-                : Center(
+          child: FutureBuilder(
+            future: UserData().getJoinedUsers(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.done) {
+                if (snapshot.data != null) {
+                  var filteredMembers = snapshot.data;
+                  print(filteredMembers);
+                  return Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
+                      children: List.generate(filteredMembers.length, (index) {
+                        return filteredMembers[index] != null
+                            ? Column(
+                                children: [
+                                  InvitedMemberCard(
+                                    name: filteredMembers[index]['fullName'],
+                                  ),
+                                  SizedBox(height: 20.0),
+                                ],
+                              )
+                            : SizedBox();
+                      }),
+                    ),
+                  );
+                } else {
+                  return Center(
                     child: Padding(
                       padding: const EdgeInsets.only(top: 50.0),
                       child: Column(
@@ -94,7 +104,17 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                         ],
                       ),
                     ),
+                  );
+                }
+              } else {
+                return Padding(
+                  padding: const EdgeInsets.only(top: 40.0),
+                  child: Center(
+                    child: CircularProgressIndicator(),
                   ),
+                );
+              }
+            },
           ),
         ),
       ),

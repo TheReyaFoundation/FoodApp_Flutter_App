@@ -6,6 +6,8 @@ import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'select_role_screen.dart';
+import 'package:in_app_update/in_app_update.dart';
+import 'dart:io';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -14,37 +16,64 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey();
   @override
   void initState() {
     super.initState();
-    _fetchCountry();
-  }
-
-  void _fetchCountry() async {
-    var countryData = await CountryDataProvider().getCountryData();
-    if (countryData != null) {
-      bool hasOnBoardingSeen = await _hasSeenOnBoarding();
-      if (!hasOnBoardingSeen) {
-        Future.delayed(Duration(seconds: 3), () {
-          Navigator.pushAndRemoveUntil(
-              context,
-              CupertinoPageRoute(builder: (context) => OnBoarding()),
-              (route) => false);
-        });
-      } else {
-        Future.delayed(Duration(seconds: 3), () {
-          Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(
-                builder: (context) => SelectRoleScreen(),
-              ),
-              (route) => false);
-        });
-      }
+    // _loadNextScreen();
+    if (Platform.isAndroid) {
+      checkForUpdate();
     } else {
-      Toast.show('Failed to get country data', context, duration: 50);
+      _loadNextScreen();
     }
   }
+
+  _loadNextScreen() async {
+    bool hasOnBoardingSeen = await _hasSeenOnBoarding();
+    if (!hasOnBoardingSeen) {
+      Future.delayed(Duration(seconds: 3), () {
+        Navigator.pushAndRemoveUntil(
+            context,
+            CupertinoPageRoute(builder: (context) => OnBoarding()),
+            (route) => false);
+      });
+    } else {
+      Future.delayed(Duration(seconds: 3), () {
+        Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(
+              builder: (context) => SelectRoleScreen(),
+            ),
+            (route) => false);
+      });
+    }
+  }
+
+  // void _fetchCountry() async {
+  //   var countryData = await CountryDataProvider().getCountryData();
+  //   if (countryData != null) {
+  //     bool hasOnBoardingSeen = await _hasSeenOnBoarding();
+  //     if (!hasOnBoardingSeen) {
+  //       Future.delayed(Duration(seconds: 3), () {
+  //         Navigator.pushAndRemoveUntil(
+  //             context,
+  //             CupertinoPageRoute(builder: (context) => OnBoarding()),
+  //             (route) => false);
+  //       });
+  //     } else {
+  //       Future.delayed(Duration(seconds: 3), () {
+  //         Navigator.pushAndRemoveUntil(
+  //             context,
+  //             MaterialPageRoute(
+  //               builder: (context) => SelectRoleScreen(),
+  //             ),
+  //             (route) => false);
+  //       });
+  //     }
+  //   } else {
+  //     Toast.show('Failed to get country data', context, duration: 50);
+  //   }
+  // }
 
   Future<bool> _hasSeenOnBoarding() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -54,6 +83,21 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       return false;
     }
+  }
+
+  Future<void> checkForUpdate() async {
+    InAppUpdate.checkForUpdate().then((info) {
+      if (info.updateAvailable) {
+        InAppUpdate.performImmediateUpdate().catchError((e) => _showError(e));
+      } else {
+        _loadNextScreen();
+      }
+    }).catchError((e) => _showError(e));
+  }
+
+  void _showError(dynamic exception) {
+    _scaffoldKey.currentState
+        .showSnackBar(SnackBar(content: Text(exception.toString())));
   }
 
   @override
@@ -70,7 +114,7 @@ class _SplashScreenState extends State<SplashScreen> {
               fit: BoxFit.fill,
             ),
             SpinKitWanderingCubes(
-              color: Colors.white,
+              color: Colors.orange,
               size: 50.0,
             )
           ],
