@@ -168,26 +168,21 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                         ? Padding(
                             padding:
                                 const EdgeInsets.only(left: 20.0, right: 20.0),
-                            child: ListView.builder(
+                            child: ListView.separated(
+                                separatorBuilder: (context, index) => Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 5.0),
+                                      child: Divider(),
+                                    ),
                                 itemCount: filteredChefs.length,
                                 itemBuilder: (context, index) {
-                                  return Column(
-                                    children: [
-                                      KitchenCard(
-                                        name: camelize(
-                                            filteredChefs[index]['fullName']),
-                                        location: filteredChefs[index]
-                                            ['address'],
-                                        chefId: filteredChefs[index]['userId'],
-                                        chefPhone: filteredChefs[index]
-                                            ['phoneNumber'],
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 5.0),
-                                        child: Divider(),
-                                      )
-                                    ],
+                                  return KitchenCard(
+                                    name: camelize(
+                                        filteredChefs[index]['fullName']),
+                                    location: filteredChefs[index]['address'],
+                                    chefId: filteredChefs[index]['userId'],
+                                    chefPhone: filteredChefs[index]
+                                        ['phoneNumber'],
                                   );
                                 }),
                           )
