@@ -31,16 +31,18 @@ class KitchenCard extends StatelessWidget {
         Expanded(
           child: Row(
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${name.substring(0, 1).toUpperCase() + name.substring(1, name.length)}\'s Kitchen',
-                    style: kDishTitleTextStyle,
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${name.substring(0, 1).toUpperCase() + name.substring(1, name.length)}\'s Kitchen',
+                      style: kDishTitleTextStyle,
+                    ),
+                  ],
+                ),
               ),
-              Spacer(),
+              SizedBox(width: 15.0),
               Column(
                 children: [
                   IconButton(

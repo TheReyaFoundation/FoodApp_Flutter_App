@@ -62,15 +62,16 @@ class KitchenSearch extends SearchDelegate {
               )
             ],
           ),
-          trailing:
-              userData['joinedProviderIds'].contains(chefsList[index]['userId'])
-                  ? SizedBox()
-                  : IconButton(
-                      onPressed: () async {
-                        close(context, chefsList[index]['userId']);
-                      },
-                      icon: Icon(Icons.add),
-                    ),
+          trailing: userData['joinedProviderIds'] != null &&
+                  userData['joinedProviderIds']
+                      .contains(chefsList[index]['userId'])
+              ? SizedBox()
+              : IconButton(
+                  onPressed: () async {
+                    close(context, chefsList[index]['userId']);
+                  },
+                  icon: Icon(Icons.add),
+                ),
         );
       },
     );
