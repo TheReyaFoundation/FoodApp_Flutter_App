@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/referral_earning_card.dart';
 import 'package:foodapp_master/components/referred_user_card.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/services/referral.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
@@ -13,6 +14,9 @@ const labelTextStyle = TextStyle(
     fontFamily: 'Calibre', fontWeight: FontWeight.w500, fontSize: 18.0);
 
 class CustomerReferralEarningScreen extends StatefulWidget {
+  CustomerReferralEarningScreen({@required this.customerData});
+
+  final Map customerData;
   @override
   _CustomerReferralEarningScreenState createState() =>
       _CustomerReferralEarningScreenState();
@@ -20,11 +24,8 @@ class CustomerReferralEarningScreen extends StatefulWidget {
 
 class _CustomerReferralEarningScreenState
     extends State<CustomerReferralEarningScreen> {
-  CountryDataModel countryDataModel;
-
   @override
   Widget build(BuildContext context) {
-    countryDataModel = context.watch<CountryDataModel>();
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -34,8 +35,12 @@ class _CustomerReferralEarningScreenState
         ),
         backgroundColor: kCustomerPrimaryColor,
       ),
-      body: ReferralEarningCard(
-        userType: 'customer',
+      body: ChangeNotifierProvider(
+        create: (_) => CustomerDataProvider(),
+        child: ReferralEarningCard(
+          userType: 'customer',
+          userData: widget.customerData,
+        ),
       ),
     );
   }

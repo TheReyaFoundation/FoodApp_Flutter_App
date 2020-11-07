@@ -698,9 +698,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   }
 
   TextFormField _buildDescriptionInput() {
+    int maxLine = 11;
     return TextFormField(
       controller: _descriptionInput,
-      maxLines: 4,
+      maxLines: maxLine,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -709,7 +710,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Description'.tr(),
+        hintTextStr:
+            'Ex: Contains 3-4 Pcs of fresh Chicken marinated in a mixture of freshly ground spices. Made with best quality Long Grain rice, slow cooked in a sealed handi.\n\nSpice Level- Medium \n\nServes- 1 to 2 \n\nServed with - Raita & Salan'
+                .tr(),
         labelTextStr: 'Description'.tr(),
       ),
       onSaved: (value) {

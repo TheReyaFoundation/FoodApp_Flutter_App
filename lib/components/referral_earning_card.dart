@@ -2,7 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/referred_user_card.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
+import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/chef_data_provider.dart';
+import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
+import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
 import 'package:foodapp_master/services/referral.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -13,8 +16,9 @@ const labelTextStyle = TextStyle(
     fontFamily: 'Calibre', fontWeight: FontWeight.w500, fontSize: 18.0);
 
 class ReferralEarningCard extends StatefulWidget {
-  ReferralEarningCard({@required this.userType});
+  ReferralEarningCard({@required this.userType, @required this.userData});
   final String userType;
+  final Map userData;
   @override
   _ReferralEarningCardState createState() => _ReferralEarningCardState();
 }
@@ -27,7 +31,11 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
 
   @override
   Widget build(BuildContext context) {
-    final userData = context.watch<ChefDataProvider>().chefData;
+    final userData = widget.userData;
+    User chefData;
+    if (widget.userType == 'chef' && userData != null) {
+      chefData = User.fromJson(userData);
+    }
     return FutureBuilder(
       future: Referral().fetchReferredUsers(
           startDate: formatDate.format(_startDate),
@@ -122,6 +130,41 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                         }
                       },
                     ),
+                    SizedBox(height: 10.0),
+                    if (widget.userType != 'chef')
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        UpdateBankDetailsScreen()));
+                          },
+                          child: Text(
+                            'Enable Bank Transfer',
+                            style: kLinkStyle,
+                          ),
+                        ),
+                      ),
+                    if (widget.userType == 'chef' && chefData != null)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => ChefEditProfileScreen(
+                                        userData: chefData)));
+                          },
+                          child: Text(
+                            'Enable Bank Transfer',
+                            style: kLinkStyle,
+                          ),
+                        ),
+                      ),
                     SizedBox(height: 30.0),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

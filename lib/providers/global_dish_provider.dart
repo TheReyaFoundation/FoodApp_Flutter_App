@@ -17,11 +17,14 @@ class GlobalDishProvider extends ChangeNotifier {
   String _address;
   LocationData _userLatLong;
 
+  bool _isLargeRadius = false;
+
   get dishList => _dishList;
   get filteredDish => _filteredDish;
   get address => _address;
   get userLatLong => _userLatLong;
   get radius => _radius;
+  get isLargeRadius => _isLargeRadius;
 
   void setRadius(value) async {
     _radius = value;
@@ -47,7 +50,7 @@ class GlobalDishProvider extends ChangeNotifier {
   }
 
   void fetchDishes({double lat, double long}) async {
-    print('Fetching local dishes');
+    _isLargeRadius = false;
     _filteredDish = null;
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -98,7 +101,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
 //temporary
   void fetchAllDishesIfEmpty({double lat, double long}) async {
-    print('Fetching local dishes');
+    _isLargeRadius = true;
     _filteredDish = null;
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();

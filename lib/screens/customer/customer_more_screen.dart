@@ -175,7 +175,9 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   context,
                                   CupertinoPageRoute(
                                       builder: (context) =>
-                                          CustomerReferralEarningScreen()));
+                                          CustomerReferralEarningScreen(
+                                            customerData: _userData,
+                                          )));
                             },
                             text: 'My Referrals'.tr(),
                           ),

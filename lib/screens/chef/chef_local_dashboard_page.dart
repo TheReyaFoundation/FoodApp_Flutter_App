@@ -4,8 +4,13 @@ import 'package:foodapp_master/components/all_order_earning_card.dart';
 import 'package:foodapp_master/components/daily_order_earning_card.dart';
 import 'package:foodapp_master/components/monthly_earning_card.dart';
 import 'package:foodapp_master/models/dashboard_model.dart';
+import 'package:foodapp_master/models/user_model.dart';
+import 'package:foodapp_master/providers/chef_data_provider.dart';
+import 'package:foodapp_master/screens/chef/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/services/dashboard.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class ChefLocalDashboardPage extends StatelessWidget {
   DateFormat formatDate = DateFormat('yyyy-MM-dd');
@@ -13,6 +18,11 @@ class ChefLocalDashboardPage extends StatelessWidget {
   DateTime today = DateTime.now();
   @override
   Widget build(BuildContext context) {
+    final Map userDataMap = context.watch<ChefDataProvider>().chefData;
+    User userData;
+    if (userDataMap != null) {
+      userData = User.fromJson(userDataMap);
+    }
     return SingleChildScrollView(
       child: FutureBuilder(
         future: Dashboard().getTodayDashboardData(),
@@ -43,6 +53,24 @@ class ChefLocalDashboardPage extends StatelessWidget {
                       }
                     },
                   ),
+                  SizedBox(height: 5.0),
+                  if (userData != null)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ChefEditProfileScreen(
+                                      userData: userData)));
+                        },
+                        child: Text(
+                          'Enable Bank Transfer',
+                          style: kLinkStyle,
+                        ),
+                      ),
+                    ),
                   SizedBox(height: 5.0),
                   //today's details
                   DailyOrderEarningCard(

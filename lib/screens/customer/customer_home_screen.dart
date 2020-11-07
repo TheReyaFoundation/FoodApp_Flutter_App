@@ -249,6 +249,27 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                   )
                               ],
                             ),
+                            SizedBox(height: 10.0),
+                            if (context
+                                .watch<GlobalDishProvider>()
+                                .isLargeRadius)
+                              Container(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // Divider(),
+                                    Text(
+                                      'No Dishes found near you.',
+                                      style: kPrimaryLabelStyle,
+                                    ),
+                                    Text(
+                                      'Showing results outside your local radius',
+                                      style: kSecondaryLabelStyle,
+                                    ),
+                                    SizedBox(height: 20.0),
+                                  ],
+                                ),
+                              ),
                             globalDishProvider.filteredDish != null
                                 ? Container(
                                     child: globalDishProvider
