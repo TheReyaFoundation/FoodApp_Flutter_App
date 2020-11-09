@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
@@ -111,7 +112,10 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                                       index]
                                                                   .orderStatus)));
                                             },
-                                            leading: Icon(Icons.fastfood),
+                                            leading: FaIcon(
+                                              FontAwesomeIcons.shoppingBag,
+                                              color: kCustomerPrimaryColor,
+                                            ),
                                             title: Column(
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,

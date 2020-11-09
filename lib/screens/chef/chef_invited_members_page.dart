@@ -13,45 +13,6 @@ class ChefInvitedMembersPage extends StatefulWidget {
 class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
   bool _loading = false;
   List<Map> members = [];
-  // List<Map> filteredMembers = [];
-
-  @override
-  void initState() {
-    super.initState();
-
-    // _getJoinedMembers();
-  }
-
-  // void _getJoinedMembers() async {
-  //   setState(() {
-  //     _loading = true;
-  //     members = [];
-  //     filteredMembers = [];
-  //   });
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //
-  //   String getCurrentUserPhone = prefs.getString('customerPhone');
-  //   var userDetails =
-  //       await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-  //
-  //   if (userDetails != null) {
-  //     List joinedProviderIds = userDetails['User']['joinedConsumerIds'];
-  //     if (joinedProviderIds != []) {
-  //       for (var providerId in joinedProviderIds) {
-  //         Map userData = await UserData().getChefWithId(providerId);
-  //         if (userData != null) {
-  //           setState(() {
-  //             members.add(userData['User']);
-  //             filteredMembers.add(userData['User']);
-  //           });
-  //         }
-  //       }
-  //     }
-  //     setState(() => _loading = false);
-  //   } else {
-  //     setState(() => _loading = false);
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {

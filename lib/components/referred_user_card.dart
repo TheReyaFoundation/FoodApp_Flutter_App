@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/name_avatar.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/screens/customer/referral_detail_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -12,6 +13,7 @@ class ReferredUserCard extends StatelessWidget {
     @required this.amount,
     this.accentColor,
     @required this.userId,
+    this.userType,
     Key key,
   }) : super(key: key);
 
@@ -19,16 +21,19 @@ class ReferredUserCard extends StatelessWidget {
   final String amount;
   final Color accentColor;
   final String userId;
+  final String userType;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Container(
-          width: 70.0,
-          height: 70.0,
-          child: CircleAvatar(
-            backgroundImage: AssetImage('assets/images/chef_avatar.jpg'),
+          width: 50.0,
+          height: 50.0,
+          child: NameAvatar(
+            color:
+                userType == 'customer' ? kCustomerPrimaryColor : kPrimaryColor,
+            name: name,
           ),
         ),
         SizedBox(width: 15.0),

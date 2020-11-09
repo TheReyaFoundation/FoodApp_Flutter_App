@@ -212,7 +212,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                           backgroundColor: Colors.black12,
                           backgroundImage: _profileImageUrl != null
                               ? CachedNetworkImageProvider(_profileImageUrl)
-                              : AssetImage('assets/images/chef_avatar.jpg'),
+                              : AssetImage(
+                                  'assets/images/chef_placeholder.png'),
                         ),
                       ),
                       SizedBox(width: 10.0),
