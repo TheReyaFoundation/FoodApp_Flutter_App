@@ -264,6 +264,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   TextFormField _buildDishNameInput() {
     return TextFormField(
       initialValue: dish.productName,
+      maxLength: 50,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {

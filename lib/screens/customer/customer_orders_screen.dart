@@ -42,7 +42,6 @@ class CustomerOrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final userData = Provider.of<CustomerDataProvider>(context).customerData;
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
@@ -158,7 +157,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                               ],
                                             ),
                                             trailing: Text(
-                                                '${userData != null ? userData['currency'] : '...'} ${data[index].amount}'),
+                                                '${data[index].currency ?? '...'} ${data[index].amount}'),
                                           ),
                                           Divider(),
                                         ],
