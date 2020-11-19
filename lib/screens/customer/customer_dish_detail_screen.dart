@@ -135,9 +135,12 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            camelize(widget.dish.productName) ?? '',
-                            style: kHeadTextStyle,
+                          Container(
+                            width: pWidth * 0.6,
+                            child: Text(
+                              camelize(widget.dish.productName) ?? '',
+                              style: kHeadTextStyle,
+                            ),
                           ),
                           OrderTimeLeftText(
                             dish: widget.dish,

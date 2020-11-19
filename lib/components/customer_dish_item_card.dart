@@ -76,6 +76,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return GestureDetector(
       onTap: () {
         if (_isClosed() == false) {
@@ -104,6 +105,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
+                width: screenSize.width * 0.45,
                 child: Text(
                   camelize(widget.dish.productName) ?? '',
                   overflow: TextOverflow.ellipsis,

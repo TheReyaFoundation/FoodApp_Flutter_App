@@ -263,7 +263,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return DropdownButtonFormField(
       // value: _selectedPriceType ?? _priceTypeList[0],
       hint: Text(
-        'Auto fill the form (optional)',
+        'Saved Dishes',
         style: kInputTextStyle,
       ),
       onChanged: (value) {},
@@ -288,6 +288,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return TextFormField(
       controller: _dishNameInput,
       style: kInputTextStyle,
+      maxLength: 50,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter the dish name';

@@ -323,6 +323,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                 name:
                                     '${data['earnings']['allReferrals'][index]['fullName']}',
                                 amount: '',
+                                userType: widget.userType,
                               ),
                               Divider(),
                             ],

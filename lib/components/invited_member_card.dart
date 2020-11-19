@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/name_avatar.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:strings/strings.dart';
 
@@ -15,15 +16,9 @@ class InvitedMemberCard extends StatelessWidget {
           Container(
               width: 50.0,
               height: 50.0,
-              child: CircleAvatar(
-                backgroundColor: kPrimaryColor,
-                child: Text(
-                  name[0].toUpperCase(),
-                  style: TextStyle(
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white),
-                ),
+              child: NameAvatar(
+                name: name,
+                color: kPrimaryColor,
               )),
           SizedBox(width: 10.0),
           Text(

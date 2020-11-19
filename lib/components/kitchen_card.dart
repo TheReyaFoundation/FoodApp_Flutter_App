@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/components/name_avatar.dart';
 import 'package:foodapp_master/screens/customer/kitchen_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 
@@ -31,10 +32,11 @@ class KitchenCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 70.0,
-            height: 70.0,
-            child: CircleAvatar(
-              backgroundImage: AssetImage('assets/images/chef_avatar.jpg'),
+            width: 50.0,
+            height: 50.0,
+            child: NameAvatar(
+              color: kCustomerPrimaryColor,
+              name: name,
             ),
           ),
           SizedBox(width: 15.0),
