@@ -38,7 +38,7 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
   }
 
   void _fetchDishes() async {
-    print('fetching dishes');
+    debugPrint('fetching dishes');
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     if (!_disposed) {

@@ -60,14 +60,20 @@ class _OnBoardingState extends State<OnBoarding> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  FlatButton(
-                    onPressed: () {
-                      _controller.animateToPage(
-                          OnBoardingSlides().slides.length,
-                          duration: Duration(milliseconds: 300),
-                          curve: Curves.easeInOutQuint);
-                    },
-                    child: Text('Skip'),
+                  Visibility(
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    visible: _currentPage != _lastSlideIndex,
+                    child: FlatButton(
+                      onPressed: () {
+                        _controller.animateToPage(
+                            OnBoardingSlides().slides.length,
+                            duration: Duration(milliseconds: 300),
+                            curve: Curves.easeInOutQuint);
+                      },
+                      child: Text('Skip'),
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
