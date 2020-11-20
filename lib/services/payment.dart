@@ -55,6 +55,53 @@ class Payment {
     }
   }
 
+  Future<Map> generateCODOrder(int gst, String currency) async {
+    String url = kApiBaseUrl + '/order/';
+    NetworkHelper networkHelper = NetworkHelper();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map cart = jsonDecode(prefs.getString('cart'));
+
+    Map orderBody = {};
+    cart.forEach((key, value) {
+      DishModel dish = DishModel.fromJson(value['dish']);
+      //if provider if not exists then add provider id with order data, else add only data to the provider id
+      if (!orderBody.containsKey(dish.userId)) {
+        orderBody[dish.userId] = {
+          dish.productOfferingId: {
+            'price': value['count'] * double.parse(dish.price),
+            'count': value['count']
+          }
+        };
+      } else {
+        orderBody[dish.userId][dish.productOfferingId] = {
+          'price': value['count'] * double.parse(dish.price),
+          'count': value['count']
+        };
+      }
+    });
+    DateTime today = DateTime.now();
+    Map baseBody = {
+      "amount":
+          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
+              100,
+      // "amount": prefs.getDouble('localCartValue') * 100,
+      "currency": currency,
+      "userId": prefs.getString('customerId'),
+      "products": orderBody,
+      "createdOn": today.toString(),
+      "paymentMode": "COD"
+    };
+
+    http.Response response =
+        await networkHelper.postData(url: url, postBody: baseBody);
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      return responseData;
+    } else {
+      return null;
+    }
+  }
+
   double _calculateTotalPriceWithTax(double amount, int gst) {
     double total = (((amount * gst) / 100) + amount);
     return total;

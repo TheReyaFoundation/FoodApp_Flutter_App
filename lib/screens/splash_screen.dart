@@ -8,6 +8,7 @@ import 'package:toast/toast.dart';
 import 'select_role_screen.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'dart:io';
+import 'package:upgrader/upgrader.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -20,12 +21,12 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // _loadNextScreen();
-    if (Platform.isAndroid) {
-      checkForUpdate();
-    } else {
-      _loadNextScreen();
-    }
+    _loadNextScreen();
+    // if (Platform.isAndroid) {
+    //   checkForUpdate();
+    // } else {
+    //   _loadNextScreen();
+    // }
   }
 
   _loadNextScreen() async {
@@ -86,7 +87,9 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> checkForUpdate() async {
+    print('checking for update');
     InAppUpdate.checkForUpdate().then((info) {
+      print('info ${info}');
       if (info.updateAvailable) {
         InAppUpdate.performImmediateUpdate().catchError((e) => _showError(e));
       } else {
@@ -103,21 +106,23 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        height: double.infinity,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              'assets/images/splash_screen.jpg',
-              fit: BoxFit.fill,
-            ),
-            SpinKitWanderingCubes(
-              color: Colors.orange,
-              size: 50.0,
-            )
-          ],
+      body: UpgradeAlert(
+        child: Container(
+          height: double.infinity,
+          width: double.infinity,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'assets/images/splash_screen.jpg',
+                fit: BoxFit.fill,
+              ),
+              SpinKitWanderingCubes(
+                color: Colors.orange,
+                size: 50.0,
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -31,7 +31,7 @@ class OrderItemCard extends StatelessWidget {
         int gst = int.parse(gstAndCommission.gst.toString());
         double priceWithGst = ((priceWithCommission * gst) / 100).toDouble() +
             priceWithCommission;
-        return priceWithGst.toString();
+        return priceWithGst.toStringAsFixed(2);
       }
     } catch (e) {
       return '';
@@ -43,6 +43,8 @@ class OrderItemCard extends StatelessWidget {
       return Colors.green;
     } else if (status == 'picked') {
       return Colors.grey;
+    } else if (status == 'COD') {
+      return Colors.orange;
     } else if (status == 'created') {
       return Colors.blue;
     } else {
@@ -54,7 +56,9 @@ class OrderItemCard extends StatelessWidget {
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'created') {
-      return 'Processing Payment';
+      return 'Processing';
+    } else if (status == 'COD') {
+      return 'COD';
     } else if (status == 'picked') {
       return 'PICKED';
     } else {
@@ -71,7 +75,9 @@ class OrderItemCard extends StatelessWidget {
           ? Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: dish.images.length > 0 ? dish.images[0] : null,
+                    imagePath: dish.images != null && dish.images.length > 0
+                        ? dish.images[0]
+                        : null,
                     isVeg: true,
                     isNonVeg: false),
                 SizedBox(width: 10.0),

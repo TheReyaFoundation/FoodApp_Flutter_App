@@ -936,7 +936,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                     ),
                                     SizedBox(height: 10.0),
                                     Text(
-                                      'Local',
+                                      'My Clients',
                                       style: kInputTextStyle,
                                     ),
                                     SizedBox(width: 20.0),
@@ -967,7 +967,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                     ),
                                     SizedBox(height: 10.0),
                                     Text(
-                                      'Global',
+                                      'All Users',
                                       style: kInputTextStyle,
                                     ),
                                     SizedBox(width: 20.0),

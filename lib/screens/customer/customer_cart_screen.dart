@@ -1,3 +1,4 @@
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
@@ -59,8 +60,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     context.read<CartData>().resetCart();
     if (confirm != null) {
       print('payment confirmed');
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
+      _showSuccessAlert(context);
+      // Navigator.push(context,
+      //     MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
     }
   }
 
@@ -97,9 +99,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         'contact': customerPhone ?? '',
         'email': customerEmail,
       },
-      // 'external': {
-      //   'wallets': ['paytm'],
-      // },
       "theme": {"color": "#fe772c"}
     };
     try {
@@ -108,6 +107,68 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       }
     } catch (e) {
       print(e);
+    }
+  }
+
+  Future<void> _confirmCOD(screenContext, cartData) async {
+    return showDialog<void>(
+      context: screenContext,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Are you sure?'),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text('Please confirm to place the order'),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('Place Order'),
+              onPressed: () {
+                Navigator.of(context).pop();
+                _cashOnDelivery(cartData.currency);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _cashOnDelivery(String currency) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Payment payment = Payment();
+    setState(() {
+      _loading = true;
+    });
+    int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
+    var createOrder = await payment.generateCODOrder(gstPercentage, currency);
+    setState(() {
+      _loading = false;
+    });
+
+    String paymentMode = createOrder['orderDetails']['paymentMode'];
+
+    if (paymentMode != 'cod') {
+      print('Cash on Delivery confirmed');
+      context.read<CartData>().resetCart();
+      _showSuccessAlert(context);
+      // Navigator.push(context,
+      //     MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
+    } else {
+      Toast.show("Something went wrong, please try again".tr(), context,
+          duration: Toast.LENGTH_LONG,
+          gravity: Toast.BOTTOM,
+          backgroundColor: Colors.red);
     }
   }
 
@@ -147,6 +208,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         );
       },
     );
+  }
+
+  AwesomeDialog _showSuccessAlert(context) {
+    return AwesomeDialog(
+      context: context,
+      dialogType: DialogType.SUCCES,
+      animType: AnimType.BOTTOMSLIDE,
+      title: 'YAY!! Order Placed',
+      desc: '',
+      btnOkOnPress: () {
+        Navigator.push(context,
+            MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
+      },
+    )..show();
   }
 
   @override
@@ -317,7 +392,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                 SizedBox(height: 30.0),
                                 if (gst != null)
                                   LargeButton(
-                                    text: 'MAKE PAYMENT'.tr(),
+                                    text: 'PAY NOW'.tr(),
                                     color: kCustomerPrimaryColor,
                                     onPressed: () {
                                       if (_cartData.currency != null) {
@@ -330,12 +405,22 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                       }
                                     },
                                   ),
-                                // TextButton(
-                                //   onPressed: () {
-                                //     // _cartData.resetCart();
-                                //   },
-                                //   child: Text('clear'),
-                                // ),
+                                SizedBox(height: 20.0),
+                                LargeButton(
+                                  text: 'CASH ON DELIVERY'.tr(),
+                                  color: kCustomerPrimaryColor,
+                                  onPressed: () {
+                                    if (_cartData.currency != null) {
+                                      // _cashOnDelivery(_cartData.currency);
+                                      _confirmCOD(context, _cartData);
+                                    } else {
+                                      Toast.show(
+                                          'Something went wrong, please clear the cart and try again',
+                                          context,
+                                          duration: Toast.LENGTH_LONG);
+                                    }
+                                  },
+                                ),
                                 SizedBox(height: 30.0),
                               ],
                             ),

@@ -106,9 +106,9 @@ class Order {
         List<OrderModel> ordersList = [];
         for (var order in responseData['orders']) {
           OrderModel orderModel = OrderModel.fromJson(order);
+          print(order);
           ordersList.add(orderModel);
         }
-        print(ordersList);
         return ordersList;
       } else {
         return null;

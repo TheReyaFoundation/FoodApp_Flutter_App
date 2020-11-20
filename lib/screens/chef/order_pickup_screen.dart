@@ -46,7 +46,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     });
     Map userOrders = await Order().getOrderDetailForChef(userOrderId);
     if (userOrders != null) {
-      orderStatus = userOrders['orderStatus'];
+      setState(() {
+        orderStatus = userOrders['orderStatus'];
+      });
       Map orders = userOrders['productOfferingIds'];
       List<Map> ordersData = [];
       orders.forEach((key, value) async {
@@ -115,6 +117,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       onPressed: () {
         if (orderStatus == 'captured') {
           updateOrder(userOrderId);
+        } else if (orderStatus == 'COD') {
+          _showMyDialog();
         } else if (orderStatus == 'picked') {
           Toast.show(
               'This order is already picked by the customer'.tr(), context,
@@ -126,6 +130,40 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         }
       },
       text: 'CONFIRM PICKUP'.tr(),
+    );
+  }
+
+  Future<void> _showMyDialog() async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Cash on delivery order'),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text('Please confirm if payment received'),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('Payment Received'),
+              onPressed: () {
+                Navigator.of(context).pop();
+                updateOrder(userOrderId);
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
