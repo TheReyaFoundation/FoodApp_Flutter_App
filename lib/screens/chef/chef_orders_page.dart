@@ -44,7 +44,7 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
     if (!_disposed) {
       setState(() => _loading = true);
     }
-    List<DishModel> dishes = await Dish().dishList(userId: userId);
+    List<DishModel> dishes = await Dish().dishListForChefOrders(userId: userId);
     if (dishes != null) {
       if (dishes.length > 0) {
         if (!_disposed) {

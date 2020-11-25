@@ -13,7 +13,6 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
-import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 
 import 'large_dish_thumbnail_box.dart';
@@ -101,39 +100,55 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
           ),
           SizedBox(width: 14.0),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: screenSize.width * 0.45,
-                child: Text(
-                  camelize(widget.dish.productName) ?? '',
-                  overflow: TextOverflow.ellipsis,
-                  style: kDishTitleTextStyle,
-                ),
-              ),
-              Row(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 5.0),
-                    child: CustomerNameFromDish(
-                      phoneNumber: widget.dish.phoneNumber,
+          Container(
+            width: screenSize.width * 0.38,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: screenSize.width * 0.45,
+                  child: Text(
+                    camelize(widget.dish.productName) ?? '',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Calibre',
+                      fontSize: screenSize.width * 0.04,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  SizedBox(width: 10.0),
-                  Text(
-                    '${_calculateDistance()} KM',
-                    style: kSecondaryLabelStyle,
-                  ),
-                ],
-              ),
-              Text(
-                'ORDER BEFORE: ${widget.dish.orderCloseDateTime}',
-                style: TextStyle(fontSize: 7),
-              ),
-              SizedBox(height: 5.0),
-              OrderTimeLeftText(dish: widget.dish)
-            ],
+                ),
+                Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 5.0),
+                      child: CustomerNameFromDish(
+                        phoneNumber: widget.dish.phoneNumber,
+                      ),
+                    ),
+                    SizedBox(width: 10.0),
+                    Text(
+                      '${_calculateDistance()} KM',
+                      style: TextStyle(
+                        color: Color.fromRGBO(147, 159, 174, 1),
+                        fontFamily: 'Calibre',
+                        fontSize: screenSize.width * 0.04,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  'ORDER BEFORE:',
+                  style: TextStyle(fontSize: 6),
+                ),
+                Text(
+                  '${widget.dish.orderCloseDateTime}',
+                  style: TextStyle(fontSize: screenSize.width * 0.025),
+                ),
+                SizedBox(height: 5.0),
+                OrderTimeLeftText(dish: widget.dish)
+              ],
+            ),
           ),
           Spacer(),
           Column(
@@ -142,7 +157,8 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
               RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(
-                  style: TextStyle(color: Colors.black, fontSize: 15.0),
+                  style: TextStyle(
+                      color: Colors.black, fontSize: screenSize.width * 0.04),
                   text:
                       '${widget.dish.currency} ${widget.dish.priceWithCommission}',
                   children: <TextSpan>[

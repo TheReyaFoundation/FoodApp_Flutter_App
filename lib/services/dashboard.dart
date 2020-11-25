@@ -5,13 +5,18 @@ import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 
 class Dashboard {
   Future<DashboardModel> getTodayDashboardData() async {
+    DateFormat formatDate = DateFormat('yyyy-MM-dd');
+    String today = formatDate.format(DateTime.now());
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId');
-    String url = kApiBaseUrl + '/order/providerorderlist/$chefId';
+    // String url = kApiBaseUrl + '/order/providerorderlist/$chefId';
+    String url = kApiBaseUrl +
+        '/order/providerorderlist/$chefId?startDate=$today&endDate=$today';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {

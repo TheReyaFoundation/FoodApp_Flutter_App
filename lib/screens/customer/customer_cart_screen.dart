@@ -20,6 +20,7 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/services/dish.dart';
 
 class CustomerCartScreen extends StatefulWidget {
   CustomerCartScreen({this.tabController});
@@ -120,7 +121,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text('Please confirm to place the order'),
+                Text('Please confirm to place cash on delivery order'),
               ],
             ),
           ),
@@ -210,6 +211,100 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
+  bool _isClosed(DishModel dish) {
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+    DateTime endTime = format.parse(dish.orderCloseDateTime);
+    if (timeNow.isBefore(endTime)) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  bool _isSold(DishModel dish) {
+    int totalQty = dish.servingCount;
+    int orderSold = dish.totalQuantitySold;
+    if ((totalQty - orderSold) <= 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future<bool> validateCart(var expiredOrSoldItems) async {
+    if (expiredOrSoldItems.length > 0) {
+      setState(() {
+        _loading = true;
+      });
+      bool _isValidate = true;
+      for (var item in expiredOrSoldItems) {
+        DishModel liveDish =
+            await Dish().getDish(item['dish']['productOfferingId']);
+        if (liveDish.totalQuantitySold >= liveDish.servingCount) {
+          _isValidate = false;
+          context.read<CartData>().removeSingleDishData(liveDish);
+        }
+      }
+      setState(() {
+        _loading = false;
+      });
+      return _isValidate;
+    } else {
+      return true;
+    }
+  }
+
+  List<DishModel> expiredOrSoldItems(List cartData) {
+    List<DishModel> expiredOrSoldItemsList = [];
+    if (cartData.length > 0) {
+      for (var item in cartData) {
+        DishModel dish = DishModel.fromJson(item['dish']);
+        bool isSold = _isSold(dish);
+        bool isClosed = _isClosed(dish);
+        if (isSold) {
+          if (!expiredOrSoldItemsList.contains(dish)) {
+            expiredOrSoldItemsList.add(dish);
+          }
+        }
+        if (isClosed) {
+          if (!expiredOrSoldItemsList.contains(dish)) {
+            expiredOrSoldItemsList.add(dish);
+          }
+        }
+      }
+    }
+    return expiredOrSoldItemsList;
+  }
+
+  Future<void> _showWarningAlert() async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Cart contains sold or closed items'),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text('Please remove these items to place the order'),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('OK'),
+              onPressed: () {
+                setState(() {});
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   AwesomeDialog _showSuccessAlert(context) {
     return AwesomeDialog(
       context: context,
@@ -224,6 +319,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     )..show();
   }
 
+  void _clearExpiredOrSoldDishes(
+      List<DishModel> expiredOrSoldDishes, cartData) {
+    setState(() {
+      _loading = true;
+    });
+    List<DishModel> dishes = expiredOrSoldDishes;
+    for (DishModel item in dishes) {
+      cartData.removeSingleDishData(item);
+    }
+    setState(() {
+      _loading = false;
+    });
+  }
+
   @override
   void dispose() {
     _razorpay.clear();
@@ -234,6 +343,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     final cart = context.watch<CartData>().savedCart.values.toList();
+    List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
     final int gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
@@ -266,6 +376,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                       cart = [];
                     } else {
                       cart = _cartData.savedCart.values.toList();
+                      if (cart.length > 0) {
+                        _cartData.setCurrency(
+                            currency: cart[0]['dish']['currency'],
+                            isListen: false);
+                      }
                     }
 
                     return cart.length > 0
@@ -337,6 +452,29 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                   ),
                                 ),
                                 SizedBox(height: 30.0),
+                                if (expiredOrSoldDishes.length > 0)
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 10.0, vertical: 10.0),
+                                    color: Colors.red.shade50,
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          'This cart contains sold or closed items, please clear them before proceeding',
+                                          style: kPrimaryLabelStyle,
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            _clearExpiredOrSoldDishes(
+                                                expiredOrSoldDishes, _cartData);
+                                          },
+                                          child: Text('Clear'),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                SizedBox(height: 30.0),
                                 _cartData.currency != null && gst != null
                                     ? Column(
                                         children: [
@@ -394,9 +532,22 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                   LargeButton(
                                     text: 'PAY NOW'.tr(),
                                     color: kCustomerPrimaryColor,
-                                    onPressed: () {
+                                    onPressed: () async {
+                                      List<DishModel> expiredAndSoldList =
+                                          expiredOrSoldItems(cart);
                                       if (_cartData.currency != null) {
-                                        _initiatePayment(_cartData.currency);
+                                        if (expiredAndSoldList.length > 0) {
+                                          _showWarningAlert();
+                                        } else {
+                                          bool isValidate =
+                                              await validateCart(cart);
+                                          if (isValidate) {
+                                            _initiatePayment(
+                                                _cartData.currency);
+                                          } else {
+                                            _showWarningAlert();
+                                          }
+                                        }
                                       } else {
                                         Toast.show(
                                             'Something went wrong, please clear the cart and try again',
@@ -409,10 +560,22 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                 LargeButton(
                                   text: 'CASH ON DELIVERY'.tr(),
                                   color: kCustomerPrimaryColor,
-                                  onPressed: () {
+                                  onPressed: () async {
+                                    List<DishModel> expiredAndSoldList =
+                                        expiredOrSoldItems(cart);
+
                                     if (_cartData.currency != null) {
-                                      // _cashOnDelivery(_cartData.currency);
-                                      _confirmCOD(context, _cartData);
+                                      if (expiredOrSoldItems(cart).length > 0) {
+                                        _showWarningAlert();
+                                      } else {
+                                        bool isValidate =
+                                            await validateCart(cart);
+                                        if (isValidate) {
+                                          _confirmCOD(context, _cartData);
+                                        } else {
+                                          _showWarningAlert();
+                                        }
+                                      }
                                     } else {
                                       Toast.show(
                                           'Something went wrong, please clear the cart and try again',

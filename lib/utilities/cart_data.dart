@@ -18,9 +18,23 @@ class CartData extends ChangeNotifier {
   get cartItemCount => _cartItemCount;
   get currency => _currency;
 
-  void setCurrency(String currency) {
+  void setCurrency({String currency, bool isListen}) {
     _currency = currency;
-    notifyListeners();
+    if (isListen) {
+      notifyListeners();
+    }
+  }
+
+  void removeSingleDishData(DishModel dish) {
+    if (savedCart.length > 0) {
+      int itemCount = savedCart[dish.productOfferingId]['count'];
+      _cartItemCount = _cartItemCount - itemCount;
+      cart.remove(dish.productOfferingId);
+      savedCart.remove(dish.productOfferingId);
+
+      calculateTotalCartValue();
+      saveCartLocally();
+    }
   }
 
   void addToCart({DishModel dish}) {

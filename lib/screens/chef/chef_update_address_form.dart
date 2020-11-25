@@ -130,6 +130,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
   Widget submitButton() {
     return LargeButton(
       onPressed: () async {
+        print('update address');
         if (_addressFormKey.currentState.validate()) {
           _addressFormKey.currentState.save();
           SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -141,18 +142,18 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
           };
 
           prefs.setString('userUpdateAddress', jsonEncode(userUpdateAddress));
-          _updateAddressAndBasic();
+          _updateAddress();
         }
       },
       text: 'SUBMIT'.tr(),
     );
   }
 
-  void _updateAddressAndBasic() async {
+  void _updateAddress() async {
     setState(() {
       _loading = true;
     });
-    var chefUpdate = await UserAccount().updateBasicAndAddress();
+    var chefUpdate = await UserAccount().updateAddress();
     setState(() {
       _loading = false;
     });

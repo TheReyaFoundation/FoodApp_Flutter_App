@@ -66,6 +66,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
     return isClosed() != true
         ? Row(
             children: [
@@ -83,7 +84,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
                 style: TextStyle(
                     fontFamily: 'Calibre',
                     fontWeight: FontWeight.w500,
-                    fontSize: 13.0,
+                    fontSize: screenSize.width * 0.03,
                     color: kCustomerPrimaryColor),
               ),
               SizedBox(width: 5.0),
@@ -91,7 +92,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
                 'Time left to order',
                 style: TextStyle(
                     fontFamily: 'Calibre',
-                    fontSize: 13.0,
+                    fontSize: screenSize.width * 0.03,
                     fontWeight: FontWeight.w500),
               ),
             ],

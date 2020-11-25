@@ -210,22 +210,38 @@ class UserAccount {
   //   }
   // }
 
-  Future updateBasicAndAddress() async {
+  Future updateAddress() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
-    Map basicDetails = jsonDecode(prefs.getString('userUpdateBasic'));
     Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress'));
 
     Map putBody = {
-      'fullName': basicDetails['name'],
-      'email': basicDetails['email'],
       'address': addressDetails['address'],
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pin'],
     };
+    var response = await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      _resetSharedPrefsForUserUpdate();
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future updateBasic(Map basicData) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String userId = prefs.getString('userId');
+    String url = kApiBaseUrl + '/user/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+    Map putBody = {
+      'fullName': basicData['name'],
+      'email': basicData['email'],
+    };
+
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       _resetSharedPrefsForUserUpdate();

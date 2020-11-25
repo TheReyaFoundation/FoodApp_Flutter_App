@@ -361,6 +361,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputDecoration(
         filled: true,
         border: InputBorder.none,
+        hintText: '0',
       ),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -400,6 +401,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputDecoration(
         filled: true,
         border: InputBorder.none,
+        hintText: '0',
       ),
       keyboardType: TextInputType.number,
       inputFormatters: [WhitelistingTextInputFormatter.digitsOnly],

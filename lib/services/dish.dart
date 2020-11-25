@@ -117,6 +117,27 @@ class Dish {
     }
   }
 
+  Future<List<DishModel>> dishListForChefOrders(
+      {@required String userId}) async {
+    String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      List<DishModel> listDish = [];
+      for (Map dish in responseData) {
+        if (dish['productStatus'] != 'disabled') {
+          DishModel listItem = DishModel.fromJson(dish);
+          listDish.add(listItem);
+        }
+      }
+      print('listDish: $listDish');
+      return listDish;
+    } else {
+      return null;
+    }
+  }
+
   Future<List<DishModel>> nearByDishList({
     @required Map userLocation,
     @required int radius,

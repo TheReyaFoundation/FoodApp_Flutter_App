@@ -261,6 +261,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   DropdownButtonFormField<String> _buildDishTemplateDropDown() {
     return DropdownButtonFormField(
+      isExpanded: true,
       // value: _selectedPriceType ?? _priceTypeList[0],
       hint: Text(
         'Saved Dishes',
@@ -276,6 +277,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           child: new Text(
             dish.productName,
             style: kInputTextStyle,
+            overflow: TextOverflow.ellipsis,
           ),
         );
       }).toList(),
@@ -375,7 +377,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         });
       },
       // readOnly: !_isLocalSelected,
-      initialValue: '0',
+      // initialValue: '0',
       validator: (value) {
         if (_isLocalSelected == true) {
           if (value.isEmpty || value == '0') {
@@ -385,9 +387,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputDecoration(
-        filled: true,
-        border: InputBorder.none,
-      ),
+          filled: true, border: InputBorder.none, hintText: '0'),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
@@ -414,7 +414,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         });
       },
       // readOnly: !_isGlobalSelected,
-      initialValue: '0',
+      // initialValue: '0',
       validator: (value) {
         if (_isGlobalSelected == true) {
           if (value.isEmpty || value == '0') {
@@ -426,6 +426,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       decoration: InputDecoration(
         filled: true,
         border: InputBorder.none,
+        hintText: '0',
       ),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -515,7 +516,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         DateTime today = DateTime.now();
         DatePicker.showDatePicker(context,
             showTitleActions: true,
-            minTime: DateTime(today.year, today.month, today.day),
+            minTime: DateTime.now().add(Duration(minutes: 45)),
             maxTime: DateTime(today.year, today.month, today.day + 5),
             onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
@@ -523,7 +524,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             _orderCloseDate = date;
           });
 
-          DatePicker.showTime12hPicker(context, onConfirm: (time) {
+          DatePicker.showTime12hPicker(context,
+              currentTime: DateTime.now().add(Duration(minutes: 30)),
+              onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';

@@ -18,7 +18,7 @@ class IntroSlide extends StatelessWidget {
             child: Image.asset(
               imagePath,
               fit: BoxFit.cover,
-              height: pHeight * 0.6,
+              height: pHeight * 0.55,
             ),
           ),
           SizedBox(height: 40.0),

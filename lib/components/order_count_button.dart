@@ -33,7 +33,9 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     int _count = _getAddedItemCount(dish);
     if (_count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
-        context.read<CartData>().setCurrency(dish.currency);
+        context
+            .read<CartData>()
+            .setCurrency(currency: dish.currency, isListen: true);
         String addedCurrency = context.read<CartData>().currency;
         if (dish.currency == addedCurrency) {
           context.read<CartData>().addToCart(dish: dish);

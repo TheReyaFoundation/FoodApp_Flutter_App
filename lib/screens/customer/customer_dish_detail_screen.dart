@@ -136,10 +136,14 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            width: pWidth * 0.6,
+                            width: pWidth * 0.50,
                             child: Text(
                               camelize(widget.dish.productName) ?? '',
-                              style: kHeadTextStyle,
+                              style: TextStyle(
+                                fontFamily: 'Calibre',
+                                fontWeight: FontWeight.w500,
+                                fontSize: pWidth * 0.053,
+                              ),
                             ),
                           ),
                           OrderTimeLeftText(
@@ -168,8 +172,8 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           SizedBox(height: 10.0),
                           Text(
                             '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
-                            style: TextStyle(
-                                fontSize: 17.0, fontFamily: 'Calibre'),
+                            style:
+                                TextStyle(fontSize: 17, fontFamily: 'Calibre'),
                           ),
                         ],
                       )
