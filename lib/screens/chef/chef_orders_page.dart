@@ -96,37 +96,27 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
         ),
         backgroundColor: kPrimaryColor,
       ),
-      body: SmartRefresher(
-        controller: _refreshController,
-        enablePullDown: true,
-        onRefresh: () {
-          _fetchDishes();
-          _refreshController.refreshCompleted();
-        },
-        child: ModalProgressHUD(
-          inAsyncCall: _loading,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth > 700) {
-                return ChefOrderScreenForWeb();
-              } else {
-                return Column(
-                  children: [
-                    ImageSlider(),
-                    SizedBox(height: 18.0),
-                    LocalGlobalTogglePage(
-                      pageOne: ChefLocalOrdersPage(
-                        dishList: _localDishList,
-                      ),
-                      pageTwo: ChefGlobalOrdersPage(
-                        dishList: _globalDishList,
-                      ),
-                    ),
-                  ],
-                );
-              }
-            },
-          ),
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: Column(
+          children: [
+            ImageSlider(),
+            SizedBox(height: 18.0),
+            LocalGlobalTogglePage(
+              pageOne: ChefLocalOrdersPage(
+                dishList: _localDishList,
+                onPullDown: () {
+                  _fetchDishes();
+                },
+              ),
+              pageTwo: ChefGlobalOrdersPage(
+                dishList: _globalDishList,
+                onPullDown: () {
+                  _fetchDishes();
+                },
+              ),
+            ),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton(

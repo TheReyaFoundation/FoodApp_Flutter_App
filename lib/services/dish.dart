@@ -186,7 +186,10 @@ class Dish {
                 totalQuantitySold: dish["totalQuantitySold"],
                 currency: dish["currency"],
               );
-              listDish.add(listItem);
+              // listDish.add(listItem);
+              if (!listDish.contains(listItem)) {
+                listDish.add(listItem);
+              }
             }
           }
         }

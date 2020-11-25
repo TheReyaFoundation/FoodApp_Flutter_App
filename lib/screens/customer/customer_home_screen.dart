@@ -128,26 +128,26 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           ),
         ],
       ),
-      body: SmartRefresher(
-        controller: _refreshController,
-        enablePullDown: true,
-        onRefresh: () {
-          context.read<GlobalDishProvider>().fetchDishes();
-          _refreshController.refreshCompleted();
-        },
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: true,
-              child: Column(
-                children: [
-                  SizedBox(height: 10.0),
-                  DishSearchHeader(
-                    onSearch: (value) {
-                      globalDishProvider.searchDish(value);
+      body: CustomScrollView(
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: true,
+            child: Column(
+              children: [
+                SizedBox(height: 10.0),
+                DishSearchHeader(
+                  onSearch: (value) {
+                    globalDishProvider.searchDish(value);
+                  },
+                ),
+                Expanded(
+                  child: SmartRefresher(
+                    controller: _refreshController,
+                    enablePullDown: true,
+                    onRefresh: () {
+                      context.read<GlobalDishProvider>().fetchDishes();
+                      _refreshController.refreshCompleted();
                     },
-                  ),
-                  Expanded(
                     child: SingleChildScrollView(
                       child: Padding(
                         padding: EdgeInsets.only(
@@ -330,11 +330,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       ),
                     ),
                   ),
-                ],
-              ),
-            )
-          ],
-        ),
+                ),
+              ],
+            ),
+          )
+        ],
       ),
     );
   }
