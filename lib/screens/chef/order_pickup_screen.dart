@@ -87,7 +87,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
           duration: Toast.LENGTH_LONG,
           gravity: Toast.BOTTOM,
           backgroundColor: Colors.green);
-      Navigator.pop(context);
+      Navigator.pop(context, true);
     } else {
       setState(() {
         _loading = false;
@@ -109,6 +109,22 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         }
       },
       text: 'SEARCH'.tr(),
+    );
+  }
+
+  Widget _buildScanBtn() {
+    return LargeButton(
+      onPressed: () async {
+        FocusScope.of(context).unfocus();
+        var result = await BarcodeScanner.scan(options: ScanOptions());
+        if (result.rawContent != '') {
+          setState(() {
+            userOrderId = result.rawContent;
+            getOrders(userOrderId);
+          });
+        }
+      },
+      text: 'SCAN QR CODE'.tr(),
     );
   }
 
@@ -263,26 +279,39 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
               orderPickupList == null
                   ? _buildOrderSearchButton()
                   : _buildOrderConfirmPickupButton(),
-              SizedBox(height: 20.0),
-              ShowMessage(message: _message, isError: true),
+              if (_message != null && _message.length > 0)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: ShowMessage(message: _message, isError: true),
+                ),
+              SizedBox(height: 15.0),
+              Text(
+                'OR',
+                style: TextStyle(
+                    fontFamily: 'Calibre',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16.0),
+              ).tr(),
+              SizedBox(height: 10.0),
+              _buildScanBtn(),
               SizedBox(height: 50.0)
             ],
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          var result = await BarcodeScanner.scan();
-          if (result.rawContent != '') {
-            setState(() {
-              userOrderId = result.rawContent;
-              getOrders(userOrderId);
-            });
-          }
-        },
-        child: FaIcon(FontAwesomeIcons.qrcode),
-        backgroundColor: kPrimaryColor,
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () async {
+      //     var result = await BarcodeScanner.scan(options: ScanOptions());
+      //     if (result.rawContent != '') {
+      //       setState(() {
+      //         userOrderId = result.rawContent;
+      //         getOrders(userOrderId);
+      //       });
+      //     }
+      //   },
+      //   child: FaIcon(FontAwesomeIcons.qrcode),
+      //   backgroundColor: kPrimaryColor,
+      // ),
     );
   }
 }

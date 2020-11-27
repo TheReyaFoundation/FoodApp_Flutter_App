@@ -45,8 +45,6 @@ class OrderItemCard extends StatelessWidget {
       return Colors.grey;
     } else if (status == 'COD') {
       return Colors.orange;
-    } else if (status == 'created') {
-      return Colors.blue;
     } else {
       return Colors.red;
     }
@@ -55,14 +53,12 @@ class OrderItemCard extends StatelessWidget {
   String _getStatus(String status) {
     if (status == 'captured') {
       return 'Order Placed';
-    } else if (status == 'created') {
-      return 'Processing';
     } else if (status == 'COD') {
       return 'COD';
     } else if (status == 'picked') {
       return 'PICKED';
     } else {
-      return '';
+      return 'FAILED';
     }
   }
 
@@ -78,8 +74,8 @@ class OrderItemCard extends StatelessWidget {
                     imagePath: dish.images != null && dish.images.length > 0
                         ? dish.images[0]
                         : null,
-                    isVeg: true,
-                    isNonVeg: false),
+                    isVeg: dish.foodType == 'veg' ? true : false,
+                    isNonVeg: dish.foodType == 'non-veg' ? true : false),
                 SizedBox(width: 10.0),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

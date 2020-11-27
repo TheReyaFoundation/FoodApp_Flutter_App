@@ -30,6 +30,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
   String _country;
   String _street;
   String _pinCode;
+  String _state;
   bool _loading = false;
 
   initState() {
@@ -44,7 +45,6 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       decoration: InputStyle.textFieldStyle(
         labelTextStr: "Address",
         hintTextStr: "Address",
-        suffixIcon: Icons.gps_fixed,
       ),
       onSaved: (value) {
         setState(() {
@@ -54,36 +54,36 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
     );
   }
 
-  Widget buildCountryInput() {
-    return ButtonTheme(
-      child: DropdownButton(
-        underline: Divider(
-          height: 0.0,
-          thickness: 1.0,
-          color: Colors.black38,
-        ),
-        isExpanded: true,
-        style: TextStyle(
-            fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
-        value: _country ?? widget.userData.country,
-        onChanged: (value) {
-          setState(() {
-            _country = value;
-          });
-        },
-        items: List.generate(
-          kCountryList.length,
-          (index) => DropdownMenuItem<String>(
-            value: kCountryList[index],
-            child: Text(
-              '''${kCountryList[index]}''',
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget buildCountryInput() {
+  //   return ButtonTheme(
+  //     child: DropdownButton(
+  //       underline: Divider(
+  //         height: 0.0,
+  //         thickness: 1.0,
+  //         color: Colors.black38,
+  //       ),
+  //       isExpanded: true,
+  //       style: TextStyle(
+  //           fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
+  //       value: _country ?? widget.userData.country,
+  //       onChanged: (value) {
+  //         setState(() {
+  //           _country = value;
+  //         });
+  //       },
+  //       items: List.generate(
+  //         kCountryList.length,
+  //         (index) => DropdownMenuItem<String>(
+  //           value: kCountryList[index],
+  //           child: Text(
+  //             '''${kCountryList[index]}''',
+  //             overflow: TextOverflow.ellipsis,
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget buildStreetInput() {
     return TextFormField(
@@ -96,6 +96,51 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       onSaved: (value) {
         setState(() {
           _street = value;
+        });
+      },
+    );
+  }
+
+  Widget buildStateInput() {
+    return TextFormField(
+      initialValue: widget.userData.userState,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'please enter your state name'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        labelTextStr: "State".tr(),
+        hintTextStr: "State",
+      ),
+      onSaved: (value) {
+        setState(() {
+          _state = value;
+        });
+      },
+    );
+  }
+
+  Widget buildCountryInput() {
+    return TextFormField(
+      readOnly: true,
+      initialValue: widget.userData.country,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'please enter your country name'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        labelTextStr: "Country".tr(),
+        hintTextStr: "Country".tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _country = value;
         });
       },
     );
@@ -139,6 +184,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
             'country': _country,
             'street': _street,
             'pin': _pinCode,
+            "userState": _state,
           };
 
           prefs.setString('userUpdateAddress', jsonEncode(userUpdateAddress));
@@ -183,6 +229,8 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
                 buildStreetInput(),
                 SizedBox(height: 25.0),
                 buildPinCodeInput(),
+                SizedBox(height: 10.0),
+                buildStateInput(),
                 SizedBox(height: 25.0),
                 buildCountryInput(),
                 SizedBox(height: 30.0),

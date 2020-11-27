@@ -145,7 +145,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     controller: _refreshController,
                     enablePullDown: true,
                     onRefresh: () {
-                      context.read<GlobalDishProvider>().fetchDishes();
+                      context.read<GlobalDishProvider>().refresh();
                       _refreshController.refreshCompleted();
                     },
                     child: SingleChildScrollView(
@@ -157,39 +157,39 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           children: [
                             SizedBox(height: 5.0),
                             ImageSlider(),
-                            SizedBox(height: 18.0),
+                            // SizedBox(height: 18.0),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Text(
-                                      'Nearby Delicacies',
-                                      style: TextStyle(
-                                        fontFamily: 'Calibre',
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: screenSize.width * 0.05,
-                                      ),
-                                    ).tr(),
-                                    Spacer(),
-                                    InkWell(
-                                      onTap: _toggleFilters,
-                                      child: Icon(
-                                        Icons.sort,
-                                        color: kBlackIconColor,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Text(
-                                  'Discover unique tastes near you',
-                                  style: TextStyle(
-                                      fontSize: screenSize.width * 0.045,
-                                      fontFamily: 'Calibre',
-                                      fontWeight: FontWeight.w500,
-                                      color: Color.fromRGBO(147, 159, 174, 1)),
-                                ).tr(),
-                                SizedBox(height: 8.0),
+                                // Row(
+                                //   children: [
+                                //     Text(
+                                //       'Nearby Delicacies',
+                                //       style: TextStyle(
+                                //         fontFamily: 'Calibre',
+                                //         fontWeight: FontWeight.w500,
+                                //         fontSize: screenSize.width * 0.05,
+                                //       ),
+                                //     ).tr(),
+                                //     Spacer(),
+                                //     InkWell(
+                                //       onTap: _toggleFilters,
+                                //       child: Icon(
+                                //         Icons.sort,
+                                //         color: kBlackIconColor,
+                                //       ),
+                                //     ),
+                                //   ],
+                                // ),
+                                // Text(
+                                //   'Discover unique tastes near you',
+                                //   style: TextStyle(
+                                //       fontSize: screenSize.width * 0.045,
+                                //       fontFamily: 'Calibre',
+                                //       fontWeight: FontWeight.w500,
+                                //       color: Color.fromRGBO(147, 159, 174, 1)),
+                                // ).tr(),
+                                // SizedBox(height: 8.0),
                                 if (_showFilter == true)
                                   Row(
                                     children: [

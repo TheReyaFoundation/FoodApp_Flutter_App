@@ -111,31 +111,31 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
           ),
         ),
         //Set the veg or non veg icon accordingly if passed any of one true
-        (widget.isVeg == true || widget.isNonVeg == true)
-            ? Positioned(
-                right: 5.0,
-                top: 5.0,
-                child: Container(
-                  padding: EdgeInsets.all(1.5),
-                  width: 10.0,
-                  height: 10.0,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(
-                        color:
-                            widget.isVeg == true ? Colors.green : Colors.red),
-                  ),
-                  child: Container(
-                    width: 10.0,
-                    height: 10.0,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: widget.isVeg == true ? Colors.green : Colors.red,
-                    ),
-                  ),
-                ),
-              )
-            : SizedBox(),
+        // (widget.isVeg == true || widget.isNonVeg == true)
+        //     ? Positioned(
+        //         right: 5.0,
+        //         top: 5.0,
+        //         child: Container(
+        //           padding: EdgeInsets.all(1.5),
+        //           width: 10.0,
+        //           height: 10.0,
+        //           decoration: BoxDecoration(
+        //             color: Colors.white,
+        //             border: Border.all(
+        //                 color:
+        //                     widget.isVeg == true ? Colors.green : Colors.red),
+        //           ),
+        //           child: Container(
+        //             width: 10.0,
+        //             height: 10.0,
+        //             decoration: BoxDecoration(
+        //               shape: BoxShape.circle,
+        //               color: widget.isVeg == true ? Colors.green : Colors.red,
+        //             ),
+        //           ),
+        //         ),
+        //       )
+        //     : SizedBox(),
       ],
     );
   }

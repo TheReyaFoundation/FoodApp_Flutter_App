@@ -56,8 +56,8 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
       onWillPop: () => showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('Warning').tr(),
-          content: Text(''),
+          title: Text('Are you sure?').tr(),
+          content: Text('Please confirm to go to previous screen').tr(),
           actions: [
             FlatButton(
               child: Text('Yes').tr(),

@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'order_pickup_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ChefOrdersPage extends StatefulWidget {
   @override
@@ -120,11 +121,15 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
+          tooltip: 'Scan QR or Search by Order ID',
           backgroundColor: kPrimaryColor,
-          child: Icon(PickupIcon.pickupIcon),
-          onPressed: () {
-            Navigator.push(context,
+          child: FaIcon(FontAwesomeIcons.qrcode),
+          onPressed: () async {
+            bool updateOrder = await Navigator.push(context,
                 MaterialPageRoute(builder: (context) => OrderPickupScreen()));
+            if (updateOrder) {
+              _fetchDishes();
+            }
           }),
     );
   }

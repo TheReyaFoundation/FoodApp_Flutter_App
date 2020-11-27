@@ -7,8 +7,12 @@ import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations(
+      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   runApp(
     EasyLocalization(
         supportedLocales: [

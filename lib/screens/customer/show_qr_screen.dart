@@ -53,10 +53,13 @@ class ShowQRScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500),
                   ).tr(),
                   SizedBox(height: 20.0),
-                  QrImage(
-                    data: userOrderId,
-                    version: QrVersions.auto,
-                    size: screenSize.width * 0.7,
+                  Container(
+                    constraints: BoxConstraints(maxHeight: 300),
+                    child: QrImage(
+                      data: userOrderId,
+                      version: QrVersions.auto,
+                      size: screenSize.width * 0.7,
+                    ),
                   ),
                   SizedBox(height: 10.0),
                   Text(

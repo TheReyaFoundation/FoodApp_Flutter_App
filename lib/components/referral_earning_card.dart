@@ -44,6 +44,15 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           var data = snapshot.data;
+          if (snapshot.data['message'] == "No referral Earning") {
+            data = {
+              "earnings": {
+                "totalReferralEarning": 0,
+                "totalReferralPaid": 0,
+                "allReferrals": []
+              }
+            };
+          }
           print('referral data: $data');
           if (data != null) {
             return SingleChildScrollView(
@@ -60,6 +69,16 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           var allReferralEarningData = snapshot.data;
+                          if (snapshot.data['message'] ==
+                              "No referral Earning") {
+                            allReferralEarningData = {
+                              "earnings": {
+                                "totalReferralEarning": 0,
+                                "totalReferralPaid": 0,
+                                "allReferrals": []
+                              }
+                            };
+                          }
                           if (allReferralEarningData != null) {
                             return Container(
                               width: double.infinity,

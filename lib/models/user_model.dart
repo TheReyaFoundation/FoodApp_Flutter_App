@@ -55,6 +55,7 @@ class User {
     this.joinedProviderIds,
     this.currency,
     this.banks,
+    this.userState,
   });
 
   String phoneNumber;
@@ -86,6 +87,7 @@ class User {
   List<String> joinedProviderIds;
   String currency;
   var banks;
+  String userState;
 
   factory User.fromJson(Map<String, dynamic> json) => User(
         phoneNumber: json["phoneNumber"] ?? '',
@@ -124,6 +126,7 @@ class User {
             : [],
         currency: json["currency"] ?? '',
         banks: json["banks"] ?? '',
+        userState: json["userState"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -155,6 +158,7 @@ class User {
         "joinedConsumerIds": joinedConsumerIds,
         "currency": currency,
         'banks': banks,
+        "userState": userState,
       };
 }
 

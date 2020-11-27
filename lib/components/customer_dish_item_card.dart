@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/small_chip.dart';
+import 'package:foodapp_master/components/veg_non_veg_icon.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
@@ -76,112 +77,152 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    return GestureDetector(
-      onTap: () {
-        if (_isClosed() == false) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => CustomerDishDetailScreen(
-                dish: widget.dish,
-              ),
-            ),
-          );
-        }
-      },
-      child: Row(
-        children: [
-          LargeDishThumbnailBox(
-            imagePath:
-                widget.dish.images != null && widget.dish.images.length > 0
-                    ? widget.dish.images[0]
-                    : null,
-            isVeg: widget.dish.foodType == 'veg' ? true : false,
-            isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
-          ),
-          SizedBox(width: 14.0),
-          Container(
-            width: screenSize.width * 0.38,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: screenSize.width * 0.45,
-                  child: Text(
-                    camelize(widget.dish.productName) ?? '',
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Calibre',
-                      fontSize: screenSize.width * 0.04,
-                      fontWeight: FontWeight.w500,
-                    ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: () {
+            if (_isClosed() == false) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CustomerDishDetailScreen(
+                    dish: widget.dish,
                   ),
                 ),
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 5.0),
-                      child: CustomerNameFromDish(
-                        phoneNumber: widget.dish.phoneNumber,
-                      ),
-                    ),
-                    SizedBox(width: 10.0),
-                    Text(
-                      '${_calculateDistance()} KM',
-                      style: TextStyle(
-                        color: Color.fromRGBO(147, 159, 174, 1),
-                        fontFamily: 'Calibre',
-                        fontSize: screenSize.width * 0.04,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-                Text(
-                  'ORDER BEFORE:',
-                  style: TextStyle(fontSize: 6),
-                ),
-                Text(
-                  '${widget.dish.orderCloseDateTime}',
-                  style: TextStyle(fontSize: screenSize.width * 0.025),
-                ),
-                SizedBox(height: 5.0),
-                OrderTimeLeftText(dish: widget.dish)
-              ],
-            ),
-          ),
-          Spacer(),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              );
+            }
+          },
+          child: Row(
             children: [
-              RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  style: TextStyle(
-                      color: Colors.black, fontSize: screenSize.width * 0.04),
-                  text:
-                      '${widget.dish.currency} ${widget.dish.priceWithCommission}',
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: '\n per serve',
-                      style: TextStyle(fontSize: 10.0),
-                    )
-                  ],
+              Padding(
+                padding: const EdgeInsets.only(bottom: 5.0),
+                child: Container(
+                  width: 15.0,
+                  height: 15.0,
+                  child: VegNonVegIcon(
+                    isVeg: widget.dish.foodType == 'veg' ? true : false,
+                  ),
                 ),
               ),
-              SizedBox(height: 5.0),
-              if (_isSold() == false && _isClosed() == false)
-                OrderCountButton(dish: widget.dish),
-              if (_isSold() == true)
-                Text(
-                  'Sold Out',
-                  style: TextStyle(fontSize: 10.0, color: Colors.grey),
-                )
+              SizedBox(width: 5.0),
+              Container(
+                width: screenSize.width * 0.80,
+                child: Text(
+                  camelize(widget.dish.productName) ?? '',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Calibre',
+                    fontSize: screenSize.width * 0.038,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
             ],
           ),
-          SizedBox(width: 1),
-        ],
-      ),
+        ),
+        SizedBox(height: 2.0),
+        Row(
+          children: [
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                if (_isClosed() == false) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => CustomerDishDetailScreen(
+                        dish: widget.dish,
+                      ),
+                    ),
+                  );
+                }
+              },
+              child: Row(
+                children: [
+                  LargeDishThumbnailBox(
+                    imagePath: widget.dish.images != null &&
+                            widget.dish.images.length > 0
+                        ? widget.dish.images[0]
+                        : null,
+                    isVeg: widget.dish.foodType == 'veg' ? true : false,
+                    isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
+                  ),
+                  SizedBox(width: 14.0),
+                  Container(
+                    width: screenSize.width * 0.38,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 5.0),
+                              child: CustomerNameFromDish(
+                                phoneNumber: widget.dish.phoneNumber,
+                              ),
+                            ),
+                            SizedBox(width: 10.0),
+                            Text(
+                              '${_calculateDistance()} KM',
+                              style: TextStyle(
+                                color: Color.fromRGBO(147, 159, 174, 1),
+                                fontFamily: 'Calibre',
+                                fontSize: screenSize.width * 0.04,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          'ORDER BEFORE:',
+                          style: TextStyle(fontSize: 6),
+                        ),
+                        Text(
+                          '${widget.dish.orderCloseDateTime}',
+                          style: TextStyle(fontSize: screenSize.width * 0.024),
+                        ),
+                        SizedBox(height: 5.0),
+                        OrderTimeLeftText(dish: widget.dish)
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Spacer(),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                    style: TextStyle(
+                        color: Colors.black, fontSize: screenSize.width * 0.04),
+                    text:
+                        '${widget.dish.currency} ${widget.dish.priceWithCommission}',
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: '\n per serve',
+                        style: TextStyle(fontSize: 10.0),
+                      )
+                    ],
+                  ),
+                ),
+                SizedBox(height: 5.0),
+                if (_isSold() == false && _isClosed() == false)
+                  OrderCountButton(dish: widget.dish),
+                if (_isSold() == true)
+                  Text(
+                    'Sold Out',
+                    style: TextStyle(fontSize: 10.0, color: Colors.grey),
+                  )
+              ],
+            ),
+            SizedBox(width: 1),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -49,6 +49,24 @@ class GlobalDishProvider extends ChangeNotifier {
     }
   }
 
+  void refresh() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String searchedLocation = prefs.getString('searchedLocation');
+    if (searchedLocation != null) {
+      Map selectedLocation = jsonDecode(searchedLocation);
+      if (_address == selectedLocation['Address']) {
+        fetchDishes(
+          lat: double.parse(selectedLocation['Lat']),
+          long: double.parse(selectedLocation['Long']),
+        );
+      } else {
+        fetchDishes();
+      }
+    } else {
+      fetchDishes();
+    }
+  }
+
   void fetchDishes({double lat, double long}) async {
     _isLargeRadius = false;
     _filteredDish = null;

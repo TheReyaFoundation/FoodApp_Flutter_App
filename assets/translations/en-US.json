@@ -194,5 +194,16 @@
   "UPDATE DOCUMENTS": "UPDATE DOCUMENTS",
   "UPDATE ADDRESS": "UPDATE ADDRESS",
   "Documents updated successfully!": "Documents updated successfully!",
-  "Minimum time gap is 45 mins, Please choose again": "Minimum time gap is 45 mins, Please choose again"
+  "Minimum time gap is 45 mins, Please choose again": "Minimum time gap is 45 mins, Please choose again",
+  "SCAN QR CODE": "SCAN QR CODE",
+  "Supply Start Time": "Supply Start Time",
+  "Supply Close Time": "Supply Close Time",
+  "ONLINE PAYMENT": "ONLINE PAYMENT",
+  "One or more items in the cart is no longer available": "One or more items in the cart is no longer available",
+  "Please search similar items from other chefs and try again or continue.": "Please search similar items from other chefs and try again or continue.",
+  "Country": "Country",
+  "please enter your country name": "please enter your country name",
+  "House No, Apartment Name": "House No, Apartment Name",
+  "Please confirm to go to previous screen": "Please confirm to go to previous screen"
+
 }

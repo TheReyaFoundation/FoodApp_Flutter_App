@@ -38,9 +38,12 @@ class ChefJoinAddressForm extends StatefulWidget {
 class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   final _addressFormKey = GlobalKey<FormState>();
   var _stateInput = TextEditingController();
+  var _streetInput = TextEditingController();
+  var _pinInput = TextEditingController();
+  var _countryInput = TextEditingController();
   bool isCompleted = false;
   String _address;
-  String _country = 'India';
+  String _country;
   String _street;
   String _pinCode;
   String _state;
@@ -49,13 +52,59 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   String _message = '';
 
   void _fetchAddressData() async {
-    var addressData = await LocationHelper().fetchAddressData(_address);
-    for (var item in addressData[0]['address_components']) {
-      print(item);
-      if (item['types'][0] == 'administrative_area_level_1') {
-        setState(() {
-          _stateInput.text = item['long_name'];
-        });
+    setState(() {
+      _loading = true;
+    });
+    var addressData = await LocationHelper().fetchAddressFromGeoCodeForJoin();
+    if (addressData != null) {
+      for (var item in addressData[0]['address_components']) {
+        if (item['types'][0] == 'route') {
+          setState(() {
+            _streetInput.text = item['long_name'];
+          });
+        }
+        if (item['types'][0] == 'postal_code') {
+          setState(() {
+            _pinInput.text = item['long_name'];
+          });
+        }
+        if (item['types'][0] == 'administrative_area_level_1') {
+          setState(() {
+            _stateInput.text = item['long_name'];
+          });
+        }
+        if (item['types'][0] == 'country') {
+          setState(() {
+            _countryInput.text = item['long_name'];
+          });
+        }
+      }
+    } else {
+      Toast.show(
+          "Couldn\' fetch address details, please enter manually", context,
+          duration: Toast.LENGTH_LONG);
+    }
+    setState(() {
+      _loading = false;
+    });
+    // FocusScope.of(context).unfocus();
+  }
+
+  void _fetchAddressWithPinCode() async {
+    var addressData = await LocationHelper().fetchAddressWithPin(_pinCode);
+    print(addressData);
+    if (addressData != null) {
+      for (var item in addressData[0]['address_components']) {
+        if (item['types'][0] == 'administrative_area_level_1') {
+          setState(() {
+            _stateInput.text = item['long_name'];
+          });
+        }
+        if (item['types'][0] == 'country') {
+          setState(() {
+            _countryInput.text = item['long_name'];
+          });
+        }
       }
     }
   }
@@ -70,10 +119,12 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        labelTextStr: "Address".tr(),
-        hintTextStr: "Address",
-        // suffixIcon: Icons.gps_fixed,
-      ),
+          labelTextStr: "Address".tr(),
+          hintTextStr: "House No, Apartment Name",
+          suffixIcon: Icons.gps_fixed,
+          onIconTap: () {
+            _fetchAddressData();
+          }),
       onChanged: (value) {
         setState(() {
           _address = value;
@@ -87,40 +138,40 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     );
   }
 
-  Widget buildCountryInput() {
-    return ButtonTheme(
-      child: DropdownButton(
-        underline: Divider(
-          height: 0.0,
-          thickness: 1.0,
-          color: Colors.black38,
-        ),
-        isExpanded: true,
-        style: TextStyle(
-            fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
-        value: _country,
-        onChanged: (value) {
-          setState(() {
-            _country = value;
-          });
-        },
-        items: List.generate(
-          kCountryList.length,
-          (index) => DropdownMenuItem<String>(
-            value: kCountryList[index],
-            child: Text(
-              '''${kCountryList[index]}''',
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget buildCountryInput() {
+  //   return ButtonTheme(
+  //     child: DropdownButton(
+  //       underline: Divider(
+  //         height: 0.0,
+  //         thickness: 1.0,
+  //         color: Colors.black38,
+  //       ),
+  //       isExpanded: true,
+  //       style: TextStyle(
+  //           fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
+  //       value: _country,
+  //       onChanged: (value) {
+  //         setState(() {
+  //           _country = value;
+  //         });
+  //       },
+  //       items: List.generate(
+  //         kCountryList.length,
+  //         (index) => DropdownMenuItem<String>(
+  //           value: kCountryList[index],
+  //           child: Text(
+  //             '''${kCountryList[index]}''',
+  //             overflow: TextOverflow.ellipsis,
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget buildStreetInput() {
     return TextFormField(
-      onTap: _fetchAddressData,
+      controller: _streetInput,
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -142,12 +193,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
 
   Widget buildPinCodeInput() {
     return TextFormField(
+      controller: _pinInput,
       maxLength: 6,
-      onTap: () {
-        if (_stateInput.text == '') {
-          _fetchAddressData();
-        }
-      },
       style: kInputTextStyle,
       validator: (value) {
         if (value.isEmpty) {
@@ -165,6 +212,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         labelTextStr: "Pin".tr(),
         hintTextStr: "Pin",
       ),
+      onChanged: (value) {
+        setState(() {
+          _pinCode = value;
+        });
+      },
       onSaved: (value) {
         setState(() {
           _pinCode = value;
@@ -177,6 +229,9 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     return TextFormField(
       controller: _stateInput,
       style: kInputTextStyle,
+      onTap: () {
+        _fetchAddressWithPinCode();
+      },
       validator: (value) {
         if (value.isEmpty) {
           return 'please enter your state name'.tr();
@@ -190,6 +245,28 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       onSaved: (value) {
         setState(() {
           _state = value;
+        });
+      },
+    );
+  }
+
+  Widget buildCountryInput() {
+    return TextFormField(
+      controller: _countryInput,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'please enter your country name'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        labelTextStr: "Country".tr(),
+        hintTextStr: "Country",
+      ),
+      onSaved: (value) {
+        setState(() {
+          _country = value;
         });
       },
     );
@@ -331,53 +408,60 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   Widget build(BuildContext context) {
     return ModalProgressHUD(
       inAsyncCall: _loading,
-      child: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-                width: double.infinity,
-                child: Form(
-                  key: _addressFormKey,
-                  child: Column(
-                    children: [
-                      buildAddressInput(),
-                      SizedBox(height: 25.0),
-                      buildStreetInput(),
-                      SizedBox(height: 25.0),
-                      buildPinCodeInput(),
-                      SizedBox(height: 10.0),
-                      buildStateInput(),
-                      SizedBox(height: 25.0),
-                      buildCountryInput(),
-                      SizedBox(height: 30.0),
-                      if (_address != '')
-                        FlatButton.icon(
-                          onPressed: () async {
-                            LocationResult result = await showLocationPicker(
-                                context, kGoogleApiKey);
-                          },
-                          icon: Icon(Icons.location_on),
-                          label:
-                              Text('Use this as pickup location'.toUpperCase())
-                                  .tr(),
-                        )
-                    ],
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                  width: double.infinity,
+                  child: Form(
+                    key: _addressFormKey,
+                    child: Column(
+                      children: [
+                        buildAddressInput(),
+                        SizedBox(height: 25.0),
+                        buildStreetInput(),
+                        SizedBox(height: 25.0),
+                        buildPinCodeInput(),
+                        SizedBox(height: 10.0),
+                        buildStateInput(),
+                        SizedBox(height: 25.0),
+                        buildCountryInput(),
+                        SizedBox(height: 30.0),
+                        if (_address != '')
+                          FlatButton.icon(
+                            onPressed: () async {
+                              LocationResult result = await showLocationPicker(
+                                  context, kGoogleApiKey);
+                            },
+                            icon: Icon(Icons.location_on),
+                            label: Text(
+                                    'Use this as pickup location'.toUpperCase())
+                                .tr(),
+                          )
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          SizedBox(height: 5.0),
-          Container(child: submitButton()),
-          SizedBox(height: 20.0),
-          ShowMessage(
-            message: _message,
-            isError: true,
-          ),
-          SizedBox(height: 10.0),
-        ],
+            SizedBox(height: 5.0),
+            Container(child: submitButton()),
+            SizedBox(height: 20.0),
+            ShowMessage(
+              message: _message,
+              isError: true,
+            ),
+            SizedBox(height: 10.0),
+          ],
+        ),
       ),
     );
   }

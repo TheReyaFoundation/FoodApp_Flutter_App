@@ -222,6 +222,7 @@ class UserAccount {
       'country': addressDetails['country'],
       'street': addressDetails['street'],
       'pincode': addressDetails['pin'],
+      'userState': addressDetails['userState'],
     };
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {

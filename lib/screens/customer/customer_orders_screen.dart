@@ -21,8 +21,6 @@ class CustomerOrdersScreen extends StatelessWidget {
       return 'Order Placed';
     } else if (status == 'picked') {
       return 'Order Picked';
-    } else if (status == 'created') {
-      return 'Processing Payment';
     } else if (status == 'COD') {
       return 'Order Placed: COD';
     } else {
@@ -35,8 +33,6 @@ class CustomerOrdersScreen extends StatelessWidget {
       return Colors.green;
     } else if (status == 'picked') {
       return Colors.grey;
-    } else if (status == 'created') {
-      return Colors.blue;
     } else if (status == 'COD') {
       return Colors.orange;
     } else {

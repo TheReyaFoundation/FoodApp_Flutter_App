@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:intl/intl.dart';
@@ -9,13 +10,15 @@ class MenuItemDetails extends StatelessWidget {
       this.totalQty,
       this.orderPlaced,
       this.pickedUp,
-      this.orderCloseTime});
+      this.orderCloseTime,
+      this.dish});
 
   final String title;
   final String totalQty;
   final String orderPlaced;
   final String pickedUp;
   final String orderCloseTime;
+  final DishModel dish;
 
   String _calculateTimeLeft() {
     DateTime timeNow = DateTime.now();
@@ -58,6 +61,22 @@ class MenuItemDetails extends StatelessWidget {
           Text(
             '$title',
             style: kMenuItemTitleStyle,
+          ),
+          SizedBox(height: 5.0),
+          RichText(
+            text: TextSpan(
+              style: DefaultTextStyle.of(context).style,
+              children: <TextSpan>[
+                TextSpan(
+                    text: 'Created On: ',
+                    style:
+                        TextStyle(fontWeight: FontWeight.bold, fontSize: 10.0)),
+                TextSpan(
+                    text:
+                        '${DateFormat.yMEd().add_jms().format(dish.createdAt)}',
+                    style: TextStyle(fontSize: 10.0)),
+              ],
+            ),
           ),
           SizedBox(height: 10.0),
           Row(
@@ -118,6 +137,34 @@ class MenuItemDetails extends StatelessWidget {
                       'Closed',
                       style: TextStyle(color: Colors.red),
                     ),
+            ],
+          ),
+          SizedBox(height: 7.0),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Supply Start Time',
+                style: kMenuItemDetailsStyle,
+              ).tr(),
+              Text(
+                '${dish.dishSupplyStartDateTime}',
+                style: kMenuItemDetailsStyle,
+              )
+            ],
+          ),
+          SizedBox(height: 7.0),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Supply Close Time',
+                style: kMenuItemDetailsStyle,
+              ).tr(),
+              Text(
+                '${dish.dishSupplyCloseDateTime}',
+                style: kMenuItemDetailsStyle,
+              )
             ],
           ),
         ],

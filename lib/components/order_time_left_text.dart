@@ -92,7 +92,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
                 'Time left to order',
                 style: TextStyle(
                     fontFamily: 'Calibre',
-                    fontSize: screenSize.width * 0.03,
+                    fontSize: screenSize.width * 0.026,
                     fontWeight: FontWeight.w500),
               ),
             ],

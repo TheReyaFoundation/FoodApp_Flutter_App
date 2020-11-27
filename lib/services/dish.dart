@@ -122,13 +122,23 @@ class Dish {
     String url = kApiBaseUrl + '/getUserOfferings/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
+    DateTime timeNow = DateTime.now();
+    var format = DateFormat("h:mma, dd MMMM yyyy");
+
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           DishModel listItem = DishModel.fromJson(dish);
-          listDish.add(listItem);
+          DateTime supplyEndDateTime =
+              format.parse(listItem.dishSupplyCloseDateTime);
+          DateTime yesterday = timeNow.subtract(
+            Duration(days: 1),
+          );
+          if (supplyEndDateTime.isAfter(yesterday)) {
+            listDish.add(listItem);
+          }
         }
       }
       print('listDish: $listDish');

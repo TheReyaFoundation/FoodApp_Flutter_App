@@ -33,6 +33,7 @@ class ChefLocalOrdersPage extends StatelessWidget {
                     children: List.generate(dishList.length, (index) {
                       if (dishList[index].servingArea == 'local') {
                         return MenuItemDetails(
+                          dish: dishList[index],
                           title: camelize(dishList[index].productName),
                           totalQty: '${dishList[index].servingCount} ' +
                               'Servings'.tr(),

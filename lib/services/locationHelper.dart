@@ -205,4 +205,41 @@ class LocationHelper {
       return null;
     }
   }
+
+  Future fetchAddressWithPin(String pincode) async {
+    String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?address=postalcode%20$pincode&key=$_googleApikey';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response != null) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['status'] != 'ZERO_RESULTS') {
+        return responseData['results'];
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
+  Future fetchAddressFromGeoCodeForJoin() async {
+    gps.LocationData locationData = await getUserLatLong();
+    String latLong = '${locationData.latitude},${locationData.longitude}';
+
+    String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.getData(url);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['status'] != 'ZERO_RESULTS') {
+        return responseData['results'];
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
 }
