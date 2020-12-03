@@ -36,6 +36,9 @@ class DishModel {
     this.totalQuantitySold,
     this.pickedQuantity,
     this.currency,
+    this.deliveryCharge,
+    this.deliveryDistance,
+    this.isHomeDelivery,
   });
 
   String phoneNumber;
@@ -64,6 +67,9 @@ class DishModel {
   String publishStatus;
   int pickedQuantity;
   String currency;
+  String deliveryCharge;
+  String deliveryDistance;
+  String isHomeDelivery;
 
   factory DishModel.fromJson(Map<String, dynamic> json) => DishModel(
         phoneNumber: json["phoneNumber"] ?? '',
@@ -92,6 +98,9 @@ class DishModel {
         totalQuantitySold: json["totalQuantitySold"] ?? '',
         pickedQuantity: json["pickedQuantity"] ?? 0,
         currency: json["currency"],
+        isHomeDelivery: json["isHomeDelivery"] ?? 'false',
+        deliveryCharge: json["deliveryCharge"] ?? '0',
+        deliveryDistance: json['deliveryDistance'] ?? '0',
       );
 
   Map<String, dynamic> toJson() => {
@@ -121,6 +130,9 @@ class DishModel {
         "totalQuantitySold": totalQuantitySold,
         'pickedQuantity': pickedQuantity,
         "currency": currency,
+        "isHomeDelivery": isHomeDelivery ?? 'false',
+        "deliveryCharge": deliveryCharge ?? '',
+        "deliveryDistance": deliveryDistance ?? '',
       };
 }
 

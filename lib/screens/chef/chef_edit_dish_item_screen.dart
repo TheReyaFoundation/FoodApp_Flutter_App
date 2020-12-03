@@ -69,6 +69,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
     _isLocalSelected = dish.servingArea == 'local' ? true : false;
     _isGlobalSelected = dish.servingArea == 'global' ? true : false;
+    _isHomeDelivery = dish.isHomeDelivery == 'false' ? 'false' : 'true';
     _getUserData();
   }
 
@@ -102,6 +103,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   String publishStatus;
 
   String selectedUnit;
+  String _isHomeDelivery;
+  String _deliveryCharge;
+  String _deliveryDistance;
 
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime selectedOrderCloseTime;
@@ -721,6 +725,77 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     );
   }
 
+  Widget _buildHomeDeliveryCheckBox() {
+    return Row(
+      children: [
+        Text(
+          'Is home delivery available?'.toUpperCase(),
+          style: kPrimaryLabelStyle,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Checkbox(
+            value: _isHomeDelivery == 'false' ? false : true,
+            activeColor: kPrimaryColor,
+            onChanged: (value) {
+              setState(() {
+                _isHomeDelivery = value.toString();
+              });
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  TextFormField _buildDeliveryPriceInput() {
+    return TextFormField(
+      initialValue: dish.deliveryCharge,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter delivery charge'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: '0'.tr(),
+          labelTextStr: 'Delivery Charge'.tr(),
+          prefixText: '${_userData?.currency} '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onSaved: (value) {
+        setState(() {
+          _deliveryCharge = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDeliveryRadiusInput() {
+    return TextFormField(
+      initialValue: dish.deliveryDistance,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter delivery distance'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: '0'.tr(),
+          labelTextStr: 'Up to Distance'.tr(),
+          prefixText: 'KM '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onSaved: (value) {
+        setState(() {
+          _deliveryDistance = value;
+        });
+      },
+    );
+  }
+
   Future<Map> _postBody() async {
     var servingCount;
 
@@ -760,6 +835,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         'Lat': _supplyLocation.pickupLocation.lat,
         'Long': _supplyLocation.pickupLocation.long,
       },
+      'isHomeDelivery': _isHomeDelivery,
+      'deliveryCharge': _deliveryCharge,
+      'deliveryDistance': _deliveryDistance,
       'publishStatus': publishStatus,
     };
     return postBody;
@@ -1081,6 +1159,18 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                       ),
                     ),
                     SizedBox(height: 20.0),
+                    _buildHomeDeliveryCheckBox(),
+                    if (_isHomeDelivery == 'true')
+                      Row(
+                        children: [
+                          Expanded(child: _buildDeliveryPriceInput()),
+                          SizedBox(width: 10.0),
+                          Expanded(
+                            child: _buildDeliveryRadiusInput(),
+                          )
+                        ],
+                      ),
+                    SizedBox(height: 30.0),
                     _buildPublishDropdownInput(),
                     SizedBox(height: 20.0),
                     Center(

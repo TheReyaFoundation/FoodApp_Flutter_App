@@ -50,6 +50,8 @@ dependencies:
   upgrader: ^2.7.3
   awesome_dialog: ^1.2.1
   flutter_speed_dial: ^1.2.5
+  firebase_core: ^0.5.2+1
+  firebase_messaging: ^7.0.3
 
 
 dev_dependencies:

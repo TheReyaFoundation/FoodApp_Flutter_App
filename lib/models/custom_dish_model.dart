@@ -18,6 +18,11 @@ class CustomDishModel {
     this.productOfferingId,
     this.servingCount,
     this.productName,
+    this.deliveryCharge,
+    this.deliveryDistance,
+    this.isHomeDelivery,
+    this.publishStatus,
+    this.pickUpLocationId,
   });
   String phoneNumber;
   String servingArea;
@@ -37,4 +42,9 @@ class CustomDishModel {
   String productOfferingId;
   int servingCount;
   String productName;
+  String deliveryCharge;
+  String deliveryDistance;
+  String isHomeDelivery;
+  String publishStatus;
+  String pickUpLocationId;
 }

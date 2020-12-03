@@ -29,6 +29,8 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
 
   initState() {
     super.initState();
+    //fetch local cart
+    context.read<CartData>().fetchLocalCart();
     resetDishImages();
     GlobalDishProvider().fetchDishes();
   }

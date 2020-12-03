@@ -19,6 +19,7 @@ import 'package:strings/strings.dart';
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
 import 'order_time_left_text.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
@@ -172,6 +173,17 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
+                            SizedBox(width: 20.0),
+                            if (widget.dish.isHomeDelivery != null &&
+                                widget.dish.isHomeDelivery == 'true')
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 7.0),
+                                child: FaIcon(
+                                  FontAwesomeIcons.biking,
+                                  color: kCustomerPrimaryColor,
+                                  size: 15,
+                                ),
+                              )
                           ],
                         ),
                         Text(

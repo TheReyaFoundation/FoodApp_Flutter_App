@@ -41,6 +41,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   var _priceInput = TextEditingController();
   var _dishWeightInput = TextEditingController();
   var _descriptionInput = TextEditingController();
+  var _deliveryChargeInput = TextEditingController();
+  var _deliveryRadiusInput = TextEditingController();
 
   final _orderCloseDateTimeInput = TextEditingController();
   final _supplyStartDateTimeInput = TextEditingController();
@@ -79,6 +81,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String _description;
   bool _isVeg = true;
   String publishStatus;
+  String _isHomeDelivery = 'false';
+  String _deliveryCharge = '0';
+  String _deliveryDistance = '0';
 
   List<String> _imagesList = [];
 
@@ -761,6 +766,77 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  Widget _buildHomeDeliveryCheckBox() {
+    return Row(
+      children: [
+        Text(
+          'Is home delivery available?'.toUpperCase(),
+          style: kPrimaryLabelStyle,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Checkbox(
+            value: _isHomeDelivery == 'false' ? false : true,
+            activeColor: kPrimaryColor,
+            onChanged: (value) {
+              setState(() {
+                _isHomeDelivery = value.toString();
+              });
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  TextFormField _buildDeliveryPriceInput() {
+    return TextFormField(
+      controller: _deliveryChargeInput,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter delivery charge'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: '0'.tr(),
+          labelTextStr: 'Delivery Charge'.tr(),
+          prefixText: '${_userData?.currency} '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onSaved: (value) {
+        setState(() {
+          _deliveryCharge = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDeliveryRadiusInput() {
+    return TextFormField(
+      controller: _deliveryRadiusInput,
+      style: kInputTextStyle,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter delivery distance'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: '0'.tr(),
+          labelTextStr: 'Up to Distance'.tr(),
+          prefixText: 'KM '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onSaved: (value) {
+        setState(() {
+          _deliveryDistance = value;
+        });
+      },
+    );
+  }
+
   Future<Map> _postBody({isLocal, isGlobal}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String servingArea;
@@ -800,6 +876,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         'Lat': _supplyLocation.pickupLocation.lat,
         'Long': _supplyLocation.pickupLocation.long,
       },
+      'isHomeDelivery': _isHomeDelivery,
+      'deliveryCharge': _deliveryCharge,
+      'deliveryDistance': _deliveryDistance,
       'publishStatus': publishStatus,
       'createdAt': DateTime.now().toString(),
     };
@@ -850,7 +929,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
           if (!_isLocalSelected && !_isGlobalSelected) {
             setState(() {
-              _message = 'Please enter local or global serving count or both';
+              _message =
+                  'Please enter My Client or All Users serving count or both';
             });
           } else {
             _addDishFormKey.currentState.save();
@@ -929,6 +1009,16 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _descriptionInput.text = dishTemplate.description;
     _isVeg = dishTemplate.foodType == 'veg' ? true : false;
     _imagesList = dishTemplate.images ?? [];
+    if (dishTemplate.isHomeDelivery != null &&
+        dishTemplate.isHomeDelivery == 'true') {
+      _isHomeDelivery = dishTemplate.isHomeDelivery;
+      _deliveryChargeInput.text = dishTemplate.deliveryCharge;
+      _deliveryRadiusInput.text = dishTemplate.deliveryDistance;
+    } else {
+      _isHomeDelivery = 'false';
+      _deliveryChargeInput.text = '';
+      _deliveryRadiusInput.text = '';
+    }
     if (_imagesList != null && _imagesList.length > 0) {
       _getImageUrl();
     }
@@ -953,6 +1043,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _priceInput.dispose();
     _dishWeightInput.dispose();
     _descriptionInput.dispose();
+    _deliveryChargeInput.dispose();
+    _deliveryRadiusInput.dispose();
   }
 
   @override
@@ -1205,6 +1297,18 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           ),
                         ),
                         SizedBox(height: 20.0),
+                        _buildHomeDeliveryCheckBox(),
+                        if (_isHomeDelivery == 'true')
+                          Row(
+                            children: [
+                              Expanded(child: _buildDeliveryPriceInput()),
+                              SizedBox(width: 10.0),
+                              Expanded(
+                                child: _buildDeliveryRadiusInput(),
+                              )
+                            ],
+                          ),
+                        SizedBox(height: 30.0),
                         _buildPublishDropdownInput(),
                         SizedBox(height: 20.0),
                         Center(

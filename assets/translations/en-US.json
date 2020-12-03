@@ -204,6 +204,17 @@
   "Country": "Country",
   "please enter your country name": "please enter your country name",
   "House No, Apartment Name": "House No, Apartment Name",
-  "Please confirm to go to previous screen": "Please confirm to go to previous screen"
-
+  "Please confirm to go to previous screen": "Please confirm to go to previous screen",
+  "Please enter delivery charge": "Please enter delivery charge",
+  "Delivery Charge": "Delivery Charge",
+  "Please enter delivery distance": "Please enter delivery distance",
+  "Up to Distance": "Up to Distance",
+  "Home Delivery": "Home Delivery",
+  "Delivery Charge:": "Delivery Charge:",
+  "No address found, please add a new address": "No address found, please add a new address",
+  "Add New": "Add New",
+  "Change": "Change",
+  "Delivery Address": "Delivery Address",
+  "Select an address": "Select an address",
+  "Close": "Close"
 }

@@ -21,6 +21,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/services/dish.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
+import 'package:foodapp_master/utilities/address_pick_map.dart';
+import 'package:foodapp_master/services/user_account.dart';
 
 class CustomerCartScreen extends StatefulWidget {
   CustomerCartScreen({this.tabController});
@@ -34,11 +37,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   bool _isClearCart = false;
   Razorpay _razorpay;
   bool _loading = false;
+
+  //home delivery dishes
+  List<String> _homeDeliveryDishes = [];
+
   @override
   void initState() {
     super.initState();
     //fetch local cart
-    context.read<CartData>().fetchLocalCart();
+    // context.read<CartData>().fetchLocalCart();
     //Payment
     _razorpay = Razorpay();
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
@@ -82,14 +89,16 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   void _handleExternalWallet(ExternalWalletResponse response) {}
 
-  void _initiatePayment(String currency) async {
+  void _initiatePayment(
+      String currency, Map customerData, Map deliveryAddressData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Payment payment = Payment();
     setState(() {
       _loading = true;
     });
     int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
-    var createOrder = await payment.generateOrderId(gstPercentage, currency);
+    var createOrder = await payment.generateOrderId(
+        gstPercentage, currency, customerData, deliveryAddressData);
     print('createOrder: $createOrder');
     setState(() {
       _loading = false;
@@ -116,7 +125,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
-  Future<void> _confirmCOD(screenContext, cartData) async {
+  Future<void> _confirmCOD(screenContext, cartData, Map customerData,
+      Map deliveryAddressData) async {
     return showDialog<void>(
       context: screenContext,
       barrierDismissible: false, // user must tap button!
@@ -141,7 +151,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
               child: Text('Place Order'),
               onPressed: () {
                 Navigator.of(context).pop();
-                _cashOnDelivery(cartData.currency);
+                _cashOnDelivery(
+                    cartData.currency, customerData, deliveryAddressData);
               },
             ),
           ],
@@ -150,14 +161,16 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
-  void _cashOnDelivery(String currency) async {
+  void _cashOnDelivery(
+      String currency, Map customerData, Map deliveryAddressData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Payment payment = Payment();
     setState(() {
       _loading = true;
     });
     int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
-    var createOrder = await payment.generateCODOrder(gstPercentage, currency);
+    var createOrder = await payment.generateCODOrder(
+        gstPercentage, currency, customerData, deliveryAddressData);
     setState(() {
       _loading = false;
     });
@@ -344,6 +357,115 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     });
   }
 
+  void _addDeliveryAddress(BuildContext context, Map customerData) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String customerId = prefs.getString('customerId');
+    List<Map> addressList = [];
+    PickedAddressData newAddress = await pickAddress(context, customerData);
+    if (newAddress.address != '') {
+      if (customerData['deliveryAddresses'] != null &&
+          customerData['deliveryAddresses'] != []) {
+        List<Map> oldDeliveryAddressList = [];
+        for (Map address in customerData['deliveryAddresses']) {
+          address['isDefault'] = 'false';
+          oldDeliveryAddressList.add(address);
+        }
+
+        Map newPickedAddress = {
+          'address': newAddress.address,
+          'isDefault': 'true',
+          'geoCode': {
+            'lat': newAddress.lat,
+            'long': newAddress.long,
+          },
+          'createdOn': DateTime.now().toIso8601String()
+        };
+        addressList.add(newPickedAddress);
+        addressList = addressList + oldDeliveryAddressList;
+      } else {
+        addressList = [
+          {
+            'address': newAddress.address,
+            'isDefault': 'true',
+            'geoCode': {
+              'lat': newAddress.lat,
+              'long': newAddress.long,
+            },
+            'createdOn': DateTime.now().toIso8601String()
+          }
+        ];
+      }
+      setState(() {
+        _loading = true;
+      });
+      bool addAddress = await UserAccount()
+          .addDeliveryAddress(addressList: addressList, userId: customerId);
+      setState(() {
+        _loading = false;
+      });
+      if (addAddress) {
+        context.read<CustomerDataProvider>().getUserData();
+        context.read<CartData>().setAddress(addressList[0]);
+      }
+    }
+  }
+
+  void _selectDefaultDeliveryAddress(Map customerData) {
+    CartData cartData = context.read<CartData>();
+    if (cartData.deliveryAddressData == null &&
+        customerData['deliveryAddresses'] != null &&
+        customerData['deliveryAddresses'].length > 0) {
+      for (Map address in customerData['deliveryAddresses']) {
+        if (address['isDefault'] == 'true') {
+          cartData.setAddress(address);
+        }
+      }
+    }
+  }
+
+  Future<void> _addressChangeDialog(BuildContext context, customerData) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Select an address').tr(),
+          content: SingleChildScrollView(
+            child: ListBody(
+                children: List.generate(
+                    customerData['deliveryAddresses'].length, (index) {
+              return Column(
+                children: [
+                  ListTile(
+                    onTap: () {
+                      Navigator.pop(context);
+                      context
+                          .read<CartData>()
+                          .setAddress(customerData['deliveryAddresses'][index]);
+                    },
+                    title: Text(
+                      customerData['deliveryAddresses'][index]['address'],
+                      style: kPrimaryLabelStyle,
+                    ),
+                  ),
+                  Divider()
+                ],
+              );
+            })),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Close').tr(),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _razorpay.clear();
@@ -353,6 +475,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    final Map customerData = context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
     final int gst = context.watch<GstAndCommissionProvider>().gst;
@@ -374,260 +497,421 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
             )
         ],
       ),
-      body: ModalProgressHUD(
-        inAsyncCall: _loading,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Container(
-                child: Consumer<CartData>(
-                  builder: (context, _cartData, child) {
-                    var cart = [];
-                    if (_cartData == null) {
-                      cart = [];
-                    } else {
-                      cart = _cartData.savedCart.values.toList();
-                      if (cart.length > 0) {
-                        _cartData.setCurrency(
-                            currency: cart[0]['dish']['currency'],
-                            isListen: false);
-                      }
-                    }
+      body: customerData != null
+          ? ModalProgressHUD(
+              inAsyncCall: _loading,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Container(
+                      child: Consumer<CartData>(
+                        builder: (context, _cartData, child) {
+                          var cart = [];
+                          if (_cartData == null) {
+                            cart = [];
+                          } else {
+                            cart = _cartData.savedCart.values.toList();
+                            if (cart.length > 0) {
+                              _cartData.setCurrency(
+                                  currency: cart[0]['dish']['currency'],
+                                  isListen: false);
+                            }
+                          }
 
-                    return cart.length > 0
-                        ? Container(
-                            padding: EdgeInsets.symmetric(
-                                vertical: 20.0, horizontal: 20.0),
-                            child: Column(
-                              children: [
-                                Column(
-                                  children: List.generate(
-                                    cart.length,
-                                    (index) {
-                                      return Column(
-                                        children: [
-                                          CustomerDishItemCard(
-                                            dish: DishModel.fromJson(
-                                                cart[index]['dish']),
-                                            userLocation: context
-                                                .watch<GlobalDishProvider>()
-                                                .userLatLong,
-                                          ),
-                                          Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 5.0),
-                                            child: Divider(),
-                                          ),
-                                        ],
-                                      );
-                                    },
-                                  ),
-                                ),
-                                SizedBox(height: 20.0),
-                                Container(
-                                  decoration: BoxDecoration(
-                                      border: Border.all(),
-                                      borderRadius: BorderRadius.circular(5.0)),
-                                  child: Row(
+                          return cart.length > 0
+                              ? Container(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 20.0, horizontal: 20.0),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Expanded(
-                                        flex: 2,
-                                        child: Container(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 10.0),
-                                          child: TextFormField(
-                                            decoration: InputDecoration(
-                                              hintText:
-                                                  'Enter Coupon Code'.tr(),
-                                              border: InputBorder.none,
+                                      if (_cartData.isHomeDelivery)
+                                        Column(
+                                          children: [
+                                            Container(
+                                              padding: EdgeInsets.all(15.0),
+                                              decoration: BoxDecoration(
+                                                  color: Colors.grey.shade50,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          10.0)),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Text(
+                                                        'Delivery Address',
+                                                        style:
+                                                            kPrimaryLabelStyle,
+                                                      ).tr(),
+                                                      Spacer(),
+                                                      if (customerData[
+                                                              'deliveryAddresses'] !=
+                                                          null)
+                                                        TextButton(
+                                                          onPressed: () {
+                                                            _addressChangeDialog(
+                                                                context,
+                                                                customerData);
+                                                          },
+                                                          child: Text('Change')
+                                                              .tr(),
+                                                        ),
+                                                      TextButton(
+                                                        onPressed: () async {
+                                                          _addDeliveryAddress(
+                                                              context,
+                                                              customerData);
+                                                        },
+                                                        child: Text('Add New')
+                                                            .tr(),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  customerData['deliveryAddresses'] !=
+                                                              null &&
+                                                          customerData[
+                                                                  'deliveryAddresses'] !=
+                                                              []
+                                                      ? Text(
+                                                          _cartData.deliveryAddressData !=
+                                                                  null
+                                                              ? _cartData
+                                                                      .deliveryAddressData[
+                                                                  'address']
+                                                              : 'Please select a delivery address',
+                                                          style:
+                                                              kSecondaryLabelStyle,
+                                                        )
+                                                      : Text(
+                                                          'No address found, please add a new address',
+                                                          style:
+                                                              kSecondaryLabelStyle,
+                                                        ).tr(),
+                                                ],
+                                              ),
                                             ),
-                                          ),
+                                            SizedBox(height: 30.0),
+                                          ],
+                                        ),
+                                      Column(
+                                        children: List.generate(
+                                          cart.length,
+                                          (index) {
+                                            DishModel dish = DishModel.fromJson(
+                                                cart[index]['dish']);
+                                            return Column(
+                                              children: [
+                                                CustomerDishItemCard(
+                                                  dish: dish,
+                                                  userLocation: context
+                                                      .watch<
+                                                          GlobalDishProvider>()
+                                                      .userLatLong,
+                                                ),
+                                                if (dish.isHomeDelivery !=
+                                                        null &&
+                                                    dish.isHomeDelivery ==
+                                                        'true')
+                                                  Row(
+                                                    children: [
+                                                      Text(
+                                                        'Home Delivery'
+                                                            .toUpperCase(),
+                                                        style:
+                                                            kPrimaryLabelStyle,
+                                                      ).tr(),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                    .only(
+                                                                bottom: 5.0),
+                                                        child: Checkbox(
+                                                          value: cart[index][
+                                                                      'isHomeDelivery'] !=
+                                                                  'true'
+                                                              ? false
+                                                              : true,
+                                                          activeColor:
+                                                              kPrimaryColor,
+                                                          onChanged: (value) {
+                                                            _cartData
+                                                                .toggleHomeDelivery(
+                                                              dish,
+                                                              value.toString(),
+                                                            );
+                                                            _selectDefaultDeliveryAddress(
+                                                                customerData);
+                                                          },
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                Padding(
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: 5.0),
+                                                  child: Divider(),
+                                                ),
+                                              ],
+                                            );
+                                          },
                                         ),
                                       ),
-                                      Expanded(
-                                        child: Container(
-                                          color: Colors.blueGrey,
-                                          child: FlatButton(
-                                            padding: EdgeInsets.all(15.0),
-                                            child: Text(
-                                              'APPLY',
-                                              style: TextStyle(
-                                                  color: Colors.white),
-                                            ).tr(),
-                                            color: Colors.blueGrey,
-                                            onPressed: () {},
-                                          ),
+                                      SizedBox(height: 20.0),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                            border: Border.all(),
+                                            borderRadius:
+                                                BorderRadius.circular(5.0)),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              flex: 2,
+                                              child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 10.0),
+                                                child: TextFormField(
+                                                  decoration: InputDecoration(
+                                                    hintText:
+                                                        'Enter Coupon Code'
+                                                            .tr(),
+                                                    border: InputBorder.none,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                color: Colors.blueGrey,
+                                                child: FlatButton(
+                                                  padding: EdgeInsets.all(15.0),
+                                                  child: Text(
+                                                    'APPLY',
+                                                    style: TextStyle(
+                                                        color: Colors.white),
+                                                  ).tr(),
+                                                  color: Colors.blueGrey,
+                                                  onPressed: () {},
+                                                ),
+                                              ),
+                                            )
+                                          ],
                                         ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(height: 30.0),
-                                if (expiredOrSoldDishes.length > 0)
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 10.0, vertical: 10.0),
-                                    color: Colors.red.shade50,
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          'This cart contains sold or closed items, please clear them before proceeding',
-                                          style: kPrimaryLabelStyle,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        TextButton(
-                                          onPressed: () {
-                                            _clearExpiredOrSoldDishes(
-                                                expiredOrSoldDishes, _cartData);
-                                          },
-                                          child: Text('Clear'),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                SizedBox(height: 30.0),
-                                _cartData.currency != null && gst != null
-                                    ? Column(
-                                        children: [
-                                          Row(
+                                      ),
+                                      SizedBox(height: 30.0),
+                                      if (expiredOrSoldDishes.length > 0)
+                                        Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 10.0, vertical: 10.0),
+                                          color: Colors.red.shade50,
+                                          child: Column(
                                             children: [
-                                              Spacer(),
                                               Text(
-                                                'Cart Value:',
-                                                style: kSecondaryLabelStyle,
-                                              ).tr(),
-                                              SizedBox(width: 20.0),
-                                              Text(
-                                                '${_cartData.currency} ${_cartData.totalSavedCartValue.toStringAsFixed(2)}',
-                                                style: kSecondaryLabelStyle,
+                                                'This cart contains sold or closed items, please clear them before proceeding',
+                                                style: kPrimaryLabelStyle,
+                                                textAlign: TextAlign.center,
+                                              ),
+                                              TextButton(
+                                                onPressed: () {
+                                                  _clearExpiredOrSoldDishes(
+                                                      expiredOrSoldDishes,
+                                                      _cartData);
+                                                },
+                                                child: Text('Clear'),
                                               )
                                             ],
                                           ),
-                                          if (gst != null)
-                                            Row(
+                                        ),
+                                      SizedBox(height: 30.0),
+                                      _cartData.currency != null && gst != null
+                                          ? Column(
                                               children: [
-                                                Spacer(),
-                                                Text(
-                                                  'GST (${gst ?? ''}%):',
-                                                  style: kSecondaryLabelStyle,
+                                                Row(
+                                                  children: [
+                                                    Spacer(),
+                                                    Text(
+                                                      'Cart Value:',
+                                                      style:
+                                                          kSecondaryLabelStyle,
+                                                    ).tr(),
+                                                    SizedBox(width: 20.0),
+                                                    Text(
+                                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
+                                                      style:
+                                                          kSecondaryLabelStyle,
+                                                    )
+                                                  ],
                                                 ),
-                                                SizedBox(width: 20.0),
-                                                Text(
-                                                  '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
-                                                      '',
-                                                  style: kSecondaryLabelStyle,
-                                                )
+                                                if (_cartData.deliveryCharge >
+                                                    0)
+                                                  Row(
+                                                    children: [
+                                                      Spacer(),
+                                                      Text(
+                                                        'Delivery Charge:',
+                                                        style:
+                                                            kSecondaryLabelStyle,
+                                                      ).tr(),
+                                                      SizedBox(width: 20.0),
+                                                      Text(
+                                                        '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
+                                                        style:
+                                                            kSecondaryLabelStyle,
+                                                      )
+                                                    ],
+                                                  ),
+                                                if (gst != null)
+                                                  Row(
+                                                    children: [
+                                                      Spacer(),
+                                                      Text(
+                                                        'GST (${gst ?? ''}%):',
+                                                        style:
+                                                            kSecondaryLabelStyle,
+                                                      ),
+                                                      SizedBox(width: 20.0),
+                                                      Text(
+                                                        '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
+                                                            '',
+                                                        style:
+                                                            kSecondaryLabelStyle,
+                                                      )
+                                                    ],
+                                                  ),
+                                                if (gst != null &&
+                                                    _cartData != null)
+                                                  Row(
+                                                    children: [
+                                                      Spacer(),
+                                                      Text(
+                                                        'Total Amount:',
+                                                        style: kHeadTextStyle,
+                                                      ).tr(),
+                                                      SizedBox(width: 20.0),
+                                                      Text(
+                                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
+                                                            '',
+                                                        style: kHeadTextStyle,
+                                                      )
+                                                    ],
+                                                  ),
                                               ],
-                                            ),
-                                          if (gst != null && _cartData != null)
-                                            Row(
-                                              children: [
-                                                Spacer(),
-                                                Text(
-                                                  'Total Amount:',
-                                                  style: kHeadTextStyle,
-                                                ).tr(),
-                                                SizedBox(width: 20.0),
-                                                Text(
-                                                  '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
-                                                      '',
-                                                  style: kHeadTextStyle,
-                                                )
-                                              ],
-                                            ),
-                                        ],
-                                      )
-                                    : CircularProgressIndicator(),
-                                SizedBox(height: 30.0),
-                                if (gst != null)
-                                  LargeButton(
-                                    text: 'ONLINE PAYMENT'.tr(),
-                                    color: kCustomerPrimaryColor,
-                                    onPressed: () async {
-                                      List<DishModel> expiredAndSoldList =
-                                          expiredOrSoldItems(cart);
-                                      if (_cartData.currency != null) {
-                                        if (expiredAndSoldList.length > 0) {
-                                          _showWarningAlert();
-                                        } else {
-                                          bool isValidate =
-                                              await validateCart(cart);
-                                          if (isValidate) {
-                                            _initiatePayment(
-                                                _cartData.currency);
-                                          } else {
-                                            _showWarningAlert();
-                                          }
-                                        }
-                                      } else {
-                                        Toast.show(
-                                            'Something went wrong, please clear the cart and try again',
-                                            context,
-                                            duration: Toast.LENGTH_LONG);
-                                      }
-                                    },
-                                  ),
-                                SizedBox(height: 20.0),
-                                if (gst != null)
-                                  LargeButton(
-                                    text: 'CASH ON DELIVERY'.tr(),
-                                    color: kCustomerPrimaryColor,
-                                    onPressed: () async {
-                                      List<DishModel> expiredAndSoldList =
-                                          expiredOrSoldItems(cart);
+                                            )
+                                          : CircularProgressIndicator(),
+                                      SizedBox(height: 30.0),
+                                      if (gst != null)
+                                        Center(
+                                          child: LargeButton(
+                                            text: 'ONLINE PAYMENT'.tr(),
+                                            color: kCustomerPrimaryColor,
+                                            onPressed: () async {
+                                              List<DishModel>
+                                                  expiredAndSoldList =
+                                                  expiredOrSoldItems(cart);
+                                              if (_cartData.currency != null) {
+                                                if (expiredAndSoldList.length >
+                                                    0) {
+                                                  _showWarningAlert();
+                                                } else {
+                                                  bool isValidate =
+                                                      await validateCart(cart);
+                                                  if (isValidate) {
+                                                    _initiatePayment(
+                                                        _cartData.currency,
+                                                        customerData,
+                                                        _cartData
+                                                            .deliveryAddressData);
+                                                  } else {
+                                                    _showWarningAlert();
+                                                  }
+                                                }
+                                              } else {
+                                                Toast.show(
+                                                    'Something went wrong, please clear the cart and try again',
+                                                    context,
+                                                    duration:
+                                                        Toast.LENGTH_LONG);
+                                              }
+                                            },
+                                          ),
+                                        ),
+                                      SizedBox(height: 20.0),
+                                      if (gst != null)
+                                        Center(
+                                          child: LargeButton(
+                                            text: 'CASH ON DELIVERY'.tr(),
+                                            color: kCustomerPrimaryColor,
+                                            onPressed: () async {
+                                              List<DishModel>
+                                                  expiredAndSoldList =
+                                                  expiredOrSoldItems(cart);
 
-                                      if (_cartData.currency != null) {
-                                        if (expiredOrSoldItems(cart).length >
-                                            0) {
-                                          _showWarningAlert();
-                                        } else {
-                                          bool isValidate =
-                                              await validateCart(cart);
-                                          if (isValidate) {
-                                            _confirmCOD(context, _cartData);
-                                          } else {
-                                            _showWarningAlert();
-                                          }
-                                        }
-                                      } else {
-                                        Toast.show(
-                                            'Something went wrong, please clear the cart and try again',
-                                            context,
-                                            duration: Toast.LENGTH_LONG);
-                                      }
-                                    },
+                                              if (_cartData.currency != null) {
+                                                if (expiredOrSoldItems(cart)
+                                                        .length >
+                                                    0) {
+                                                  _showWarningAlert();
+                                                } else {
+                                                  bool isValidate =
+                                                      await validateCart(cart);
+                                                  if (isValidate) {
+                                                    _confirmCOD(
+                                                        context,
+                                                        _cartData,
+                                                        customerData,
+                                                        _cartData
+                                                            .deliveryAddressData);
+                                                  } else {
+                                                    _showWarningAlert();
+                                                  }
+                                                }
+                                              } else {
+                                                Toast.show(
+                                                    'Something went wrong, please clear the cart and try again',
+                                                    context,
+                                                    duration:
+                                                        Toast.LENGTH_LONG);
+                                              }
+                                            },
+                                          ),
+                                        ),
+                                      SizedBox(height: 30.0),
+                                    ],
                                   ),
-                                SizedBox(height: 30.0),
-                              ],
-                            ),
-                          )
-                        : Center(
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 50.0),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: screenSize.width * 0.7,
-                                    child: Image.asset(
-                                        'assets/images/empty_cart.png'),
+                                )
+                              : Center(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top: 50.0),
+                                    child: Column(
+                                      children: [
+                                        Container(
+                                          width: screenSize.width * 0.7,
+                                          child: Image.asset(
+                                              'assets/images/empty_cart.png'),
+                                        ),
+                                        SizedBox(height: 20.0),
+                                        Text(
+                                          'Your cart is empty',
+                                          style: TextStyle(fontSize: 20.0),
+                                        ).tr(),
+                                        SizedBox(height: 20.0),
+                                      ],
+                                    ),
                                   ),
-                                  SizedBox(height: 20.0),
-                                  Text(
-                                    'Your cart is empty',
-                                    style: TextStyle(fontSize: 20.0),
-                                  ).tr(),
-                                  SizedBox(height: 20.0),
-                                ],
-                              ),
-                            ),
-                          );
-                  },
+                                );
+                        },
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
+            )
+          : Center(
+              child: CircularProgressIndicator(),
+            ),
     );
   }
 }

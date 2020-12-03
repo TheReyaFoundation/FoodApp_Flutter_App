@@ -42,6 +42,9 @@ class Dish {
           publishStatus: dishData["publishStatus"] ?? '',
           orderCloseDateTime: dishData["orderCloseDateTime"] ?? '',
           currency: dishData["currency"] ?? '',
+          isHomeDelivery: dishData["isHomeDelivery"] ?? 'false',
+          deliveryCharge: dishData['deliveryCharge'] ?? '',
+          deliveryDistance: dishData['deliveryDistance'] ?? '',
         );
         return addedDish;
       } else {
@@ -195,6 +198,11 @@ class Dish {
                 orderCloseDateTime: dish["orderCloseDateTime"],
                 totalQuantitySold: dish["totalQuantitySold"],
                 currency: dish["currency"],
+                pickUpLocationId: dish["pickUpLocationId"],
+                publishStatus: dish["publishStatus"],
+                isHomeDelivery: dish["isHomeDelivery"] ?? 'false',
+                deliveryCharge: dish['deliveryCharge'] ?? '',
+                deliveryDistance: dish['deliveryDistance'] ?? '',
               );
               // listDish.add(listItem);
               if (!listDish.contains(listItem)) {
@@ -250,31 +258,35 @@ class Dish {
         if (response != null) {
           var dishData = jsonDecode(response.body)['productOffering'];
           DishModel updatedDish = DishModel(
-              phoneNumber: dishData["phoneNumber"],
-              servingArea: dishData["servingArea"],
-              pickupLocation:
-                  PickupLocation.fromJson(dishData["pickupLocation"]),
-              productStatus: dishData["productStatus"],
-              supplyLocation: dishData["supplyLocation"],
-              unitType: dishData["unitType"],
-              dishPriceType: dishData["dishPriceType"],
-              dishSupplyCloseDateTime: dishData["dishSupplyCloseDateTime"],
-              userId: dishData["userId"],
-              dishWeight: dishData["dishWeight"],
-              images: List<String>.from(dishData["images"].map((x) => x)),
-              foodType: dishData["foodType"],
-              description: dishData["description"],
-              price: dishData["price"],
-              priceWithCommission: dishData['priceWithCommission'] ?? '',
-              dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"],
-              productOfferingId: dishData["productOfferingId"],
-              servingCount: dishData["servingCount"],
-              productName: dishData["productName"],
-              createdAt: DateTime.parse(dishData["createdAt"]),
-              publishStatus: dishData["publishStatus"],
-              orderCloseDateTime: dishData["orderCloseDateTime"],
-              totalQuantitySold: dishData["totalQuantitySold"],
-              currency: dishData["currency"]);
+            phoneNumber: dishData["phoneNumber"],
+            servingArea: dishData["servingArea"],
+            pickupLocation: PickupLocation.fromJson(dishData["pickupLocation"]),
+            productStatus: dishData["productStatus"],
+            supplyLocation: dishData["supplyLocation"],
+            unitType: dishData["unitType"],
+            dishPriceType: dishData["dishPriceType"],
+            dishSupplyCloseDateTime: dishData["dishSupplyCloseDateTime"],
+            userId: dishData["userId"],
+            dishWeight: dishData["dishWeight"],
+            images: List<String>.from(dishData["images"].map((x) => x)),
+            foodType: dishData["foodType"],
+            description: dishData["description"],
+            price: dishData["price"],
+            priceWithCommission: dishData['priceWithCommission'] ?? '',
+            dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"],
+            productOfferingId: dishData["productOfferingId"],
+            servingCount: dishData["servingCount"],
+            productName: dishData["productName"],
+            createdAt: DateTime.parse(dishData["createdAt"]),
+            publishStatus: dishData["publishStatus"],
+            orderCloseDateTime: dishData["orderCloseDateTime"],
+            totalQuantitySold: dishData["totalQuantitySold"],
+            currency: dishData["currency"],
+            isHomeDelivery: dishData["isHomeDelivery"] ?? 'false',
+            deliveryCharge: dishData['deliveryCharge'] ?? '',
+            deliveryDistance: dishData['deliveryDistance'] ?? '',
+          );
+
           return updatedDish;
         } else {
           return null;
