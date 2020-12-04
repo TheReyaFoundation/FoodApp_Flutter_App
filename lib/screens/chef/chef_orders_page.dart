@@ -15,6 +15,7 @@ import 'order_pickup_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:foodapp_master/screens/chef/chef_orders_list.dart';
 
 class ChefOrdersPage extends StatefulWidget {
   @override
@@ -120,17 +121,34 @@ class _ChefOrdersPageState extends State<ChefOrdersPage> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-          tooltip: 'Scan QR or Search by Order ID',
-          backgroundColor: kPrimaryColor,
-          child: FaIcon(FontAwesomeIcons.qrcode),
-          onPressed: () async {
-            bool updateOrder = await Navigator.push(context,
-                MaterialPageRoute(builder: (context) => OrderPickupScreen()));
-            if (updateOrder) {
-              _fetchDishes();
-            }
-          }),
+      floatingActionButton: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            heroTag: 'orders',
+            tooltip: 'See list of orders',
+            backgroundColor: kPrimaryColor,
+            child: FaIcon(FontAwesomeIcons.listAlt),
+            onPressed: () async {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => ChefOrdersList()));
+            },
+          ),
+          SizedBox(height: 10.0),
+          FloatingActionButton(
+            tooltip: 'Scan QR or Search by Order ID',
+            backgroundColor: kPrimaryColor,
+            child: FaIcon(FontAwesomeIcons.qrcode),
+            onPressed: () async {
+              bool updateOrder = await Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => OrderPickupScreen()));
+              if (updateOrder != null && updateOrder) {
+                _fetchDishes();
+              }
+            },
+          ),
+        ],
+      ),
     );
   }
 }

@@ -79,6 +79,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     }
   }
 
+  void _resetToCurrentLocation() async {
+    context.read<GlobalDishProvider>().resetAddress(null);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString('searchedLocation', null);
+    context.read<GlobalDishProvider>().fetchDishes();
+  }
+
   @override
   void dispose() {
     _refreshController.dispose();
@@ -121,9 +128,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.location_on),
+            icon: Icon(Icons.gps_fixed),
             onPressed: () async {
-              changeLocation();
+              _resetToCurrentLocation();
             },
           ),
         ],
@@ -236,7 +243,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       value:
                                           globalDishProvider.radius.toDouble(),
                                       min: 1.0,
-                                      max: 20.0,
+                                      max: 30.0,
                                       onChanged: (double value) {
                                         globalDishProvider
                                             .setRadius(value.round());

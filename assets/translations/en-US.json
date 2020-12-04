@@ -216,5 +216,15 @@
   "Change": "Change",
   "Delivery Address": "Delivery Address",
   "Select an address": "Select an address",
-  "Close": "Close"
+  "Close": "Close",
+  "Delivery Addresses": "Delivery Addresses",
+  "Opps... No addresses found, please add a new one": "Opps... No addresses found, please add a new one",
+  "Address was deleted successfully": "Address was deleted successfully",
+  "Default address changed successfully": "Default address changed successfully",
+  "SET DEFAULT": "SET DEFAULT",
+  "Press logout to proceed": "Press logout to proceed",
+  "Orders List": "Orders List",
+  "Please select delete to remove the address": "Please select delete to remove the address",
+  "Please add a delivery address to place the order": "Please add a delivery address to place the order",
+  "Home delivery not available for current address": "Home delivery not available for current address"
 }

@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 class Payment {
   Future<Map> generateOrderId(int gst, String currency, Map customerData,
       Map deliveryAddressData) async {
-    print('generate order');
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -108,7 +107,7 @@ class Payment {
       "customerName": customerData['fullName'],
       "customerPhone": customerData['phoneNumber'],
       "deliveryAddress": deliveryAddressData,
-      "deviceToken": '',
+      "deviceToken": prefs.getString('deviceToken'),
       "products": orderBody,
       "createdOn": today.toString(),
       "paymentMode": "COD"

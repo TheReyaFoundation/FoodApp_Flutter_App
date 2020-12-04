@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
+import 'package:foodapp_master/services/notification_token.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +33,19 @@ void main() {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  var notificationToken = NotificationToken();
+  @override
+  void initState() {
+    super.initState();
+    notificationToken.initialize(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
@@ -24,6 +28,8 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/utilities/address_pick_map.dart';
 import 'package:foodapp_master/services/user_account.dart';
+import 'package:location/location.dart';
+import 'package:latlong/latlong.dart';
 
 class CustomerCartScreen extends StatefulWidget {
   CustomerCartScreen({this.tabController});
@@ -37,15 +43,13 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   bool _isClearCart = false;
   Razorpay _razorpay;
   bool _loading = false;
-
-  //home delivery dishes
-  List<String> _homeDeliveryDishes = [];
+  List<String> deliverNotAvailableDishes = [];
 
   @override
   void initState() {
     super.initState();
-    //fetch local cart
-    // context.read<CartData>().fetchLocalCart();
+    context.read<CustomerDataProvider>().getUserData();
+    context.read<CartData>().fetchLocalCart();
     //Payment
     _razorpay = Razorpay();
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
@@ -71,7 +75,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     });
     context.read<CartData>().resetCart();
     if (confirm != null) {
-      print('payment confirmed');
       _refreshCustomerHome();
       _showSuccessAlert(context);
       // Navigator.push(context,
@@ -80,7 +83,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
-    print('payment was unsuccessful');
     Toast.show("Payment was unsuccessful".tr(), context,
         duration: Toast.LENGTH_LONG,
         gravity: Toast.BOTTOM,
@@ -91,6 +93,14 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   void _initiatePayment(
       String currency, Map customerData, Map deliveryAddressData) async {
+    if (context.read<CartData>().isHomeDelivery == true &&
+        context.read<CartData>().deliveryAddressData == null) {
+      Toast.show(
+          'Please add a delivery address to place the order'.tr(), context,
+          duration: Toast.LENGTH_LONG);
+      return;
+    }
+
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Payment payment = Payment();
     setState(() {
@@ -99,13 +109,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateOrderId(
         gstPercentage, currency, customerData, deliveryAddressData);
-    print('createOrder: $createOrder');
     setState(() {
       _loading = false;
     });
     String customerPhone = prefs.getString('customerPhone');
     String customerEmail = prefs.getString('customerEmail');
-    print(createOrder['orderDetails']['userOrderId']);
     var options = {
       'key': 'rzp_live_6sNP2CzTwYhLOG',
       'order_id': createOrder['orderDetails']['razorpayOrderId'],
@@ -127,6 +135,13 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   Future<void> _confirmCOD(screenContext, cartData, Map customerData,
       Map deliveryAddressData) async {
+    if (context.read<CartData>().isHomeDelivery == true &&
+        context.read<CartData>().deliveryAddressData == null) {
+      Toast.show(
+          'Please add a delivery address to place the order'.tr(), context,
+          duration: Toast.LENGTH_LONG);
+      return;
+    }
     return showDialog<void>(
       context: screenContext,
       barrierDismissible: false, // user must tap button!
@@ -178,7 +193,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     String paymentMode = createOrder['orderDetails']['paymentMode'];
 
     if (paymentMode != 'cod') {
-      print('Cash on Delivery confirmed');
       context.read<CartData>().resetCart();
       _refreshCustomerHome();
       _showSuccessAlert(context);
@@ -466,6 +480,37 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
+  void _isHomeDeliveryAvailable(DishModel dish, CartData cartData,
+      Map customerData, bool isHomeDelivery) {
+    //when called loop through cart and add dish ids to the not deliverable list
+    //and change the below code
+    Map userAddressData = cartData.deliveryAddressData;
+    bool isHomeDelivery = cartData.isHomeDelivery;
+    if (userAddressData == null) {
+      _selectDefaultDeliveryAddress(customerData);
+    } else {
+      final Distance distance = new Distance();
+      double userLat = userAddressData['geoCode']['lat'];
+      double userLong = userAddressData['geoCode']['long'];
+      double dishLat = double.parse(dish.pickupLocation.lat);
+      double dishLong = double.parse(dish.pickupLocation.long);
+      final double km = distance.as(LengthUnit.Kilometer,
+          new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
+      if (km.round() > int.parse(dish.deliveryDistance)) {
+        if (!deliverNotAvailableDishes.contains(dish.productOfferingId) &&
+            isHomeDelivery) {
+          setState(() {
+            deliverNotAvailableDishes.add(dish.productOfferingId);
+          });
+        } else {
+          setState(() {
+            deliverNotAvailableDishes.remove(dish.productOfferingId);
+          });
+        }
+      }
+    }
+  }
+
   @override
   void dispose() {
     _razorpay.clear();
@@ -556,6 +601,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                             _addressChangeDialog(
                                                                 context,
                                                                 customerData);
+                                                            setState(() {
+                                                              deliverNotAvailableDishes =
+                                                                  [];
+                                                            });
                                                           },
                                                           child: Text('Change')
                                                               .tr(),
@@ -604,6 +653,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             DishModel dish = DishModel.fromJson(
                                                 cart[index]['dish']);
                                             return Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 CustomerDishItemCard(
                                                   dish: dish,
@@ -615,20 +666,23 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 if (dish.isHomeDelivery !=
                                                         null &&
                                                     dish.isHomeDelivery ==
-                                                        'true')
+                                                        'true' &&
+                                                    !deliverNotAvailableDishes
+                                                        .contains(dish
+                                                            .productOfferingId))
                                                   Row(
                                                     children: [
                                                       Text(
                                                         'Home Delivery'
                                                             .toUpperCase(),
                                                         style:
-                                                            kPrimaryLabelStyle,
+                                                            kSecondaryLabelStyle,
                                                       ).tr(),
                                                       Padding(
                                                         padding:
                                                             const EdgeInsets
                                                                     .only(
-                                                                bottom: 5.0),
+                                                                bottom: 8.0),
                                                         child: Checkbox(
                                                           value: cart[index][
                                                                       'isHomeDelivery'] !=
@@ -645,11 +699,23 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                             );
                                                             _selectDefaultDeliveryAddress(
                                                                 customerData);
+                                                            _isHomeDeliveryAvailable(
+                                                                dish,
+                                                                _cartData,
+                                                                customerData,
+                                                                value);
                                                           },
                                                         ),
                                                       ),
                                                     ],
                                                   ),
+                                                if (deliverNotAvailableDishes
+                                                    .contains(
+                                                        dish.productOfferingId))
+                                                  Text(
+                                                    'Home delivery not available for current address',
+                                                    style: kSecondaryLabelStyle,
+                                                  ).tr(),
                                                 Padding(
                                                   padding: EdgeInsets.symmetric(
                                                       vertical: 5.0),
@@ -800,7 +866,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   ),
                                               ],
                                             )
-                                          : CircularProgressIndicator(),
+                                          : Center(
+                                              child:
+                                                  CircularProgressIndicator()),
                                       SizedBox(height: 30.0),
                                       if (gst != null)
                                         Center(

@@ -44,6 +44,26 @@ class Dashboard {
     }
   }
 
+  Future<dynamic> getChefOrdersDataByRange() async {
+    DateFormat formatDate = DateFormat('yyyy-MM-dd');
+    String today = formatDate.format(DateTime.now());
+    String fromData =
+        formatDate.format(DateTime.now().subtract(Duration(days: 30)));
+    NetworkHelper networkHelper = NetworkHelper();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String chefId = prefs.getString('userId');
+    String url = kApiBaseUrl +
+        '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today';
+    http.Response response = await networkHelper.getData(url);
+
+    if (response.statusCode == 200) {
+      var data = jsonDecode(response.body);
+      return data;
+    } else {
+      return null;
+    }
+  }
+
   Future<DashboardModel> getAllEarning(String startDate, String endDate) async {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();

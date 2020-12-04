@@ -93,7 +93,6 @@ class CartData extends ChangeNotifier {
       cart[dish.productOfferingId]['count'] += 1;
       _cartItemCount++;
     }
-    print(cart);
     calculateTotalCartValue();
     saveCartLocally();
     // notifyListeners();
@@ -110,7 +109,13 @@ class CartData extends ChangeNotifier {
           saveCartLocally();
           notifyListeners();
         } else {
-          cart.remove(dish.productOfferingId);
+          if (cart.length == 1) {
+            resetCart();
+          } else {
+            cart.remove(dish.productOfferingId);
+            _refreshHomeDeliveryBool();
+          }
+
           _cartItemCount--;
           calculateTotalCartValue();
           saveCartLocally();
@@ -162,6 +167,9 @@ class CartData extends ChangeNotifier {
   }
 
   void fetchLocalCart() async {
+    if (savedCart.isNotEmpty && cart.isNotEmpty) {
+      return;
+    }
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String cartData = prefs.getString('cart');
     if (cartData == null) {

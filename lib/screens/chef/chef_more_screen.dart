@@ -185,6 +185,40 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     }
   }
 
+  Future<void> _logoutConfirmDialog(context) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Are you sure?').tr(),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text('Press logout to proceed').tr(),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel').tr(),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('Logout').tr(),
+              onPressed: () {
+                Navigator.of(context).pop();
+                _logOut(context);
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _disposed = true;
@@ -389,7 +423,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                       OptionTextLink(
                         onPressed: () {
                           Share.share(
-                              'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: ${_userData.referralCode}');
+                              'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\n\nAndroid Play Store\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nIOS App Store\nhttps://apps.apple.com/app/fac-kitchen-food-app/id1532452418\n\nReferral Code: ${_userData.referralCode}');
                         },
                         text: 'Refer & Earn'.tr(),
                       ),
@@ -517,7 +551,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                       ),
                       OptionTextLink(
                         onPressed: () {
-                          _logOut(context);
+                          _logoutConfirmDialog(context);
                         },
                         text: 'Log out'.tr(),
                       ),
