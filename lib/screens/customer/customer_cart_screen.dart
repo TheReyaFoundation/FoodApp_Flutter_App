@@ -1,14 +1,11 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 
 import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
@@ -28,7 +25,6 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/utilities/address_pick_map.dart';
 import 'package:foodapp_master/services/user_account.dart';
-import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
 
 class CustomerCartScreen extends StatefulWidget {
@@ -420,6 +416,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       if (addAddress) {
         context.read<CustomerDataProvider>().getUserData();
         context.read<CartData>().setAddress(addressList[0]);
+        _isHomeDeliveryAvailable(
+          context.read<CartData>(),
+          customerData,
+        );
       }
     }
   }
@@ -456,6 +456,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                       context
                           .read<CartData>()
                           .setAddress(customerData['deliveryAddresses'][index]);
+                      _isHomeDeliveryAvailable(
+                        context.read<CartData>(),
+                        customerData,
+                      );
                     },
                     title: Text(
                       customerData['deliveryAddresses'][index]['address'],
@@ -480,35 +484,65 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
-  void _isHomeDeliveryAvailable(DishModel dish, CartData cartData,
-      Map customerData, bool isHomeDelivery) {
+  void _isHomeDeliveryAvailable(CartData cartData, Map customerData) {
     //when called loop through cart and add dish ids to the not deliverable list
-    //and change the below code
+    setState(() {
+      deliverNotAvailableDishes = <String>[];
+    });
+    final Distance distance = new Distance();
     Map userAddressData = cartData.deliveryAddressData;
-    bool isHomeDelivery = cartData.isHomeDelivery;
+    //if no address selected then do nothing
     if (userAddressData == null) {
-      _selectDefaultDeliveryAddress(customerData);
-    } else {
-      final Distance distance = new Distance();
-      double userLat = userAddressData['geoCode']['lat'];
-      double userLong = userAddressData['geoCode']['long'];
-      double dishLat = double.parse(dish.pickupLocation.lat);
-      double dishLong = double.parse(dish.pickupLocation.long);
-      final double km = distance.as(LengthUnit.Kilometer,
-          new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
-      if (km.round() > int.parse(dish.deliveryDistance)) {
-        if (!deliverNotAvailableDishes.contains(dish.productOfferingId) &&
-            isHomeDelivery) {
-          setState(() {
-            deliverNotAvailableDishes.add(dish.productOfferingId);
-          });
-        } else {
+      return;
+    }
+    double userLat = userAddressData['geoCode']['lat'];
+    double userLong = userAddressData['geoCode']['long'];
+
+    //loop through cart and check if it's deliverable
+    for (Map item in cartData.cart.values) {
+      DishModel dish = item['dish'];
+      if (item['isHomeDelivery'] == 'true') {
+        double dishLat = double.parse(dish.pickupLocation.lat);
+        double dishLong = double.parse(dish.pickupLocation.long);
+        final double km = distance.as(LengthUnit.Kilometer,
+            new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
+        if (km.round() > int.parse(dish.deliveryDistance)) {
+          if (!deliverNotAvailableDishes.contains(dish.productOfferingId)) {
+            setState(() {
+              deliverNotAvailableDishes.add(dish.productOfferingId);
+            });
+          }
+        }
+      } else {
+        if (deliverNotAvailableDishes.contains(dish.productOfferingId)) {
           setState(() {
             deliverNotAvailableDishes.remove(dish.productOfferingId);
           });
         }
       }
     }
+    setState(() {});
+    //and change the below code
+    // bool isHomeDelivery = cartData.isHomeDelivery;
+    // if (userAddressData == null) {
+    //   _selectDefaultDeliveryAddress(customerData);
+    // } else {
+    //   final Distance distance = new Distance();
+    //   final double km = distance.as(LengthUnit.Kilometer,
+    //       new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
+    //   if (km.round() > int.parse(dish.deliveryDistance)) {
+    //     if (!deliverNotAvailableDishes.contains(dish.productOfferingId) &&
+    //         isHomeDelivery) {
+    //       setState(() {
+    //         deliverNotAvailableDishes.add(dish.productOfferingId);
+    //       });
+    //     } else {
+    //       setState(() {
+    //         deliverNotAvailableDishes.remove(dish.productOfferingId);
+    //       });
+    //     }
+    //   }
+    // }
   }
 
   @override
@@ -571,81 +605,93 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      if (_cartData.isHomeDelivery)
-                                        Column(
-                                          children: [
-                                            Container(
-                                              padding: EdgeInsets.all(15.0),
-                                              decoration: BoxDecoration(
-                                                  color: Colors.grey.shade50,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          10.0)),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
+                                      AnimatedSwitcher(
+                                        duration: Duration(milliseconds: 200),
+                                        transitionBuilder: (Widget child,
+                                            Animation<double> animation) {
+                                          return ScaleTransition(
+                                              child: child, scale: animation);
+                                        },
+                                        child: _cartData.isHomeDelivery
+                                            ? Column(
                                                 children: [
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        'Delivery Address',
-                                                        style:
-                                                            kPrimaryLabelStyle,
-                                                      ).tr(),
-                                                      Spacer(),
-                                                      if (customerData[
-                                                              'deliveryAddresses'] !=
-                                                          null)
-                                                        TextButton(
-                                                          onPressed: () {
-                                                            _addressChangeDialog(
-                                                                context,
-                                                                customerData);
-                                                            setState(() {
-                                                              deliverNotAvailableDishes =
-                                                                  [];
-                                                            });
-                                                          },
-                                                          child: Text('Change')
-                                                              .tr(),
+                                                  Container(
+                                                    padding:
+                                                        EdgeInsets.all(15.0),
+                                                    decoration: BoxDecoration(
+                                                        color:
+                                                            Colors.grey.shade50,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                                    10.0)),
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Row(
+                                                          children: [
+                                                            Text(
+                                                              'Delivery Address',
+                                                              style:
+                                                                  kPrimaryLabelStyle,
+                                                            ).tr(),
+                                                            Spacer(),
+                                                            if (customerData[
+                                                                    'deliveryAddresses'] !=
+                                                                null)
+                                                              TextButton(
+                                                                onPressed: () {
+                                                                  _addressChangeDialog(
+                                                                      context,
+                                                                      customerData);
+                                                                },
+                                                                child: Text(
+                                                                        'Change')
+                                                                    .tr(),
+                                                              ),
+                                                            TextButton(
+                                                              onPressed:
+                                                                  () async {
+                                                                _addDeliveryAddress(
+                                                                    context,
+                                                                    customerData);
+                                                              },
+                                                              child: Text(
+                                                                      'Add New')
+                                                                  .tr(),
+                                                            ),
+                                                          ],
                                                         ),
-                                                      TextButton(
-                                                        onPressed: () async {
-                                                          _addDeliveryAddress(
-                                                              context,
-                                                              customerData);
-                                                        },
-                                                        child: Text('Add New')
-                                                            .tr(),
-                                                      ),
-                                                    ],
+                                                        customerData['deliveryAddresses'] !=
+                                                                    null &&
+                                                                customerData[
+                                                                        'deliveryAddresses'] !=
+                                                                    []
+                                                            ? Text(
+                                                                _cartData.deliveryAddressData !=
+                                                                        null
+                                                                    ? _cartData
+                                                                            .deliveryAddressData[
+                                                                        'address']
+                                                                    : 'Please select a delivery address',
+                                                                style:
+                                                                    kSecondaryLabelStyle,
+                                                              )
+                                                            : Text(
+                                                                'No address found, please add a new address',
+                                                                style:
+                                                                    kSecondaryLabelStyle,
+                                                              ).tr(),
+                                                      ],
+                                                    ),
                                                   ),
-                                                  customerData['deliveryAddresses'] !=
-                                                              null &&
-                                                          customerData[
-                                                                  'deliveryAddresses'] !=
-                                                              []
-                                                      ? Text(
-                                                          _cartData.deliveryAddressData !=
-                                                                  null
-                                                              ? _cartData
-                                                                      .deliveryAddressData[
-                                                                  'address']
-                                                              : 'Please select a delivery address',
-                                                          style:
-                                                              kSecondaryLabelStyle,
-                                                        )
-                                                      : Text(
-                                                          'No address found, please add a new address',
-                                                          style:
-                                                              kSecondaryLabelStyle,
-                                                        ).tr(),
+                                                  SizedBox(height: 30.0),
                                                 ],
-                                              ),
-                                            ),
-                                            SizedBox(height: 30.0),
-                                          ],
-                                        ),
+                                              )
+                                            : SizedBox(),
+                                      ),
                                       Column(
                                         children: List.generate(
                                           cart.length,
@@ -700,10 +746,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                             _selectDefaultDeliveryAddress(
                                                                 customerData);
                                                             _isHomeDeliveryAvailable(
-                                                                dish,
-                                                                _cartData,
-                                                                customerData,
-                                                                value);
+                                                              _cartData,
+                                                              customerData,
+                                                            );
                                                           },
                                                         ),
                                                       ),
@@ -712,10 +757,16 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 if (deliverNotAvailableDishes
                                                     .contains(
                                                         dish.productOfferingId))
-                                                  Text(
-                                                    'Home delivery not available for current address',
-                                                    style: kSecondaryLabelStyle,
-                                                  ).tr(),
+                                                  Padding(
+                                                    padding: const EdgeInsets
+                                                            .symmetric(
+                                                        vertical: 10.0),
+                                                    child: Text(
+                                                      'Home delivery not available for current address',
+                                                      style:
+                                                          kSecondaryLabelStyle,
+                                                    ).tr(),
+                                                  ),
                                                 Padding(
                                                   padding: EdgeInsets.symmetric(
                                                       vertical: 5.0),
