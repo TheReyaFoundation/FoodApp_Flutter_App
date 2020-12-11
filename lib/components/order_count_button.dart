@@ -32,7 +32,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     int itemRemaining = dish.servingCount - dish.totalQuantitySold;
     int _count = _getAddedItemCount(dish);
     if (_count + 1 <= itemRemaining) {
-      if (_canAddDish(dish)) {
+      if (true) {
         context
             .read<CartData>()
             .setCurrency(currency: dish.currency, isListen: true);

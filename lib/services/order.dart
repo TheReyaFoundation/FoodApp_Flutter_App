@@ -70,14 +70,37 @@ class Order {
   //     return false;
   //   }
   // }
-  Future<bool> updateOrder(String userOrderId) async {
+  // Future<bool> updateOrder(String userOrderId) async {
+  //   String url = kApiBaseUrl + '/order/updateOrder/$userOrderId';
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   String userId = prefs.getString('userId');
+  //   Map putBody = {
+  //     "userOrderId": userOrderId,
+  //     "orderStatus": "picked",
+  //     "providerId": userId,
+  //   };
+  //
+  //   NetworkHelper networkHelper = NetworkHelper();
+  //
+  //   http.Response response =
+  //       await networkHelper.putData(url: url, putBody: putBody);
+  //   if (response.statusCode == 200) {
+  //     return true;
+  //   } else {
+  //     return false;
+  //   }
+  // }
+
+  Future<bool> updateOrder(
+      String userOrderId, Map products, String orderStatus) async {
     String url = kApiBaseUrl + '/order/updateOrder/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     Map putBody = {
       "userOrderId": userOrderId,
-      "orderStatus": "picked",
+      "orderStatus": orderStatus,
       "providerId": userId,
+      "products": products,
     };
 
     NetworkHelper networkHelper = NetworkHelper();

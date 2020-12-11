@@ -204,9 +204,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   }
 
   void _removeUploadedImage(index) {
-    setState(() {
-      _imagesList.removeAt(index);
-    });
+    if (_imagesList != null && _imagesList.length > 0) {
+      setState(() {
+        _imagesList.removeAt(index);
+        _imagesForDisplay.removeAt(index);
+      });
+    }
   }
 
   void _showUploadImageOptions() {
@@ -1009,6 +1012,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _descriptionInput.text = dishTemplate.description;
     _isVeg = dishTemplate.foodType == 'veg' ? true : false;
     _imagesList = dishTemplate.images ?? [];
+    print('images list $_imagesList');
     if (dishTemplate.isHomeDelivery != null &&
         dishTemplate.isHomeDelivery == 'true') {
       _isHomeDelivery = dishTemplate.isHomeDelivery;

@@ -9,6 +9,10 @@ import 'select_role_screen.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'dart:io';
 import 'package:upgrader/upgrader.dart';
+import 'package:foodapp_master/services/notification_token.dart';
+import 'package:provider/provider.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
+import 'package:foodapp_master/suspended_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -18,9 +22,11 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey();
+
   @override
   void initState() {
     super.initState();
+
     _loadNextScreen();
     // if (Platform.isAndroid) {
     //   checkForUpdate();
@@ -30,23 +36,34 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   _loadNextScreen() async {
-    bool hasOnBoardingSeen = await _hasSeenOnBoarding();
-    if (!hasOnBoardingSeen) {
-      Future.delayed(Duration(seconds: 3), () {
-        Navigator.pushAndRemoveUntil(
-            context,
-            CupertinoPageRoute(builder: (context) => OnBoarding()),
-            (route) => false);
-      });
-    } else {
+    if (false) {
       Future.delayed(Duration(seconds: 3), () {
         Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (context) => SelectRoleScreen(),
+              builder: (context) => SuspendedScreen(),
             ),
             (route) => false);
       });
+    } else {
+      bool hasOnBoardingSeen = await _hasSeenOnBoarding();
+      if (!hasOnBoardingSeen) {
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              CupertinoPageRoute(builder: (context) => OnBoarding()),
+              (route) => false);
+        });
+      } else {
+        Future.delayed(Duration(seconds: 3), () {
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SelectRoleScreen(),
+              ),
+              (route) => false);
+        });
+      }
     }
   }
 
@@ -86,17 +103,17 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 
-  Future<void> checkForUpdate() async {
-    print('checking for update');
-    InAppUpdate.checkForUpdate().then((info) {
-      print('info ${info}');
-      if (info.updateAvailable) {
-        InAppUpdate.performImmediateUpdate().catchError((e) => _showError(e));
-      } else {
-        _loadNextScreen();
-      }
-    }).catchError((e) => _showError(e));
-  }
+  // Future<void> checkForUpdate() async {
+  //   print('checking for update');
+  //   InAppUpdate.checkForUpdate().then((info) {
+  //     print('info ${info}');
+  //     if (info.updateAvailable) {
+  //       InAppUpdate.performImmediateUpdate().catchError((e) => _showError(e));
+  //     } else {
+  //       _loadNextScreen();
+  //     }
+  //   }).catchError((e) => _showError(e));
+  // }
 
   void _showError(dynamic exception) {
     _scaffoldKey.currentState

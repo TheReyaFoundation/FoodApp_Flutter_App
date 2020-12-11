@@ -7,7 +7,9 @@ import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/image_slider.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
+import 'package:foodapp_master/services/notification_token.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,6 +24,7 @@ class CustomerHomeScreen extends StatefulWidget {
 }
 
 class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  var notificationToken = NotificationToken();
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
@@ -95,6 +98,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    var customerData = context.watch<CustomerDataProvider>().customerData;
+    if (customerData != null) {
+      notificationToken.initialize(context, customerData);
+    }
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
     return Scaffold(
       appBar: AppBar(

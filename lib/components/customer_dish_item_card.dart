@@ -169,11 +169,11 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               style: TextStyle(
                                 color: Color.fromRGBO(147, 159, 174, 1),
                                 fontFamily: 'Calibre',
-                                fontSize: screenSize.width * 0.04,
+                                fontSize: screenSize.width * 0.035,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            SizedBox(width: 20.0),
+                            SizedBox(width: 10.0),
                             if (widget.dish.isHomeDelivery != null &&
                                 widget.dish.isHomeDelivery == 'true')
                               Padding(
@@ -181,7 +181,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                 child: FaIcon(
                                   FontAwesomeIcons.biking,
                                   color: kCustomerPrimaryColor,
-                                  size: 15,
+                                  size: screenSize.width * 0.03,
                                 ),
                               )
                           ],
@@ -215,7 +215,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                         '${widget.dish.currency} ${widget.dish.priceWithCommission}',
                     children: <TextSpan>[
                       TextSpan(
-                        text: '\n per serve',
+                        text: '\n ${widget.dish.dishPriceType}',
                         style: TextStyle(fontSize: 10.0),
                       )
                     ],

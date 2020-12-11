@@ -16,12 +16,14 @@ class OrderItemCard extends StatelessWidget {
     @required this.count,
     @required this.price,
     @required this.status,
+    this.showStatus,
   });
 
   final DishModel dish;
   final String count;
   final String price;
   final String status;
+  final bool showStatus;
 
   String _calculatePrice(
       String price, GstAndCommissionProvider gstAndCommission) {
@@ -45,18 +47,23 @@ class OrderItemCard extends StatelessWidget {
       return Colors.grey;
     } else if (status == 'COD') {
       return Colors.orange;
+    } else if (status == 'notPicked') {
+      return Colors.green;
     } else {
       return Colors.red;
     }
   }
 
   String _getStatus(String status) {
+    print(status);
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'COD') {
       return 'COD';
     } else if (status == 'picked') {
       return 'PICKED';
+    } else if (status == 'notPicked') {
+      return 'Not Picked';
     } else {
       return 'FAILED';
     }
@@ -117,13 +124,14 @@ class OrderItemCard extends StatelessWidget {
                               bottom: 4.0, left: 5.0, right: 5.0),
                           child: Icon(Icons.adjust, size: 5.0),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 5.0),
-                          child: SmallChip(
-                            label: _getStatus(status).toUpperCase(),
-                            color: _getColor(status),
-                          ),
-                        )
+                        if (showStatus != null && showStatus)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 5.0),
+                            child: SmallChip(
+                              label: _getStatus(status).toUpperCase(),
+                              color: _getColor(status),
+                            ),
+                          )
                       ],
                     )
                   ],

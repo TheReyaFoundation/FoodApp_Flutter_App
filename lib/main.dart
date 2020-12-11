@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/providers/country_data_provider.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
@@ -8,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
-import 'package:foodapp_master/services/notification_token.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,18 +37,10 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  var notificationToken = NotificationToken();
-  @override
-  void initState() {
-    super.initState();
-    notificationToken.initialize(context);
-  }
-
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        // FutureProvider(create: (_) => CountryDataProvider().getCountryData()),
         ChangeNotifierProvider(create: (_) => GstAndCommissionProvider()),
         ChangeNotifierProvider(create: (_) => CartData()),
       ],

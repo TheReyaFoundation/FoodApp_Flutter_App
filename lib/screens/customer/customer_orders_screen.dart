@@ -2,10 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/order_model.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/customer_orders_provider.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
 import 'package:foodapp_master/services/order.dart' as order;
@@ -23,6 +20,8 @@ class CustomerOrdersScreen extends StatelessWidget {
       return 'Order Picked';
     } else if (status == 'COD') {
       return 'Order Placed: COD';
+    } else if (status == 'partialPicked') {
+      return 'Partial Picked';
     } else {
       return 'Payment Failed';
     }
@@ -35,6 +34,8 @@ class CustomerOrdersScreen extends StatelessWidget {
       return Colors.grey;
     } else if (status == 'COD') {
       return Colors.orange;
+    } else if (status == 'partialPicked') {
+      return Colors.green.shade300;
     } else {
       return Colors.red;
     }
