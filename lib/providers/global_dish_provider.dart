@@ -208,18 +208,51 @@ class GlobalDishProvider extends ChangeNotifier {
     prefs.setString('searchedLocation', jsonEncode(addressWithLatLong));
   }
 
-  void vegOnlyFilter(value) {
-    if (value == true) {
-      List<DishModel> newList = _dishList
+  void filterDishes({isVegOnly, isDeliveryOnly}) {
+    if (isVegOnly && !isDeliveryOnly) {
+      List<DishModel> vegOnlyDishes = _dishList
           .where((DishModel element) => element.foodType == 'veg')
           .toList();
-      _filteredDish = newList;
-      notifyListeners();
-    } else {
-      _filteredDish = _dishList;
-      notifyListeners();
+      _filteredDish = vegOnlyDishes;
+    } else if (!isVegOnly && isDeliveryOnly) {
+      List<DishModel> deliveryDishes = _dishList
+          .where((DishModel element) => element.isHomeDelivery == 'true')
+          .toList();
+      _filteredDish = deliveryDishes;
+    } else if (isVegOnly && isDeliveryOnly) {
+      List<DishModel> vegOnlyAndDeliveryDishes = _dishList
+          .where((DishModel element) =>
+              element.isHomeDelivery == 'true' && element.foodType == 'veg')
+          .toList();
+      _filteredDish = vegOnlyAndDeliveryDishes;
     }
   }
+
+  // void vegOnlyFilter(value) {
+  //   if (value == true) {
+  //     List<DishModel> newList = _dishList
+  //         .where((DishModel element) => element.foodType == 'veg')
+  //         .toList();
+  //     _filteredDish = newList;
+  //     notifyListeners();
+  //   } else {
+  //     _filteredDish = _dishList;
+  //     notifyListeners();
+  //   }
+  // }
+
+  // void homeDeliveryOnlyFilter(value) {
+  //   if (value == true) {
+  //     List<DishModel> newList = _dishList
+  //         .where((DishModel element) => element.isHomeDelivery == 'true')
+  //         .toList();
+  //     _filteredDish = newList;
+  //     notifyListeners();
+  //   } else {
+  //     _filteredDish = _dishList;
+  //     notifyListeners();
+  //   }
+  // }
 
   void searchDish(String value) {
     if (value.isNotEmpty) {

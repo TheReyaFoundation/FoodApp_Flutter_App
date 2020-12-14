@@ -7,6 +7,7 @@ class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {
     final FirebaseMessaging _fcm = FirebaseMessaging();
     String deviceToken = await _fcm.getToken();
+    print(deviceToken);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);
     prefs.setString('deviceToken', deviceToken);

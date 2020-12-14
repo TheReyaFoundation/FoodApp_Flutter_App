@@ -32,6 +32,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   bool _showKMSlider = false;
   bool _isOnlyVeg = false;
   bool isRefresh = false;
+  bool _isDeliveryOnly = false;
 
   void _toggleFilters() {
     if (_showFilter == true) {
@@ -224,7 +225,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                               });
                                               context
                                                   .read<GlobalDishProvider>()
-                                                  .vegOnlyFilter(value);
+                                                  .filterDishes(
+                                                      isDeliveryOnly:
+                                                          _isDeliveryOnly,
+                                                      isVegOnly: _isOnlyVeg);
                                               setState(() {});
                                             },
                                           ),
@@ -241,6 +245,30 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                             Icon(Icons.arrow_drop_down)
                                           ],
                                         ),
+                                      ),
+                                      //Delivery Filter
+                                      SizedBox(width: 5.0),
+                                      Text('Delivery').tr(),
+                                      SizedBox(width: 5.0),
+                                      Switch(
+                                        value: _isDeliveryOnly,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            _isDeliveryOnly = value;
+                                            if (value == true) {
+                                              isRefresh = true;
+                                            } else {
+                                              isRefresh = false;
+                                            }
+                                          });
+                                          context
+                                              .read<GlobalDishProvider>()
+                                              .filterDishes(
+                                                  isDeliveryOnly:
+                                                      _isDeliveryOnly,
+                                                  isVegOnly: _isOnlyVeg);
+                                          setState(() {});
+                                        },
                                       ),
                                     ],
                                   ),

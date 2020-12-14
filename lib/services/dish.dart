@@ -7,6 +7,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:foodapp_master/services/dish_supply_alarm.dart';
 
 class Dish {
   Future<DishModel> addDish({postBody}) async {
@@ -46,6 +47,7 @@ class Dish {
           deliveryCharge: dishData['deliveryCharge'] ?? '',
           deliveryDistance: dishData['deliveryDistance'] ?? '',
         );
+        await scheduleAlarm(addedDish);
         return addedDish;
       } else {
         return null;

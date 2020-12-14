@@ -107,11 +107,11 @@ class Payment {
       "customerName": customerData['fullName'],
       "customerPhone": customerData['phoneNumber'],
       "deliveryAddress": deliveryAddressData,
-      "deviceToken": prefs.getString('deviceToken'),
       "products": orderBody,
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
+    print(baseBody);
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);

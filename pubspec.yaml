@@ -53,6 +53,7 @@ dependencies:
   firebase_core: ^0.5.2+1
   firebase_auth: ^0.18.4
   firebase_messaging: ^7.0.3
+  flutter_local_notifications: ^3.0.2
 
 
 dev_dependencies:

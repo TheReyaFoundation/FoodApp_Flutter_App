@@ -1,0 +1,35 @@
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
+import 'package:intl/intl.dart';
+import 'package:foodapp_master/models/dish_model.dart';
+
+void scheduleAlarm(DishModel dish) async {
+  var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  String supplyStartTime = '3:22AM, 15 December 2020';
+  var format = DateFormat("h:mma, dd MMMM yyyy");
+  DateTime startTime = format.parse(supplyStartTime);
+  var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
+  // var dateTime = tz.TZDateTime.parse(tz.local, startTime.toString());
+  var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+      'alarm_notif', 'alarm_notif', 'Channel for alarm notification',
+      sound: RawResourceAndroidNotificationSound('moto_v3'),
+      importance: Importance.high);
+  var iosPlatformChannelSpecifics = IOSNotificationDetails(
+      sound: 'moto_v3',
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: true);
+  var platformChannelSpecifics = NotificationDetails(
+      android: androidPlatformChannelSpecifics,
+      iOS: iosPlatformChannelSpecifics);
+  await flutterLocalNotificationsPlugin.zonedSchedule(
+      1,
+      'Reminder For Dish Supply',
+      'One or more of your dish supply time has been started',
+      dateTime,
+      platformChannelSpecifics,
+      androidAllowWhileIdle: true,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime);
+}
