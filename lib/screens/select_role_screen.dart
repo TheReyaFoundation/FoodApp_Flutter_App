@@ -214,7 +214,7 @@ class SelectRoleScreen extends StatelessWidget {
       ),
       // floatingActionButton: FloatingActionButton(
       //   onPressed: () async {
-      //     await scheduleAlarm();
+      //     await showNotification('');
       //   },
       //   child: Icon(Icons.ac_unit),
       // ),

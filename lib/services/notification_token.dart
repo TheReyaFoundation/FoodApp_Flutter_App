@@ -2,20 +2,20 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:foodapp_master/services/user_account.dart';
+import 'package:foodapp_master/services/dish_supply_alarm.dart';
 
 class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {
     final FirebaseMessaging _fcm = FirebaseMessaging();
     String deviceToken = await _fcm.getToken();
-    print(deviceToken);
+    // print(deviceToken);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);
     prefs.setString('deviceToken', deviceToken);
     _fcm.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");
-        Scaffold.of(context)
-            .showSnackBar(SnackBar(content: Text("Notification")));
+        await showNotification(message);
       },
       onLaunch: (Map<String, dynamic> message) async {
         print("onLaunch: $message");

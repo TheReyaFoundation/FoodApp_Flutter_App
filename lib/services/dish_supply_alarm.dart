@@ -33,3 +33,22 @@ void scheduleAlarm(DishModel dish) async {
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime);
 }
+
+void showNotification(var message) async {
+  var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
+  var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+      'alarm_notif', 'alarm_notif', 'Channel for alarm notification',
+      importance: Importance.high);
+  var iosPlatformChannelSpecifics = IOSNotificationDetails(
+      presentAlert: true, presentBadge: true, presentSound: true);
+  var platformChannelSpecifics = NotificationDetails(
+      android: androidPlatformChannelSpecifics,
+      iOS: iosPlatformChannelSpecifics);
+  await flutterLocalNotificationsPlugin.show(
+      0,
+      message['notification']['title'],
+      message['notification']['body'],
+      platformChannelSpecifics,
+      payload: 'default_sound');
+}
