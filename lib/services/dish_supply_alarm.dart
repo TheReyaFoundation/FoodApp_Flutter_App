@@ -9,8 +9,8 @@ void scheduleAlarm(DishModel dish) async {
   String supplyStartTime = dish.dishSupplyStartDateTime;
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime startTime = format.parse(supplyStartTime);
-  var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
-  // var dateTime = tz.TZDateTime.parse(tz.local, startTime.toString());
+  // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
+  var dateTime = tz.TZDateTime.parse(tz.local, startTime.toString());
   var androidPlatformChannelSpecifics = AndroidNotificationDetails(
       'alarm_notif', 'alarm_notif', 'Channel for alarm notification',
       sound: RawResourceAndroidNotificationSound('moto_v3'),
