@@ -111,7 +111,6 @@ class Payment {
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
-    print(baseBody);
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);

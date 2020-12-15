@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/image_slider.dart';
@@ -210,7 +211,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                     children: [
                                       Row(
                                         children: [
-                                          Text('Veg Only').tr(),
+                                          Text(
+                                            'Veg Only',
+                                            style: TextStyle(
+                                                fontSize:
+                                                    screenSize.width * 0.03),
+                                          ).tr(),
                                           SizedBox(width: 5.0),
                                           Switch(
                                             value: _isOnlyVeg,
@@ -234,21 +240,33 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                           ),
                                         ],
                                       ),
-                                      Text('Distance: ').tr(),
+                                      Text(
+                                        'Distance: ',
+                                        style: TextStyle(
+                                            fontSize: screenSize.width * 0.03),
+                                      ).tr(),
                                       SizedBox(width: 5.0),
                                       InkWell(
                                         onTap: _toggleKMSlider,
                                         child: Row(
                                           children: [
                                             Text(
-                                                '${globalDishProvider.radius} km'),
+                                              '${globalDishProvider.radius} km',
+                                              style: TextStyle(
+                                                  fontSize:
+                                                      screenSize.width * 0.03),
+                                            ),
                                             Icon(Icons.arrow_drop_down)
                                           ],
                                         ),
                                       ),
                                       //Delivery Filter
-                                      SizedBox(width: 5.0),
-                                      Text('Delivery').tr(),
+                                      SizedBox(width: 8.0),
+                                      FaIcon(
+                                        FontAwesomeIcons.biking,
+                                        color: kCustomerPrimaryColor,
+                                        size: screenSize.width * 0.035,
+                                      ),
                                       SizedBox(width: 5.0),
                                       Switch(
                                         value: _isDeliveryOnly,

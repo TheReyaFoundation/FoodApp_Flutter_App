@@ -225,6 +225,8 @@ class GlobalDishProvider extends ChangeNotifier {
               element.isHomeDelivery == 'true' && element.foodType == 'veg')
           .toList();
       _filteredDish = vegOnlyAndDeliveryDishes;
+    } else if (!isVegOnly && !isDeliveryOnly) {
+      _filteredDish = _dishList;
     }
   }
 
