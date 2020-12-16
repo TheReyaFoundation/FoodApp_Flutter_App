@@ -55,7 +55,13 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   }
 
   void _openEmail() async {
-    const url = 'mailto:support@fac1world.com?subject=Contact From FOOD APP';
+    final Uri params = Uri(
+      scheme: 'mailto',
+      path: 'support@fac1world.com',
+      query:
+          'subject=Contact From FOOD APP', //&body=App Version 3.23', //add subject and body here
+    );
+    var url = params.toString();
     if (await canLaunch(url)) {
       await launch(url);
     } else {
@@ -111,7 +117,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                         child: CircleAvatar(
                           backgroundColor: Colors.white,
                           child: Text(
-                            _userData != null
+                            (_userData != null &&
+                                    _userData.containsKey('fullName') == true)
                                 ? _userData['fullName'][0].toUpperCase()
                                 : '...',
                             style: TextStyle(
@@ -133,7 +140,9 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      camelize(_userData['fullName']),
+                                      camelize(_userData.containsKey('fullName')
+                                          ? _userData['fullName']
+                                          : "..."),
                                       style: TextStyle(
                                           fontFamily: 'Calibre',
                                           fontWeight: FontWeight.w500,
