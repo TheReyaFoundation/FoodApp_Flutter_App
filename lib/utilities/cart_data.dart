@@ -12,17 +12,28 @@ class CartData extends ChangeNotifier {
   double totalSavedCartValue = 0;
   Map savedCart = {};
   String _currency;
-
   int _cartItemCount = 0;
+  bool _isHomDelivery = false;
+  double _deliveryCharge = 0;
+  Map _deliveryAddressData;
 
   get cartItemCount => _cartItemCount;
   get currency => _currency;
+  get isHomeDelivery => _isHomDelivery;
+  get deliveryCharge => _deliveryCharge;
+  get deliveryAddressData => _deliveryAddressData;
 
   void setCurrency({String currency, bool isListen}) {
     _currency = currency;
     if (isListen) {
       notifyListeners();
     }
+  }
+
+  void setAddress(Map addressData) {
+    _deliveryAddressData = addressData;
+    saveCartLocally();
+    notifyListeners();
   }
 
   void removeSingleDishData(DishModel dish) {
@@ -37,17 +48,65 @@ class CartData extends ChangeNotifier {
     }
   }
 
+  void _refreshHomeDeliveryBool() {
+    bool homDelivery = false;
+    if (cart.length > 0) {
+      for (var item in cart.values.toList()) {
+        if (item['isHomeDelivery'] == 'true') {
+          homDelivery = true;
+        }
+        notifyListeners();
+      }
+      _isHomDelivery = homDelivery;
+    }
+  }
+
+  void toggleHomeDelivery(DishModel dish, String value) async {
+    if (cart.containsKey(dish.productOfferingId)) {
+      cart[dish.productOfferingId]['isHomeDelivery'] = value;
+      //delivery charge
+      double deliveryCharge = 0;
+      Map chefIds = {};
+      for (String dishId in cart.keys) {
+        // print('toggle working');
+        if (cart[dishId]['isHomeDelivery'] == 'true') {
+          if (!chefIds.containsKey(cart[dishId]['chefId'])) {
+            double dc = double.parse(cart[dishId]['deliveryCharge']);
+            chefIds[cart[dishId]['chefId']] = dc;
+          } else {
+            if (chefIds[cart[dishId]['chefId']] <
+                double.parse(cart[dishId]['deliveryCharge'])) {
+              chefIds[cart[dishId]['chefId']] =
+                  double.parse(cart[dishId]['deliveryCharge']);
+            }
+          }
+        }
+      }
+      chefIds.forEach((key, value) {
+        deliveryCharge += value;
+      });
+      _deliveryCharge = deliveryCharge;
+      _refreshHomeDeliveryBool();
+      calculateTotalCartValue();
+      saveCartLocally();
+    }
+  }
+
   void addToCart({DishModel dish}) {
     if (!cart.containsKey(dish.productOfferingId)) {
-      cart[dish.productOfferingId] = {'dish': dish, 'count': 1};
-      _cartItemCount++;
+      cart[dish.productOfferingId] = {
+        'dish': dish,
+        'count': 1,
+        'isHomeDelivery': 'false',
+        'deliveryCharge': dish.deliveryCharge,
+        'chefId': dish.userId
+      };
     } else {
       cart[dish.productOfferingId]['count'] += 1;
-      _cartItemCount++;
     }
     calculateTotalCartValue();
     saveCartLocally();
-    // notifyListeners();
+    countCartItems();
   }
 
   void removeFromCart({DishModel dish}) {
@@ -56,19 +115,35 @@ class CartData extends ChangeNotifier {
       if (cart.containsKey(dish.productOfferingId)) {
         if (cart[dish.productOfferingId]['count'] > 1) {
           cart[dish.productOfferingId]['count'] -= 1;
-          _cartItemCount--;
           calculateTotalCartValue();
           saveCartLocally();
           notifyListeners();
         } else {
-          cart.remove(dish.productOfferingId);
-          _cartItemCount--;
+          if (cart.length == 1) {
+            resetCart();
+          } else {
+            cart.remove(dish.productOfferingId);
+            _refreshHomeDeliveryBool();
+          }
+
           calculateTotalCartValue();
           saveCartLocally();
           notifyListeners();
         }
       }
+      countCartItems();
     }
+  }
+
+  void countCartItems() {
+    int count = 0;
+    if (cart.keys.length > 0) {
+      for (Map item in cart.values) {
+        count += item['count'];
+      }
+    }
+    _cartItemCount = count;
+    notifyListeners();
   }
 
   void getCartItemCount() {}
@@ -79,16 +154,24 @@ class CartData extends ChangeNotifier {
     cart = {};
     savedCart = {};
     _cartItemCount = 0;
+    _deliveryCharge = 0;
+    _deliveryAddressData = null;
+    _isHomDelivery = false;
     saveCartLocally();
     notifyListeners();
   }
 
   void saveCartLocally() async {
-    String rowCart = jsonEncode(cart);
+    String rawCart = jsonEncode(cart);
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString('cart', rowCart);
+    prefs.setString('cart', rawCart);
     Map localCart = jsonDecode(prefs.getString('cart'));
     savedCart = localCart;
+    String rawDeliveryAddress = jsonEncode(_deliveryAddressData);
+    prefs.setString('deliveryAddressData', rawDeliveryAddress);
+    Map savedDeliveryAddressData =
+        jsonDecode(prefs.getString('deliveryAddressData'));
+    _deliveryAddressData = savedDeliveryAddressData;
     saveTotalValue();
     notifyListeners();
   }
@@ -96,24 +179,48 @@ class CartData extends ChangeNotifier {
   void saveTotalValue() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setDouble('localCartValue', totalCartValue);
+    prefs.setDouble('deliveryCharge', _deliveryCharge);
     double totalValue = prefs.getDouble('localCartValue');
+    double deliveryCost = prefs.getDouble('deliveryCharge');
     totalSavedCartValue = totalValue;
+    _deliveryCharge = deliveryCost;
     notifyListeners();
   }
 
   void fetchLocalCart() async {
+    if (savedCart.isNotEmpty && cart.isNotEmpty) {
+      return;
+    }
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String cartData = prefs.getString('cart');
     if (cartData == null) {
       savedCart = {};
+      // cart = {};
     } else {
       Map localCart = jsonDecode(cartData);
       savedCart = localCart;
+      for (var dishId in localCart.keys) {
+        DishModel dish = DishModel.fromJson(localCart[dishId]['dish']);
+        cart[dishId] = {
+          'dish': dish,
+          'count': localCart[dishId]['count'],
+          'isHomeDelivery': localCart[dishId]['isHomeDelivery'],
+          'deliveryCharge': localCart[dishId]['deliveryCharge'],
+          'chefId': localCart[dishId]['chefId']
+        };
+        _cartItemCount += localCart[dishId]['count'];
+      }
+      _refreshHomeDeliveryBool();
     }
     // Map localCart = jsonDecode(cartData);
     // savedCart = localCart;
     double totalValue = prefs.getDouble('localCartValue');
+    double deliveryCost = prefs.getDouble('deliveryCharge');
     totalSavedCartValue = totalValue;
+    _deliveryCharge = deliveryCost;
+    Map savedDeliveryAddressData =
+        jsonDecode(prefs.getString('deliveryAddressData'));
+    _deliveryAddressData = savedDeliveryAddressData;
     notifyListeners();
   }
 
@@ -128,6 +235,7 @@ class CartData extends ChangeNotifier {
         double totalPrice = price * count;
         totalCartValue += totalPrice;
       }
+      totalCartValue += _deliveryCharge;
     } else {
       totalCartValue = 0.0;
     }

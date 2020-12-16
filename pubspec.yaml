@@ -3,7 +3,7 @@ description: A new Flutter application.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.20+21
+version: 1.0.22+23
 
 environment:
   sdk: ">=2.7.0 <3.0.0"
@@ -50,6 +50,10 @@ dependencies:
   upgrader: ^2.7.3
   awesome_dialog: ^1.2.1
   flutter_speed_dial: ^1.2.5
+  firebase_core: ^0.5.2+1
+  firebase_auth: ^0.18.4
+  firebase_messaging: ^7.0.3
+  flutter_local_notifications: ^3.0.2
 
 
 dev_dependencies:

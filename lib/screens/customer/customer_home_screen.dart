@@ -3,11 +3,14 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/image_slider.dart';
 import 'package:foodapp_master/models/dish_model.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
+import 'package:foodapp_master/services/notification_token.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,6 +25,7 @@ class CustomerHomeScreen extends StatefulWidget {
 }
 
 class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  var notificationToken = NotificationToken();
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
@@ -29,6 +33,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   bool _showKMSlider = false;
   bool _isOnlyVeg = false;
   bool isRefresh = false;
+  bool _isDeliveryOnly = false;
 
   void _toggleFilters() {
     if (_showFilter == true) {
@@ -79,6 +84,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     }
   }
 
+  void _resetToCurrentLocation() async {
+    context.read<GlobalDishProvider>().resetAddress(null);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString('searchedLocation', null);
+    context.read<GlobalDishProvider>().fetchDishes();
+  }
+
   @override
   void dispose() {
     _refreshController.dispose();
@@ -88,6 +100,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    var customerData = context.watch<CustomerDataProvider>().customerData;
+    if (customerData != null) {
+      notificationToken.initialize(context, customerData);
+    }
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
     return Scaffold(
       appBar: AppBar(
@@ -121,9 +137,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.location_on),
+            icon: Icon(Icons.gps_fixed),
             onPressed: () async {
-              changeLocation();
+              _resetToCurrentLocation();
             },
           ),
         ],
@@ -195,7 +211,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                     children: [
                                       Row(
                                         children: [
-                                          Text('Veg Only').tr(),
+                                          Text(
+                                            'Veg Only',
+                                            style: TextStyle(
+                                                fontSize:
+                                                    screenSize.width * 0.03),
+                                          ).tr(),
                                           SizedBox(width: 5.0),
                                           Switch(
                                             value: _isOnlyVeg,
@@ -210,23 +231,62 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                               });
                                               context
                                                   .read<GlobalDishProvider>()
-                                                  .vegOnlyFilter(value);
+                                                  .filterDishes(
+                                                      isDeliveryOnly:
+                                                          _isDeliveryOnly,
+                                                      isVegOnly: _isOnlyVeg);
                                               setState(() {});
                                             },
                                           ),
                                         ],
                                       ),
-                                      Text('Distance: ').tr(),
+                                      Text(
+                                        'Distance: ',
+                                        style: TextStyle(
+                                            fontSize: screenSize.width * 0.03),
+                                      ).tr(),
                                       SizedBox(width: 5.0),
                                       InkWell(
                                         onTap: _toggleKMSlider,
                                         child: Row(
                                           children: [
                                             Text(
-                                                '${globalDishProvider.radius} km'),
+                                              '${globalDishProvider.radius} km',
+                                              style: TextStyle(
+                                                  fontSize:
+                                                      screenSize.width * 0.03),
+                                            ),
                                             Icon(Icons.arrow_drop_down)
                                           ],
                                         ),
+                                      ),
+                                      //Delivery Filter
+                                      SizedBox(width: 8.0),
+                                      FaIcon(
+                                        FontAwesomeIcons.biking,
+                                        color: kCustomerPrimaryColor,
+                                        size: screenSize.width * 0.035,
+                                      ),
+                                      SizedBox(width: 5.0),
+                                      Switch(
+                                        value: _isDeliveryOnly,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            _isDeliveryOnly = value;
+                                            if (value == true) {
+                                              isRefresh = true;
+                                            } else {
+                                              isRefresh = false;
+                                            }
+                                          });
+                                          context
+                                              .read<GlobalDishProvider>()
+                                              .filterDishes(
+                                                  isDeliveryOnly:
+                                                      _isDeliveryOnly,
+                                                  isVegOnly: _isOnlyVeg);
+                                          setState(() {});
+                                        },
                                       ),
                                     ],
                                   ),
@@ -236,7 +296,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       value:
                                           globalDishProvider.radius.toDouble(),
                                       min: 1.0,
-                                      max: 20.0,
+                                      max: 30.0,
                                       onChanged: (double value) {
                                         globalDishProvider
                                             .setRadius(value.round());

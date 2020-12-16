@@ -307,6 +307,34 @@ class UserAccount {
     }
   }
 
+  Future<bool> addDeliveryAddress(
+      {@required String userId, @required List<Map> addressList}) async {
+    String url = kApiBaseUrl + '/user/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+
+    Map putBody = {'deliveryAddresses': addressList};
+    var response = await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  Future<bool> addDeviceToken(
+      {@required String userId, @required List<dynamic> tokenList}) async {
+    String url = kApiBaseUrl + '/user/$userId';
+    NetworkHelper networkHelper = NetworkHelper();
+
+    Map putBody = {'deviceTokens': tokenList};
+    var response = await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   void _resetSharedPrefsForUserUpdate() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('userUpdateBasic', '');

@@ -23,6 +23,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../help_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/screens/customer/customer_deliver_addresses.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -35,7 +36,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
 
   void _sendInvite(String referralCode) {
     Share.share(
-        'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nReferral Code: $referralCode');
+        'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\n\nAndroid Play Store\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nIOS App Store\nhttps://apps.apple.com/app/fac-kitchen-food-app/id1532452418\n\nReferral Code: $referralCode');
   }
 
   void _sendReferralCode(String referralCode) {
@@ -94,6 +95,40 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
     } else {
       throw 'Could not launch $url';
     }
+  }
+
+  Future<void> _logoutConfirmDialog(context) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Are you sure?').tr(),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text('Press logout to proceed').tr(),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel').tr(),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text('Logout').tr(),
+              onPressed: () {
+                Navigator.of(context).pop();
+                _logOut(context);
+              },
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -247,6 +282,17 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             },
                             text: 'Update Bank Details'.tr(),
                           ),
+                          OptionTextLink(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (context) =>
+                                        CustomerDeliveryAddresses()),
+                              );
+                            },
+                            text: 'Delivery Addresses'.tr(),
+                          ),
                         ],
                       ),
                     ),
@@ -317,7 +363,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           ),
                           OptionTextLink(
                             onPressed: () {
-                              _logOut(context);
+                              _logoutConfirmDialog(context);
                             },
                             text: 'Log out'.tr(),
                           ),

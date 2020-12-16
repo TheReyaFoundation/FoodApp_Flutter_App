@@ -19,6 +19,7 @@ import 'package:strings/strings.dart';
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
 import 'order_time_left_text.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
@@ -168,10 +169,21 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               style: TextStyle(
                                 color: Color.fromRGBO(147, 159, 174, 1),
                                 fontFamily: 'Calibre',
-                                fontSize: screenSize.width * 0.04,
+                                fontSize: screenSize.width * 0.035,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
+                            SizedBox(width: 10.0),
+                            if (widget.dish.isHomeDelivery != null &&
+                                widget.dish.isHomeDelivery == 'true')
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 7.0),
+                                child: FaIcon(
+                                  FontAwesomeIcons.biking,
+                                  color: kCustomerPrimaryColor,
+                                  size: screenSize.width * 0.03,
+                                ),
+                              )
                           ],
                         ),
                         Text(
@@ -203,7 +215,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                         '${widget.dish.currency} ${widget.dish.priceWithCommission}',
                     children: <TextSpan>[
                       TextSpan(
-                        text: '\n per serve',
+                        text: '\n ${widget.dish.dishPriceType}',
                         style: TextStyle(fontSize: 10.0),
                       )
                     ],

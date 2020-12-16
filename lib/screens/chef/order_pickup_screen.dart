@@ -28,6 +28,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   String _message;
   String orderStatus;
 
+  List<String> _pickedDishes = [];
+  Map _products;
+
   initState() {
     super.initState();
     orderIdField = TextEditingController();
@@ -50,6 +53,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         orderStatus = userOrders['orderStatus'];
       });
       Map orders = userOrders['productOfferingIds'];
+      setState(() {
+        _products = orders;
+      });
       List<Map> ordersData = [];
       orders.forEach((key, value) async {
         DishModel dish = await Dish().getDish(key);
@@ -57,9 +63,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
           'dish': dish,
           'count': value['count'],
           'price': value['price'],
+          'orderStatus': value['orderStatus'],
         };
         ordersData.add(singleOrder);
-        print(ordersData);
         setState(() {
           orderId = userOrders['orderId'];
           orderPickupList = ordersData;
@@ -78,7 +84,17 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     setState(() {
       _loading = true;
     });
-    bool orderPicked = await Order().updateOrder(orderId);
+    for (String dishId in _products.keys) {
+      if (_pickedDishes.contains(dishId)) {
+        _products[dishId]["orderStatus"] = "picked";
+      } else {
+        if (_products[dishId]["orderStatus"] != 'picked') {
+          _products[dishId]["orderStatus"] = "notPicked";
+        }
+      }
+    }
+    bool orderPicked =
+        await Order().updateOrder(orderId, _products, orderStatus);
     if (orderPicked == true) {
       setState(() {
         _loading = false;
@@ -131,6 +147,11 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   Widget _buildOrderConfirmPickupButton() {
     return LargeButton(
       onPressed: () {
+        if (_pickedDishes.length < 1) {
+          Toast.show('Please select at least one dish to proceed', context,
+              duration: Toast.LENGTH_LONG);
+          return;
+        }
         if (orderStatus == 'captured') {
           updateOrder(userOrderId);
         } else if (orderStatus == 'COD') {
@@ -259,13 +280,58 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                                 orderPickupList.length,
                                 (index) => Column(
                                   children: [
-                                    OrderItemCard(
-                                      dish: orderPickupList[index]['dish'],
-                                      price: orderPickupList[index]['price']
-                                          .toString(),
-                                      count: orderPickupList[index]['count']
-                                          .toString(),
-                                      status: orderStatus,
+                                    Row(
+                                      children: [
+                                        Container(
+                                          width: screenSize.width * 0.75,
+                                          child: OrderItemCard(
+                                            dish: orderPickupList[index]
+                                                ['dish'],
+                                            price: orderPickupList[index]
+                                                    ['price']
+                                                .toString(),
+                                            count: orderPickupList[index]
+                                                    ['count']
+                                                .toString(),
+                                            status: orderPickupList[index]
+                                                    ['orderStatus'] ??
+                                                orderStatus,
+                                            showStatus: true,
+                                          ),
+                                        ),
+                                        Spacer(),
+                                        SizedBox(),
+                                        if (orderPickupList[index]
+                                                    ['orderStatus'] ==
+                                                null ||
+                                            orderPickupList[index]
+                                                    ['orderStatus'] ==
+                                                'notPicked')
+                                          Checkbox(
+                                            value: _pickedDishes.contains(
+                                                orderPickupList[index]['dish']
+                                                    .productOfferingId),
+                                            onChanged: (value) {
+                                              String dishId =
+                                                  orderPickupList[index]['dish']
+                                                      .productOfferingId;
+                                              if (value == true &&
+                                                  !_pickedDishes
+                                                      .contains(dishId)) {
+                                                setState(() {
+                                                  _pickedDishes.add(dishId);
+                                                });
+                                              }
+                                              if (value == false &&
+                                                  _pickedDishes
+                                                      .contains(dishId)) {
+                                                setState(() {
+                                                  _pickedDishes.remove(dishId);
+                                                });
+                                              }
+                                            },
+                                          ),
+                                      ],
                                     ),
                                     Divider()
                                   ],

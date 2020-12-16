@@ -10,6 +10,7 @@ import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart
 import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_more_screen.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
+import 'package:foodapp_master/services/notification_token.dart';
 import 'package:foodapp_master/state_management/NearbyDishProvider.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -25,10 +26,12 @@ class CustomerMainScreen extends StatefulWidget {
 }
 
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
+  var notificationToken = NotificationToken();
   int _selectedPage = 0;
 
   initState() {
     super.initState();
+    //fetch local cart
     resetDishImages();
     GlobalDishProvider().fetchDishes();
   }
@@ -71,11 +74,11 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
             ChangeNotifierProvider(
               create: (_) => NearbyDishProvider(),
             ),
+            ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
             ChangeNotifierProvider(create: (_) => UserLocationData()),
             // ChangeNotifierProvider(create: (_) => CartData()),
             ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
             ChangeNotifierProvider(create: (_) => JoinedChefsProvider()),
-            ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
           ],
           child: _buildScreens()[_selectedPage],
         ),

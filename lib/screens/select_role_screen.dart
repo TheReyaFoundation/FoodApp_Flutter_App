@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'chef/chef_intro.dart';
 import 'customer/customer_main_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/services/dish_supply_alarm.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
@@ -211,6 +212,12 @@ class SelectRoleScreen extends StatelessWidget {
           );
         },
       ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () async {
+      //     await showNotification('');
+      //   },
+      //   child: Icon(Icons.ac_unit),
+      // ),
     );
   }
 }

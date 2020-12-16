@@ -31,6 +31,11 @@ class GlobalDishProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void resetAddress(String value) {
+    _address = value;
+    notifyListeners();
+  }
+
   void fetchDishesByRadius() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String searchedLocation = prefs.getString('searchedLocation');
@@ -83,12 +88,27 @@ class GlobalDishProvider extends ChangeNotifier {
         'Long': long,
       };
     } else {
-      _userLatLong = await _getCurrentLatLong();
-      _address = await _getCustomerAddress(_userLatLong);
-      userLocation = {
-        'Lat': _userLatLong.latitude,
-        'Long': _userLatLong.longitude,
-      };
+      if (prefs.getString('searchedLocation') != null) {
+        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+        _address = selectedLocation['Address'];
+        userLocation = {
+          'Lat': double.parse(selectedLocation['Lat']),
+          'Long': double.parse(selectedLocation['Long']),
+        };
+        _userLatLong = LocationData.fromMap({
+          'latitude': double.parse(selectedLocation['Lat']),
+          'longitude': double.parse(selectedLocation['Long'])
+        });
+      } else {
+        _userLatLong = await _getCurrentLatLong();
+        _address = await _getCustomerAddress(_userLatLong);
+        userLocation = {
+          'Lat': _userLatLong.latitude,
+          'Long': _userLatLong.longitude,
+        };
+        _saveCurrentAddress(_userLatLong.latitude.toString(),
+            _userLatLong.longitude.toString(), _address);
+      }
     }
 
     List<DishModel> dishes = await Dish().nearByDishList(
@@ -135,12 +155,23 @@ class GlobalDishProvider extends ChangeNotifier {
         'Long': long,
       };
     } else {
-      _userLatLong = await _getCurrentLatLong();
-      _address = await _getCustomerAddress(_userLatLong);
-      userLocation = {
-        'Lat': _userLatLong.latitude,
-        'Long': _userLatLong.longitude,
-      };
+      if (prefs.getString('searchedLocation') != null) {
+        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+        _address = selectedLocation['Address'];
+        userLocation = {
+          'Lat': double.parse(selectedLocation['Lat']),
+          'Long': double.parse(selectedLocation['Long']),
+        };
+      } else {
+        _userLatLong = await _getCurrentLatLong();
+        _address = await _getCustomerAddress(_userLatLong);
+        userLocation = {
+          'Lat': _userLatLong.latitude,
+          'Long': _userLatLong.longitude,
+        };
+        _saveCurrentAddress(_userLatLong.latitude.toString(),
+            _userLatLong.longitude.toString(), _address);
+      }
     }
 
     List<DishModel> dishes = await Dish().nearByDishList(
@@ -167,18 +198,63 @@ class GlobalDishProvider extends ChangeNotifier {
     }
   }
 
-  void vegOnlyFilter(value) {
-    if (value == true) {
-      List<DishModel> newList = _dishList
+  void _saveCurrentAddress(String lat, String long, String address) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map addressWithLatLong = {
+      'Address': address,
+      'Lat': lat,
+      'Long': long,
+    };
+    prefs.setString('searchedLocation', jsonEncode(addressWithLatLong));
+  }
+
+  void filterDishes({isVegOnly, isDeliveryOnly}) {
+    if (isVegOnly && !isDeliveryOnly) {
+      List<DishModel> vegOnlyDishes = _dishList
           .where((DishModel element) => element.foodType == 'veg')
           .toList();
-      _filteredDish = newList;
-      notifyListeners();
-    } else {
+      _filteredDish = vegOnlyDishes;
+    } else if (!isVegOnly && isDeliveryOnly) {
+      List<DishModel> deliveryDishes = _dishList
+          .where((DishModel element) => element.isHomeDelivery == 'true')
+          .toList();
+      _filteredDish = deliveryDishes;
+    } else if (isVegOnly && isDeliveryOnly) {
+      List<DishModel> vegOnlyAndDeliveryDishes = _dishList
+          .where((DishModel element) =>
+              element.isHomeDelivery == 'true' && element.foodType == 'veg')
+          .toList();
+      _filteredDish = vegOnlyAndDeliveryDishes;
+    } else if (!isVegOnly && !isDeliveryOnly) {
       _filteredDish = _dishList;
-      notifyListeners();
     }
   }
+
+  // void vegOnlyFilter(value) {
+  //   if (value == true) {
+  //     List<DishModel> newList = _dishList
+  //         .where((DishModel element) => element.foodType == 'veg')
+  //         .toList();
+  //     _filteredDish = newList;
+  //     notifyListeners();
+  //   } else {
+  //     _filteredDish = _dishList;
+  //     notifyListeners();
+  //   }
+  // }
+
+  // void homeDeliveryOnlyFilter(value) {
+  //   if (value == true) {
+  //     List<DishModel> newList = _dishList
+  //         .where((DishModel element) => element.isHomeDelivery == 'true')
+  //         .toList();
+  //     _filteredDish = newList;
+  //     notifyListeners();
+  //   } else {
+  //     _filteredDish = _dishList;
+  //     notifyListeners();
+  //   }
+  // }
 
   void searchDish(String value) {
     if (value.isNotEmpty) {

@@ -8,8 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 class Payment {
-  Future<Map> generateOrderId(int gst, String currency) async {
-    print('generate order');
+  Future<Map> generateOrderId(int gst, String currency, Map customerData,
+      Map deliveryAddressData) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -22,14 +22,20 @@ class Payment {
       if (!orderBody.containsKey(dish.userId)) {
         orderBody[dish.userId] = {
           dish.productOfferingId: {
+            'dishName': dish.productName,
             'price': value['count'] * double.parse(dish.price),
-            'count': value['count']
+            'count': value['count'],
+            'isHomeDelivery': value['isHomeDelivery'],
+            'deliveryCharge': dish.deliveryCharge,
           }
         };
       } else {
         orderBody[dish.userId][dish.productOfferingId] = {
+          'dishName': dish.productName,
           'price': value['count'] * double.parse(dish.price),
-          'count': value['count']
+          'count': value['count'],
+          'isHomeDelivery': value['isHomeDelivery'],
+          'deliveryCharge': dish.deliveryCharge,
         };
       }
     });
@@ -41,9 +47,13 @@ class Payment {
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
       "userId": prefs.getString('customerId'),
+      "customerName": customerData['fullName'],
+      "customerPhone": customerData['phoneNumber'],
+      "deliveryAddress": deliveryAddressData,
       "products": orderBody,
       "createdOn": today.toString(),
     };
+    print(baseBody);
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
@@ -55,7 +65,8 @@ class Payment {
     }
   }
 
-  Future<Map> generateCODOrder(int gst, String currency) async {
+  Future<Map> generateCODOrder(int gst, String currency, Map customerData,
+      Map deliveryAddressData) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -68,14 +79,20 @@ class Payment {
       if (!orderBody.containsKey(dish.userId)) {
         orderBody[dish.userId] = {
           dish.productOfferingId: {
+            'dishName': dish.productName,
             'price': value['count'] * double.parse(dish.price),
-            'count': value['count']
+            'count': value['count'],
+            'isHomeDelivery': value['isHomeDelivery'],
+            'deliveryCharge': dish.deliveryCharge,
           }
         };
       } else {
         orderBody[dish.userId][dish.productOfferingId] = {
+          'dishName': dish.productName,
           'price': value['count'] * double.parse(dish.price),
-          'count': value['count']
+          'count': value['count'],
+          'isHomeDelivery': value['isHomeDelivery'],
+          'deliveryCharge': dish.deliveryCharge,
         };
       }
     });
@@ -87,6 +104,9 @@ class Payment {
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
       "userId": prefs.getString('customerId'),
+      "customerName": customerData['fullName'],
+      "customerPhone": customerData['phoneNumber'],
+      "deliveryAddress": deliveryAddressData,
       "products": orderBody,
       "createdOn": today.toString(),
       "paymentMode": "COD"

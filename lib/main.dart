@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/providers/country_data_provider.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'package:foodapp_master/screens/select_role_screen.dart';
@@ -8,9 +7,16 @@ import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:foodapp_master/services/local_notification.dart';
 
-void main() {
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
+
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LocalNotification localNotification = LocalNotification();
+  await localNotification.init();
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   runApp(
@@ -32,12 +38,16 @@ void main() {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        // FutureProvider(create: (_) => CountryDataProvider().getCountryData()),
         ChangeNotifierProvider(create: (_) => GstAndCommissionProvider()),
         ChangeNotifierProvider(create: (_) => CartData()),
       ],

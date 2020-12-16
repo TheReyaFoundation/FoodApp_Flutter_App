@@ -1,12 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-
-const kApiHeaders = {
-  'X-api-key': 'FUNPXVdIK11wZ1APJpPsD9nk9eTNY9XhwBpY9289',
-};
 
 class NetworkHelper {
   Future getData(url) async {
