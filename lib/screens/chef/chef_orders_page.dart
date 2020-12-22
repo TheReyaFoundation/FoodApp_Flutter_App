@@ -27,8 +27,7 @@ class ChefOrdersPage extends StatefulWidget {
 
 class _ChefOrdersPageState extends State<ChefOrdersPage> {
   var notificationToken = NotificationToken();
-  RefreshController _refreshController =
-      RefreshController(initialRefresh: false);
+  RefreshController _refreshController = RefreshController(initialRefresh: false);
   bool _disposed = false;
   String orderId;
   List<Map> orderPickupList = [];

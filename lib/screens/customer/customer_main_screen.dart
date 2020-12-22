@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:foodapp_master/providers/NearbyDishProvider.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'package:foodapp_master/providers/joined_chefs_provider.dart';
@@ -9,9 +10,8 @@ import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
 import 'package:foodapp_master/screens/customer/customer_more_screen.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
+import 'file:///C:/Users/Jayant%20Dhingra/Desktop/grevity/nexgen/FoodApp_Flutter_App/lib/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/state_management/NearbyDishProvider.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/user_location_data.dart';

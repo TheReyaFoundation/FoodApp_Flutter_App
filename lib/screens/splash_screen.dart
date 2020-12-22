@@ -5,7 +5,7 @@ import 'package:foodapp_master/providers/country_data_provider.dart';
 import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
-import 'select_role_screen.dart';
+import 'select_role_screen/select_role_screen.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'dart:io';
 import 'package:upgrader/upgrader.dart';

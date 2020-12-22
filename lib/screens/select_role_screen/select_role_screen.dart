@@ -5,10 +5,12 @@ import 'package:foodapp_master/screens/customer/customer_intro.dart';
 import 'package:foodapp_master/screens/login_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'chef/chef_intro.dart';
-import 'customer/customer_main_screen.dart';
+import '../chef/chef_intro.dart';
+import '../customer/customer_main_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/services/dish_supply_alarm.dart';
+
+import 'components/select_role_button.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
@@ -61,16 +63,7 @@ class SelectRoleScreen extends StatelessWidget {
                       SizedBox(
                         height: pHeight * 0.005,
                       ),
-                      // Text(
-                      //   'You want to continue as:',
-                      //   textAlign: TextAlign.center,
-                      //   style: TextStyle(
-                      //     fontFamily: 'Calibre',
-                      //     fontSize: pHeight * 0.035,
-                      //     fontWeight: FontWeight.w300,
-                      //     color: Colors.white,
-                      //   ),
-                      // ).tr(),
+
                       SizedBox(
                         height: pHeight * 0.025,
                       ),
@@ -121,12 +114,6 @@ class SelectRoleScreen extends StatelessWidget {
                                         }));
                                       }
                                     }
-
-                                    // Navigator.push(
-                                    //     context,
-                                    //     MaterialPageRoute(
-                                    //         builder: (context) =>
-                                    //             CustomerMainScreen()));
                                   },
                                 ),
                                 SizedBox(height: pHeight * 0.03),
@@ -212,16 +199,11 @@ class SelectRoleScreen extends StatelessWidget {
           );
         },
       ),
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: () async {
-      //     await showNotification('');
-      //   },
-      //   child: Icon(Icons.ac_unit),
-      // ),
     );
   }
 }
 
+//todo refactor below code
 Future<bool> getChefIntroFlag() async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
   bool hasSeenChefIntro = prefs.getBool('hasSeenChefIntro') ?? false;
@@ -240,32 +222,4 @@ Future<bool> isCustomerLoggedIn() async {
   return userPhone != null ? true : false;
 }
 
-class RoleSelectButton extends StatelessWidget {
-  final String imagePath;
-  final String label;
-  final Function onPress;
 
-  RoleSelectButton({this.imagePath, this.label, this.onPress});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onPress,
-      child: Container(
-        child: Column(
-          children: <Widget>[
-            Image.asset(
-              imagePath,
-              height: 170.0,
-            ),
-            Text(
-              label,
-              style: TextStyle(
-                  fontFamily: 'Calibre', fontSize: 20.0, color: kButtonColor),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

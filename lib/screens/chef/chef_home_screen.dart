@@ -7,7 +7,7 @@ import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:foodapp_master/screens/chef/chef_dashboard_page.dart';
 import 'package:foodapp_master/screens/chef/chef_more_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_orders_page.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
+import 'file:///C:/Users/Jayant%20Dhingra/Desktop/grevity/nexgen/FoodApp_Flutter_App/lib/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/components/my_flutter_app_icons.dart';
 import 'package:provider/provider.dart';

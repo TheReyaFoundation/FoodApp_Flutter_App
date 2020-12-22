@@ -11,7 +11,7 @@ import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart'
 import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:foodapp_master/screens/onboarding_help.dart';
 import 'package:foodapp_master/screens/privacy_policy.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
+import 'file:///C:/Users/Jayant%20Dhingra/Desktop/grevity/nexgen/FoodApp_Flutter_App/lib/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/screens/terms_and_conditions.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';

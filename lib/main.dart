@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
+import 'file:///C:/Users/Jayant%20Dhingra/Desktop/grevity/nexgen/FoodApp_Flutter_App/lib/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';

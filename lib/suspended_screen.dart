@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SuspendedScreen extends StatelessWidget {
-  _openEmail() async {
-    const url = 'mailto:support@fac1world.com?subject=Contact From FOOD APP';
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
+
+  // _openEmail() async {
+  //   const url = 'mailto:support@fac1world.com?subject=Contact From FOOD APP';
+  //   if (await canLaunch(url)) {
+  //     await launch(url);
+  //   } else {
+  //     throw 'Could not launch $url';
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
