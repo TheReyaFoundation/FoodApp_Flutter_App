@@ -3,6 +3,7 @@ import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
 import 'file:///C:/Users/Jayant%20Dhingra/Desktop/grevity/nexgen/FoodApp_Flutter_App/lib/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/utilities/cart_data.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:provider/provider.dart';
 import 'screens/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -17,6 +18,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LocalNotification localNotification = LocalNotification();
   await localNotification.init();
+  PreferenceUtils.init();
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   runApp(

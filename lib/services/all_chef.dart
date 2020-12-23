@@ -8,13 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class AllChef {
   Future getChefs() async {
-    String url =
-        kApiBaseUrl + '/getUsersByTypeAndStatus/provider_consumer/Active';
+    String url = kApiBaseUrl + '/getUsersByTypeAndStatus/provider_consumer/Active';
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
-      var responseData = jsonDecode(response.body);
+      var responseData = jsonDecode( response.body);
       return responseData['users'];
     } else {
       return null;
