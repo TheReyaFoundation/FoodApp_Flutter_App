@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/kitchen_card.dart';
-import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/joined_chefs_provider.dart';
 import 'package:foodapp_master/screens/customer/kitchen_search.dart';
 import 'package:foodapp_master/services/all_chef.dart';
@@ -9,11 +8,11 @@ import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerFavKitchenScreen extends StatefulWidget {
   @override
@@ -24,14 +23,6 @@ class CustomerFavKitchenScreen extends StatefulWidget {
 class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
   bool _loading = false;
   Map _userData;
-
-  @override
-  void initState() {
-    super.initState();
-    if (mounted) {
-      // _getJoinedProviders();
-    }
-  }
 
   void searchAllChefs() async {
     setState(() {
@@ -69,8 +60,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
 
   Future<void> _getUserData() async {
     setState(() => _loading = true);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String getCurrentUserPhone = prefs.getString('customerPhone');
+    String getCurrentUserPhone = PreferenceUtils.getString('customerPhone');
     var userDetails =
         await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
 
@@ -84,6 +74,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final JoinedChefsProvider joinedChefsProvider =
         context.watch<JoinedChefsProvider>();
@@ -91,12 +82,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         context.watch<JoinedChefsProvider>().filteredChefs;
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
-        title: Text(
-          'My Fav Kitchens',
-          style: kWhiteText,
-        ).tr(),
-        backgroundColor: kCustomerPrimaryColor,
+        title: Text('My Fav Kitchens').tr(),
         actions: [
           GestureDetector(
             onTap: () {
@@ -106,11 +92,8 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
               children: [
                 Text(
                   'ADD',
-                  style: TextStyle(
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white,
-                  ),
+                  style: theme.textTheme.bodyText1.copyWith(
+                      color: Colors.white, fontWeight: FontWeight.w400),
                 ).tr(),
               ],
             ),
@@ -128,7 +111,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         child: Column(
           children: [
             SizedBox(height: 10.0),
-            DishSearchHeader(
+            SearchHeader(
               onSearch: (value) {
                 joinedChefsProvider.searchJoinedChefs(value);
               },
@@ -143,19 +126,11 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                   children: [
                     Text(
                       'My Favourite Kitchens',
-                      style: TextStyle(
-                        fontFamily: 'Calibre',
-                        fontWeight: FontWeight.w500,
-                        fontSize: screenSize.width * 0.05,
-                      ),
+                      style: theme.textTheme.headline2,
                     ).tr(),
                     Text(
                       'Your handpicked chefs',
-                      style: TextStyle(
-                          fontSize: screenSize.width * 0.045,
-                          fontFamily: 'Calibre',
-                          fontWeight: FontWeight.w500,
-                          color: Color.fromRGBO(147, 159, 174, 1)),
+                      style: theme.textTheme.subtitle2,
                     ).tr(),
                     SizedBox(height: 20.0),
                   ],
@@ -194,11 +169,12 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                   Icon(
                                     Icons.restaurant_menu,
                                     color: Colors.black12,
-                                    size: 100.0,
+                                    size: screenSize.width * 0.25,
                                   ),
                                   Text(
                                     'No Chefs Added',
-                                    style: kSecondaryLabelStyle,
+                                    style: theme.textTheme.headline3
+                                        .copyWith(color: kLightColor),
                                   ).tr()
                                 ],
                               ),

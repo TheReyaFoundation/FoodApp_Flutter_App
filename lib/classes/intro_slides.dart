@@ -8,6 +8,7 @@ class IntroSlide extends StatelessWidget {
   final String description;
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     final pHeight = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
       child: Column(
@@ -27,12 +28,8 @@ class IntroSlide extends StatelessWidget {
             child: Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: kPrimaryColor,
-                fontFamily: 'Calibre',
-                fontWeight: FontWeight.w500,
-                fontSize: 20.0,
-              ),
+              style:
+                  theme.textTheme.headline2.copyWith(color: kChefPrimaryColor),
             ),
           ),
           SizedBox(height: 10.0),
@@ -40,7 +37,7 @@ class IntroSlide extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Text(
               description,
-              style: kSecondaryTextStyle,
+              style: theme.textTheme.subtitle2,
               textAlign: TextAlign.center,
             ),
           ),

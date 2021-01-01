@@ -59,7 +59,7 @@ class UserAccount {
       'addresses': [formattedAddress],
       'banks': [],
     };
-    print(postBody);
+    print(jsonEncode(postBody));
     var response = await networkHelper.postData(url: url, postBody: postBody);
     print(response.statusCode);
     if (response.statusCode == 200) {
@@ -84,7 +84,7 @@ class UserAccount {
       'referredBy': userData['referredBy'],
       'banks': [],
     };
-    print('preRegisterResponse: $postBody');
+    print('preRegisterConsumer: ${jsonEncode(postBody)}');
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);

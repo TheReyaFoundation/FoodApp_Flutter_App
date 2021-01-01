@@ -4,8 +4,8 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:easy_localization/easy_localization.dart';
 
-class DishSearchHeader extends StatefulWidget {
-  DishSearchHeader(
+class SearchHeader extends StatefulWidget {
+  SearchHeader(
       {this.text,
       @required this.onSearch,
       this.onTap,
@@ -18,10 +18,10 @@ class DishSearchHeader extends StatefulWidget {
   final IconData icon;
 
   @override
-  _DishSearchHeaderState createState() => _DishSearchHeaderState();
+  _SearchHeaderState createState() => _SearchHeaderState();
 }
 
-class _DishSearchHeaderState extends State<DishSearchHeader> {
+class _SearchHeaderState extends State<SearchHeader> {
   var searchInput = TextEditingController();
   stt.SpeechToText speech;
   initState() {
@@ -68,7 +68,6 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
   TextField _buildSearchInput() {
     return TextField(
       controller: searchInput,
-      style: kInputTextStyle,
       decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 15.0),
           hintText: 'Search'.tr(),
@@ -76,7 +75,7 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
             onTap: widget.onVoiceSearch,
             child: Icon(
               Icons.search,
-              color: kBlackIconColor,
+              color: Colors.black54,
             ),
           ),
           border: InputBorder.none),
@@ -121,7 +120,7 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
                 icon: _isListening == false
                     ? Icon(
                         Icons.keyboard_voice,
-                        color: kBlackIconColor,
+                        color: kCustomerPrimaryColor,
                       )
                     : SpinKitDoubleBounce(
                         color: kCustomerPrimaryColor,

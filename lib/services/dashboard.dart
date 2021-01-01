@@ -55,7 +55,6 @@ class Dashboard {
     String url = kApiBaseUrl +
         '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today';
     http.Response response = await networkHelper.getData(url);
-
     if (response.statusCode == 200) {
       var data = jsonDecode(response.body);
       return data;

@@ -1,7 +1,5 @@
 import 'dart:io';
-
 import 'package:intl/intl.dart';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +8,6 @@ import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
@@ -22,12 +19,10 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -95,9 +90,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   DateTime selectedOrderCloseTime;
   DateTime selectedSupplyStartTime;
 
-  String url =
-      'https://i3qheipigl.execute-api.us-east-1.amazonaws.com/default/getPresignedUrl';
-
   initState() {
     super.initState();
     _getUserData();
@@ -106,6 +98,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   String selectedUnit;
 
+  //fetch saved dishes
   void _getTemplates() async {
     var response = await Dish().dishTemplates();
     if (response != null) {
@@ -116,6 +109,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
+  //get user data
   void _getUserData() async {
     setState(() => _loading = true);
     String currentUserPhone = await UserData().getCurrentUserPhone();
@@ -129,6 +123,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
+  // toggle My clients / local
   void _toggleIsLocal() {
     setState(() {
       if (_isLocalSelected == true) {
@@ -140,6 +135,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     });
   }
 
+  //toggle all users / global
   void _toggleIsGlobal() {
     setState(() {
       if (_isGlobalSelected == true) {
@@ -151,6 +147,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     });
   }
 
+  //calculate total item quantity local + global
   int _calculateTotal() {
     if (_localServeCount == null) {
       _localServeCount = 0;
@@ -161,6 +158,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return _localServeCount + _globalServeCount;
   }
 
+  //pick gallery image
   Future<void> _pickGalleryImage() async {
     ImagePicker picker = ImagePicker();
     try {
@@ -182,6 +180,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
+  //pick image from camera
   Future<void> _pickCameraImage() async {
     ImagePicker picker = ImagePicker();
     try {
@@ -203,6 +202,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
+  //Remove uploaded image from list
   void _removeUploadedImage(index) {
     if (_imagesList != null && _imagesList.length > 0) {
       setState(() {
@@ -212,7 +212,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
-  void _showUploadImageOptions() {
+  //show bottom sheet for image upload option, gallery / Camera
+  void _showUploadImageOptions(ThemeData theme) {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -244,7 +245,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'UPLOAD DISH IMAGES',
-                      style: kWhiteText,
+                      style: theme.textTheme.bodyText1
+                          .copyWith(color: Colors.white),
                     ).tr(),
                   ),
                 ),
@@ -267,24 +269,24 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField<String> _buildDishTemplateDropDown() {
+  // this will show all the saved dishes where user can pre fill
+  DropdownButtonFormField<String> _buildDishTemplateDropDown(ThemeData theme) {
     return DropdownButtonFormField(
       isExpanded: true,
-      // value: _selectedPriceType ?? _priceTypeList[0],
       hint: Text(
         'Saved Dishes',
-        style: kInputTextStyle,
+        style: theme.textTheme.bodyText1,
       ),
       onChanged: (value) {},
       items: templates.map((DishModel dish) {
         return DropdownMenuItem<String>(
           value: dish.productName,
           onTap: () {
-            _dataPrefil(dish);
+            _dataPreFill(dish);
           },
           child: new Text(
             dish.productName,
-            style: kInputTextStyle,
+            style: theme.textTheme.bodyText1,
             overflow: TextOverflow.ellipsis,
           ),
         );
@@ -292,20 +294,15 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  static final validCharacters = RegExp(r'^[A-Za-z0-9 ]+$');
-
-  TextFormField _buildDishNameInput() {
+  TextFormField _buildDishNameInput(ThemeData theme) {
     return TextFormField(
       controller: _dishNameInput,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       maxLength: 50,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter the dish name';
         }
-        // if (!validCharacters.hasMatch(value)) {
-        //   return 'Please enter a valid dish name';
-        // }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
@@ -320,10 +317,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishPriceInput() {
+  TextFormField _buildDishPriceInput(ThemeData theme) {
     return TextFormField(
       controller: _priceInput,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter the dish amount';
@@ -349,7 +346,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField<String> _buildPriceTypeDropDownInput() {
+  DropdownButtonFormField<String> _buildPriceTypeDropDownInput(
+      ThemeData theme) {
     return DropdownButtonFormField(
       value: _selectedPriceType ?? _priceTypeList[0],
       onChanged: (value) {
@@ -362,7 +360,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           value: value,
           child: new Text(
             value,
-            style: kInputTextStyle,
+            style: theme.textTheme.bodyText1,
           ),
         );
       }).toList(),
@@ -384,8 +382,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           }
         });
       },
-      // readOnly: !_isLocalSelected,
-      // initialValue: '0',
       validator: (value) {
         if (_isLocalSelected == true) {
           if (value.isEmpty || value == '0') {
@@ -421,8 +417,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           }
         });
       },
-      // readOnly: !_isGlobalSelected,
-      // initialValue: '0',
       validator: (value) {
         if (_isGlobalSelected == true) {
           if (value.isEmpty || value == '0') {
@@ -452,10 +446,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildIn1ServingInput() {
+  TextFormField _buildIn1ServingInput(ThemeData theme) {
     return TextFormField(
       controller: _dishWeightInput,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter serving weight';
@@ -475,11 +469,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField<String> _buildUnitTypeDropdownInput() {
+  DropdownButtonFormField<String> _buildUnitTypeDropdownInput(ThemeData theme) {
     return DropdownButtonFormField(
       hint: Text(
         'Select unit'.tr(),
-        style: kInputTextStyle,
+        style: theme.textTheme.bodyText1,
       ),
       value: _selectedUnitType ?? _unitType[0],
       onChanged: (value) {
@@ -492,7 +486,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           value: value,
           child: new Text(
             value,
-            style: kInputTextStyle,
+            style: theme.textTheme.bodyText1,
           ),
         );
       }).toList(),
@@ -505,11 +499,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildOrderCloseDateTime(BuildContext context) {
+  TextFormField _buildOrderCloseDateTime(
+      BuildContext context, ThemeData theme) {
     return TextFormField(
       controller: _orderCloseDateTimeInput,
       readOnly: true,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please select order close date & time';
@@ -551,11 +546,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishSupplyStartDateTime(BuildContext context) {
+  TextFormField _buildDishSupplyStartDateTime(
+      BuildContext context, ThemeData theme) {
     return TextFormField(
       controller: _supplyStartDateTimeInput,
       readOnly: true,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please select supply start date & time';
@@ -611,11 +607,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishSupplyCloseDateTime(BuildContext context) {
+  TextFormField _buildDishSupplyCloseDateTime(
+      BuildContext context, ThemeData theme) {
     return TextFormField(
       controller: _supplyCloseDateTimeInput,
       readOnly: true,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please select supply close date & time';
@@ -667,12 +664,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField _buildSupplyLocationDropdownInput(Size screenSize) {
+  DropdownButtonFormField _buildSupplyLocationDropdownInput(
+      Size screenSize, ThemeData theme) {
     return DropdownButtonFormField<Address>(
       isExpanded: true,
       hint: Text(
         'Select unit'.tr(),
-        style: kInputTextStyle,
+        style: theme.textTheme.bodyText1,
       ),
       validator: (value) {
         if (value == null) {
@@ -687,7 +685,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   child: Text(
                     data.address ?? '',
                     overflow: TextOverflow.ellipsis,
-                    style: kInputTextStyle,
+                    style: theme.textTheme.bodyText1,
                   )))
               .toList()
           : null,
@@ -709,12 +707,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDescriptionInput() {
+  TextFormField _buildDescriptionInput(ThemeData theme) {
     int maxLine = 11;
     return TextFormField(
       controller: _descriptionInput,
       maxLines: maxLine,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter a dish description';
@@ -746,7 +744,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           },
           icon: Icon(
             Icons.check_circle,
-            color: _isVeg ? kPrimaryColor : Colors.black45,
+            color: _isVeg ? kChefPrimaryColor : Colors.black45,
           ),
         ),
         SizedBox(height: 10.0),
@@ -760,7 +758,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           },
           icon: Icon(
             Icons.check_circle,
-            color: _isVeg ? Colors.black45 : kPrimaryColor,
+            color: _isVeg ? Colors.black45 : kChefPrimaryColor,
           ),
         ),
         SizedBox(height: 10.0),
@@ -769,18 +767,18 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  Widget _buildHomeDeliveryCheckBox() {
+  Widget _buildHomeDeliveryCheckBox(ThemeData theme) {
     return Row(
       children: [
         Text(
           'Is home delivery available?'.toUpperCase(),
-          style: kPrimaryLabelStyle,
+          style: theme.textTheme.bodyText1,
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 5.0),
           child: Checkbox(
             value: _isHomeDelivery == 'false' ? false : true,
-            activeColor: kPrimaryColor,
+            activeColor: theme.primaryColor,
             onChanged: (value) {
               setState(() {
                 _isHomeDelivery = value.toString();
@@ -792,10 +790,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDeliveryPriceInput() {
+  TextFormField _buildDeliveryPriceInput(ThemeData theme) {
     return TextFormField(
       controller: _deliveryChargeInput,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter delivery charge'.tr();
@@ -816,10 +814,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDeliveryRadiusInput() {
+  TextFormField _buildDeliveryRadiusInput(ThemeData theme) {
     return TextFormField(
       controller: _deliveryRadiusInput,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter delivery distance'.tr();
@@ -840,8 +838,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  //this the main post body which will be sent
   Future<Map> _postBody({isLocal, isGlobal}) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     String servingArea;
     int servingCount;
     if (isLocal == true) {
@@ -856,8 +854,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             100) +
         int.parse(_dishPrice);
     Map postBody = {
-      'userId': prefs.getString('userId'),
-      'phoneNumber': prefs.getString('userPhone'),
+      'userId': PreferenceUtils.getString('userId'),
+      'phoneNumber': PreferenceUtils.getString('userPhone'),
       'productName': _dishName,
       'price': _dishPrice,
       'currency': _userData.currency,
@@ -888,7 +886,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return postBody;
   }
 
-  DropdownButtonFormField _buildPublishDropdownInput() {
+  DropdownButtonFormField _buildPublishDropdownInput(ThemeData theme) {
     return DropdownButtonFormField<String>(
       validator: (value) {
         if (value == null) {
@@ -904,7 +902,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                 data == 'Published'
                     ? 'Activate My Dish'.tr()
                     : 'Save My Dish'.tr(),
-                style: kInputTextStyle,
+                style: theme.textTheme.bodyText1,
               ),
             ),
           )
@@ -989,6 +987,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  //this will generate a new url for the given image key
+  //the url expires in few seconds, so it needs to be saved
   void _getImageUrl() async {
     setState(() => _loading = true);
     if (_imagesList != null) {
@@ -1004,7 +1004,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
-  void _dataPrefil(DishModel dishTemplate) {
+  //this will pre fill the data from the saved dishes
+  void _dataPreFill(DishModel dishTemplate) {
     _dishNameInput.text = dishTemplate.productName;
     _priceInput.text = dishTemplate.price;
     _dishPrice = dishTemplate.price;
@@ -1030,12 +1031,16 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _selectedUnitType = dishTemplate.unitType;
     _selectedPriceType = dishTemplate.dishPriceType;
     setState(() {});
-    // double deductCommission =
-    //     double.parse(dishTemplate.price) -
-    //         ((double.parse(dishTemplate.price) *
-    //                 20) /
-    //             100);
-    // _priceInput.text = deductCommission.toString();
+  }
+
+  String totalPriceWithCommission(String dishPrice, commission) {
+    if (dishPrice != '') {
+      var total =
+          ((int.parse(dishPrice) * commission) / 100) + int.parse(dishPrice);
+      return total.toString();
+    } else {
+      return 0.toString();
+    }
   }
 
   @override
@@ -1053,6 +1058,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final int commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
@@ -1069,37 +1075,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             },
             child: Column(
               children: [
-                // if (templates.length > 0)
-                //   Container(
-                //     padding: EdgeInsets.symmetric(horizontal: 20.0),
-                //     height: 50.0,
-                //     child: ListView.builder(
-                //       scrollDirection: Axis.horizontal,
-                //       itemCount: templates.length,
-                //       itemBuilder: (context, index) {
-                //         DishModel dishTemplate = templates[index];
-                //         return Row(
-                //           children: [
-                //             InkWell(
-                //               onTap: () {
-                //                 _dataPrefil(dishTemplate);
-                //               },
-                //               child: Chip(
-                //                 label: Text(dishTemplate.productName),
-                //               ),
-                //             ),
-                //             SizedBox(
-                //               width: 3.0,
-                //             ),
-                //           ],
-                //         );
-                //       },
-                //     ),
-                //   ),
                 if (templates.length > 0)
                   Container(
                     padding: EdgeInsets.all(20.0),
-                    child: _buildDishTemplateDropDown(),
+                    child: _buildDishTemplateDropDown(theme),
                   ),
                 Container(
                   padding: EdgeInsets.all(20.0),
@@ -1108,22 +1087,25 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildDishNameInput(),
+                        _buildDishNameInput(theme),
                         SizedBox(height: 20.0),
                         _dishPrice != null
-                            ? Text('Total Price:'.tr() +
-                                ' ${_userData?.currency} ${_dishPrice != '' ? ((int.parse(_dishPrice) * commission) / 100) + int.parse(_dishPrice) : 0}')
+                            ? Text(
+                                'Total Price:'.tr() +
+                                    ' ${_userData?.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
+                                style: theme.textTheme.bodyText1,
+                              )
                             : Text(''),
                         SizedBox(height: 5.0),
                         Row(
                           children: [
                             Expanded(
-                              child: _buildDishPriceInput(),
+                              child: _buildDishPriceInput(theme),
                             ),
                             SizedBox(width: 10.0),
                             SizedBox(
-                              width: 150.0,
-                              child: _buildPriceTypeDropDownInput(),
+                              width: screenSize.width * 0.35,
+                              child: _buildPriceTypeDropDownInput(theme),
                             )
                           ],
                         ),
@@ -1132,7 +1114,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           'Total Serving Count:'.tr() +
                               ' ' +
                               '${_calculateTotal()}',
-                          style: kInputTextStyle,
+                          style: theme.textTheme.bodyText1,
                         ),
                         SizedBox(height: 20.0),
                         Row(
@@ -1148,7 +1130,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                                         child: Icon(
                                           Icons.check_circle,
                                           color: (_isLocalSelected == true)
-                                              ? kPrimaryColor
+                                              ? kChefPrimaryColor
                                               : Colors.black45,
                                         ),
                                       ),
@@ -1156,7 +1138,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                                     ),
                                     Text(
                                       'My Clients',
-                                      style: kInputTextStyle,
+                                      style: theme.textTheme.bodyText1,
                                     ).tr(),
                                   ],
                                 ),
@@ -1170,14 +1152,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                                         child: Icon(
                                           Icons.check_circle,
                                           color: (_isGlobalSelected == true)
-                                              ? kPrimaryColor
+                                              ? theme.primaryColor
                                               : Colors.black45,
                                         ),
                                       ),
                                     ),
                                     Text(
                                       'All Users',
-                                      style: kInputTextStyle,
+                                      style: theme.textTheme.bodyText1,
                                     ).tr(),
                                   ],
                                 ),
@@ -1206,40 +1188,41 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           children: [
                             Expanded(
                               flex: 2,
-                              child: _buildIn1ServingInput(),
+                              child: _buildIn1ServingInput(theme),
                             ),
                             SizedBox(width: 10.0),
                             Container(
                               width: 110.0,
-                              child: _buildUnitTypeDropdownInput(),
+                              child: _buildUnitTypeDropdownInput(theme),
                             )
                           ],
                         ),
                         SizedBox(height: 10.0),
-                        _buildOrderCloseDateTime(context),
+                        _buildOrderCloseDateTime(context, theme),
                         SizedBox(height: 10.0),
-                        _buildDishSupplyStartDateTime(context),
+                        _buildDishSupplyStartDateTime(context, theme),
                         SizedBox(height: 10.0),
-                        _buildDishSupplyCloseDateTime(context),
+                        _buildDishSupplyCloseDateTime(context, theme),
                         SizedBox(height: 30.0),
                         Text(
                           'Select Supply Location:'.tr(),
-                          style: kInputTextStyle,
+                          style: theme.textTheme.bodyText1,
                         ),
                         SizedBox(height: 10.0),
-                        _buildSupplyLocationDropdownInput(screenSize),
+                        _buildSupplyLocationDropdownInput(screenSize, theme),
                         SizedBox(height: 20.0),
-                        _buildDescriptionInput(),
+                        _buildDescriptionInput(theme),
                         SizedBox(height: 10.0),
                         _buildVegNonVegToggle(),
                         SizedBox(height: 20.0),
                         Text(
                           'ADD DISH IMAGES',
-                          style: kPrimaryLabelStyle,
+                          style: theme.textTheme.bodyText1,
                         ).tr(),
                         Text(
                           'Upload clear images taken under good lighting.',
-                          style: kSecondaryLabelStyle,
+                          style: theme.textTheme.headline3.copyWith(
+                              color: Color.fromRGBO(147, 159, 174, 1)),
                         ).tr(),
                         SizedBox(height: 20.0),
                         SingleChildScrollView(
@@ -1294,26 +1277,26 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            _showUploadImageOptions();
+                            _showUploadImageOptions(theme);
                           },
                           child: UploadBox(
                             height: 80.0,
                           ),
                         ),
                         SizedBox(height: 20.0),
-                        _buildHomeDeliveryCheckBox(),
+                        _buildHomeDeliveryCheckBox(theme),
                         if (_isHomeDelivery == 'true')
                           Row(
                             children: [
-                              Expanded(child: _buildDeliveryPriceInput()),
+                              Expanded(child: _buildDeliveryPriceInput(theme)),
                               SizedBox(width: 10.0),
                               Expanded(
-                                child: _buildDeliveryRadiusInput(),
+                                child: _buildDeliveryRadiusInput(theme),
                               )
                             ],
                           ),
                         SizedBox(height: 30.0),
-                        _buildPublishDropdownInput(),
+                        _buildPublishDropdownInput(theme),
                         SizedBox(height: 20.0),
                         Center(
                           child: _buildSubmitButton(),

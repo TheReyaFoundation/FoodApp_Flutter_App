@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/invited_member_card.dart';
 import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 
 class ChefInvitedMembersPage extends StatefulWidget {
   @override
@@ -16,6 +15,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('My Clients'),
@@ -28,25 +28,35 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done) {
                 if (snapshot.data != null) {
-                  var filteredMembers = snapshot.data;
-                  print(filteredMembers);
-                  return Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Column(
-                      children: List.generate(filteredMembers.length, (index) {
-                        return filteredMembers[index] != null
-                            ? Column(
-                                children: [
-                                  InvitedMemberCard(
-                                    name: filteredMembers[index]['fullName'],
-                                  ),
-                                  SizedBox(height: 20.0),
-                                ],
-                              )
-                            : SizedBox();
-                      }),
-                    ),
-                  );
+                  if (snapshot.data.length > 0) {
+                    var filteredMembers = snapshot.data;
+                    print(filteredMembers);
+                    return Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: Column(
+                        children:
+                            List.generate(filteredMembers.length, (index) {
+                          return filteredMembers[index] != null
+                              ? Column(
+                                  children: [
+                                    InvitedMemberCard(
+                                      name: filteredMembers[index]['fullName'],
+                                    ),
+                                    SizedBox(height: 20.0),
+                                  ],
+                                )
+                              : SizedBox();
+                        }),
+                      ),
+                    );
+                  } else {
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 50),
+                      child: Center(
+                        child: Text('Opps.. No members found'),
+                      ),
+                    );
+                  }
                 } else {
                   return Center(
                     child: Padding(
@@ -60,7 +70,8 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                           ),
                           Text(
                             'No Members Found',
-                            style: kSecondaryLabelStyle,
+                            style: theme.textTheme.headline3
+                                .copyWith(color: kLightColor),
                           )
                         ],
                       ),

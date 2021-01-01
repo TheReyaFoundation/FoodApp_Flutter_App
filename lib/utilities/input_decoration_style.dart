@@ -13,13 +13,17 @@ class InputStyle {
     return InputDecoration(
       labelText: labelTextStr,
       hintText: hintTextStr,
-      hintStyle: kInputTextStyle,
+      hintStyle: TextStyle(
+        fontSize: 18.0,
+        fontWeight: FontWeight.w600,
+        color: Color.fromRGBO(147, 159, 174, 1),
+      ),
       suffixIcon: suffixIcon != null
           ? IconButton(
               onPressed: onIconTap,
               icon: Icon(
                 suffixIcon,
-                color: kPrimaryColor,
+                color: kChefPrimaryColor,
               ),
             )
           : null,

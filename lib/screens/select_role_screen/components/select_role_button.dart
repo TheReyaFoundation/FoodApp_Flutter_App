@@ -10,6 +10,7 @@ class RoleSelectButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return InkWell(
       onTap: onPress,
       child: Container(
@@ -19,11 +20,9 @@ class RoleSelectButton extends StatelessWidget {
               imagePath,
               height: 170.0,
             ),
-            Text(
-              label,
-              style: TextStyle(
-                  fontFamily: 'Calibre', fontSize: 20.0, color: kButtonColor),
-            ),
+            Text(label,
+                style: theme.textTheme.headline2
+                    .copyWith(color: kChefPrimaryColor)),
           ],
         ),
       ),

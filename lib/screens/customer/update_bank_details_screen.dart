@@ -6,7 +6,6 @@ import 'package:foodapp_master/utilities/banks.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -28,7 +27,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   String _IFSCCode;
   String _message;
 
-  Widget _buildSelectBankInput() {
+  Widget _buildSelectBankInput(ThemeData theme) {
     return ButtonTheme(
       child: DropdownButton(
         hint: Text('Select Bank'),
@@ -38,8 +37,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
           color: Colors.black38,
         ),
         isExpanded: true,
-        style: TextStyle(
-            fontFamily: 'Calibre', fontSize: 20.0, color: Colors.black),
+        style: theme.textTheme.bodyText1,
         value: _bankName,
         onChanged: (value) {
           setState(() {
@@ -61,10 +59,10 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     );
   }
 
-  Widget _buildAccountNumber() {
+  Widget _buildAccountNumber(ThemeData theme) {
     return TextFormField(
       obscureText: true,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter account number';
@@ -87,9 +85,9 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     );
   }
 
-  Widget _buildConfirmAccountNumber() {
+  Widget _buildConfirmAccountNumber(ThemeData theme) {
     return TextFormField(
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (_accountNumber != null) {
           if (value.isEmpty) {
@@ -114,9 +112,9 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     );
   }
 
-  Widget _buildIFSCCodeInput() {
+  Widget _buildIFSCCodeInput(ThemeData theme) {
     return TextFormField(
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter a valid IFSC code';
@@ -179,15 +177,12 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double pWidth = MediaQuery.of(context).size.width;
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
         title: Text(
           'Update Bank Details'.tr(),
-          style: kWhiteText,
         ),
-        backgroundColor: kCustomerPrimaryColor,
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -203,16 +198,13 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
                     key: _bankFormKey,
                     child: Column(
                       children: [
-                        _buildSelectBankInput(),
+                        _buildSelectBankInput(theme),
                         SizedBox(height: 25.0),
-                        _buildAccountNumber(),
+                        _buildAccountNumber(theme),
                         SizedBox(height: 25.0),
-                        _buildConfirmAccountNumber(),
+                        _buildConfirmAccountNumber(theme),
                         SizedBox(height: 25.0),
-                        _buildIFSCCodeInput(),
-                        // SizedBox(height: 30.0),
-                        // bank submit button
-                        // _buildSubmitButton(),
+                        _buildIFSCCodeInput(theme),
                         SizedBox(height: 20.0),
                         ShowMessage(
                           message: _message,

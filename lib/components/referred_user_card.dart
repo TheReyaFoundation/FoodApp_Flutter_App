@@ -1,10 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/name_avatar.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/screens/customer/referral_detail_screen.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 
 class ReferredUserCard extends StatelessWidget {
@@ -25,14 +22,16 @@ class ReferredUserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Row(
       children: [
         Container(
           width: 50.0,
           height: 50.0,
           child: NameAvatar(
-            color:
-                userType == 'customer' ? kCustomerPrimaryColor : kPrimaryColor,
+            color: userType == 'customer'
+                ? kCustomerPrimaryColor
+                : kChefPrimaryColor,
             name: name,
           ),
         ),
@@ -45,37 +44,10 @@ class ReferredUserCard extends StatelessWidget {
                 children: [
                   Text(
                     camelize(name),
-                    style: kDishTitleTextStyle,
+                    style: theme.textTheme.headline2,
                   ),
-                  // Text(
-                  //   'Total Amount Earned',
-                  //   style: TextStyle(fontSize: 10.0),
-                  // ),
-                  // SizedBox(height: 2.0),
-                  // Text('${countryDataModel.currency} $amount',
-                  //     style: TextStyle(
-                  //         fontSize: 12.0,
-                  //         fontWeight: FontWeight.w500,
-                  //         color: accentColor ?? kCustomerPrimaryColor))
                 ],
               ),
-              // Spacer(),
-              // Column(
-              //   children: [
-              //     IconButton(
-              //       onPressed: () {
-              //         Navigator.push(
-              //             context,
-              //             CupertinoPageRoute(
-              //                 builder: (context) => ReferralDetailScreen()));
-              //       },
-              //       icon: Icon(
-              //         Icons.arrow_forward,
-              //         color: accentColor ?? kCustomerPrimaryColor,
-              //       ),
-              //     )
-              //   ],
-              // )
             ],
           ),
         )

@@ -25,7 +25,8 @@ class StepsTitle extends StatelessWidget {
               stepNumber,
               style: TextStyle(
                 fontSize: 12.0,
-                color: (isCompleted == true) ? kPrimaryColor : Colors.white70,
+                color:
+                    (isCompleted == true) ? kChefPrimaryColor : Colors.white70,
               ),
             ),
           ),

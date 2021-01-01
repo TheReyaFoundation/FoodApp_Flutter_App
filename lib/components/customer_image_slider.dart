@@ -100,7 +100,7 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                         height: 10.0,
                         decoration: BoxDecoration(
                           color: _currentPage == index
-                              ? kPrimaryColor
+                              ? kChefPrimaryColor
                               : Colors.white,
                           shape: BoxShape.circle,
                         ),

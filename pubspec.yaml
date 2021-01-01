@@ -13,10 +13,7 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^0.1.3
-  otp_text_field: ^1.0.1
   image_picker: ^0.6.7+14
-  rflutter_alert: ^1.0.3
-  persistent_bottom_nav_bar: ^2.0.5
   share: ^0.6.4+5
   http: ^0.12.2
   modal_progress_hud: ^0.1.3
@@ -26,7 +23,6 @@ dependencies:
   location: ^3.0.0
   intl: ^0.16.1
   cached_network_image: ^2.3.1
-  flutter_switch: ^0.1.1
   latlong: ^0.6.1
   razorpay_flutter: ^1.2.2
   toast: ^0.1.5
@@ -35,7 +31,6 @@ dependencies:
   font_awesome_flutter: ^8.8.1
   month_picker_dialog: ^0.3.2
   speech_to_text: ^2.7.0
-  avatar_glow: ^1.2.0
   google_map_location_picker: ^3.3.5
   url_launcher: ^5.7.2
   webview_flutter: ^1.0.0
@@ -49,12 +44,12 @@ dependencies:
   in_app_update: ^1.1.14
   upgrader: ^2.7.3
   awesome_dialog: ^1.2.1
-  flutter_speed_dial: ^1.2.5
   firebase_core: ^0.5.2+1
   firebase_auth: ^0.18.4
   firebase_messaging: ^7.0.3
   flutter_local_notifications: ^3.0.2
   get_it: ^5.0.3
+  country_code_picker: ^1.7.0
 
 
 dev_dependencies:
@@ -83,10 +78,6 @@ flutter:
     - family: MyFlutterApp
       fonts:
         - asset: assets/icons/MyFlutterApp.ttf
-
-    - family: Inr
-      fonts:
-        - asset: assets/icons/Inr.ttf
 
     - family: PickupIcon
       fonts:

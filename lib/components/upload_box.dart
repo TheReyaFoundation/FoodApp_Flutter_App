@@ -20,7 +20,7 @@ class UploadBox extends StatelessWidget {
         children: [
           Icon(
             Icons.cloud_upload,
-            color: kPrimaryColor,
+            color: kChefPrimaryColor,
             size: 35.0,
           ),
           SizedBox(width: 10.0),

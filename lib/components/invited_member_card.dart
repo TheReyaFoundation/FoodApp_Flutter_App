@@ -10,6 +10,7 @@ class InvitedMemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       child: Row(
         children: [
@@ -18,12 +19,12 @@ class InvitedMemberCard extends StatelessWidget {
               height: 50.0,
               child: NameAvatar(
                 name: name,
-                color: kPrimaryColor,
+                color: kChefPrimaryColor,
               )),
           SizedBox(width: 10.0),
           Text(
             camelize(name),
-            style: kPrimaryLabelStyle,
+            style: theme.textTheme.headline3,
           ),
           Spacer(),
           InkWell(

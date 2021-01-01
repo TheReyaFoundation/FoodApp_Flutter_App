@@ -4,11 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:provider/provider.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/components/small_chip.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:foodapp_master/utilities/address_pick_map.dart';
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:toast/toast.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerDeliveryAddresses extends StatefulWidget {
   @override
@@ -21,8 +21,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
 
   void _addDeliveryAddress(BuildContext context, Map customerData,
       CustomerDataProvider customerProvider) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
+    String customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -75,8 +74,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
   }
 
   void _deleteAddress(CustomerDataProvider customerProvider, int index) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
+    String customerId = PreferenceUtils.getString('customerId');
 
     List<Map> oldDeliveryAddressList = [];
 
@@ -149,8 +147,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
 
   void _setDefaultAddress(
       CustomerDataProvider customerProvider, String createdOn) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
+    String customerId = PreferenceUtils.getString('customerId');
 
     List<Map> oldDeliveryAddressList = [];
 
@@ -187,6 +184,8 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final Size screenSize = MediaQuery.of(context).size;
     return ChangeNotifierProvider<CustomerDataProvider>(
       create: (context) => CustomerDataProvider(),
       child: Consumer<CustomerDataProvider>(
@@ -194,10 +193,8 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
           Map data = customerData.customerData;
           return Scaffold(
             appBar: AppBar(
-              iconTheme: IconThemeData(color: Colors.white),
               title: Text(
                 'Delivery Addresses',
-                style: kWhiteText,
               ).tr(),
               actions: [
                 IconButton(
@@ -207,7 +204,6 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                   icon: Icon(Icons.add),
                 )
               ],
-              backgroundColor: kCustomerPrimaryColor,
             ),
             body: data != null
                 ? ModalProgressHUD(
@@ -231,7 +227,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                       Text(
                                         data['deliveryAddresses'][index]
                                             ['address'],
-                                        style: kPrimaryLabelStyle,
+                                        style: theme.textTheme.bodyText1,
                                       ),
                                       SizedBox(height: 5.0),
                                       (data['deliveryAddresses'][index]
@@ -257,7 +253,6 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                               child: Text(
                                                 'SET DEFAULT',
                                                 style: TextStyle(
-                                                    fontFamily: 'Calibre',
                                                     fontSize: 13.0,
                                                     color: Colors.blue,
                                                     fontWeight:
@@ -291,12 +286,13 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                 children: [
                                   Icon(
                                     Icons.map,
-                                    size: 100.0,
+                                    size: screenSize.width * 0.25,
                                     color: Colors.grey.shade500,
                                   ),
                                   Text(
                                     'Opps... No addresses found, please add a new one',
-                                    style: kSecondaryLabelStyle,
+                                    style: theme.textTheme.headline3
+                                        .copyWith(color: kLightColor),
                                   ).tr(),
                                 ],
                               ),

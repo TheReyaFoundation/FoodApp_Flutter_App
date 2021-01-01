@@ -8,6 +8,7 @@ class DishRatingIconText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Row(
       children: [
         Icon(
@@ -17,7 +18,7 @@ class DishRatingIconText extends StatelessWidget {
         SizedBox(width: 5.0),
         Text(
           '3.5',
-          style: kBoldTextStyle,
+          style: theme.textTheme.headline2,
         )
       ],
     );

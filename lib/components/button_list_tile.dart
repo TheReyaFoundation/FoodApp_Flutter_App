@@ -10,6 +10,7 @@ class ButtonListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return ListTile(
       onTap: onPressed,
       leading: Container(
@@ -20,12 +21,12 @@ class ButtonListTile extends StatelessWidget {
         ),
         child: Icon(
           icon,
-          color: kPrimaryColor,
+          color: kChefPrimaryColor,
         ),
       ),
       title: Text(
         text ?? '',
-        style: kPrimaryLabelStyle,
+        style: theme.textTheme.bodyText1,
       ),
     );
   }

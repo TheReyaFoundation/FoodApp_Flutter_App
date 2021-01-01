@@ -66,6 +66,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     return isClosed() != true
         ? Row(
@@ -74,7 +75,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
                 padding: EdgeInsets.only(bottom: 5.0),
                 child: Icon(
                   Icons.watch_later,
-                  color: kCustomerPrimaryColor,
+                  color: theme.primaryColor,
                   size: 15.0,
                 ),
               ),
@@ -82,16 +83,14 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
               Text(
                 timeLeft,
                 style: TextStyle(
-                    fontFamily: 'Calibre',
                     fontWeight: FontWeight.w500,
                     fontSize: screenSize.width * 0.03,
-                    color: kCustomerPrimaryColor),
+                    color: theme.primaryColor),
               ),
               SizedBox(width: 5.0),
               Text(
                 'Time left to order',
                 style: TextStyle(
-                    fontFamily: 'Calibre',
                     fontSize: screenSize.width * 0.026,
                     fontWeight: FontWeight.w500),
               ),
@@ -99,7 +98,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
           )
         : Text(
             'closed',
-            style: KTextStyle,
+            style: theme.textTheme.headline3.copyWith(color: Colors.red),
           );
   }
 }

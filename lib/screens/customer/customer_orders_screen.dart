@@ -5,7 +5,6 @@ import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/order_model.dart';
 import 'package:foodapp_master/providers/customer_orders_provider.dart';
 import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
-import 'package:foodapp_master/services/order.dart' as order;
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -43,15 +42,13 @@ class CustomerOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
         title: Text(
           'Orders',
-          style: kWhiteText,
         ).tr(),
-        backgroundColor: kCustomerPrimaryColor,
       ),
       body: ChangeNotifierProvider(
         create: (_) => CustomerOrdersProvider(),
@@ -63,7 +60,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Orders History',
-                    style: kPrimaryLabelStyle,
+                    style: theme.textTheme.headline2,
                   ).tr(),
                 ],
               ),
@@ -115,7 +112,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                             },
                                             leading: FaIcon(
                                               FontAwesomeIcons.shoppingBag,
-                                              color: kCustomerPrimaryColor,
+                                              color: theme.primaryColor,
                                             ),
                                             title: Column(
                                               crossAxisAlignment:
@@ -125,17 +122,16 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                 RichText(
                                                   text: TextSpan(
                                                     text: 'Order ID: ',
-                                                    style: DefaultTextStyle.of(
-                                                            context)
-                                                        .style,
+                                                    style: theme
+                                                        .textTheme.headline3
+                                                        .copyWith(
+                                                            color: kLightColor),
                                                     children: <TextSpan>[
                                                       TextSpan(
                                                         text:
                                                             '${data[index].userOrderId}',
-                                                        style: TextStyle(
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
+                                                        style: theme.textTheme
+                                                            .headline3,
                                                       ),
                                                     ],
                                                   ),
@@ -145,24 +141,31 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                   children: [
                                                     Text(
                                                       '${data[index].createdAt.day}/${data[index].createdAt.month}/${data[index].createdAt.year}',
-                                                      style: TextStyle(
-                                                          fontSize: 10.0),
+                                                      style: theme
+                                                          .textTheme.headline4,
                                                     ),
                                                     SizedBox(width: 5.0),
-                                                    SmallChip(
-                                                        label: _orderStatus(
-                                                            data[index]
-                                                                .orderStatus),
-                                                        color: _getStatusColor(
-                                                            data[index]
-                                                                .orderStatus))
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              bottom: 5.0),
+                                                      child: SmallChip(
+                                                          label: _orderStatus(
+                                                              data[index]
+                                                                  .orderStatus),
+                                                          color: _getStatusColor(
+                                                              data[index]
+                                                                  .orderStatus)),
+                                                    )
                                                   ],
                                                 ),
                                                 SizedBox(height: 5.0),
                                               ],
                                             ),
                                             trailing: Text(
-                                                '${data[index].currency ?? '...'} ${data[index].amount}'),
+                                              '${data[index].currency ?? '...'} ${data[index].amount}',
+                                              style: theme.textTheme.headline3,
+                                            ),
                                           ),
                                           Divider(),
                                         ],
@@ -177,11 +180,12 @@ class CustomerOrdersScreen extends StatelessWidget {
                                           Icon(
                                             Icons.restaurant_menu,
                                             color: Colors.black12,
-                                            size: 100.0,
+                                            size: screenSize.width * 0.25,
                                           ),
                                           Text(
                                             'No Orders Yet',
-                                            style: kSecondaryLabelStyle,
+                                            style: theme.textTheme.headline3
+                                                .copyWith(color: kLightColor),
                                           ).tr()
                                         ],
                                       ),

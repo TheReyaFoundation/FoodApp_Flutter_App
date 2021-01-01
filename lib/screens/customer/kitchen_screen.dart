@@ -7,11 +7,8 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/cart_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:strings/strings.dart';
 
@@ -41,7 +38,6 @@ class _KitchenScreenState extends State<KitchenScreen> {
   }
 
   void _getChefData() async {
-    print('fetching user data');
     setState(() => _loading = true);
     Map chefDetails =
         await UserData().getCustomerData(phoneNumber: widget.chefPhone);
@@ -118,7 +114,9 @@ class _KitchenScreenState extends State<KitchenScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final pHeight = MediaQuery.of(context).size.height;
+    final pWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -162,14 +160,14 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                 children: [
                                   Text(
                                     camelize(_chefData['fullName']),
-                                    style: kHeadTextStyle,
+                                    style: theme.textTheme.bodyText1,
                                   ),
                                   Text(
                                     _chefData != null &&
                                             _chefData['address'] != null
                                         ? _chefData['address']
                                         : '',
-                                    style: kSecondaryLabelStyle,
+                                    style: theme.textTheme.headline4,
                                   ),
                                   // DishRatingIconText(),
                                 ],
@@ -268,11 +266,11 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                           Icon(
                                             Icons.restaurant_menu,
                                             color: Colors.black12,
-                                            size: 100.0,
+                                            size: pWidth * 0.25,
                                           ),
                                           Text(
                                             'No Active Dishes Found',
-                                            style: kSecondaryLabelStyle,
+                                            style: theme.textTheme.headline4,
                                           ).tr()
                                         ],
                                       ),
@@ -281,7 +279,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                             SizedBox(height: 20.0),
                             Text(
                               'Our Measure for your Safety',
-                              style: kHeadTextStyle,
+                              style: theme.textTheme.bodyText1,
                             ).tr(),
                             SizedBox(height: 10.0),
                             SingleChildScrollView(

@@ -16,20 +16,21 @@ class LargeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final pWidth = MediaQuery.of(context).size.width;
     return Container(
       height: 55.0,
       width: pWidth * 0.6,
       child: FlatButton(
         onPressed: onPressed,
-        color: color ?? kButtonColor,
+        color: color ?? theme.primaryColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               text ?? '',
-              style: kButtonTextStyle,
+              style: TextStyle(color: Colors.white),
             ),
           ],
         ),

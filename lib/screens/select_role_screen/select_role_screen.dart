@@ -1,31 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/screens/chef/chef_home_screen.dart';
-import 'package:foodapp_master/screens/customer/customer_intro.dart';
-import 'package:foodapp_master/screens/login_screen.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../chef/chef_intro.dart';
-import '../customer/customer_main_screen.dart';
+import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/services/dish_supply_alarm.dart';
-
 import 'components/select_role_button.dart';
+import 'package:provider/provider.dart';
+import 'package:foodapp_master/providers/theme_color_provider.dart';
+import 'package:foodapp_master/screens/select_role_screen/components/custom_divider.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
   @override
   Widget build(BuildContext context) {
     Intl.defaultLocale = 'en_US';
-    final pHeight = MediaQuery.of(context).size.height;
-    final pWidth = MediaQuery.of(context).size.width;
+    final theme = Theme.of(context);
+    final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Colors.white,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
             child: Container(
-              width: pWidth,
+              width: screenSize.width,
               child: Stack(
                 alignment: Alignment.center,
                 children: <Widget>[
@@ -35,8 +30,8 @@ class SelectRoleScreen extends StatelessWidget {
                     child: Image.asset(
                       'assets/images/main_top.png',
                       fit: BoxFit.fill,
-                      height: pHeight * 0.35,
-                      width: pWidth,
+                      height: screenSize.height * 0.35,
+                      width: screenSize.width,
                     ),
                   ),
                   Positioned(
@@ -47,31 +42,16 @@ class SelectRoleScreen extends StatelessWidget {
                   Column(
                     children: <Widget>[
                       //header start
-                      SizedBox(
-                        height: pHeight * 0.125,
-                      ),
+                      SizedBox(height: screenSize.height * 0.125),
                       Text(
                         'Please Select Your Role',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: pHeight * 0.035,
-                          fontWeight: FontWeight.w400,
-                          color: Colors.white,
-                        ),
+                        style: theme.textTheme.headline1
+                            .copyWith(color: Colors.white),
                       ).tr(),
-                      SizedBox(
-                        height: pHeight * 0.005,
-                      ),
-
-                      SizedBox(
-                        height: pHeight * 0.025,
-                      ),
-                      //header end
-
+                      SizedBox(height: screenSize.height * 0.025),
                       Container(
-                        width:
-                            constraints.maxWidth > 700.0 ? 400.0 : pWidth * 0.8,
+                        width: screenSize.width * 0.8,
                         child: Card(
                           elevation: 2,
                           shape: RoundedRectangleBorder(
@@ -84,106 +64,26 @@ class SelectRoleScreen extends StatelessWidget {
                                 RoleSelectButton(
                                   imagePath: 'assets/images/customer@3x.png',
                                   label: 'CUSTOMER'.tr(),
-                                  onPress: () async {
-                                    String role = 'Customer';
-
-                                    SharedPreferences prefs =
-                                        await SharedPreferences.getInstance();
-                                    bool hasSeenIntro =
-                                        prefs.getBool('hasSeenCustomerIntro');
-                                    bool isCustLoggedIn =
-                                        await isCustomerLoggedIn();
-                                    if (hasSeenIntro == false) {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  ConsumerIntro(role: role)));
-                                    } else {
-                                      if (isCustLoggedIn == true) {
-                                        Navigator.push(context,
-                                            MaterialPageRoute(
-                                                builder: (context) {
-                                          return CustomerMainScreen();
-                                        }));
-                                      } else {
-                                        Navigator.push(context,
-                                            MaterialPageRoute(
-                                                builder: (context) {
-                                          return LoginScreen(role: role);
-                                        }));
-                                      }
-                                    }
+                                  onPress: () {
+                                    context
+                                        .read<ThemeColorProvider>()
+                                        .changeThemeColor('customer');
+                                    customerPage(context);
                                   },
                                 ),
-                                SizedBox(height: pHeight * 0.03),
+                                SizedBox(height: screenSize.height * 0.03),
                                 // divider start
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Divider(
-                                        thickness: 2,
-                                        color:
-                                            Colors.deepOrange.withOpacity(0.45),
-                                      ),
-                                    ),
-                                    SizedBox(width: pWidth * 0.05),
-                                    Text(
-                                      'OR'.tr(),
-                                      style: TextStyle(
-                                        fontFamily: 'Calibre',
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: pHeight * 0.02,
-                                        color:
-                                            Colors.deepOrange.withOpacity(0.5),
-                                      ),
-                                    ),
-                                    SizedBox(width: pWidth * 0.05),
-                                    Expanded(
-                                      child: Divider(
-                                        thickness: 2,
-                                        color:
-                                            Colors.deepOrange.withOpacity(0.45),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-
+                                CustomDivider(screenSize: screenSize),
                                 // divider end
-
-                                SizedBox(height: pHeight * 0.03),
+                                SizedBox(height: screenSize.width * 0.03),
                                 RoleSelectButton(
                                   imagePath: 'assets/images/chef@3x.png',
                                   label: 'CHEF'.tr(),
                                   onPress: () async {
-                                    String role = 'Chef';
-                                    // bool hasSeenChefIntro = await getChefIntroFlag();
-                                    bool hasSeenChefIntro = true;
-                                    bool userIsLoggedIn = await isLoggedIn();
-                                    if (hasSeenChefIntro == true) {
-                                      if (userIsLoggedIn == true) {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    ChefHomeScreen()));
-                                      } else {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    LoginScreen(
-                                                      role: role,
-                                                    )));
-                                      }
-                                    } else {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) => ChefIntro(
-                                                    role: role,
-                                                  )));
-                                    }
+                                    context
+                                        .read<ThemeColorProvider>()
+                                        .changeThemeColor('chef');
+                                    chefPage(context);
                                   },
                                 ),
                               ],
@@ -202,24 +102,3 @@ class SelectRoleScreen extends StatelessWidget {
     );
   }
 }
-
-//todo refactor below code
-Future<bool> getChefIntroFlag() async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  bool hasSeenChefIntro = prefs.getBool('hasSeenChefIntro') ?? false;
-  return hasSeenChefIntro;
-}
-
-Future<bool> isLoggedIn() async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  String userPhone = prefs.getString('userPhone');
-  return userPhone != null ? true : false;
-}
-
-Future<bool> isCustomerLoggedIn() async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  String userPhone = prefs.getString('customerPhone');
-  return userPhone != null ? true : false;
-}
-
-

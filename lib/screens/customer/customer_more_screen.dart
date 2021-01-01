@@ -8,22 +8,16 @@ import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
 import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
-import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:foodapp_master/screens/onboarding_help.dart';
-import 'package:foodapp_master/screens/privacy_policy.dart';
-import 'file:///C:/Users/Jayant%20Dhingra/Desktop/grevity/nexgen/FoodApp_Flutter_App/lib/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/terms_and_conditions.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:strings/strings.dart';
-
 import 'package:url_launcher/url_launcher.dart';
-import '../help_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/screens/customer/customer_deliver_addresses.dart';
+import '../select_role_screen/select_role_screen.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -32,7 +26,6 @@ class CustomerMoreScreen extends StatefulWidget {
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   bool _loading = false;
-  String _profileImageUrl;
 
   void _sendInvite(String referralCode) {
     Share.share(
@@ -44,23 +37,19 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   }
 
   void _logOut(context) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString('customerId', null);
-    prefs.setString('customerPhone', null);
-    prefs.setString('customerEmail', null);
+    PreferenceUtils.setString('customerId', null);
+    PreferenceUtils.setString('customerPhone', null);
+    PreferenceUtils.setString('customerEmail', null);
 
-    Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => SelectRoleScreen()),
-        (route) => false);
+    Navigator.pushNamedAndRemoveUntil(
+        context, SelectRoleScreen.id, (route) => false);
   }
 
   void _openEmail() async {
     final Uri params = Uri(
       scheme: 'mailto',
       path: 'support@fac1world.com',
-      query:
-          'subject=Contact From FOOD APP', //&body=App Version 3.23', //add subject and body here
+      query: 'subject=Contact From FOOD APP',
     );
     var url = params.toString();
     if (await canLaunch(url)) {
@@ -133,6 +122,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     Map _userData = context.watch<CustomerDataProvider>().customerData;
     return Scaffold(
       body: ModalProgressHUD(
@@ -142,7 +132,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
             children: [
               Container(
                 padding: EdgeInsets.fromLTRB(20.0, 40.0, 20.0, 20.0),
-                color: kCustomerPrimaryColor,
+                color: theme.primaryColor,
                 child: SafeArea(
                   child: Row(
                     children: [
@@ -159,7 +149,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             style: TextStyle(
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold,
-                                color: kCustomerPrimaryColor),
+                                color: theme.primaryColor),
                           ),
                         ),
                       ),
@@ -178,19 +168,13 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                       camelize(_userData.containsKey('fullName')
                                           ? _userData['fullName']
                                           : "..."),
-                                      style: TextStyle(
-                                          fontFamily: 'Calibre',
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.white,
-                                          fontSize: 22.0),
+                                      style: theme.textTheme.headline2
+                                          .copyWith(color: Colors.white),
                                     ),
                                     Text(
                                       camelize(_userData['phoneNumber']),
-                                      style: TextStyle(
-                                          fontFamily: 'Calibre',
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.white,
-                                          fontSize: 14.0),
+                                      style: theme.textTheme.headline3
+                                          .copyWith(color: Colors.white),
                                     ),
                                   ],
                                 )
@@ -236,7 +220,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             children: [
                               Text(
                                 'Referral Code',
-                                style: kOptionLinkTextStyle,
+                                style: theme.textTheme.headline3,
                               ),
                               // Spacer(),
                               InkWell(
@@ -261,12 +245,12 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                               const EdgeInsets.only(top: 4.0),
                                           child: Text(
                                             '${_userData['referralCode'].toString()}',
-                                            style: kPrimaryLabelStyle,
+                                            style: theme.textTheme.headline3,
                                           ),
                                         ),
                                       )
                                     : SpinKitThreeBounce(
-                                        color: kCustomerPrimaryColor,
+                                        color: theme.primaryColor,
                                         size: 30.0,
                                       ),
                               ),
@@ -306,7 +290,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                         children: [
                           Text(
                             'Language',
-                            style: kOptionLinkTextStyle,
+                            style: theme.textTheme.headline3,
                           ).tr(),
                           Spacer(),
                           LanguageDropdown(
@@ -339,15 +323,6 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             onPressed: _launchPrivacyPolicy,
                             text: 'Privacy Policy'.tr(),
                           ),
-                          // OptionTextLink(
-                          //   onPressed: () {
-                          //     Navigator.push((context),
-                          //         CupertinoPageRoute(builder: (context) {
-                          //       return HelpScreen();
-                          //     }));
-                          //   },
-                          //   text: 'FAQs'.tr(),
-                          // ),
                           OptionTextLink(
                             onPressed: _launchFaq,
                             text: 'FAQs'.tr(),

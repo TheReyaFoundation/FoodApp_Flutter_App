@@ -24,7 +24,7 @@ class StepTab extends StatelessWidget {
                 stepNumber,
                 style: TextStyle(
                   fontSize: 12.0,
-                  color: kPrimaryColor,
+                  color: kChefPrimaryColor,
                 ),
               ),
             ),

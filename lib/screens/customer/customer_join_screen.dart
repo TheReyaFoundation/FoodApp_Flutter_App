@@ -3,7 +3,7 @@ import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/providers/country_data_provider.dart';
-import 'package:foodapp_master/screens/terms_and_conditions.dart';
+
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
@@ -40,9 +40,9 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
   String _email;
   String _referralCode;
 
-  Widget buildNameInput() {
+  Widget buildNameInput(ThemeData theme) {
     return TextFormField(
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter your name'.tr();
@@ -59,15 +59,14 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
     );
   }
 
-  Widget buildPhoneInput() {
+  Widget buildPhoneInput(ThemeData theme) {
     return TextFormField(
       readOnly: true,
       initialValue: widget.phoneNumber,
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       decoration: InputDecoration(
         hintText: 'Mobile Number'.tr(),
         hintStyle: kInputTextStyle,
-        // prefix: Text('+91 ', style: kInputPrefixTextStyle),
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
@@ -78,9 +77,9 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
     );
   }
 
-  Widget buildEmailInput() {
+  Widget buildEmailInput(ThemeData theme) {
     return TextFormField(
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       validator: (value) {
         if (!RegExp(
                 r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
@@ -99,9 +98,9 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
     );
   }
 
-  Widget buildReferralInput() {
+  Widget buildReferralInput(ThemeData theme) {
     return TextFormField(
-      style: kInputTextStyle,
+      style: theme.textTheme.bodyText1,
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Referral Code".tr(),
           hintTextStr: "Referral Code".tr()),
@@ -169,16 +168,14 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
         centerTitle: true,
         title: Text(
           'Join As Customer'.tr(),
-          style: kWhiteText,
         ),
-        backgroundColor: kPrimaryColor,
-        iconTheme: kWhiteAppBarIconColor,
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -191,13 +188,13 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
               child: Column(
                 children: [
                   // full name
-                  buildNameInput(),
+                  buildNameInput(theme),
                   SizedBox(height: 25.0),
-                  buildPhoneInput(),
+                  buildPhoneInput(theme),
                   SizedBox(height: 25.0),
-                  buildEmailInput(),
+                  buildEmailInput(theme),
                   SizedBox(height: 25.0),
-                  buildReferralInput(),
+                  buildReferralInput(theme),
                   SizedBox(height: 30.0),
                   buildSubmitButton(),
                   SizedBox(height: 20.0),
@@ -207,21 +204,13 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
                     children: [
                       Text('By joining, you are agreeing to our').tr(),
                       SizedBox(height: 5.0),
-                      InkWell(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => TermsAndConditions()));
-                        },
-                        child: GestureDetector(
-                          onTap: _launchTermsAndConditionsURL,
-                          child: Text(
-                            'Terms & Conditions'.tr(),
-                            style: TextStyle(color: kPrimaryColor),
-                          ).tr(),
-                        ),
-                      )
+                      GestureDetector(
+                        onTap: _launchTermsAndConditionsURL,
+                        child: Text(
+                          'Terms & Conditions'.tr(),
+                          style: TextStyle(color: kChefPrimaryColor),
+                        ).tr(),
+                      ),
                     ],
                   ),
                   SizedBox(height: 40.0),

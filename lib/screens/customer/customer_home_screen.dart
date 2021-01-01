@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -7,17 +6,15 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
 import 'package:foodapp_master/components/dish_search_header.dart';
 import 'package:foodapp_master/components/image_slider.dart';
-import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
 import 'location_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   @override
@@ -35,19 +32,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   bool isRefresh = false;
   bool _isDeliveryOnly = false;
 
-  void _toggleFilters() {
-    if (_showFilter == true) {
-      setState(() {
-        _showFilter = false;
-        _showKMSlider = false;
-      });
-    } else {
-      setState(() {
-        _showFilter = true;
-      });
-    }
-  }
-
   void _toggleKMSlider() {
     if (_showKMSlider == true) {
       setState(() {
@@ -63,9 +47,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   void changeLocation() async {
     var isLocationSelected =
         await showSearch(context: context, delegate: LocationSearch());
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     if (isLocationSelected != null) {
-      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+      Map selectedLocation =
+          jsonDecode(PreferenceUtils.getString('searchedLocation'));
       context.read<GlobalDishProvider>().fetchDishes(
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
@@ -73,21 +57,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     }
   }
 
-  bool _isClosed(DishModel dish) {
-    DateTime timeNow = DateTime.now();
-    var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(dish.orderCloseDateTime);
-    if (timeNow.isBefore(endTime)) {
-      return false;
-    } else {
-      return true;
-    }
-  }
-
   void _resetToCurrentLocation() async {
     context.read<GlobalDishProvider>().resetAddress(null);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString('searchedLocation', null);
+    PreferenceUtils.setString('searchedLocation', null);
     context.read<GlobalDishProvider>().fetchDishes();
   }
 
@@ -99,6 +71,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     var customerData = context.watch<CustomerDataProvider>().customerData;
     if (customerData != null) {
@@ -107,12 +80,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
         title: Text(
           'Home',
-          style: kWhiteText,
         ).tr(),
-        backgroundColor: kCustomerPrimaryColor,
         actions: [
           GestureDetector(
             onTap: () {
@@ -123,11 +93,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 context.watch<GlobalDishProvider>().address != null
                     ? Text(
                         context.watch<GlobalDishProvider>().address,
-                        style: TextStyle(
-                          fontSize: 14.0,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white,
-                        ),
+                        style: theme.textTheme.headline3.copyWith(
+                            color: Colors.white, fontWeight: FontWeight.w400),
                       )
                     : SpinKitThreeBounce(
                         color: Colors.white,
@@ -151,7 +118,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             child: Column(
               children: [
                 SizedBox(height: 10.0),
-                DishSearchHeader(
+                SearchHeader(
                   onSearch: (value) {
                     globalDishProvider.searchDish(value);
                   },
@@ -172,40 +139,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SizedBox(height: 5.0),
+                            //banners
                             ImageSlider(),
-                            // SizedBox(height: 18.0),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // Row(
-                                //   children: [
-                                //     Text(
-                                //       'Nearby Delicacies',
-                                //       style: TextStyle(
-                                //         fontFamily: 'Calibre',
-                                //         fontWeight: FontWeight.w500,
-                                //         fontSize: screenSize.width * 0.05,
-                                //       ),
-                                //     ).tr(),
-                                //     Spacer(),
-                                //     InkWell(
-                                //       onTap: _toggleFilters,
-                                //       child: Icon(
-                                //         Icons.sort,
-                                //         color: kBlackIconColor,
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
-                                // Text(
-                                //   'Discover unique tastes near you',
-                                //   style: TextStyle(
-                                //       fontSize: screenSize.width * 0.045,
-                                //       fontFamily: 'Calibre',
-                                //       fontWeight: FontWeight.w500,
-                                //       color: Color.fromRGBO(147, 159, 174, 1)),
-                                // ).tr(),
-                                // SizedBox(height: 8.0),
                                 if (_showFilter == true)
                                   Row(
                                     children: [
@@ -213,9 +151,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                         children: [
                                           Text(
                                             'Veg Only',
-                                            style: TextStyle(
-                                                fontSize:
-                                                    screenSize.width * 0.03),
+                                            style: theme.textTheme.headline3
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.w400),
                                           ).tr(),
                                           SizedBox(width: 5.0),
                                           Switch(
@@ -242,8 +181,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       ),
                                       Text(
                                         'Distance: ',
-                                        style: TextStyle(
-                                            fontSize: screenSize.width * 0.03),
+                                        style: theme.textTheme.headline3
+                                            .copyWith(
+                                                fontWeight: FontWeight.w400),
                                       ).tr(),
                                       SizedBox(width: 5.0),
                                       InkWell(
@@ -252,9 +192,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                           children: [
                                             Text(
                                               '${globalDishProvider.radius} km',
-                                              style: TextStyle(
-                                                  fontSize:
-                                                      screenSize.width * 0.03),
+                                              style: theme.textTheme.headline3
+                                                  .copyWith(
+                                                      fontWeight:
+                                                          FontWeight.w400),
                                             ),
                                             Icon(Icons.arrow_drop_down)
                                           ],
@@ -320,11 +261,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                     // Divider(),
                                     Text(
                                       'No Dishes found near you.',
-                                      style: kPrimaryLabelStyle,
+                                      style: theme.textTheme.headline2,
                                     ),
                                     Text(
                                       'Showing results outside your local radius',
-                                      style: kSecondaryLabelStyle,
+                                      style: theme.textTheme.subtitle2,
                                     ),
                                     SizedBox(height: 20.0),
                                   ],
@@ -371,11 +312,15 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                                   Icon(
                                                     Icons.restaurant_menu,
                                                     color: Colors.black12,
-                                                    size: 100.0,
+                                                    size:
+                                                        screenSize.width * 0.2,
                                                   ),
                                                   Text(
                                                     'No Dishes Found Near You',
-                                                    style: kSecondaryLabelStyle,
+                                                    style: theme
+                                                        .textTheme.headline3
+                                                        .copyWith(
+                                                            color: kLightColor),
                                                   ).tr(),
                                                 ],
                                               ),

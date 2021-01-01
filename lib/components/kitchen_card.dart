@@ -19,6 +19,7 @@ class KitchenCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return InkWell(
       onTap: () {
         Navigator.push(
@@ -35,7 +36,7 @@ class KitchenCard extends StatelessWidget {
             width: 50.0,
             height: 50.0,
             child: NameAvatar(
-              color: kCustomerPrimaryColor,
+              color: theme.primaryColor,
               name: name,
             ),
           ),
@@ -49,7 +50,7 @@ class KitchenCard extends StatelessWidget {
                     children: [
                       Text(
                         '${name.substring(0, 1).toUpperCase() + name.substring(1, name.length)}\'s Kitchen',
-                        style: kDishTitleTextStyle,
+                        style: theme.textTheme.headline3,
                       ),
                     ],
                   ),
@@ -57,7 +58,7 @@ class KitchenCard extends StatelessWidget {
                 SizedBox(width: 15.0),
                 Icon(
                   Icons.arrow_forward,
-                  color: kCustomerPrimaryColor,
+                  color: theme.primaryColor,
                 )
               ],
             ),

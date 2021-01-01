@@ -1,24 +1,19 @@
 import 'dart:async';
-
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/customer_dish_item_card.dart';
-
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
 import 'package:foodapp_master/services/payment.dart';
-
-import 'package:foodapp_master/utilities/cart_data.dart';
+import 'package:foodapp_master/providers/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:persistent_bottom_nav_bar/persistent-tab-view.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/services/dish.dart';
@@ -26,20 +21,17 @@ import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/utilities/address_pick_map.dart';
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:latlong/latlong.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerCartScreen extends StatefulWidget {
-  CustomerCartScreen({this.tabController});
-
-  final PersistentTabController tabController;
   @override
   _CustomerCartScreenState createState() => _CustomerCartScreenState();
 }
 
 class _CustomerCartScreenState extends State<CustomerCartScreen> {
-  bool _isClearCart = false;
   Razorpay _razorpay;
   bool _loading = false;
-  List<String> deliverNotAvailableDishes = [];
+  List<String> deliveryNotAvailableForDishes = [];
 
   @override
   void initState() {
@@ -53,10 +45,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
   }
 
+  //this will refresh customer home screen
   void _refreshCustomerHome() {
     context.read<GlobalDishProvider>().fetchDishes();
   }
 
+  //on payment success
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
     Payment payment = Payment();
     setState(() {
@@ -73,11 +67,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     if (confirm != null) {
       _refreshCustomerHome();
       _showSuccessAlert(context);
-      // Navigator.push(context,
-      //     MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
     }
   }
 
+  //on payment error
   void _handlePaymentError(PaymentFailureResponse response) {
     Toast.show("Payment was unsuccessful".tr(), context,
         duration: Toast.LENGTH_LONG,
@@ -87,6 +80,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   void _handleExternalWallet(ExternalWalletResponse response) {}
 
+  //
   void _initiatePayment(
       String currency, Map customerData, Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
@@ -97,7 +91,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       return;
     }
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     Payment payment = Payment();
     setState(() {
       _loading = true;
@@ -108,10 +101,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = false;
     });
-    String customerPhone = prefs.getString('customerPhone');
-    String customerEmail = prefs.getString('customerEmail');
+    String customerPhone = await PreferenceUtils.getString('customerPhone');
+    String customerEmail = await PreferenceUtils.getString('customerEmail');
     var options = {
-      'key': 'rzp_live_6sNP2CzTwYhLOG',
+      'key': razorPayLiveKey,
       'order_id': createOrder['orderDetails']['razorpayOrderId'],
       'currency': currency,
       'prefill': {
@@ -174,7 +167,6 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   void _cashOnDelivery(
       String currency, Map customerData, Map deliveryAddressData) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     Payment payment = Payment();
     setState(() {
       _loading = true;
@@ -287,6 +279,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
+  //this returns expired and sold items
   List<DishModel> expiredOrSoldItems(List cartData) {
     List<DishModel> expiredOrSoldItemsList = [];
     if (cartData.length > 0) {
@@ -309,6 +302,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     return expiredOrSoldItemsList;
   }
 
+  //warning dialogue
   Future<void> _showWarningAlert() async {
     return showDialog<void>(
       context: context,
@@ -339,6 +333,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
+  //payment success dialogue
   AwesomeDialog _showSuccessAlert(context) {
     return AwesomeDialog(
       context: context,
@@ -353,6 +348,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     )..show();
   }
 
+//this will clear all the expired or sold items
   void _clearExpiredOrSoldDishes(
       List<DishModel> expiredOrSoldDishes, cartData) {
     setState(() {
@@ -367,9 +363,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     });
   }
 
+  //add delivery address
   void _addDeliveryAddress(BuildContext context, Map customerData) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
+    String customerId = await PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -424,6 +420,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
+  //this will select the default delivery address
   void _selectDefaultDeliveryAddress(Map customerData) {
     CartData cartData = context.read<CartData>();
     if (cartData.deliveryAddressData == null &&
@@ -437,7 +434,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
-  Future<void> _addressChangeDialog(BuildContext context, customerData) async {
+  //address list to select from
+  Future<void> _addressChangeDialog(
+      BuildContext context, ThemeData theme, customerData) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -463,7 +462,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                     },
                     title: Text(
                       customerData['deliveryAddresses'][index]['address'],
-                      style: kPrimaryLabelStyle,
+                      style: theme.textTheme.headline3,
                     ),
                   ),
                   Divider()
@@ -484,10 +483,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
+  //check if home delivery available
   void _isHomeDeliveryAvailable(CartData cartData, Map customerData) {
     //when called loop through cart and add dish ids to the not deliverable list
     setState(() {
-      deliverNotAvailableDishes = <String>[];
+      deliveryNotAvailableForDishes = <String>[];
     });
     final Distance distance = new Distance();
     Map userAddressData = cartData.deliveryAddressData;
@@ -507,42 +507,21 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         final double km = distance.as(LengthUnit.Kilometer,
             new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
         if (km.round() > int.parse(dish.deliveryDistance)) {
-          if (!deliverNotAvailableDishes.contains(dish.productOfferingId)) {
+          if (!deliveryNotAvailableForDishes.contains(dish.productOfferingId)) {
             setState(() {
-              deliverNotAvailableDishes.add(dish.productOfferingId);
+              deliveryNotAvailableForDishes.add(dish.productOfferingId);
             });
           }
         }
       } else {
-        if (deliverNotAvailableDishes.contains(dish.productOfferingId)) {
+        if (deliveryNotAvailableForDishes.contains(dish.productOfferingId)) {
           setState(() {
-            deliverNotAvailableDishes.remove(dish.productOfferingId);
+            deliveryNotAvailableForDishes.remove(dish.productOfferingId);
           });
         }
       }
     }
     setState(() {});
-    //and change the below code
-    // bool isHomeDelivery = cartData.isHomeDelivery;
-    // if (userAddressData == null) {
-    //   _selectDefaultDeliveryAddress(customerData);
-    // } else {
-    //   final Distance distance = new Distance();
-    //   final double km = distance.as(LengthUnit.Kilometer,
-    //       new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
-    //   if (km.round() > int.parse(dish.deliveryDistance)) {
-    //     if (!deliverNotAvailableDishes.contains(dish.productOfferingId) &&
-    //         isHomeDelivery) {
-    //       setState(() {
-    //         deliverNotAvailableDishes.add(dish.productOfferingId);
-    //       });
-    //     } else {
-    //       setState(() {
-    //         deliverNotAvailableDishes.remove(dish.productOfferingId);
-    //       });
-    //     }
-    //   }
-    // }
   }
 
   @override
@@ -553,6 +532,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final Map customerData = context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
@@ -560,12 +540,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final int gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
-        title: Text(
-          'Cart',
-          style: kWhiteText,
-        ).tr(),
-        backgroundColor: kCustomerPrimaryColor,
+        title: Text('Cart').tr(),
         actions: [
           if (cart.length > 0)
             IconButton(
@@ -634,8 +609,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                           children: [
                                                             Text(
                                                               'Delivery Address',
-                                                              style:
-                                                                  kPrimaryLabelStyle,
+                                                              style: theme
+                                                                  .textTheme
+                                                                  .bodyText1,
                                                             ).tr(),
                                                             Spacer(),
                                                             if (customerData[
@@ -645,6 +621,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                 onPressed: () {
                                                                   _addressChangeDialog(
                                                                       context,
+                                                                      theme,
                                                                       customerData);
                                                                 },
                                                                 child: Text(
@@ -676,18 +653,26 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                             .deliveryAddressData[
                                                                         'address']
                                                                     : 'Please select a delivery address',
-                                                                style:
-                                                                    kSecondaryLabelStyle,
+                                                                style: theme
+                                                                    .textTheme
+                                                                    .subtitle2,
                                                               )
                                                             : Text(
                                                                 'No address found, please add a new address',
-                                                                style:
-                                                                    kSecondaryLabelStyle,
+                                                                style: theme
+                                                                    .textTheme
+                                                                    .headline3
+                                                                    .copyWith(
+                                                                        color:
+                                                                            kLightColor),
                                                               ).tr(),
                                                       ],
                                                     ),
                                                   ),
-                                                  SizedBox(height: 30.0),
+                                                  SizedBox(
+                                                      height:
+                                                          screenSize.height *
+                                                              0.03),
                                                 ],
                                               )
                                             : SizedBox(),
@@ -713,7 +698,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                         null &&
                                                     dish.isHomeDelivery ==
                                                         'true' &&
-                                                    !deliverNotAvailableDishes
+                                                    !deliveryNotAvailableForDishes
                                                         .contains(dish
                                                             .productOfferingId))
                                                   Row(
@@ -721,8 +706,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       Text(
                                                         'Home Delivery'
                                                             .toUpperCase(),
-                                                        style:
-                                                            kSecondaryLabelStyle,
+                                                        style: theme.textTheme
+                                                            .bodyText2,
                                                       ).tr(),
                                                       Padding(
                                                         padding:
@@ -735,8 +720,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                   'true'
                                                               ? false
                                                               : true,
-                                                          activeColor:
-                                                              kPrimaryColor,
+                                                          activeColor: theme
+                                                              .primaryColor,
                                                           onChanged: (value) {
                                                             _cartData
                                                                 .toggleHomeDelivery(
@@ -754,7 +739,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       ),
                                                     ],
                                                   ),
-                                                if (deliverNotAvailableDishes
+                                                if (deliveryNotAvailableForDishes
                                                     .contains(
                                                         dish.productOfferingId))
                                                   Padding(
@@ -763,8 +748,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                         vertical: 10.0),
                                                     child: Text(
                                                       'Home delivery not available for current address',
-                                                      style:
-                                                          kSecondaryLabelStyle,
+                                                      style: theme
+                                                          .textTheme.headline3
+                                                          .copyWith(
+                                                              color:
+                                                                  kLightColor),
                                                     ).tr(),
                                                   ),
                                                 Padding(
@@ -777,7 +765,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                           },
                                         ),
                                       ),
-                                      SizedBox(height: 20.0),
+                                      SizedBox(
+                                          height: screenSize.height * 0.02),
                                       Container(
                                         decoration: BoxDecoration(
                                             border: Border.all(),
@@ -828,7 +817,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             children: [
                                               Text(
                                                 'This cart contains sold or closed items, please clear them before proceeding',
-                                                style: kPrimaryLabelStyle,
+                                                style:
+                                                    theme.textTheme.bodyText1,
                                                 textAlign: TextAlign.center,
                                               ),
                                               TextButton(
@@ -851,14 +841,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                     Spacer(),
                                                     Text(
                                                       'Cart Value:',
-                                                      style:
-                                                          kSecondaryLabelStyle,
+                                                      style: theme
+                                                          .textTheme.headline3
+                                                          .copyWith(
+                                                              color:
+                                                                  kLightColor),
                                                     ).tr(),
                                                     SizedBox(width: 20.0),
                                                     Text(
                                                       '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
-                                                      style:
-                                                          kSecondaryLabelStyle,
+                                                      style: theme
+                                                          .textTheme.headline3,
                                                     )
                                                   ],
                                                 ),
@@ -869,14 +862,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       Spacer(),
                                                       Text(
                                                         'Delivery Charge:',
-                                                        style:
-                                                            kSecondaryLabelStyle,
+                                                        style: theme
+                                                            .textTheme.headline3
+                                                            .copyWith(
+                                                                color:
+                                                                    kLightColor),
                                                       ).tr(),
                                                       SizedBox(width: 20.0),
                                                       Text(
                                                         '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
-                                                        style:
-                                                            kSecondaryLabelStyle,
+                                                        style: theme.textTheme
+                                                            .headline3,
                                                       )
                                                     ],
                                                   ),
@@ -886,15 +882,18 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       Spacer(),
                                                       Text(
                                                         'GST (${gst ?? ''}%):',
-                                                        style:
-                                                            kSecondaryLabelStyle,
+                                                        style: theme
+                                                            .textTheme.headline3
+                                                            .copyWith(
+                                                                color:
+                                                                    kLightColor),
                                                       ),
                                                       SizedBox(width: 20.0),
                                                       Text(
                                                         '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
                                                             '',
-                                                        style:
-                                                            kSecondaryLabelStyle,
+                                                        style: theme.textTheme
+                                                            .headline3,
                                                       )
                                                     ],
                                                   ),
@@ -905,13 +904,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       Spacer(),
                                                       Text(
                                                         'Total Amount:',
-                                                        style: kHeadTextStyle,
+                                                        style: theme.textTheme
+                                                            .bodyText1,
                                                       ).tr(),
                                                       SizedBox(width: 20.0),
                                                       Text(
                                                         '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
                                                             '',
-                                                        style: kHeadTextStyle,
+                                                        style: theme.textTheme
+                                                            .headline3,
                                                       )
                                                     ],
                                                   ),
@@ -925,7 +926,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                         Center(
                                           child: LargeButton(
                                             text: 'ONLINE PAYMENT'.tr(),
-                                            color: kCustomerPrimaryColor,
+                                            color: theme.primaryColor,
                                             onPressed: () async {
                                               List<DishModel>
                                                   expiredAndSoldList =
@@ -962,12 +963,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                         Center(
                                           child: LargeButton(
                                             text: 'CASH ON DELIVERY'.tr(),
-                                            color: kCustomerPrimaryColor,
+                                            color: theme.primaryColor,
                                             onPressed: () async {
-                                              List<DishModel>
-                                                  expiredAndSoldList =
-                                                  expiredOrSoldItems(cart);
-
                                               if (_cartData.currency != null) {
                                                 if (expiredOrSoldItems(cart)
                                                         .length >
@@ -997,7 +994,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             },
                                           ),
                                         ),
-                                      SizedBox(height: 30.0),
+                                      SizedBox(
+                                          height: screenSize.height * 0.02),
                                     ],
                                   ),
                                 )

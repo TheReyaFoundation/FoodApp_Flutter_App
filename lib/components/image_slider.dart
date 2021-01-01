@@ -80,7 +80,7 @@ class _ImageSliderState extends State<ImageSlider> {
                           height: 10.0,
                           decoration: BoxDecoration(
                             color: _currentPage == index
-                                ? kPrimaryColor
+                                ? kChefPrimaryColor
                                 : Colors.white,
                             shape: BoxShape.circle,
                           ),

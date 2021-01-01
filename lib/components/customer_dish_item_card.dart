@@ -1,13 +1,9 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/components/veg_non_veg_icon.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/providers/user_data_provider_with_phone.dart';
 import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -42,6 +38,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     _isRefresh = widget.isRefresh;
   }
 
+  //calculate distance between dish and customer
   int _calculateDistance() {
     final Distance distance = new Distance();
     double userLat = widget.userLocation.latitude;
@@ -54,6 +51,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     return km.round();
   }
 
+  //chef is dish is closed
   bool _isClosed() {
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
@@ -65,6 +63,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
+  //check if dish is sold out
   bool _isSold() {
     int totalQty = widget.dish.servingCount;
     int orderSold = widget.dish.totalQuantitySold;
@@ -77,6 +76,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,10 +113,9 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                   camelize(widget.dish.productName) ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontSize: screenSize.width * 0.038,
-                    fontWeight: FontWeight.w500,
-                  ),
+                      fontSize: screenSize.width * 0.037,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black87),
                 ),
               ),
             ],
@@ -168,7 +167,6 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               '${_calculateDistance()} KM',
                               style: TextStyle(
                                 color: Color.fromRGBO(147, 159, 174, 1),
-                                fontFamily: 'Calibre',
                                 fontSize: screenSize.width * 0.035,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -180,7 +178,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                 padding: const EdgeInsets.only(bottom: 7.0),
                                 child: FaIcon(
                                   FontAwesomeIcons.biking,
-                                  color: kCustomerPrimaryColor,
+                                  color: theme.primaryColor,
                                   size: screenSize.width * 0.03,
                                 ),
                               )
@@ -275,16 +273,17 @@ class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return StreamBuilder(
       stream: customerNameController.stream,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return SmallChip(
               label: camelize(snapshot.data['fullName']),
-              color: kCustomerPrimaryColor);
+              color: theme.primaryColor);
         } else {
           return SpinKitThreeBounce(
-            color: Colors.blue,
+            color: theme.primaryColor,
             size: 10.0,
           );
         }
