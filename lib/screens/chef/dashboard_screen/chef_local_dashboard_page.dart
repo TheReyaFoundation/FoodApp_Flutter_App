@@ -6,7 +6,7 @@ import 'package:foodapp_master/screens/chef/dashboard_screen/components/monthly_
 import 'package:foodapp_master/models/dashboard_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'file:///C:/Users/Jay/AndroidStudioProjects/fac_food_app/lib/screens/chef/update_screens/chef_edit_profile_screen.dart';
+import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/services/dashboard.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';

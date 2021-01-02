@@ -8,7 +8,7 @@ import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/models/user_model.dart';
-import 'file:///C:/Users/Jay/AndroidStudioProjects/fac_food_app/lib/screens/chef/update_screens/chef_edit_profile_screen.dart';
+import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
 import 'package:foodapp_master/screens/onboarding_help.dart';
 import 'package:foodapp_master/services/user_account.dart';
