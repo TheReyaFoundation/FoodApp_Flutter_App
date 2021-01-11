@@ -61,26 +61,12 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    width: 20.0,
-                                    height: 20.0,
-                                    child: VegNonVegIcon(
-                                      isVeg: _dish.foodType == 'veg'
-                                          ? true
-                                          : false,
-                                    ),
-                                  ),
-                                  SizedBox(width: 10.0),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 5.0),
-                                    child: Text(
-                                      camelize(_dish.productName) ?? '',
-                                      style: theme.textTheme.headline2,
-                                    ),
-                                  )
-                                ],
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5.0),
+                                child: Text(
+                                  camelize(_dish.productName) ?? '',
+                                  style: theme.textTheme.headline2,
+                                ),
                               ),
                               SizedBox(height: 25),
                               Text(
@@ -117,7 +103,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                               SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.person,
-                                topText: 'In 1 Serving',
+                                topText: 'Item Weight',
                                 bottomText:
                                     '${_dish.dishWeight ?? ''} ${_dish.unitType ?? ''}',
                               ),
@@ -129,11 +115,11 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                     '${_dish.currency != null ? _dish.currency : '...'} ${_dish.price ?? ''}/ ${_dish.dishPriceType ?? ''}',
                               ),
                               SizedBox(height: 15),
-                              IconTextDataCard(
-                                icon: Icons.group,
-                                topText: 'Total Serving Count',
-                                bottomText: _dish.servingCount.toString() ?? '',
-                              ),
+                              // IconTextDataCard(
+                              //   icon: Icons.group,
+                              //   topText: 'Total Serving Count',
+                              //   bottomText: _dish.servingCount.toString() ?? '',
+                              // ),
                             ],
                           ),
                         ),

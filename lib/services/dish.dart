@@ -137,6 +137,7 @@ class Dish {
       for (Map dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           DishModel listItem = DishModel.fromJson(dish);
+          //todo can change date thing from here.
           // DateTime supplyEndDateTime =
           //     format.parse(listItem.dishSupplyCloseDateTime);
           // DateTime yesterday = timeNow.subtract(

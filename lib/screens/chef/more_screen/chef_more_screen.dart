@@ -247,7 +247,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                           backgroundImage: _profileImageUrl != null
                               ? CachedNetworkImageProvider(_profileImageUrl)
                               : AssetImage(
-                                  'assets/images/chef_placeholder.png'),
+                                  'assets/images/man.png'),
                         ),
                       ),
                       SizedBox(width: 10.0),
