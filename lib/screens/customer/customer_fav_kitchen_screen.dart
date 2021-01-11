@@ -82,7 +82,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         context.watch<JoinedChefsProvider>().filteredChefs;
     return Scaffold(
       appBar: AppBar(
-        title: Text('My Fav Kitchens').tr(),
+        title: Text('My Suppliers').tr(),
         actions: [
           GestureDetector(
             onTap: () {
@@ -125,11 +125,11 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'My Favourite Kitchens',
+                      'My Favourite Suppliers',
                       style: theme.textTheme.headline2,
                     ).tr(),
                     Text(
-                      'Your handpicked chefs',
+                      'Your handpicked suppliers',
                       style: theme.textTheme.subtitle2,
                     ).tr(),
                     SizedBox(height: 20.0),

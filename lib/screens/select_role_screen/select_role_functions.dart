@@ -6,7 +6,7 @@ import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 //customer section
 void customerPage(BuildContext context) async {
-  String role = 'Customer';
+  String role = 'BUYER';
   bool isCustLoggedIn = await isCustomerLoggedIn();
   if (isCustLoggedIn == true) {
     Navigator.pushNamed(context, CustomerMainScreen.id);
@@ -18,7 +18,7 @@ void customerPage(BuildContext context) async {
 
 //chef section
 void chefPage(context) async {
-  String role = 'Chef';
+  String role = 'SUPPLIER';
   bool chefIsLoggedIn = await isChefLoggedIn();
   if (chefIsLoggedIn == true) {
     Navigator.push(

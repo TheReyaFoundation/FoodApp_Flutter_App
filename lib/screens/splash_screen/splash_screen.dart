@@ -28,8 +28,28 @@ class _SplashScreenState extends State<SplashScreen> {
             fit: StackFit.expand,
             children: [
               Image.asset(
-                'assets/images/splash_screen.jpg',
+                'assets/icons/splash_background.png',
                 fit: BoxFit.fill,
+              ),
+              Opacity(
+                opacity: 0.75,
+                child: Container(
+                  height: double.infinity,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                        colors: [
+                          Color.fromRGBO(62 ,46, 213,1),
+                          Color.fromRGBO(212 ,14, 81,1),
+                        ],
+                      begin: Alignment.topCenter,
+
+                    )
+                  ),
+                ),
+              ),
+              Image.asset(
+                'assets/icons/logo.png',
               ),
               SpinKitWanderingCubes(
                 color: Colors.orange,

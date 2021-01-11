@@ -27,11 +27,27 @@ class SelectRoleScreen extends StatelessWidget {
                   Positioned(
                     top: 0,
                     left: 0,
-                    child: Image.asset(
-                      'assets/images/main_top.png',
-                      fit: BoxFit.fill,
+                    // child: Image.asset(
+                    //   'assets/images/main_top.png',
+                    //   fit: BoxFit.fill,
                       height: screenSize.height * 0.35,
                       width: screenSize.width,
+                    // ),
+                    child: Container(
+                      height: screenSize.height * 0.35,
+                      width: screenSize.width,
+                      decoration: BoxDecoration(
+                        gradient: new LinearGradient(
+                            colors: [
+                              Color.fromRGBO(62, 46, 213,1),
+                              Color.fromRGBO(212, 14, 81,1),
+                            ],
+                            begin: FractionalOffset(0.0, 0.0),
+                            end:  FractionalOffset(0.0, 1.0),
+                            stops: [0.0, 1.0],
+                            // tileMode: TileMode.clamp
+                        ),
+                      ),
                     ),
                   ),
                   Positioned(
@@ -62,8 +78,8 @@ class SelectRoleScreen extends StatelessWidget {
                             child: Column(
                               children: <Widget>[
                                 RoleSelectButton(
-                                  imagePath: 'assets/images/customer@3x.png',
-                                  label: 'CUSTOMER'.tr(),
+                                  imagePath: 'assets/icons/buyer_icon.png',
+                                  label: 'BUYER'.tr(),
                                   onPress: () {
                                     context
                                         .read<ThemeColorProvider>()
@@ -77,8 +93,8 @@ class SelectRoleScreen extends StatelessWidget {
                                 // divider end
                                 SizedBox(height: screenSize.width * 0.03),
                                 RoleSelectButton(
-                                  imagePath: 'assets/images/chef@3x.png',
-                                  label: 'CHEF'.tr(),
+                                  imagePath: 'assets/icons/supplier_icon.png',
+                                  label: 'SUPPLIER'.tr(),
                                   onPress: () async {
                                     context
                                         .read<ThemeColorProvider>()

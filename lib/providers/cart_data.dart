@@ -225,8 +225,7 @@ class CartData extends ChangeNotifier {
     double deliveryCost = prefs.getDouble('deliveryCharge');
     totalSavedCartValue = totalValue;
     _deliveryCharge = deliveryCost;
-    Map savedDeliveryAddressData =
-        jsonDecode(prefs.getString('deliveryAddressData'));
+    Map savedDeliveryAddressData = jsonDecode(prefs.getString('deliveryAddressData'));
     _deliveryAddressData = savedDeliveryAddressData;
     notifyListeners();
   }

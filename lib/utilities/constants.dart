@@ -16,11 +16,11 @@ const kApiHeaders = {
 const kGoogleApiKey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
 const razorPayLiveKey = 'rzp_live_6sNP2CzTwYhLOG';
 
-const kChefPrimaryColor = Color(0xFFF83C65);
-const kCustomerPrimaryColor = Color(0xfffe772c);
+const kChefPrimaryColor = Color.fromRGBO(201, 16, 90,1);
+const kCustomerPrimaryColor = Color.fromRGBO(71, 17, 74,1);
 
 const kLightColor = Color.fromRGBO(147, 159, 174, 1);
-const kButtonColor = Color(0xFFF83C65);
+const kButtonColor = Color.fromRGBO(193, 18, 97, 1);
 const kUploadBackgroundColor = Color(0x1FFF0000);
 
 const kRatingIconColor = Color(0xffff9900);

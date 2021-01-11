@@ -139,8 +139,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SizedBox(height: 5.0),
-                            //banners
-                            ImageSlider(),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -260,7 +258,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                   children: [
                                     // Divider(),
                                     Text(
-                                      'No Dishes found near you.',
+                                      'No Items found near you.',
                                       style: theme.textTheme.headline2,
                                     ),
                                     Text(
@@ -310,13 +308,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                               child: Column(
                                                 children: [
                                                   Icon(
-                                                    Icons.restaurant_menu,
+                                                    Icons.add_shopping_cart,
                                                     color: Colors.black12,
                                                     size:
                                                         screenSize.width * 0.2,
                                                   ),
                                                   Text(
-                                                    'No Dishes Found Near You',
+                                                    'No Items Found Near You',
                                                     style: theme
                                                         .textTheme.headline3
                                                         .copyWith(

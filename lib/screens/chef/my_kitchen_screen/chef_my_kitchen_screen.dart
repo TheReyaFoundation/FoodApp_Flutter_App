@@ -155,7 +155,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             CircleAvatar(
               radius: 54.0,
               backgroundImage:
-                  AssetImage('assets/images/emptyMykitchen@3x.png'),
+                  AssetImage('assets/images/no_item.png'),
             ),
             SizedBox(height: 20),
             Text(
@@ -186,8 +186,9 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     var chefData = context.watch<ChefDataProvider>().chefData;
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         title: Text(
-          'My Kitchen',
+          'My Supplies',
         ).tr(),
         actions: [
           IconButton(
@@ -222,8 +223,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                           return Column(
                             children: [
                               Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20.0, vertical: 5.0),
+                                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
                                 child: MenuItemCard(
                                   onPressed: () async {
                                     bool isUpdated = await Navigator.push(
@@ -241,28 +241,28 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                                     }
                                   },
                                   dish: _dishList[index],
-                                  onPublishToggle: (value) async {
-                                    if (chefData != null &&
-                                        chefData['userStatus'] == 'Active') {
-                                      setState(() {
-                                        _loading = true;
-                                      });
-                                      bool isUpdated = await Dish()
-                                          .togglePublish(
-                                              dish: _dishList[index]);
-                                      if (isUpdated) {
-                                        setState(() {
-                                          _loading = false;
-                                        });
-                                        _fetchDishes();
-                                      }
-                                    } else {
-                                      Toast.show(
-                                          'Your account is pending for approval',
-                                          context,
-                                          duration: Toast.LENGTH_LONG);
-                                    }
-                                  },
+                                  // onPublishToggle: (value) async {
+                                  //   if (chefData != null &&
+                                  //       chefData['userStatus'] == 'Active') {
+                                  //     setState(() {
+                                  //       _loading = true;
+                                  //     });
+                                  //     bool isUpdated = await Dish()
+                                  //         .togglePublish(
+                                  //             dish: _dishList[index]);
+                                  //     if (isUpdated) {
+                                  //       setState(() {
+                                  //         _loading = false;
+                                  //       });
+                                  //       _fetchDishes();
+                                  //     }
+                                  //   } else {
+                                  //     Toast.show(
+                                  //         'Your account is pending for approval',
+                                  //         context,
+                                  //         duration: Toast.LENGTH_LONG);
+                                  //   }
+                                  // },
                                   onUpdate: () {
                                     _updateDish(index);
                                   },

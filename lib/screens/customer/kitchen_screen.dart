@@ -176,44 +176,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                 color: Colors.blue,
                                 size: 30.0,
                               ),
-                        Spacer(),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Text('Veg Only').tr(),
-                                Switch(
-                                    value: _veg,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        if (value == true) {
-                                          isRefresh = true;
-                                        } else {
-                                          isRefresh = false;
-                                        }
-                                      });
-                                      var dishList = [];
-                                      if (value == true) {
-                                        dishList = _filteredDishList
-                                            .where((element) =>
-                                                element.foodType == 'veg')
-                                            .toList();
-                                        setState(() {
-                                          _veg = value;
-                                          _filteredDishList = dishList;
-                                        });
-                                      } else {
-                                        setState(() {
-                                          _veg = value;
-                                          _filteredDishList = _dishList;
-                                        });
-                                      }
-                                    }),
-                              ],
-                            ),
-                          ],
-                        )
+
                       ],
                     ),
                   ),
@@ -235,9 +198,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             userLatLong != null
                                         ? List.generate(
                                             _filteredDishList.length, (index) {
-                                            if (_filteredDishList[index]
-                                                    .servingArea ==
-                                                'local') {
+                                            if (_filteredDishList[index].servingArea == 'local') {
                                               return Column(
                                                 key: isRefresh
                                                     ? UniqueKey()
@@ -257,64 +218,65 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                           })
                                         : [],
                                   )
-                                : Center(
+                                :
+                            Center(
                                     child: Padding(
                                       padding: const EdgeInsets.only(
                                           top: 10.0, bottom: 20.0),
                                       child: Column(
                                         children: [
                                           Icon(
-                                            Icons.restaurant_menu,
+                                            Icons.add_shopping_cart,
                                             color: Colors.black12,
                                             size: pWidth * 0.25,
                                           ),
                                           Text(
-                                            'No Active Dishes Found',
+                                            'No Active Items Found',
                                             style: theme.textTheme.headline4,
                                           ).tr()
                                         ],
                                       ),
                                     ),
                                   ),
-                            SizedBox(height: 20.0),
-                            Text(
-                              'Our Measure for your Safety',
-                              style: theme.textTheme.bodyText1,
-                            ).tr(),
-                            SizedBox(height: 10.0),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                        color: Colors.blueGrey,
-                                        borderRadius:
-                                            BorderRadius.circular(10.0)),
-                                    height: 100.0,
-                                    width: 200.0,
-                                    child: Image.asset(
-                                      'assets/images/safety1.png',
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                  SizedBox(width: 20.0),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                        color: Colors.blueGrey,
-                                        borderRadius:
-                                            BorderRadius.circular(10.0)),
-                                    height: 100.0,
-                                    width: 200.0,
-                                    child: Image.asset(
-                                      'assets/images/safety2.png',
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: 40.0),
+                            // SizedBox(height: 20.0),
+                            // Text(
+                            //   'Our Measure for your Safety',
+                            //   style: theme.textTheme.bodyText1,
+                            // ).tr(),
+                            // SizedBox(height: 10.0),
+                            // SingleChildScrollView(
+                            //   scrollDirection: Axis.horizontal,
+                            //   child: Row(
+                            //     children: [
+                            //       Container(
+                            //         decoration: BoxDecoration(
+                            //             color: Colors.blueGrey,
+                            //             borderRadius:
+                            //                 BorderRadius.circular(10.0)),
+                            //         height: 100.0,
+                            //         width: 200.0,
+                            //         child: Image.asset(
+                            //           'assets/images/safety1.png',
+                            //           fit: BoxFit.fill,
+                            //         ),
+                            //       ),
+                            //       SizedBox(width: 20.0),
+                            //       Container(
+                            //         decoration: BoxDecoration(
+                            //             color: Colors.blueGrey,
+                            //             borderRadius:
+                            //                 BorderRadius.circular(10.0)),
+                            //         height: 100.0,
+                            //         width: 200.0,
+                            //         child: Image.asset(
+                            //           'assets/images/safety2.png',
+                            //           fit: BoxFit.fill,
+                            //         ),
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
+                            // SizedBox(height: 40.0),
                           ],
                         ),
                       ),

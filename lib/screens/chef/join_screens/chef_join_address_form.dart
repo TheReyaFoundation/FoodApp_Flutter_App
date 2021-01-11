@@ -54,7 +54,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       _loading = true;
     });
     var addressData = await LocationHelper().fetchAddressFromGeoCodeForJoin();
-    if (addressData != null) {
+    if (addressData != null && addressData.length > 0) {
+      print(addressData);
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'route') {
           setState(() {
@@ -253,8 +254,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
             'state': _state,
           };
 
-          PreferenceUtils.setString(
-              'userJoinAddressData', jsonEncode(userJoinAddressData));
+          PreferenceUtils.setString('userJoinAddressData', jsonEncode(userJoinAddressData));
 
           register();
         }

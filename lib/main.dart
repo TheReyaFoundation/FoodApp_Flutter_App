@@ -18,8 +18,7 @@ import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
 
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

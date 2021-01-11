@@ -20,9 +20,7 @@ class RoleSelectButton extends StatelessWidget {
               imagePath,
               height: 170.0,
             ),
-            Text(label,
-                style: theme.textTheme.headline2
-                    .copyWith(color: kChefPrimaryColor)),
+            Text(label, style: theme.textTheme.headline2.copyWith(color: kChefPrimaryColor)),
           ],
         ),
       ),

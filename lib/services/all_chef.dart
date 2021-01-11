@@ -25,15 +25,14 @@ class AllChef {
     String customerId = prefs.getString('customerId');
     String phoneNumber = prefs.getString('customerPhone');
 
-    String url =
-        'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/joinProvider/$customerId';
+    String url = 'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/joinProvider/$customerId';
 
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {
       "providerId": providerId,
       "consumerId": customerId,
-      "phoneNumber": phoneNumber
+      "phoneNumber": phoneNumber,
     };
 
     http.Response response =

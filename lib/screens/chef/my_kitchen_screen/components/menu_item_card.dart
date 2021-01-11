@@ -16,7 +16,7 @@ class MenuItemCard extends StatelessWidget {
     @required this.onPressed,
     @required this.onDelete,
     @required this.onUpdate,
-    @required this.onPublishToggle,
+    // @required this.onPublishToggle,
     @required this.dish,
   });
 
@@ -24,7 +24,7 @@ class MenuItemCard extends StatelessWidget {
   final Function onPressed;
   final Function onDelete;
   final Function onUpdate;
-  final Function(bool value) onPublishToggle;
+  // final Function(bool value) onPublishToggle;
 
   //checks if item is sold
   bool _isSold() {
@@ -54,96 +54,116 @@ class MenuItemCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 10.0),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InkWell(
-                onTap: onPressed,
-                child: Container(
-                  width: pWidth * 0.68,
-                  child: Text(
-                    camelize(dish.productName) ?? '',
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: pWidth * 0.040,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: 5.0),
-              Row(
-                children: [
-                  SmallChip(
-                    label: dish.servingArea == 'local'
-                        ? 'My Clients'
-                        : 'All Users',
-                    color: dish.servingArea == 'local'
-                        ? Colors.cyan
-                        : Colors.purple,
-                  ),
-                  SizedBox(width: 5.0),
-                  SmallChip(
-                    label: 'Qty: ${dish.servingCount}',
-                    color: dish.servingArea == 'local'
-                        ? Colors.cyan
-                        : Colors.purple,
-                  ),
-                  SizedBox(width: 5.0),
-                  SmallChip(
-                    label:
-                        dish.publishStatus == 'Published' ? 'LIVE' : 'InActive',
-                    color: dish.publishStatus == 'Published'
-                        ? Colors.green
-                        : Colors.red,
-                  ),
-                ],
-              ),
-              SizedBox(height: 10.0),
-              (_isSold() == false)
-                  ? OrderTimeLeftText(dish: dish)
-                  : Text(
-                      'Sold Out',
-                      style: TextStyle(fontSize: 10.0, color: Colors.grey),
-                    ),
-              Container(
-                width: pWidth * 0.68,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      height: 20.0,
-                      child: Switch(
-                        value: dish.publishStatus == 'Published' ? true : false,
-                        onChanged: onPublishToggle,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InkWell(
+                  onTap: onPressed,
+                  child: Container(
+                    // width: pWidth * 0.68,
+                    child: Text(
+                      camelize(dish.productName) ?? '',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: pWidth * 0.05,
+                        // fontWeight: FontWeight.w400,
+                        color: Colors.black87,
                       ),
                     ),
-                    Row(
-                      children: [
-                        if (dish != null && dish.totalQuantitySold < 1)
-                          InkWell(
-                            onTap: onUpdate,
-                            child: Icon(
-                              Icons.border_color,
-                              size: 17.0,
-                            ),
-                          ),
-                        SizedBox(width: 20.0),
-                        if (dish != null && dish.totalQuantitySold < 1)
-                          InkWell(
-                            onTap: onDelete,
-                            child: Icon(
-                              Icons.delete,
-                              color: theme.primaryColor,
-                            ),
-                          ),
-                      ],
-                    )
-                  ],
+                  ),
                 ),
-              )
-            ],
+
+                Text(
+                  "Weight ( in gm ) ${dish.dishWeight}" ?? '',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: pWidth * 0.04,
+                    // fontWeight: FontWeight.w400,
+                    color: Colors.black87,
+                  ),
+                ),
+                Text(
+                  "${dish.servingCount} in stock" ?? '',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: pWidth * 0.04,
+                    // fontWeight: FontWeight.w400,
+                    color: Colors.grey,
+                  ),
+                ),
+
+                SizedBox(height: 8.0),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // if (dish != null && dish.totalQuantitySold < 1)
+                    // FlatButton.icon(
+                    //   onPressed: onUpdate,
+                    //   label: Text("Edit",
+                    //     style: TextStyle(
+                    //       color: Colors.green
+                    //     ),
+                    //   ),
+                    //   icon: Icon(Icons.border_color,color: Colors.green),
+                    // ),
+
+                    // Spacer()
+
+                    // if (dish != null && dish.totalQuantitySold < 1)
+                    // FlatButton.icon(
+                    //   onPressed: onDelete,
+                    //   label: Text("Remove",
+                    //     style: TextStyle(
+                    //         color: Colors.red
+                    //     ),
+                    //   ),
+                    //   icon: Icon(Icons.delete,color: Colors.red),
+                    // ),
+
+                    if (dish != null && dish.totalQuantitySold < 1)
+                      InkWell(
+                        onTap: onUpdate,
+                        child: Row(
+                          children: [
+                            Icon(Icons.border_color,color: Colors.green),
+                            Text("Edit",
+                              style: TextStyle(
+                                  color: Colors.green
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                    if (dish != null && dish.totalQuantitySold < 1)
+                      InkWell(
+                        onTap: onDelete,
+                        child: Row(
+                          children: [
+                            Icon(Icons.delete,color: Colors.red),
+                            Text("Remove",
+                              style: TextStyle(
+                                  color: Colors.red
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    // SizedBox(width: 20.0),
+                    //
+                    //   InkWell(
+                    //     onTap: onDelete,
+                    //     child: Icon(
+                    //       Icons.delete,
+                    //       color: theme.primaryColor,
+                    //     ),
+                    //   ),
+                  ],
+                )
+              ],
+            ),
           )
         ],
       ),

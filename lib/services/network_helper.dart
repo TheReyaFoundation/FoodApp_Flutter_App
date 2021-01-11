@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -25,6 +24,9 @@ class NetworkHelper {
 
   Future postData({String url, Map postBody}) async {
     try {
+      // postBody.addAll({
+      //   "appId" : "cricview_ecom"
+      // });
       http.Response response = await http
           .post(url, body: jsonEncode(postBody), headers: kApiHeaders)
           .timeout(Duration(seconds: 30));

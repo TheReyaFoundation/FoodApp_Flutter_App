@@ -42,10 +42,10 @@ class LocationHelper {
     String latLong = '${locationData.latitude},${locationData.longitude}';
     print(latLong);
 
-    String url =
-        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+    String url = 'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
+    print(response.body);
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       if (responseData['status'] == 'OK') {
@@ -224,8 +224,11 @@ class LocationHelper {
   }
 
   Future fetchAddressFromGeoCodeForJoin() async {
+    print("getting location");
     gps.LocationData locationData = await getUserLatLong();
     String latLong = '${locationData.latitude},${locationData.longitude}';
+
+    print(latLong);
 
     String url =
         'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';

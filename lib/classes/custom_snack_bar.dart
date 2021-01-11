@@ -8,7 +8,7 @@ class CustomSnackBar {
       content: Text(
         text,
         style:
-            Theme.of(context).textTheme.bodyText1.copyWith(color: Colors.white),
+        Theme.of(context).textTheme.bodyText1.copyWith(color: Colors.white),
       ),
     ));
   }

@@ -90,8 +90,8 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
               icon: Icon(Icons.home),
             ),
             BottomNavigationBarItem(
-              label: 'Kitchens'.tr(),
-              icon: Icon(Icons.restaurant),
+              label: 'My Suppliers'.tr(),
+              icon: Icon(Icons.apartment_rounded),
             ),
             BottomNavigationBarItem(
               label: 'Cart'.tr(),
@@ -125,12 +125,12 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
               ),
             ),
             BottomNavigationBarItem(
-              label: 'Orders'.tr(),
+              label: 'History'.tr(),
               icon: Icon(Icons.history),
             ),
             BottomNavigationBarItem(
-              label: 'More'.tr(),
-              icon: Icon(Icons.dehaze),
+              label: 'Account'.tr(),
+              icon: Icon(Icons.person),
             )
           ],
           onTap: (index) {

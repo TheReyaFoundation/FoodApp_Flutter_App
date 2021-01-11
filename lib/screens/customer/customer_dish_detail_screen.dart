@@ -139,9 +139,9 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                               style: theme.textTheme.bodyText1,
                             ),
                           ),
-                          OrderTimeLeftText(
-                            dish: widget.dish,
-                          ),
+                          // OrderTimeLeftText(
+                          //   dish: widget.dish,
+                          // ),
                           SizedBox(height: 20.0),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

@@ -79,8 +79,8 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
       setState(() {
         _loading = false;
       });
-      //if role is chef, redirect to chef register
-      if (widget.role.toLowerCase() == 'chef') {
+      //if role is supplier, redirect to supplier register
+      if (widget.role.toLowerCase() == 'supplier') {
         //required params
         //otp & phoneNumber
         Navigator.push(
@@ -91,8 +91,8 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                       otp: _otp,
                     )));
       }
-      //if role is customer, redirect to customer register
-      if (widget.role.toLowerCase() == 'customer') {
+      //if role is buyer, redirect to buyer register
+      if (widget.role.toLowerCase() == 'buyer') {
         Navigator.push(
             context,
             MaterialPageRoute(
@@ -107,8 +107,8 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
         _loading = false;
       });
 
-      //if registered and role is chef redirect to chef home screen
-      if (widget.role.toLowerCase() == 'chef') {
+      //if registered and role is supplier redirect to supplier home screen
+      if (widget.role.toLowerCase() == 'supplier') {
         //if user type is only consumer then migrate the user to provider_consumer
         if (response['User']['userType'] == 'consumer') {
           Navigator.pushAndRemoveUntil(
@@ -129,8 +129,8 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
           Navigator.pushNamed(context, ChefMainScreen.id);
         }
       }
-      //if registered and role is customer redirect to customer home screen
-      if (widget.role.toLowerCase() == 'customer') {
+      //if registered and role is buyer redirect to buyer home screen
+      if (widget.role.toLowerCase() == 'buyer') {
         var userData = response['User'];
         //save the user phone and id to the phone for faster login
         PreferenceUtils.setString('customerPhone', userData['phoneNumber']);

@@ -193,7 +193,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                           style: TextStyle(fontSize: screenSize.width * 0.024),
                         ),
                         SizedBox(height: 5.0),
-                        OrderTimeLeftText(dish: widget.dish)
+                        // OrderTimeLeftText(dish: widget.dish)
                       ],
                     ),
                   ),

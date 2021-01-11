@@ -75,13 +75,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   String _message;
   List<String> _priceTypeList = [
     'Per Unit',
-    'Per Serve',
+    'Per Box',
     'Per Piece',
-    'Per Plate',
-    'Full Plate',
-    'Half Plate',
-    'Qtr Plate',
     'Per Dozen',
+    'Per Half Dozen'
   ];
   List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
@@ -815,13 +812,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       'servingCount': servingCount,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
-      'orderCloseDateTime': _orderCloseDateTime,
-      'dishSupplyStartDateTime': _dishSupplyStartDateTime,
-      'dishSupplyCloseDateTime': _dishSupplyCloseDateTime,
+      'orderCloseDateTime': "N/A",
+      'dishSupplyStartDateTime': "N/A",
+      'dishSupplyCloseDateTime': "N/A",
       'pickUpLocationId': _supplyLocation.addressId.toString(),
       'supplyLocation': _supplyLocation.address.toString(),
       'description': _description,
-      'foodType': _isVeg ? 'veg' : 'non-veg',
+      'foodType': "N/A",
       'images': _imagesList,
       'pickupLocation': {
         'Lat': _supplyLocation.pickupLocation.lat,
@@ -994,78 +991,78 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                       ],
                     ),
                     SizedBox(height: 30.0),
-                    Text(
-                      'Total Serving Count: ${_calculateTotal()}',
-                      style: theme.textTheme.bodyText1,
-                    ),
-                    SizedBox(height: 20.0),
-                    Row(
-                      children: [
-                        dish.servingArea == 'local'
-                            ? Expanded(
-                                child: Row(
-                                  children: [
-                                    IconButton(
-                                      icon: Padding(
-                                        padding: EdgeInsets.only(bottom: 3.0),
-                                        child: Icon(
-                                          Icons.check_circle,
-                                          color: (_isLocalSelected == true)
-                                              ? kChefPrimaryColor
-                                              : Colors.black45,
-                                        ),
-                                      ),
-                                      onPressed: _toggleIsLocal,
-                                    ),
-                                    SizedBox(height: 10.0),
-                                    Text(
-                                      'My Clients',
-                                      style: kInputTextStyle,
-                                    ),
-                                    SizedBox(width: 20.0),
-                                    Expanded(
-                                      child: Container(
-                                        child: _buildLocalServeInput(),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              )
-                            : Container(),
-                        dish.servingArea == 'global'
-                            ? Expanded(
-                                child: Row(
-                                  children: [
-                                    IconButton(
-                                      onPressed: () {},
-                                      icon: Padding(
-                                        padding: EdgeInsets.only(bottom: 3.0),
-                                        child: Icon(
-                                          Icons.check_circle,
-                                          color: (_isGlobalSelected == true)
-                                              ? kChefPrimaryColor
-                                              : Colors.black45,
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(height: 10.0),
-                                    Text(
-                                      'All Users',
-                                      style: kInputTextStyle,
-                                    ),
-                                    SizedBox(width: 20.0),
-                                    Expanded(
-                                      child: Container(
-                                        child: _buildGlobalServeInput(),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              )
-                            : Container(),
-                      ],
-                    ),
-                    SizedBox(height: 15.0),
+                    // Text(
+                    //   'Total Serving Count: ${_calculateTotal()}',
+                    //   style: theme.textTheme.bodyText1,
+                    // ),
+                    // SizedBox(height: 20.0),
+                    // Row(
+                    //   children: [
+                    //     dish.servingArea == 'local'
+                    //         ? Expanded(
+                    //             child: Row(
+                    //               children: [
+                    //                 IconButton(
+                    //                   icon: Padding(
+                    //                     padding: EdgeInsets.only(bottom: 3.0),
+                    //                     child: Icon(
+                    //                       Icons.check_circle,
+                    //                       color: (_isLocalSelected == true)
+                    //                           ? kChefPrimaryColor
+                    //                           : Colors.black45,
+                    //                     ),
+                    //                   ),
+                    //                   onPressed: _toggleIsLocal,
+                    //                 ),
+                    //                 SizedBox(height: 10.0),
+                    //                 Text(
+                    //                   'My Clients',
+                    //                   style: kInputTextStyle,
+                    //                 ),
+                    //                 SizedBox(width: 20.0),
+                    //                 Expanded(
+                    //                   child: Container(
+                    //                     child: _buildLocalServeInput(),
+                    //                   ),
+                    //                 )
+                    //               ],
+                    //             ),
+                    //           )
+                    //         : Container(),
+                    //     dish.servingArea == 'global'
+                    //         ? Expanded(
+                    //             child: Row(
+                    //               children: [
+                    //                 IconButton(
+                    //                   onPressed: () {},
+                    //                   icon: Padding(
+                    //                     padding: EdgeInsets.only(bottom: 3.0),
+                    //                     child: Icon(
+                    //                       Icons.check_circle,
+                    //                       color: (_isGlobalSelected == true)
+                    //                           ? kChefPrimaryColor
+                    //                           : Colors.black45,
+                    //                     ),
+                    //                   ),
+                    //                 ),
+                    //                 SizedBox(height: 10.0),
+                    //                 Text(
+                    //                   'All Users',
+                    //                   style: kInputTextStyle,
+                    //                 ),
+                    //                 SizedBox(width: 20.0),
+                    //                 Expanded(
+                    //                   child: Container(
+                    //                     child: _buildGlobalServeInput(),
+                    //                   ),
+                    //                 )
+                    //               ],
+                    //             ),
+                    //           )
+                    //         : Container(),
+                    //   ],
+                    // ),
+                    // SizedBox(height: 15.0),
                     Row(
                       children: [
                         Expanded(
@@ -1079,12 +1076,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                         )
                       ],
                     ),
-                    SizedBox(height: 10.0),
-                    _buildOrderCloseDateTime(context, theme),
-                    SizedBox(height: 10.0),
-                    _buildDishSupplyStartDateTime(context, theme),
-                    SizedBox(height: 10.0),
-                    _buildDishSupplyCloseDateTime(context, theme),
+                    // SizedBox(height: 10.0),
+                    // _buildOrderCloseDateTime(context, theme),
+                    // SizedBox(height: 10.0),
+                    // _buildDishSupplyStartDateTime(context, theme),
+                    // SizedBox(height: 10.0),
+                    // _buildDishSupplyCloseDateTime(context, theme),
                     SizedBox(height: 30.0),
                     Text(
                       'Select Supply Location:',
@@ -1095,8 +1092,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     SizedBox(height: 20.0),
                     SizedBox(height: 10.0),
                     _buildDescriptionInput(theme),
-                    SizedBox(height: 10.0),
-                    _buildVegNonVegToggle(theme),
+                    // SizedBox(height: 10.0),
+                    // _buildVegNonVegToggle(theme),
                     SizedBox(height: 20.0),
                     Text(
                       'ADD DISH IMAGES',
@@ -1163,7 +1160,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                       ),
                     ),
                     SizedBox(height: 20.0),
-                    _buildHomeDeliveryCheckBox(theme),
+                    // _buildHomeDeliveryCheckBox(theme),
                     if (_isHomeDelivery == 'true')
                       Row(
                         children: [

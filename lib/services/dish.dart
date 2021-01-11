@@ -21,8 +21,7 @@ class Dish {
         DishModel addedDish = DishModel(
           phoneNumber: dishData["phoneNumber"] ?? '',
           servingArea: dishData["servingArea"] ?? '',
-          pickupLocation:
-              PickupLocation.fromJson(dishData["pickupLocation"]) ?? '',
+          pickupLocation: PickupLocation.fromJson(dishData["pickupLocation"]) ?? '',
           productStatus: dishData["productStatus"] ?? '',
           supplyLocation: dishData["supplyLocation"] ?? '',
           unitType: dishData["unitType"] ?? '',
@@ -37,7 +36,7 @@ class Dish {
           priceWithCommission: dishData['priceWithCommission'] ?? '',
           dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"] ?? '',
           productOfferingId: dishData["productOfferingId"] ?? '',
-          servingCount: dishData["servingCount"] ?? '',
+          servingCount: dishData["servingCount"] ?? 0,
           productName: dishData["productName"] ?? '',
           createdAt: DateTime.parse(dishData["createdAt"]) ?? '',
           publishStatus: dishData["publishStatus"] ?? '',
@@ -46,8 +45,9 @@ class Dish {
           isHomeDelivery: dishData["isHomeDelivery"] ?? 'false',
           deliveryCharge: dishData['deliveryCharge'] ?? '',
           deliveryDistance: dishData['deliveryDistance'] ?? '',
+          appId: "crickview_ecom"
         );
-        await scheduleAlarm(addedDish);
+        // await scheduleAlarm(addedDish);
         return addedDish;
       } else {
         return null;
@@ -77,16 +77,16 @@ class Dish {
     return null;
   }
 
-  bool _isClosed(String orderCloseTime) {
-    DateTime timeNow = DateTime.now();
-    var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(orderCloseTime);
-    if (timeNow.isBefore(endTime)) {
-      return false;
-    } else {
-      return true;
-    }
-  }
+  // bool _isClosed(String orderCloseTime) {
+  //   DateTime timeNow = DateTime.now();
+  //   var format = DateFormat("h:mma, dd MMMM yyyy");
+  //   DateTime endTime = format.parse(orderCloseTime);
+  //   if (timeNow.isBefore(endTime)) {
+  //     return false;
+  //   } else {
+  //     return true;
+  //   }
+  // }
 
   bool _isSold(int servingCount, int totalQtySold) {
     int totalQty = servingCount;
@@ -106,14 +106,15 @@ class Dish {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
-        if (dish['productStatus'] != 'disabled') {
-          if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
-            if (!_isClosed(dish['orderCloseDateTime'])) {
-              DishModel listItem = DishModel.fromJson(dish);
-              listDish.add(listItem);
-            }
-          }
-        }
+        DishModel listItem = DishModel.fromJson(dish);
+        listDish.add(listItem);
+        // if (dish['productStatus'] != 'disabled') {
+        //   if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
+        //     if (!_isClosed(dish['orderCloseDateTime'])) {
+        //
+        //     }
+        //   }
+        // }
       }
       print('listDish: $listDish');
       return listDish;
@@ -136,14 +137,14 @@ class Dish {
       for (Map dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           DishModel listItem = DishModel.fromJson(dish);
-          DateTime supplyEndDateTime =
-              format.parse(listItem.dishSupplyCloseDateTime);
-          DateTime yesterday = timeNow.subtract(
-            Duration(days: 1),
-          );
-          if (supplyEndDateTime.isAfter(yesterday)) {
+          // DateTime supplyEndDateTime =
+          //     format.parse(listItem.dishSupplyCloseDateTime);
+          // DateTime yesterday = timeNow.subtract(
+          //   Duration(days: 1),
+          // );
+          // if (supplyEndDateTime.isAfter(yesterday)) {
             listDish.add(listItem);
-          }
+          // }
         }
       }
       print('listDish: $listDish');
@@ -172,47 +173,48 @@ class Dish {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
-        if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
-          if (!_isClosed(dish['orderCloseDateTime'])) {
-            if (dish['productStatus'] != 'disabled' &&
-                dish['publishStatus'] != 'Un-Published') {
-              DishModel listItem = DishModel(
-                phoneNumber: dish["phoneNumber"],
-                servingArea: dish["servingArea"],
-                pickupLocation: PickupLocation.fromJson(dish["pickupLocation"]),
-                productStatus: dish["productStatus"],
-                supplyLocation: dish["supplyLocation"],
-                unitType: dish["unitType"],
-                dishPriceType: dish["dishPriceType"],
-                dishSupplyCloseDateTime: dish["dishSupplyCloseDateTime"],
-                userId: dish["userId"],
-                dishWeight: dish["dishWeight"],
-                images: List<String>.from(dish["images"].map((x) => x)),
-                foodType: dish["foodType"],
-                description: dish["description"],
-                price: dish["price"],
-                priceWithCommission: dish['priceWithCommission'] ?? '',
-                dishSupplyStartDateTime: dish["dishSupplyStartDateTime"],
-                productOfferingId: dish["productOfferingId"],
-                servingCount: dish["servingCount"],
-                productName: dish["productName"],
-                createdAt: DateTime.parse(dish["createdAt"]),
-                orderCloseDateTime: dish["orderCloseDateTime"],
-                totalQuantitySold: dish["totalQuantitySold"],
-                currency: dish["currency"],
-                pickUpLocationId: dish["pickUpLocationId"],
-                publishStatus: dish["publishStatus"],
-                isHomeDelivery: dish["isHomeDelivery"] ?? 'false',
-                deliveryCharge: dish['deliveryCharge'] ?? '',
-                deliveryDistance: dish['deliveryDistance'] ?? '',
-              );
-              // listDish.add(listItem);
-              if (!listDish.contains(listItem)) {
-                listDish.add(listItem);
-              }
-            }
-          }
+        DishModel listItem = DishModel(
+          phoneNumber: dish["phoneNumber"],
+          servingArea: dish["servingArea"],
+          pickupLocation: PickupLocation.fromJson(dish["pickupLocation"]),
+          productStatus: dish["productStatus"],
+          supplyLocation: dish["supplyLocation"],
+          unitType: dish["unitType"],
+          dishPriceType: dish["dishPriceType"],
+          dishSupplyCloseDateTime: dish["dishSupplyCloseDateTime"],
+          userId: dish["userId"],
+          dishWeight: dish["dishWeight"],
+          images: List<String>.from(dish["images"].map((x) => x)),
+          foodType: dish["foodType"],
+          description: dish["description"],
+          price: dish["price"],
+          priceWithCommission: dish['priceWithCommission'] ?? '',
+          dishSupplyStartDateTime: dish["dishSupplyStartDateTime"],
+          productOfferingId: dish["productOfferingId"],
+          servingCount: dish["servingCount"],
+          productName: dish["productName"],
+          createdAt: DateTime.parse(dish["createdAt"]),
+          orderCloseDateTime: dish["orderCloseDateTime"],
+          totalQuantitySold: dish["totalQuantitySold"],
+          currency: dish["currency"],
+          pickUpLocationId: dish["pickUpLocationId"],
+          publishStatus: dish["publishStatus"],
+          isHomeDelivery: dish["isHomeDelivery"] ?? 'false',
+          deliveryCharge: dish['deliveryCharge'] ?? '',
+          deliveryDistance: dish['deliveryDistance'] ?? '',
+        );
+        // listDish.add(listItem);
+        if (!listDish.contains(listItem)) {
+          listDish.add(listItem);
         }
+        // if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
+        //   if (!_isClosed(dish['orderCloseDateTime'])) {
+        //     if (dish['productStatus'] != 'disabled' &&
+        //         dish['publishStatus'] != 'Un-Published') {
+        //
+        //     }
+        //   }
+        // }
       }
       return listDish;
     } else {

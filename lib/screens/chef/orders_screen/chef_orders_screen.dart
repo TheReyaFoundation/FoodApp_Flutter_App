@@ -103,25 +103,11 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
-        child: Column(
-          children: [
-            ImageSlider(),
-            SizedBox(height: 18.0),
-            ToggleOrdersPage(
-              pageOne: ChefLocalOrdersPage(
-                dishList: _localDishList,
-                onPullDown: () {
-                  _fetchDishes();
-                },
-              ),
-              pageTwo: ChefGlobalOrdersPage(
-                dishList: _globalDishList,
-                onPullDown: () {
-                  _fetchDishes();
-                },
-              ),
-            ),
-          ],
+        child: ChefGlobalOrdersPage(
+          dishList: _globalDishList,
+          onPullDown: () {
+            _fetchDishes();
+          },
         ),
       ),
       floatingActionButton: Column(

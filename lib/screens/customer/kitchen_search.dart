@@ -57,7 +57,7 @@ class KitchenSearch extends SearchDelegate {
             children: [
               Text(camelize(chefsList[index]['fullName']) ?? ''),
               Text(
-                camelize(chefsList[index]['street']) ?? '',
+                chefsList[index]['street'].toString().toUpperCase() ?? '' ,
                 style: TextStyle(fontSize: 10.0),
               )
             ],

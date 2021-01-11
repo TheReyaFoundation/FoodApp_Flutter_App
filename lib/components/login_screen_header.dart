@@ -21,8 +21,8 @@ class LoginScreenHeader extends StatelessWidget {
             children: [
               SizedBox(height: 20.0),
               Image.asset(
-                'assets/images/logoLogin@3x.png',
-                width: MediaQuery.of(context).size.width * 0.2,
+                'assets/icons/logo.png',
+                width: MediaQuery.of(context).size.width * 0.5,
               ),
               SizedBox(height: 20.0),
               Text(

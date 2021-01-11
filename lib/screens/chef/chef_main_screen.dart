@@ -19,7 +19,7 @@ class ChefMainScreen extends StatefulWidget {
 }
 
 class _ChefMainScreenState extends State<ChefMainScreen> {
-  int _selectedPage = 1;
+  int _selectedPage = 0;
 
   initState() {
     super.initState();
@@ -69,22 +69,22 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
           type: BottomNavigationBarType.fixed,
           items: [
             BottomNavigationBarItem(
-              label: 'Orders'.tr(),
+              label: 'Home'.tr(),
               icon: Icon(
-                MyFlutterApp.orders,
+                Icons.home,
               ),
             ),
             BottomNavigationBarItem(
-              label: 'My Kitchen'.tr(),
-              icon: Icon(MyFlutterApp.my_kitchen),
+              label: 'My Suppliers'.tr(),
+              icon: Icon(Icons.apartment_rounded),
             ),
             BottomNavigationBarItem(
-              label: 'Dashboard'.tr(),
-              icon: Icon(MyFlutterApp.dashboard),
+              label: 'Search'.tr(),
+              icon: Icon(Icons.search),
             ),
             BottomNavigationBarItem(
-              label: 'More'.tr(),
-              icon: Icon(Icons.dehaze),
+              label: 'Account'.tr(),
+              icon: Icon(Icons.person),
             )
           ],
           onTap: (index) {

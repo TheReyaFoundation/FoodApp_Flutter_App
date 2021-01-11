@@ -106,8 +106,8 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
     return Stack(
       children: [
         Container(
-          width: screenSize.width * 0.18,
-          height: screenSize.width * 0.18,
+          width: screenSize.width * 0.3,
+          height: screenSize.width * 0.3,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5.0),
             child: _image != null

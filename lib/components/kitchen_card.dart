@@ -49,7 +49,7 @@ class KitchenCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${name.substring(0, 1).toUpperCase() + name.substring(1, name.length)}\'s Kitchen',
+                        '${name.substring(0, 1).toUpperCase() + name.substring(1, name.length)}\'s Store',
                         style: theme.textTheme.headline3,
                       ),
                     ],

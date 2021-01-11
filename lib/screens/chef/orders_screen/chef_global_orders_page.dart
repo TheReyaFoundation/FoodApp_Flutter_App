@@ -53,12 +53,12 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                       child: Column(
                         children: [
                           Icon(
-                            Icons.restaurant_menu,
+                            Icons.add_shopping_cart,
                             color: Colors.black12,
                             size: screenSize.width * 0.2,
                           ),
                           Text(
-                            'No Orders Yet',
+                            'No Items Yet',
                             style: theme.textTheme.bodyText2,
                           )
                         ],

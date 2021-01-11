@@ -69,7 +69,7 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
             elevation: 0,
             centerTitle: true,
             title: Text(
-              'Join As Chef',
+              'Join As Supplier',
             ).tr(),
             bottom: TabBar(
               onTap: (index) {

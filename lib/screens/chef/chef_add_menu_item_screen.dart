@@ -38,6 +38,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   var _descriptionInput = TextEditingController();
   var _deliveryChargeInput = TextEditingController();
   var _deliveryRadiusInput = TextEditingController();
+  var _countController = TextEditingController();
+  var _itemPriceController = TextEditingController();
 
   final _orderCloseDateTimeInput = TextEditingController();
   final _supplyStartDateTimeInput = TextEditingController();
@@ -49,13 +51,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String _message;
   List<String> _priceTypeList = [
     'Per Unit',
-    'Per Serve',
+    'Per Box',
     'Per Piece',
-    'Per Plate',
-    'Full Plate',
-    'Half Plate',
-    'Qtr Plate',
     'Per Dozen',
+    'Per Half Dozen'
   ];
   List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
@@ -79,6 +78,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String _isHomeDelivery = 'false';
   String _deliveryCharge = '0';
   String _deliveryDistance = '0';
+  String itemPrice;
+  double itemCount;
 
   List<String> _imagesList = [];
 
@@ -301,17 +302,86 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       maxLength: 50,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the dish name';
+          return 'Please enter the equipment Name';
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Dish Name'.tr(),
-        labelTextStr: 'Dish Name'.tr(),
+        hintTextStr: 'Equipment Name'.tr(),
+        labelTextStr: 'Equipment Name'.tr(),
       ),
       onSaved: (value) {
         setState(() {
           _dishName = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDishWeightInput(ThemeData theme) {
+    return TextFormField(
+      controller: _dishWeightInput,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the equipment wight';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Equipment Weight ( in Gms )'.tr(),
+        labelTextStr: 'Equipment Weight ( in Gms )'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _weightInOneServing = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildItemPriceInput(ThemeData theme) {
+    return TextFormField(
+      controller: _itemPriceController,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the equipment price';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Equipment Price'.tr(),
+        labelTextStr: 'Equipment Price'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          itemPrice = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildItemCountInput(ThemeData theme) {
+    return TextFormField(
+      controller: _countController,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the equipment count';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Count'.tr(),
+        labelTextStr: 'Count'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          itemCount = double.parse(value);
         });
       },
     );
@@ -323,13 +393,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the dish amount';
+          return 'Please enter the item amount';
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Price'.tr(),
-          labelTextStr: 'Dish Price'.tr(),
+          hintTextStr: 'Equipment Price'.tr(),
+          labelTextStr: 'Equipment Price'.tr(),
           prefixText: '${_userData?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -346,8 +416,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField<String> _buildPriceTypeDropDownInput(
-      ThemeData theme) {
+  DropdownButtonFormField<String> _buildPriceTypeDropDownInput(ThemeData theme) {
     return DropdownButtonFormField(
       value: _selectedPriceType ?? _priceTypeList[0],
       onChanged: (value) {
@@ -499,8 +568,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildOrderCloseDateTime(
-      BuildContext context, ThemeData theme) {
+  TextFormField _buildOrderCloseDateTime(BuildContext context, ThemeData theme) {
     return TextFormField(
       controller: _orderCloseDateTimeInput,
       readOnly: true,
@@ -546,8 +614,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishSupplyStartDateTime(
-      BuildContext context, ThemeData theme) {
+  TextFormField _buildDishSupplyStartDateTime(BuildContext context, ThemeData theme) {
     return TextFormField(
       controller: _supplyStartDateTimeInput,
       readOnly: true,
@@ -607,8 +674,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishSupplyCloseDateTime(
-      BuildContext context, ThemeData theme) {
+  TextFormField _buildDishSupplyCloseDateTime(BuildContext context, ThemeData theme) {
     return TextFormField(
       controller: _supplyCloseDateTimeInput,
       readOnly: true,
@@ -664,8 +730,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  DropdownButtonFormField _buildSupplyLocationDropdownInput(
-      Size screenSize, ThemeData theme) {
+  DropdownButtonFormField _buildSupplyLocationDropdownInput(Size screenSize, ThemeData theme) {
     return DropdownButtonFormField<Address>(
       isExpanded: true,
       hint: Text(
@@ -715,13 +780,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter a dish description';
+          return 'Please enter item description';
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
         hintTextStr:
-            'Ex: Contains 3-4 Pcs of fresh Chicken marinated in a mixture of freshly ground spices. Made with best quality Long Grain rice, slow cooked in a sealed handi.\n\nSpice Level- Medium \n\nServes- 1 to 2 \n\nServed with - Raita & Salan'
+              'Ex - This Cricket Bat is a high-quality Grade 1 Poplar Willow bat. It has traditional bat profile for all-round play and dominance. It is the spearhead of Kookaburra poplar Willow range\n\nIts powerful profile, big edges and excellent graphics make it ideal for the stroke maker who likes to take control and lead by example.'
                 .tr(),
         labelTextStr: 'Description'.tr(),
       ),
@@ -845,7 +910,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     if (isLocal == true) {
       servingArea = 'local';
       servingCount = _localServeCount;
-    } else if (isGlobal == true) {
+    }
+    else if (isGlobal == true) {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
@@ -865,23 +931,24 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'servingCount': servingCount,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
-      'orderCloseDateTime': _orderCloseDateTime,
-      'dishSupplyStartDateTime': _dishSupplyStartDateTime,
-      'dishSupplyCloseDateTime': _dishSupplyCloseDateTime,
+      'orderCloseDateTime': "N/A",
+      'dishSupplyStartDateTime': "N/A",
+      'dishSupplyCloseDateTime': "N/A",
       'pickUpLocationId': _supplyLocation.addressId.toString(),
       'supplyLocation': _supplyLocation.address.toString(),
       'description': _description,
-      'foodType': _isVeg ? 'veg' : 'non-veg',
+      'foodType': "N/A",
       'images': _imagesList,
       'pickupLocation': {
         'Lat': _supplyLocation.pickupLocation.lat,
         'Long': _supplyLocation.pickupLocation.long,
       },
-      'isHomeDelivery': _isHomeDelivery,
-      'deliveryCharge': _deliveryCharge,
-      'deliveryDistance': _deliveryDistance,
+      'isHomeDelivery': "false",
+      'deliveryCharge': "N/A",
+      'deliveryDistance': "N/A",
       'publishStatus': publishStatus,
       'createdAt': DateTime.now().toString(),
+      "appId" : "cricview_ecom"
     };
     return postBody;
   }
@@ -900,8 +967,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               value: data.tr(),
               child: Text(
                 data == 'Published'
-                    ? 'Activate My Dish'.tr()
-                    : 'Save My Dish'.tr(),
+                    ? 'Activate My Item'.tr()
+                    : 'Save My Item'.tr(),
                 style: theme.textTheme.bodyText1,
               ),
             ),
@@ -928,12 +995,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           FocusScope.of(context).unfocus();
           _addDishFormKey.currentState.save();
 
-          if (!_isLocalSelected && !_isGlobalSelected) {
-            setState(() {
-              _message =
-                  'Please enter My Client or All Users serving count or both';
-            });
-          } else {
+          // if (!_isLocalSelected && !_isGlobalSelected) {
+          //   setState(() {
+          //     _message =
+          //         'Please enter My Client or All Users serving count or both';
+          //   });
+          // }
+          // else {
             _addDishFormKey.currentState.save();
 
             if (_userData.userStatus == 'InActive' &&
@@ -943,7 +1011,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             } else {
               List<DishModel> addedDishes = [];
 
-              if (_isLocalSelected) {
+              // if (_isLocalSelected) {
                 Map postBody = await _postBody(isLocal: true);
                 setState(() => _loading = true);
                 DishModel newDish = await Dish().addDish(postBody: postBody);
@@ -957,33 +1025,32 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   setState(() => _loading = false);
                   print('Something went wrong');
                 }
-              }
-              if (_isGlobalSelected) {
-                Map postBody = await _postBody(isGlobal: true);
-                setState(() => _loading = true);
-                DishModel newDish = await Dish().addDish(postBody: postBody);
-                if (newDish != null) {
-                  addedDishes.add(newDish);
-                  setState(() {
-                    _loading = false;
-                    _message = '';
-                  });
-                } else {
-                  setState(() => _loading = false);
-                  print('Something went wrong');
-                }
-              }
-              print(addedDishes);
+              // }
+              // if (_isGlobalSelected) {
+              //   Map postBody = await _postBody(isGlobal: true);
+              //   setState(() => _loading = true);
+              //   DishModel newDish = await Dish().addDish(postBody: postBody);
+              //   if (newDish != null) {
+              //     addedDishes.add(newDish);
+              //     setState(() {
+              //       _loading = false;
+              //       _message = '';
+              //     });
+              //   } else {
+              //     setState(() => _loading = false);
+              //     print('Something went wrong');
+              //   }
+              // }
               Navigator.pop(context, addedDishes);
             }
-          }
+          // }
         } else {
           setState(() {
             _message = 'Please fill the required details';
           });
         }
       },
-      text: 'ADD DISH'.tr(),
+      text: 'ADD ITEM'.tr(),
     );
   }
 
@@ -1063,7 +1130,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     final int commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Menu Item').tr(),
+        centerTitle: true,
+        title: Text('Add Supplies').tr(),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -1075,11 +1143,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             },
             child: Column(
               children: [
-                if (templates.length > 0)
-                  Container(
-                    padding: EdgeInsets.all(20.0),
-                    child: _buildDishTemplateDropDown(theme),
-                  ),
+                // if (templates.length > 0)
+                //   Container(
+                //     padding: EdgeInsets.all(20.0),
+                //     child: _buildDishTemplateDropDown(theme),
+                //   ),
                 Container(
                   padding: EdgeInsets.all(20.0),
                   child: Form(
@@ -1088,6 +1156,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _buildDishNameInput(theme),
+                        // _buildItemPriceInput(theme),
+                        // _buildSupplyLocationDropdownInput(screenSize, theme),
+                        _buildItemCountInput(theme),
+                        // _buildDishWeightInput(theme),
                         SizedBox(height: 20.0),
                         _dishPrice != null
                             ? Text(
@@ -1109,80 +1181,80 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                             )
                           ],
                         ),
-                        SizedBox(height: 30.0),
-                        Text(
-                          'Total Serving Count:'.tr() +
-                              ' ' +
-                              '${_calculateTotal()}',
-                          style: theme.textTheme.bodyText1,
-                        ),
-                        SizedBox(height: 20.0),
-                        Row(
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    IconButton(
-                                      icon: Padding(
-                                        padding: EdgeInsets.only(bottom: 3.0),
-                                        child: Icon(
-                                          Icons.check_circle,
-                                          color: (_isLocalSelected == true)
-                                              ? kChefPrimaryColor
-                                              : Colors.black45,
-                                        ),
-                                      ),
-                                      onPressed: _toggleIsLocal,
-                                    ),
-                                    Text(
-                                      'My Clients',
-                                      style: theme.textTheme.bodyText1,
-                                    ).tr(),
-                                  ],
-                                ),
-                                SizedBox(height: 5.0),
-                                Row(
-                                  children: [
-                                    IconButton(
-                                      onPressed: _toggleIsGlobal,
-                                      icon: Padding(
-                                        padding: EdgeInsets.only(bottom: 3.0),
-                                        child: Icon(
-                                          Icons.check_circle,
-                                          color: (_isGlobalSelected == true)
-                                              ? theme.primaryColor
-                                              : Colors.black45,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      'All Users',
-                                      style: theme.textTheme.bodyText1,
-                                    ).tr(),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 10.0),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: screenSize.width * 0.3,
-                                    child: _buildLocalServeInput(),
-                                  ),
-                                  SizedBox(height: 5.0),
-                                  Container(
-                                    width: screenSize.width * 0.3,
-                                    child: _buildGlobalServeInput(),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                        // SizedBox(height: 30.0),
+                        // Text(
+                        //   'Total Serving Count:'.tr() +
+                        //       ' ' +
+                        //       '${_calculateTotal()}',
+                        //   style: theme.textTheme.bodyText1,
+                        // ),
+                        // SizedBox(height: 20.0),
+                        // Row(
+                        //   children: [
+                        //     Column(
+                        //       crossAxisAlignment: CrossAxisAlignment.start,
+                        //       children: [
+                        //         Row(
+                        //           children: [
+                        //             IconButton(
+                        //               icon: Padding(
+                        //                 padding: EdgeInsets.only(bottom: 3.0),
+                        //                 child: Icon(
+                        //                   Icons.check_circle,
+                        //                   color: (_isLocalSelected == true)
+                        //                       ? kChefPrimaryColor
+                        //                       : Colors.black45,
+                        //                 ),
+                        //               ),
+                        //               onPressed: _toggleIsLocal,
+                        //             ),
+                        //             Text(
+                        //               'My Clients',
+                        //               style: theme.textTheme.bodyText1,
+                        //             ).tr(),
+                        //           ],
+                        //         ),
+                        //         SizedBox(height: 5.0),
+                        //         Row(
+                        //           children: [
+                        //             IconButton(
+                        //               onPressed: _toggleIsGlobal,
+                        //               icon: Padding(
+                        //                 padding: EdgeInsets.only(bottom: 3.0),
+                        //                 child: Icon(
+                        //                   Icons.check_circle,
+                        //                   color: (_isGlobalSelected == true)
+                        //                       ? theme.primaryColor
+                        //                       : Colors.black45,
+                        //                 ),
+                        //               ),
+                        //             ),
+                        //             Text(
+                        //               'All Users',
+                        //               style: theme.textTheme.bodyText1,
+                        //             ).tr(),
+                        //           ],
+                        //         ),
+                        //       ],
+                        //     ),
+                        //     Padding(
+                        //       padding: const EdgeInsets.only(left: 10.0),
+                        //       child: Column(
+                        //         children: [
+                        //           Container(
+                        //             width: screenSize.width * 0.3,
+                        //             child: _buildLocalServeInput(),
+                        //           ),
+                        //           SizedBox(height: 5.0),
+                        //           Container(
+                        //             width: screenSize.width * 0.3,
+                        //             child: _buildGlobalServeInput(),
+                        //           ),
+                        //         ],
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),
                         SizedBox(height: 15.0),
                         Row(
                           children: [
@@ -1197,13 +1269,15 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                             )
                           ],
                         ),
-                        SizedBox(height: 10.0),
-                        _buildOrderCloseDateTime(context, theme),
-                        SizedBox(height: 10.0),
-                        _buildDishSupplyStartDateTime(context, theme),
-                        SizedBox(height: 10.0),
-                        _buildDishSupplyCloseDateTime(context, theme),
-                        SizedBox(height: 30.0),
+
+                        ////////////////////////////////////////////////////
+                        // _buildOrderCloseDateTime(context, theme),
+                        // SizedBox(height: 10.0),
+                        // _buildDishSupplyStartDateTime(context, theme),
+                        // SizedBox(height: 10.0),
+                        // _buildDishSupplyCloseDateTime(context, theme),
+                        SizedBox(height: 50.0),
+                        ////////////////
                         Text(
                           'Select Supply Location:'.tr(),
                           style: theme.textTheme.bodyText1,
@@ -1213,10 +1287,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         SizedBox(height: 20.0),
                         _buildDescriptionInput(theme),
                         SizedBox(height: 10.0),
-                        _buildVegNonVegToggle(),
+                        // _buildVegNonVegToggle(),
+                        //////////////////////
                         SizedBox(height: 20.0),
                         Text(
-                          'ADD DISH IMAGES',
+                          'ADD IMAGES',
                           style: theme.textTheme.bodyText1,
                         ).tr(),
                         Text(
@@ -1283,18 +1358,19 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                             height: 80.0,
                           ),
                         ),
-                        SizedBox(height: 20.0),
-                        _buildHomeDeliveryCheckBox(theme),
-                        if (_isHomeDelivery == 'true')
-                          Row(
-                            children: [
-                              Expanded(child: _buildDeliveryPriceInput(theme)),
-                              SizedBox(width: 10.0),
-                              Expanded(
-                                child: _buildDeliveryRadiusInput(theme),
-                              )
-                            ],
-                          ),
+                        ///////////////////////////////
+                        // SizedBox(height: 20.0),
+                        // // _buildHomeDeliveryCheckBox(theme),
+                        // if (_isHomeDelivery == 'true')
+                        //   Row(
+                        //     children: [
+                        //       Expanded(child: _buildDeliveryPriceInput(theme)),
+                        //       SizedBox(width: 10.0),
+                        //       Expanded(
+                        //         child: _buildDeliveryRadiusInput(theme),
+                        //       )
+                        //     ],
+                        //   ),
                         SizedBox(height: 30.0),
                         _buildPublishDropdownInput(theme),
                         SizedBox(height: 20.0),
