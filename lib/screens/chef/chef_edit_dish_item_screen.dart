@@ -132,6 +132,33 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     });
   }
 
+  var _countController = TextEditingController();
+  double itemCount;
+  TextFormField _buildItemCountInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.servingCount.toString(),
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the equipment count';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Count'.tr(),
+        labelTextStr: 'Count'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          itemCount = double.parse(value);
+        });
+      },
+    );
+  }
+
   //calculate total item quantity local + global
   int _calculateTotal() {
     if (_localServeCount == null) {
@@ -809,7 +836,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': dish.servingArea,
-      'servingCount': servingCount,
+      'servingCount': itemCount,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
       'orderCloseDateTime': "N/A",
@@ -970,6 +997,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildDishNameInput(theme),
+                    _buildItemCountInput(theme),
                     SizedBox(height: 20.0),
                     if (_dishPrice != null)
                       Text(

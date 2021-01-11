@@ -369,6 +369,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       controller: _countController,
       style: theme.textTheme.bodyText1,
       maxLength: 50,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter the equipment count';
@@ -928,7 +930,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': servingArea,
-      'servingCount': servingCount,
+      'servingCount': itemCount , //servingCount,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
       'orderCloseDateTime': "N/A",
@@ -1012,7 +1014,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               List<DishModel> addedDishes = [];
 
               // if (_isLocalSelected) {
-                Map postBody = await _postBody(isLocal: true);
+                Map postBody = await _postBody(isGlobal: true);
                 setState(() => _loading = true);
                 DishModel newDish = await Dish().addDish(postBody: postBody);
                 if (newDish != null) {

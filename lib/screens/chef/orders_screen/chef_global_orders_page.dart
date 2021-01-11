@@ -58,7 +58,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                             size: screenSize.width * 0.2,
                           ),
                           Text(
-                            'No Items Yet',
+                            'No Orders Yet',
                             style: theme.textTheme.bodyText2,
                           )
                         ],
