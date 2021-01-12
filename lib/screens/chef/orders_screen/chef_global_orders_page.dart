@@ -35,12 +35,9 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                           dish: dishList[index],
                           title: camelize(dishList[index].productName),
                           totalQty: '${dishList[index].servingCount} Servings',
-                          orderPlaced:
-                              '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} Servings',
-                          pickedUp:
-                              '${dishList[index].pickedQuantity}/${dishList[index].totalQuantitySold} Items',
-                          orderCloseTime:
-                              '${dishList[index].orderCloseDateTime}',
+                          orderPlaced: '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} Servings',
+                          pickedUp: '${dishList[index].pickedQuantity}/${dishList[index].totalQuantitySold} Items',
+                          orderCloseTime: '${dishList[index].orderCloseDateTime}',
                         );
                       } else {
                         return SizedBox();

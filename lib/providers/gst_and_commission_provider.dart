@@ -9,8 +9,8 @@ class GstAndCommissionProvider extends ChangeNotifier {
   GstAndCommissionProvider() {
     getData();
   }
-  int _gst;
-  int _commission;
+  double _gst;
+  double _commission;
 
   get gst => _gst;
   get commission => _commission;
@@ -18,14 +18,17 @@ class GstAndCommissionProvider extends ChangeNotifier {
   void getData() async {
     String url = kApiBaseUrl + '/commission';
     NetworkHelper networkHelper = NetworkHelper();
-    Map putBody = {'reqType': 'commission'};
+    Map putBody = {
+      'reqType': 'commission',
+      "appId" : "cricview_ecom"
+    };
 
-    http.Response response =
-        await networkHelper.putData(url: url, putBody: putBody);
+    http.Response response = await networkHelper.putData(url: url, putBody: putBody);
+    print("_______________________________Jay_______________${response.body}");
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      _gst = int.parse(responseData['GSTPercentage']);
-      _commission = int.parse(responseData['CommissionPercentage']);
+      _gst = double.parse(responseData['GSTPercentage']);
+      _commission = double.parse(responseData['CommissionPercentage']);
       notifyListeners();
     }
   }

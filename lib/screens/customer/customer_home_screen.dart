@@ -145,38 +145,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                 if (_showFilter == true)
                                   Row(
                                     children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'Veg Only',
-                                            style: theme.textTheme.headline3
-                                                .copyWith(
-                                                    fontWeight:
-                                                        FontWeight.w400),
-                                          ).tr(),
-                                          SizedBox(width: 5.0),
-                                          Switch(
-                                            value: _isOnlyVeg,
-                                            onChanged: (value) {
-                                              setState(() {
-                                                _isOnlyVeg = value;
-                                                if (value == true) {
-                                                  isRefresh = true;
-                                                } else {
-                                                  isRefresh = false;
-                                                }
-                                              });
-                                              context
-                                                  .read<GlobalDishProvider>()
-                                                  .filterDishes(
-                                                      isDeliveryOnly:
-                                                          _isDeliveryOnly,
-                                                      isVegOnly: _isOnlyVeg);
-                                              setState(() {});
-                                            },
-                                          ),
-                                        ],
-                                      ),
                                       Text(
                                         'Distance: ',
                                         style: theme.textTheme.headline3

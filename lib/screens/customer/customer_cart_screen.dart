@@ -95,7 +95,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
+    double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateOrderId(
         gstPercentage, currency, customerData, deliveryAddressData);
     setState(() {
@@ -171,7 +171,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
+    double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateCODOrder(
         gstPercentage, currency, customerData, deliveryAddressData);
     setState(() {
@@ -232,16 +232,16 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     );
   }
 
-  bool _isClosed(DishModel dish) {
-    DateTime timeNow = DateTime.now();
-    var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(dish.orderCloseDateTime);
-    if (timeNow.isBefore(endTime)) {
-      return false;
-    } else {
-      return true;
-    }
-  }
+  // bool _isClosed(DishModel dish) {
+  //   DateTime timeNow = DateTime.now();
+  //   var format = DateFormat("h:mma, dd MMMM yyyy");
+  //   DateTime endTime = format.parse(dish.orderCloseDateTime);
+  //   if (timeNow.isBefore(endTime)) {
+  //     return false;
+  //   } else {
+  //     return true;
+  //   }
+  // }
 
   bool _isSold(DishModel dish) {
     int totalQty = dish.servingCount;
@@ -286,17 +286,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       for (var item in cartData) {
         DishModel dish = DishModel.fromJson(item['dish']);
         bool isSold = _isSold(dish);
-        bool isClosed = _isClosed(dish);
+        // bool isClosed = _isClosed(dish);
         if (isSold) {
           if (!expiredOrSoldItemsList.contains(dish)) {
             expiredOrSoldItemsList.add(dish);
           }
         }
-        if (isClosed) {
-          if (!expiredOrSoldItemsList.contains(dish)) {
-            expiredOrSoldItemsList.add(dish);
-          }
-        }
+        // if (isClosed) {
+        //   if (!expiredOrSoldItemsList.contains(dish)) {
+        //     expiredOrSoldItemsList.add(dish);
+        //   }
+        // }
       }
     }
     return expiredOrSoldItemsList;
@@ -537,7 +537,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final Map customerData = context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
-    final int gst = context.watch<GstAndCommissionProvider>().gst;
+    final double gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
         title: Text('Cart').tr(),

@@ -54,13 +54,14 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
           List<DishModel> activeGlobalDishes = [];
           for (DishModel d in dishes) {
             //local / my client dishes
-            if (d.publishStatus == 'Published' && d.servingArea == 'local') {
-              activeLocalDishes.add(d);
-            }
-            //global / All Users dishes
-            if (d.publishStatus == 'Published' && d.servingArea == 'global') {
-              activeGlobalDishes.add(d);
-            }
+            // if (d.publishStatus == 'Published' && d.servingArea == 'local') {
+            //   activeLocalDishes.add(d);
+            // }
+            // //global / All Users dishes
+            // if (d.publishStatus == 'Published' && d.servingArea == 'global') {
+            //   activeGlobalDishes.add(d);
+            // }
+            activeGlobalDishes.add(d);
           }
           setState(() {
             _localDishList = activeLocalDishes;

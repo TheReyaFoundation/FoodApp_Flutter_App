@@ -224,6 +224,7 @@ class CartData extends ChangeNotifier {
     double totalValue = prefs.getDouble('localCartValue');
     double deliveryCost = prefs.getDouble('deliveryCharge');
     totalSavedCartValue = totalValue;
+    print("deliveryCost $deliveryCost");
     _deliveryCharge = deliveryCost;
     Map savedDeliveryAddressData = jsonDecode(prefs.getString('deliveryAddressData'));
     _deliveryAddressData = savedDeliveryAddressData;
@@ -240,9 +241,11 @@ class CartData extends ChangeNotifier {
         double price = double.parse(dish.priceWithCommission ?? '0');
         int count = item['count'];
         double totalPrice = price * count;
+        print(totalPrice);
         totalCartValue += totalPrice;
       }
-      totalCartValue += _deliveryCharge;
+      print(_deliveryCharge);
+      // totalCartValue += _deliveryCharge;
     } else {
       totalCartValue = 0.0;
     }

@@ -114,11 +114,13 @@ class GlobalDishProvider extends ChangeNotifier {
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
 
+    print("YO $dishes");
     if (dishes != null) {
       if (dishes.length > 0) {
-        List<DishModel> globalDishes = dishes
-            .where((DishModel element) => element.servingArea == 'global')
-            .toList();
+        List<DishModel> globalDishes = dishes;
+        //todo removed global i.e ki show item only if item are global
+            // .where((DishModel element) => element.servingArea == 'global')
+            // .toList();
         _dishList = globalDishes;
         _filteredDish = globalDishes;
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));

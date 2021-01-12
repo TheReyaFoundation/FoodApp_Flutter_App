@@ -123,25 +123,25 @@ class MenuItemDetails extends StatelessWidget {
             ],
           ),
           SizedBox(height: 7.0),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Order Close Time',
-                style: theme.textTheme.headline3,
-              ).tr(),
-              isClosed() != true
-                  ? Text(
-                      '$orderCloseTime',
-                      style: theme.textTheme.headline3,
-                    )
-                  : Text(
-                      'Closed',
-                      style:
-                          theme.textTheme.headline3.copyWith(color: Colors.red),
-                    ),
-            ],
-          ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+          //     Text(
+          //       'Order Close Time',
+          //       style: theme.textTheme.headline3,
+          //     ).tr(),
+          //     isClosed() != true
+          //         ? Text(
+          //             '$orderCloseTime',
+          //             style: theme.textTheme.headline3,
+          //           )
+          //         : Text(
+          //             'Closed',
+          //             style:
+          //                 theme.textTheme.headline3.copyWith(color: Colors.red),
+          //           ),
+          //   ],
+          // ),
           SizedBox(height: 7.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

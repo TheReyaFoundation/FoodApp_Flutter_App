@@ -945,9 +945,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         'Lat': _supplyLocation.pickupLocation.lat,
         'Long': _supplyLocation.pickupLocation.long,
       },
-      'isHomeDelivery': "false",
-      'deliveryCharge': "N/A",
-      'deliveryDistance': "N/A",
+      'isHomeDelivery': _isHomeDelivery,
+      'deliveryCharge': _deliveryCharge,
+      'deliveryDistance': _deliveryDistance,
       'publishStatus': publishStatus,
       'createdAt': DateTime.now().toString(),
       "appId" : "cricview_ecom"
@@ -1129,7 +1129,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final int commission = context.watch<GstAndCommissionProvider>().commission;
+    final double commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -1362,17 +1362,17 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         ),
                         ///////////////////////////////
                         // SizedBox(height: 20.0),
-                        // // _buildHomeDeliveryCheckBox(theme),
-                        // if (_isHomeDelivery == 'true')
-                        //   Row(
-                        //     children: [
-                        //       Expanded(child: _buildDeliveryPriceInput(theme)),
-                        //       SizedBox(width: 10.0),
-                        //       Expanded(
-                        //         child: _buildDeliveryRadiusInput(theme),
-                        //       )
-                        //     ],
-                        //   ),
+                        _buildHomeDeliveryCheckBox(theme),
+                        if (_isHomeDelivery == 'true')
+                          Row(
+                            children: [
+                              Expanded(child: _buildDeliveryPriceInput(theme)),
+                              SizedBox(width: 10.0),
+                              Expanded(
+                                child: _buildDeliveryRadiusInput(theme),
+                              )
+                            ],
+                          ),
                         SizedBox(height: 30.0),
                         _buildPublishDropdownInput(theme),
                         SizedBox(height: 20.0),

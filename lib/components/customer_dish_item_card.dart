@@ -52,27 +52,27 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   }
 
   //chef is dish is closed
-  bool _isClosed() {
-    DateTime timeNow = DateTime.now();
-    var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(widget.dish.orderCloseDateTime);
-    if (timeNow.isBefore(endTime)) {
-      return false;
-    } else {
-      return true;
-    }
-  }
-
-  //check if dish is sold out
-  bool _isSold() {
-    int totalQty = widget.dish.servingCount;
-    int orderSold = widget.dish.totalQuantitySold;
-    if ((totalQty - orderSold) <= 0) {
-      return true;
-    } else {
-      return false;
-    }
-  }
+  // bool _isClosed() {
+  //   DateTime timeNow = DateTime.now();
+  //   var format = DateFormat("h:mma, dd MMMM yyyy");
+  //   DateTime endTime = format.parse(widget.dish.orderCloseDateTime);
+  //   if (timeNow.isBefore(endTime)) {
+  //     return false;
+  //   } else {
+  //     return true;
+  //   }
+  // }
+  //
+  // //check if dish is sold out
+  // bool _isSold() {
+  //   int totalQty = widget.dish.servingCount;
+  //   int orderSold = widget.dish.totalQuantitySold;
+  //   if ((totalQty - orderSold) <= 0) {
+  //     return true;
+  //   } else {
+  //     return false;
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +83,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
       children: [
         GestureDetector(
           onTap: () {
-            if (_isClosed() == false) {
+            // if (_isClosed() == false) {
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -92,33 +92,18 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                   ),
                 ),
               );
-            }
+            // }
           },
-          child: Row(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5.0),
-                child: Container(
-                  width: 15.0,
-                  height: 15.0,
-                  child: VegNonVegIcon(
-                    isVeg: widget.dish.foodType == 'veg' ? true : false,
-                  ),
-                ),
-              ),
-              SizedBox(width: 5.0),
-              Container(
-                width: screenSize.width * 0.80,
-                child: Text(
-                  camelize(widget.dish.productName) ?? '',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                      fontSize: screenSize.width * 0.037,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black87),
-                ),
-              ),
-            ],
+          child: Container(
+            width: screenSize.width * 0.80,
+            child: Text(
+              camelize(widget.dish.productName) ?? '',
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: screenSize.width * 0.037,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black87),
+            ),
           ),
         ),
         SizedBox(height: 2.0),
@@ -127,7 +112,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                if (_isClosed() == false) {
+                // if (_isClosed() == false) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -136,7 +121,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                       ),
                     ),
                   );
-                }
+                // }
               },
               child: Row(
                 children: [
@@ -154,44 +139,54 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 5.0),
-                              child: CustomerNameFromDish(
-                                phoneNumber: widget.dish.phoneNumber,
-                              ),
-                            ),
-                            SizedBox(width: 10.0),
-                            Text(
-                              '${_calculateDistance()} KM',
-                              style: TextStyle(
-                                color: Color.fromRGBO(147, 159, 174, 1),
-                                fontSize: screenSize.width * 0.035,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            SizedBox(width: 10.0),
-                            if (widget.dish.isHomeDelivery != null &&
-                                widget.dish.isHomeDelivery == 'true')
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 7.0),
-                                child: FaIcon(
-                                  FontAwesomeIcons.biking,
-                                  color: theme.primaryColor,
-                                  size: screenSize.width * 0.03,
+                            Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 5.0),
+                                  child: CustomerNameFromDish(
+                                    phoneNumber: widget.dish.phoneNumber,
+                                  ),
                                 ),
-                              )
+                                SizedBox(width: 10.0),
+                                Text(
+                                  '${_calculateDistance()} KM',
+                                  style: TextStyle(
+                                    color: Color.fromRGBO(147, 159, 174, 1),
+                                    fontSize: screenSize.width * 0.035,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                SizedBox(width: 10.0),
+                                if (widget.dish.isHomeDelivery != null &&
+                                    widget.dish.isHomeDelivery == 'true')
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 7.0),
+                                    child: FaIcon(
+                                      FontAwesomeIcons.biking,
+                                      color: theme.primaryColor,
+                                      size: screenSize.width * 0.03,
+                                    ),
+                                  )
+                              ],
+                            ),
+                            Text("Weight - ${widget.dish.dishWeight} ${widget.dish.unitType}",
+                            style: TextStyle(
+                              fontSize: screenSize.width * 0.035,
+                              fontWeight: FontWeight.w500,
+                            ),)
                           ],
                         ),
-                        Text(
-                          'ORDER BEFORE:',
-                          style: TextStyle(fontSize: 6),
-                        ),
-                        Text(
-                          '${widget.dish.orderCloseDateTime}',
-                          style: TextStyle(fontSize: screenSize.width * 0.024),
-                        ),
+                        // Text(
+                        //   'ORDER BEFORE:',
+                        //   style: TextStyle(fontSize: 6),
+                        // ),
+                        // Text(
+                        //   '${widget.dish.orderCloseDateTime}',
+                        //   style: TextStyle(fontSize: screenSize.width * 0.024),
+                        // ),
                         SizedBox(height: 5.0),
                         // OrderTimeLeftText(dish: widget.dish)
                       ],
@@ -220,13 +215,13 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                   ),
                 ),
                 SizedBox(height: 5.0),
-                if (_isSold() == false && _isClosed() == false)
+                // if (_isSold() == false && _isClosed() == false)
                   OrderCountButton(dish: widget.dish),
-                if (_isSold() == true)
-                  Text(
-                    'Sold Out',
-                    style: TextStyle(fontSize: 10.0, color: Colors.grey),
-                  )
+                // if (_isSold() == true)
+                //   Text(
+                //     'Sold Out',
+                //     style: TextStyle(fontSize: 10.0, color: Colors.grey),
+                //   )
               ],
             ),
             SizedBox(width: 1),

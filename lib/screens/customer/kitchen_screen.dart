@@ -198,7 +198,6 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             userLatLong != null
                                         ? List.generate(
                                             _filteredDishList.length, (index) {
-                                            if (_filteredDishList[index].servingArea == 'local') {
                                               return Column(
                                                 key: isRefresh
                                                     ? UniqueKey()
@@ -206,15 +205,28 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                                 children: [
                                                   CustomerDishItemCard(
                                                     userLocation: userLatLong,
-                                                    dish: _filteredDishList[
-                                                        index],
-                                                  ),
-                                                  CustomDivider(),
-                                                ],
-                                              );
-                                            } else {
-                                              return SizedBox();
-                                            }
+                                                    dish: _filteredDishList[index],
+                                          ),
+                                          CustomDivider(),
+                                        ],
+                                      );
+                                            // if (_filteredDishList[index].servingArea == 'local') {
+                                            //   return Column(
+                                            //     key: isRefresh
+                                            //         ? UniqueKey()
+                                            //         : null,
+                                            //     children: [
+                                            //       CustomerDishItemCard(
+                                            //         userLocation: userLatLong,
+                                            //         dish: _filteredDishList[
+                                            //             index],
+                                            //       ),
+                                            //       CustomDivider(),
+                                            //     ],
+                                            //   );
+                                            // } else {
+                                            //   return SizedBox();
+                                            // }
                                           })
                                         : [],
                                   )

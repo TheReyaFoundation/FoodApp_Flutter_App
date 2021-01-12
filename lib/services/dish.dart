@@ -164,14 +164,15 @@ class Dish {
     Map postBody = {
       "userLatLng": userLocation,
       "km": radius,
-      "userId": customerId
+      "userId": customerId,
+      "appId" : "cricview_ecom"
     };
-
     NetworkHelper networkHelper = NetworkHelper();
-    http.Response response =
-        await networkHelper.postData(url: url, postBody: postBody);
+    http.Response response = await networkHelper.postData(url: url, postBody: postBody);
+    print("BODY__STATUS2___________________${response.statusCode}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
+      print("BODY__STATUS___________________${response.statusCode}");
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
         DishModel listItem = DishModel(
