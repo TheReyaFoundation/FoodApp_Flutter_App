@@ -1,33 +1,41 @@
 {
   "project_info": {
-    "project_number": "801242695101",
-    "project_id": "food-app-9633d",
-    "storage_bucket": "food-app-9633d.appspot.com"
+    "project_number": "687028141590",
+    "project_id": "nexgen-cricview",
+    "storage_bucket": "nexgen-cricview.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:801242695101:android:cefc5bfbeb853ba3c7fed4",
+        "mobilesdk_app_id": "1:687028141590:android:eedc72d2846f4877a3ff37",
         "android_client_info": {
-          "package_name": "com.fac1world.foodapp"
+          "package_name": "com.nexgen.cricview"
         }
       },
       "oauth_client": [
         {
-          "client_id": "801242695101-everjbupfov6oa8n748jp9g4mrfah54s.apps.googleusercontent.com",
+          "client_id": "687028141590-cgnlc6531r20c9dld884cm564n87o4kf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nexgen.cricview",
+            "certificate_hash": "9e390b527f322639bd124a45325aedb08d191581"
+          }
+        },
+        {
+          "client_id": "687028141590-4l4qeiu2gh4h43aomh99kajau66as03c.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAXhcQJZtL87TGyq_FbZ1WPCJAtfunFfWc"
+          "current_key": "AIzaSyDjdXs3YzHMDyMrE_LSnaBaCHknXsBJ-Kk"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "801242695101-everjbupfov6oa8n748jp9g4mrfah54s.apps.googleusercontent.com",
+              "client_id": "687028141590-4l4qeiu2gh4h43aomh99kajau66as03c.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

@@ -78,7 +78,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
           return AlertDialog(
             title: Text(item.productName ?? ''),
             content: Text(
-                'Are you sure you want to remove dish from today\'s menu list'),
+                'Are you sure you want to remove item from list'),
             actions: [
               FlatButton(
                 child: Text(

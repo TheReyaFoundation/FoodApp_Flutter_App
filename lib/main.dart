@@ -17,6 +17,7 @@ import 'package:foodapp_master/providers/theme_color_provider.dart';
 import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
+import 'package:foodapp_master/screens/cricview/index.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -127,7 +128,7 @@ class MyApp extends StatelessWidget {
                   padding: EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
                   textTheme: ButtonTextTheme.primary)),
-          initialRoute: SplashScreen.id,
+          initialRoute: CricViewMainScreen.id,
           routes: {
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
             SplashScreen.id: (context) => SplashScreen(),
@@ -136,6 +137,9 @@ class MyApp extends StatelessWidget {
             ChefMainScreen.id: (context) => ChefMainScreen(),
             ChefOrdersList.id: (context) => ChefOrdersList(),
             OrderPickupScreen.id: (context) => OrderPickupScreen(),
+
+            CricViewMainScreen.id : (_) => CricViewMainScreen()
+
           },
         );
       }),

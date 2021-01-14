@@ -7,8 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AllChef {
-  Future getChefs() async {
-    String url = kApiBaseUrl + '/getUsersByTypeAndStatus/provider_consumer/Active';
+  Future getAllSuppliers() async {
+    String url = kApiBaseUrl + '/getUsersByTypeAndStatus/provider_consumer/Active?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
@@ -33,6 +33,7 @@ class AllChef {
       "providerId": providerId,
       "consumerId": customerId,
       "phoneNumber": phoneNumber,
+      "appId" : "cricview_ecom"
     };
 
     http.Response response =

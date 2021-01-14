@@ -252,6 +252,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
             'street': _street,
             'pincode': _pinCode,
             'state': _state,
+            "appId" : "cricview_ecom"
           };
 
           PreferenceUtils.setString('userJoinAddressData', jsonEncode(userJoinAddressData));
@@ -274,8 +275,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     });
     if (chefRegister == true) {
       //get user data
-      UserModel userData =
-          await UserData().getChefData(phoneNumber: '${widget.phoneNumber}');
+      UserModel userData = await UserData().getChefData(phoneNumber: '${widget.phoneNumber}');
       PreferenceUtils.setString('userPhone', userData.user.phoneNumber);
       PreferenceUtils.setString('userId', userData.user.userId);
       PreferenceUtils.setString('userEmail', userData.user.email);

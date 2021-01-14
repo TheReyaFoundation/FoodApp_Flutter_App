@@ -1,4 +1,4 @@
-package com.fac1world.foodapp
+package com.nexgen.cricview
 
 import io.flutter.embedding.android.FlutterActivity
 

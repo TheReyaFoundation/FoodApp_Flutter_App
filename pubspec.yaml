@@ -3,7 +3,7 @@ description: A new Flutter application.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.22+23
+version: 1.2.25+24
 
 environment:
   sdk: ">=2.7.0 <3.0.0"
@@ -50,6 +50,7 @@ dependencies:
   flutter_local_notifications: ^3.0.2
   get_it: ^5.0.3
   country_code_picker: ^1.7.0
+  carousel_slider: ^2.3.1
 
 
 dev_dependencies:

@@ -28,7 +28,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
     setState(() {
       _loading = true;
     });
-    var chefList = await AllChef().getChefs();
+    var chefList = await AllChef().getAllSuppliers();
     setState(() {
       _loading = false;
     });

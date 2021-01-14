@@ -8,7 +8,7 @@ class KitchenSearch extends SearchDelegate {
   final List chefs;
   final Map userData;
   @override
-  String get searchFieldLabel => "Search Chef Name";
+  String get searchFieldLabel => "Search Supplier";
 
   @override
   List<Widget> buildActions(BuildContext context) {
