@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:foodapp_master/screens/cricview/CricviewHome/cricview_home_index.dart';
+import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart ';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
 
@@ -23,9 +24,7 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
       // ChefMoreScreen(),
       CricViewHomeIndex(),
       Container(),
-      Container(
-        child: Center(child: Text("COMING SOON")),
-      ),
+      TalentHuntIndex(),
       Container(
         child: Center(child: Text("COMING SOON")),
       ),

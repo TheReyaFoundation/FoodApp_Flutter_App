@@ -11,7 +11,7 @@ import 'package:foodapp_master/services/dish_supply_alarm.dart';
 
 class Dish {
   Future<DishModel> addDish({postBody}) async {
-    String url = kApiBaseUrl + '/addOffering';
+    String url = kApiBaseUrl + '/addOffering?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
@@ -58,7 +58,7 @@ class Dish {
   }
 
   Future<DishModel> getDish(dishId) async {
-    String dishUrl = kApiBaseUrl + '/getOffering/$dishId';
+    String dishUrl = kApiBaseUrl + '/getOffering/$dishId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(dishUrl);
     if (response.statusCode == 200) {
@@ -99,7 +99,7 @@ class Dish {
   }
 
   Future<List<DishModel>> dishList({@required String userId}) async {
-    String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    String url = kApiBaseUrl + '/getUserOfferings/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
@@ -125,7 +125,7 @@ class Dish {
 
   Future<List<DishModel>> dishListForChefOrders(
       {@required String userId}) async {
-    String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    String url = kApiBaseUrl + '/getUserOfferings/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     DateTime timeNow = DateTime.now();
@@ -160,7 +160,7 @@ class Dish {
     @required int radius,
     @required String customerId,
   }) async {
-    String url = kApiBaseUrl + '/checkIfWithInRange';
+    String url = kApiBaseUrl + '/checkIfWithInRange?appId=cricview_ecom';
     Map postBody = {
       "userLatLng": userLocation,
       "km": radius,
@@ -234,7 +234,7 @@ class Dish {
       "productStatus": "disabled",
     };
 
-    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
+    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -253,7 +253,7 @@ class Dish {
   }
 
   Future<DishModel> update({postBody, dishId}) async {
-    String url = kApiBaseUrl + '/updateOffering/$dishId';
+    String url = kApiBaseUrl + '/updateOffering/$dishId?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -310,7 +310,7 @@ class Dish {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
-    String url = kApiBaseUrl + '/offering/getProviderOfferingTemplates/$userId';
+    String url = kApiBaseUrl + '/offering/getProviderOfferingTemplates/$userId?appId=cricview_ecom';
 
     http.Response response = await networkHelper.getData(url);
 
@@ -327,7 +327,7 @@ class Dish {
   }
 
   Future togglePublish({DishModel dish}) async {
-    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
+    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
 

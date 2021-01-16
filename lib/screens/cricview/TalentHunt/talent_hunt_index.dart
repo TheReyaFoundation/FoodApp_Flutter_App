@@ -1,0 +1,344 @@
+import 'package:flutter/material.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:foodapp_master/screens/cricview/TalentHunt/custom_text_field.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/components/upload_box.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:foodapp_master/services/upload_s3.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/components/button_list_tile.dart';
+import 'package:foodapp_master/components/large_button.dart';
+import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:toast/toast.dart';
+
+class TalentHuntIndex extends StatefulWidget {
+
+  @override
+  _TalentHuntIndexState createState() => _TalentHuntIndexState();
+}
+
+class _TalentHuntIndexState extends State<TalentHuntIndex> {
+  List<String> _listOfCategory = ["Category 1", "Category 2", "Category 3"];
+  List<String> _listOfSkills = ["Skill 1", "Skill 2", "Skill 3"];
+
+  String fullName;
+  String email;
+  String instagramId;
+  String roleModelInCricket;
+  String mobileNo;
+  String skills = "Skill 1";
+  String category = "Category 1";
+  List<String> _imagesForDisplay = [];
+  List<String> _imagesList = [];
+  bool _loading = false;
+  final addVideomKey = GlobalKey<FormState>();
+  String _message = "";
+
+  //show bottom sheet for image upload option, gallery / Camera
+  void _showUploadVideoOptions(ThemeData theme) {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          color: Color(0xff737373),
+          child: Container(
+            height: 210.0,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20.0),
+                topRight: Radius.circular(20.0),
+              ),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.only(left: 20.0),
+                  width: double.infinity,
+                  height: 50.0,
+                  decoration: BoxDecoration(
+                    color: Color(0xff2b5075),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(20.0),
+                      topRight: Radius.circular(20.0),
+                    ),
+                  ),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'UPLOAD VIDEO',
+                      style: theme.textTheme.bodyText1
+                          .copyWith(color: Colors.white),
+                    ).tr(),
+                  ),
+                ),
+                SizedBox(height: 10.0),
+                ButtonListTile(
+                  icon: Icons.insert_photo,
+                  text: 'Gallery'.tr(),
+                  onPressed: (){
+                    _pickVideo(ImageSource.gallery);
+                  },
+                ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Camera'.tr(),
+                  onPressed: (){
+                    _pickVideo(ImageSource.camera);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    SizeConfig().init(context);
+    final theme = Theme.of(context);
+    return ModalProgressHUD(
+      inAsyncCall: _loading,
+      child: SingleChildScrollView(
+        child: Container(
+          margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 2),
+          child: Form(
+            key: addVideomKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Talent Hunt Registration",
+                  style: TextStyle(
+                      color: Colors.black,
+                      fontSize: SizeConfig.blockSizeVertical * 3
+                  ),),
+                Text("Please fill the form below",
+                  style: TextStyle(
+                      fontSize: SizeConfig.blockSizeVertical * 2
+                  ),),
+
+                // CustomTextField()
+                CustomTextField(
+                  hintLabelText: "Full Name",
+                  onSaved: (value){
+
+                  },
+                ),
+                CustomTextField(
+                  hintLabelText: "Mobile Number",
+                  onSaved: (value){
+
+                  },
+                ),
+                CustomTextField(
+                  hintLabelText: "Email Address",
+                  onSaved: (value){
+
+                  },
+                ),
+                CustomTextField(
+                  hintLabelText: "Instagram Id",
+                  onSaved: (value){
+
+
+                  },
+                ),
+                CustomTextField(
+                  hintLabelText: "City Name",
+                  onSaved: (value){
+
+                  },
+                ),
+                CustomTextField(
+                  hintLabelText: "Role Model in Cricket",
+                  onSaved: (value){
+
+                  },
+                ),
+                _buildDropdownInput(_listOfSkills, skills),
+                SizedBox(height: 20,),
+                _buildDropdownInput(_listOfCategory, category),
+                SizedBox(height: 20,),
+                Text(
+                  'UPLOAD YOUR VIDEO',
+                  style: theme.textTheme.bodyText1,
+                ).tr(),
+                Text(
+                  'Make Sure your id proof should not be blur',
+                  style: theme.textTheme.headline3.copyWith(
+                      color: Color.fromRGBO(147, 159, 174, 1)),
+                ).tr(),
+                Text(
+                  'Do not upload any inappropriate video',
+                  style: theme.textTheme.headline3.copyWith(
+                      color: Colors.red),
+                ).tr(),
+                SizedBox(height: 20.0),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: _imagesForDisplay != null
+                      ? Row(
+                    children: List.generate(
+                        _imagesForDisplay.length,
+                            (index) => Stack(
+                          children: [
+                            Container(
+                              margin: EdgeInsets.only(
+                                  bottom: 20.0, right: 5.0),
+                              width: 100.0,
+                              height: 100.0,
+                              child: ClipRRect(
+                                borderRadius:
+                                BorderRadius.circular(
+                                    5.0),
+                                child: CachedNetworkImage(
+                                  imageUrl: _imagesForDisplay[
+                                  index],
+                                  useOldImageOnUrlChange:
+                                  false,
+                                  fit: BoxFit.cover,
+                                  placeholder: (context,
+                                      url) =>
+                                      CircularProgressIndicator(),
+                                  errorWidget:
+                                      (context, url, error) =>
+                                      Icon(Icons.error),
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              right: -4.0,
+                              top: -9.0,
+                              child: IconButton(
+                                icon: Icon(
+                                  Icons.remove_circle,
+                                  color: Colors.white,
+                                ),
+                                onPressed: () {
+                                  _removeUploadedImage(index);
+                                },
+                              ),
+                            )
+                          ],
+                        )),
+                  )
+                      : null,
+                ),
+
+                GestureDetector(
+                  onTap: () {
+                    _showUploadVideoOptions(theme);
+                  },
+                  child: UploadBox(
+                    height: 80.0,
+                  ),
+                ),
+                SizedBox(height: 20.0),
+                Center(
+                  child: _buildSubmitButton(),
+                ),
+                SizedBox(height: 20.0),
+                Center(
+                  child: ShowMessage(
+                    message: _message,
+                    isError: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  DropdownButtonFormField _buildDropdownInput(List<String> list,String mValue) {
+    return DropdownButtonFormField<String>(
+      isExpanded: true,
+      hint: Text(
+        'Select unit'.tr(),
+        style: Theme.of(context).textTheme.bodyText1,
+      ),
+      validator: (value) {
+        if (value == null) {
+          return 'Please select pickup location'.tr();
+        }
+        return null;
+      },
+      items: list
+          .map((data) => DropdownMenuItem(
+          value: data,
+          child: Text(
+            data ?? '',
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyText1,
+          )))
+          .toList(),
+      value: mValue,
+      onChanged: (value) {
+        setState(() {
+          mValue = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          mValue = value;
+        });
+      },
+    );
+  }
+
+  void _removeUploadedImage(index) {
+    if (_imagesList != null && _imagesList.length > 0) {
+      setState(() {
+        _imagesList.removeAt(index);
+        _imagesForDisplay.removeAt(index);
+      });
+    }
+  }
+
+  //pick gallery image
+  Future<void> _pickVideo(ImageSource source) async {
+    ImagePicker picker = ImagePicker();
+    try {
+      final pickedVideo = await picker.getVideo(source: source);
+      if(pickedVideo != null){
+        setState(() => _loading = true);
+        String uploadedImage = await UploadS3().uploadFile(filePicked: pickedVideo);
+        setState(() {
+          _imagesList.add(uploadedImage);
+          _loading = false;
+        });
+      }
+
+
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  LargeButton _buildSubmitButton() {
+    return LargeButton(
+      onPressed: () async {
+        if (addVideomKey.currentState.validate()) {
+          FocusScope.of(context).unfocus();
+          addVideomKey.currentState.save();
+
+
+        } else {
+          setState(() {
+            _message = 'Please fill the required details';
+          });
+        }
+      },
+      text: 'SUBMIT'.tr(),
+    );
+  }
+
+}

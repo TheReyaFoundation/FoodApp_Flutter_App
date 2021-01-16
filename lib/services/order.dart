@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class Order {
   Future<Map> getOrderDetailForConsumer(String orderId) async {
-    String url = kApiBaseUrl + '/order/$orderId';
+    String url = kApiBaseUrl + '/order/$orderId?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -25,7 +25,7 @@ class Order {
 
   Future<Map> getOrderDetailForChef(String userOrderId) async {
     print('userOrderId: $userOrderId');
-    String url = kApiBaseUrl + '/order/userOrderId/$userOrderId';
+    String url = kApiBaseUrl + '/order/userOrderId/$userOrderId?appId=cricview_ecom';
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String chefId = prefs.getString('userId');
@@ -93,7 +93,7 @@ class Order {
 
   Future<bool> updateOrder(
       String userOrderId, Map products, String orderStatus) async {
-    String url = kApiBaseUrl + '/order/updateOrder/$userOrderId';
+    String url = kApiBaseUrl + '/order/updateOrder/$userOrderId?appId=cricview_ecom';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     Map putBody = {
@@ -115,7 +115,7 @@ class Order {
   }
 
   Future<List<OrderModel>> consumerOrders() async {
-    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer?appId=cricview_ecom';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {"userId": prefs.getString('customerId')};

@@ -1301,6 +1301,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           style: theme.textTheme.headline3.copyWith(
                               color: Color.fromRGBO(147, 159, 174, 1)),
                         ).tr(),
+                        Text(
+                          'Do not upload any inappropriate image',
+                          style: theme.textTheme.headline3.copyWith(
+                              color: Colors.red),
+                        ).tr(),
                         SizedBox(height: 20.0),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,

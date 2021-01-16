@@ -15,8 +15,7 @@ class Dashboard {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId');
     // String url = kApiBaseUrl + '/order/providerorderlist/$chefId';
-    String url = kApiBaseUrl +
-        '/order/providerorderlist/$chefId?startDate=$today&endDate=$today';
+    String url = kApiBaseUrl + '/order/providerorderlist/$chefId?startDate=$today&endDate=$today&appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {
@@ -33,7 +32,7 @@ class Dashboard {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId');
     String url = kApiBaseUrl +
-        '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
+        '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate&appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {
@@ -53,7 +52,7 @@ class Dashboard {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId');
     String url = kApiBaseUrl +
-        '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today';
+        '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today&appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
       var data = jsonDecode(response.body);
@@ -68,7 +67,7 @@ class Dashboard {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId');
     String url = kApiBaseUrl +
-        '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
+        '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate&appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {

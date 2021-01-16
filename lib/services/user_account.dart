@@ -39,7 +39,7 @@ class UserAccount {
       'fullName': basicDetails['fullName'],
       'phoneNumber': '${basicDetails['phoneNumber']}',
       'otpValue': basicDetails['otpValue'],
-      'appId': basicDetails['appId'],
+      'appId': "cricview_ecom",
       'requestType': basicDetails['requestType'],
       'userType': basicDetails['type'],
       'email': basicDetails['email'],
@@ -78,7 +78,7 @@ class UserAccount {
       'fullName': userData['fullName'],
       'phoneNumber': '${userData['phoneNumber']}',
       'otpValue': userData['otpValue'],
-      'appId': userData['appId'],
+      'appId': "cricview_ecom",
       'userType': userData['type'],
       'email': userData['email'],
       'referredBy': userData['referredBy'],
@@ -155,6 +155,7 @@ class UserAccount {
       'accountNumber': bankDetails['accountNumber'],
       'ifsc_code': bankDetails['ifsc_code'],
       'addresses': [formattedAddress],
+      "appId" : "cricview_ecom"
       // "userStatus": "InActive"
     };
 
@@ -213,7 +214,7 @@ class UserAccount {
   Future updateAddress() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress'));
 
@@ -223,6 +224,7 @@ class UserAccount {
       'street': addressDetails['street'],
       'pincode': addressDetails['pin'],
       'userState': addressDetails['userState'],
+      "appId" : "cricview_ecom"
     };
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
@@ -236,11 +238,12 @@ class UserAccount {
   Future updateBasic(Map basicData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {
       'fullName': basicData['name'],
       'email': basicData['email'],
+      "appId" : "cricview_ecom"
     };
 
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -255,7 +258,7 @@ class UserAccount {
   Future updateBankDetails(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
@@ -268,7 +271,7 @@ class UserAccount {
   Future updateDocuments(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
@@ -281,7 +284,7 @@ class UserAccount {
   Future updateCustomerBank(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('customerId');
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -295,10 +298,13 @@ class UserAccount {
 
   Future<bool> addPickUpAddress(
       {@required String userId, @required List<Address> addressList}) async {
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
-    Map putBody = {'addresses': addressList};
+    Map putBody = {
+      'addresses': addressList,
+      "appId" : "cricview_ecom"
+    };
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       return true;
@@ -309,10 +315,10 @@ class UserAccount {
 
   Future<bool> addDeliveryAddress(
       {@required String userId, @required List<Map> addressList}) async {
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
-    Map putBody = {'deliveryAddresses': addressList};
+    Map putBody = {'deliveryAddresses': addressList,"appId" : "cricview_ecom"};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       return true;
@@ -323,10 +329,10 @@ class UserAccount {
 
   Future<bool> addDeviceToken(
       {@required String userId, @required List<dynamic> tokenList}) async {
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
-    Map putBody = {'deviceTokens': tokenList};
+    Map putBody = {'deviceTokens': tokenList,"appId" : "cricview_ecom"};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       return true;
@@ -348,12 +354,13 @@ class UserAccount {
     String consumerId = prefs.getString('customerId');
     String consumerPhone = prefs.getString('customerPhone');
 
-    String url = kApiBaseUrl + '/joinProvider/$consumerId';
+    String url = kApiBaseUrl + '/joinProvider/$consumerId?appId=cricview_ecom';
 
     Map putBody = {
       "consumerId": consumerId,
       "providerId": providerId,
-      "phoneNumber": consumerPhone
+      "phoneNumber": consumerPhone,
+      "appId" : "cricview_ecom"
     };
 
     NetworkHelper networkHelper = NetworkHelper();

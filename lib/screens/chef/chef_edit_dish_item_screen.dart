@@ -976,7 +976,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final int commission = context.watch<GstAndCommissionProvider>().commission;
+    final double commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Menu Item'),

@@ -15,10 +15,11 @@ class Otp {
   Future<String> sendOtp() async {
     print(phoneNumber);
     NetworkHelper networkHelper = NetworkHelper();
-    String url = kApiBaseUrl + '/send_otp';
+    String url = kApiBaseUrl + '/send_otp?appId=cricview_ecom';
     Map postBody = {
       'phoneNumber': '$phoneNumber',
-      'autoReadHash': '$appSignature'
+      'autoReadHash': '$appSignature',
+      "appId" : "cricview_ecom"
     };
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);

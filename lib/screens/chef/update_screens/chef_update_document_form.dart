@@ -142,6 +142,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       'documentType': _documentType,
       'document': _document,
       'videos': _videos,
+      "appId" : "cricview_ecom"
     };
     bool updateDocument = await UserAccount().updateDocuments(putBody);
 

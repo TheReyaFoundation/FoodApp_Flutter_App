@@ -25,7 +25,7 @@ class AllChef {
     String customerId = prefs.getString('customerId');
     String phoneNumber = prefs.getString('customerPhone');
 
-    String url = 'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/joinProvider/$customerId';
+    String url = '$kApiBaseUrl/joinProvider/$customerId?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -33,7 +33,6 @@ class AllChef {
       "providerId": providerId,
       "consumerId": customerId,
       "phoneNumber": phoneNumber,
-      "appId" : "cricview_ecom"
     };
 
     http.Response response =

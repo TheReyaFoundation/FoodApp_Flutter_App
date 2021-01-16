@@ -333,8 +333,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       'document': null,
       'videos': [],
     };
-    PreferenceUtils.setString(
-        'userJoinDocumentsData', jsonEncode(userJoinDocumentsData));
+    PreferenceUtils.setString('userJoinDocumentsData', jsonEncode(userJoinDocumentsData));
+
     Map userJoinBankData = {
       'bankname': null,
       'accountNumber': null,

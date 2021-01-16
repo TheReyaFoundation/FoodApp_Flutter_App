@@ -145,6 +145,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
               'bankname': _bankName,
               'accountNumber': _accountNumber,
               'ifsc_code': _IFSCCode,
+              "appId" : "cricview_ecom"
             };
             setState(() {
               _loading = true;

@@ -179,6 +179,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
             'accountNumber': _accountNumber,
             'ifsc_code': _IFSCCode,
             'banks': banks,
+            "appId" : "cricview_ecom"
           };
           setState(() {
             _loading = true;

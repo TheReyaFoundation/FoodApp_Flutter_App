@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class Referral {
   Future<Map> fetchReferredUsers({startDate, lastDate, String userType}) async {
-    String url = kApiBaseUrl + '/commission';
+    String url = kApiBaseUrl + '/commission?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
 

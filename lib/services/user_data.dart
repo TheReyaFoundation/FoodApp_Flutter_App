@@ -16,7 +16,7 @@ class UserData {
 
   Future<UserModel> getChefData({@required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
-    String url = kApiBaseUrl + '/users/$phoneNumber';
+    String url = kApiBaseUrl + '/users/$phoneNumber?appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -32,7 +32,7 @@ class UserData {
 
   Future getCustomerData({@required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
-    String url = kApiBaseUrl + '/users/$phoneNumber';
+    String url = kApiBaseUrl + '/users/$phoneNumber?appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -47,7 +47,7 @@ class UserData {
   }
 
   Future getJoinedUsers() async {
-    String url = kApiBaseUrl + '/commission';
+    String url = kApiBaseUrl + '/commission?appId=cricview_ecom';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     NetworkHelper networkHelper = NetworkHelper();
@@ -63,7 +63,7 @@ class UserData {
   }
 
   Future<Map> getChefWithId(String providerId) async {
-    String url = kApiBaseUrl + '/user/$providerId';
+    String url = kApiBaseUrl + '/user/$providerId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {

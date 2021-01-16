@@ -6,8 +6,11 @@ import 'network_helper.dart';
 import 'package:http/http.dart' as http;
 
 class Auth {
+  //"appId" : "cricview_ecom"
+  //?appId=cricview_ecom
+
   Future checkUser(String phoneNumber) async {
-    String url = kApiBaseUrl + '/users/$phoneNumber';
+    String url = kApiBaseUrl + '/users/$phoneNumber?appId=cricview_ecom';
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
@@ -26,13 +29,13 @@ class Auth {
   }
 
   Future login({String phoneNumber, String otp}) async {
-    String url = kApiBaseUrl + '/login';
-
+    String url = kApiBaseUrl + '/login?appId=cricview_ecom';
     Map postBody = {'phoneNumber': '$phoneNumber', 'otpValue': otp};
 
     NetworkHelper networkHelper = NetworkHelper();
 
     var response = await networkHelper.postData(url: url, postBody: postBody);
+    print(response.body);
     if (response != null) {
       if (response.statusCode == 200) {
         var responseData = jsonDecode(response.body);
