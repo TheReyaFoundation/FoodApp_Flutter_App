@@ -256,11 +256,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           };
 
           PreferenceUtils.setString('userJoinAddressData', jsonEncode(userJoinAddressData));
+          widget.tabController.animateTo(widget.tabController.index + 1);
 
-          register();
         }
       },
-      text: 'SUBMIT'.tr(),
+      text: 'NEXT'.tr(),
     );
   }
 
@@ -344,8 +344,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     if (widget.isCustomer == true) {
       _convertToChef();
     } else {
-      CountryDataModel countryData =
-          await CountryDataProvider().getCountryData();
+      CountryDataModel countryData = await CountryDataProvider().getCountryData();
       if (countryData != null) {
         _registerChef(countryData);
       } else {

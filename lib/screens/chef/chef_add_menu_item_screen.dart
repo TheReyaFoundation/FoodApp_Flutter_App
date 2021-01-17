@@ -75,10 +75,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String _description;
   bool _isVeg = true;
   String publishStatus;
+  String _isCODAvailable = 'false';
   String _isHomeDelivery = 'false';
   String _deliveryCharge = '0';
   String _deliveryDistance = '0';
   String itemPrice;
+  String itemMRP;
   double itemCount;
 
   List<String> _imagesList = [];
@@ -419,6 +421,60 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   }
 
   DropdownButtonFormField<String> _buildPriceTypeDropDownInput(ThemeData theme) {
+    return DropdownButtonFormField(
+      value: _selectedPriceType ?? _priceTypeList[0],
+      onChanged: (value) {
+        setState(() {
+          _selectedPriceType = value;
+        });
+      },
+      items: _priceTypeList.map((String value) {
+        return DropdownMenuItem<String>(
+          value: value,
+          child: new Text(
+            value,
+            style: theme.textTheme.bodyText1,
+          ),
+        );
+      }).toList(),
+      decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'.tr()),
+      onSaved: (value) {
+        setState(() {
+          _selectedPriceType = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildItemMRPInput(ThemeData theme) {
+    return TextFormField(
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the item amount';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Equipment MRP'.tr(),
+          labelTextStr: 'Equipment MRP'.tr(),
+          prefixText: '${_userData?.currency} '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          itemMRP = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          itemMRP = value;
+        });
+      },
+    );
+  }
+
+  DropdownButtonFormField<String> _buildItemTypeDropDownInput(ThemeData theme) {
     return DropdownButtonFormField(
       value: _selectedPriceType ?? _priceTypeList[0],
       onChanged: (value) {
@@ -857,6 +913,29 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
+  Widget _buildCODCheckBox(ThemeData theme) {
+    return Row(
+      children: [
+        Text(
+          'Is COD available?'.toUpperCase(),
+          style: theme.textTheme.bodyText1,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Checkbox(
+            value: _isCODAvailable == 'false' ? false : true,
+            activeColor: theme.primaryColor,
+            onChanged: (value) {
+              setState(() {
+                _isCODAvailable = value.toString();
+              });
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   TextFormField _buildDeliveryPriceInput(ThemeData theme) {
     return TextFormField(
       controller: _deliveryChargeInput,
@@ -956,6 +1035,42 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   }
 
   DropdownButtonFormField _buildPublishDropdownInput(ThemeData theme) {
+    return DropdownButtonFormField<String>(
+      validator: (value) {
+        if (value == null) {
+          return 'Please select pickup location';
+        }
+        return null;
+      },
+      items: _publish
+          .map(
+            (String data) => DropdownMenuItem(
+              value: data.tr(),
+              child: Text(
+                data == 'Published'
+                    ? 'Activate My Item'.tr()
+                    : 'Save My Item'.tr(),
+                style: theme.textTheme.bodyText1,
+              ),
+            ),
+          )
+          .toList(),
+      value: publishStatus ?? _publish[1],
+      onChanged: (value) {
+        setState(() {
+          publishStatus = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          publishStatus = value;
+        });
+      },
+    );
+  }
+
+
+  DropdownButtonFormField _buildDescriptionDropdownInput(ThemeData theme) {
     return DropdownButtonFormField<String>(
       validator: (value) {
         if (value == null) {
@@ -1104,8 +1219,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   String totalPriceWithCommission(String dishPrice, commission) {
     if (dishPrice != '') {
-      var total =
-          ((int.parse(dishPrice) * commission) / 100) + int.parse(dishPrice);
+      var total = int.parse(dishPrice) - ((int.parse(dishPrice) * commission) / 100);
       return total.toString();
     } else {
       return 0.toString();
@@ -1162,15 +1276,30 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         // _buildSupplyLocationDropdownInput(screenSize, theme),
                         _buildItemCountInput(theme),
                         // _buildDishWeightInput(theme),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildItemMRPInput(theme),
+                            ),
+                            SizedBox(width: 10.0),
+                            SizedBox(
+                              width: screenSize.width * 0.35,
+                              child: _buildPriceTypeDropDownInput(theme),
+                            )
+                          ],
+                        ),
                         SizedBox(height: 20.0),
                         _dishPrice != null
                             ? Text(
-                                'Total Price:'.tr() +
+                                'You Will receive:'.tr() +
                                     ' ${_userData?.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
                                 style: theme.textTheme.bodyText1,
                               )
                             : Text(''),
                         SizedBox(height: 5.0),
+
+
+
                         Row(
                           children: [
                             Expanded(
@@ -1367,6 +1496,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         ),
                         ///////////////////////////////
                         // SizedBox(height: 20.0),
+                        _buildCODCheckBox(theme),
                         _buildHomeDeliveryCheckBox(theme),
                         if (_isHomeDelivery == 'true')
                           Row(

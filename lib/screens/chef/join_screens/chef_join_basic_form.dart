@@ -27,7 +27,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
   final _basicFormKey = GlobalKey<FormState>();
   bool isCompleted;
 
-  String _appId = 'food';
+  String _appId = 'cricview_ecom';
   String _requestType = 'verify';
   String _type = 'provider_consumer';
   String _name;
@@ -123,8 +123,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
             'type': _type,
           };
 
-          PreferenceUtils.setString(
-              'userJoinBasicData', jsonEncode(userJoinBasicData));
+          PreferenceUtils.setString('userJoinBasicData', jsonEncode(userJoinBasicData));
 
           setState(() {
             isCompleted = true;

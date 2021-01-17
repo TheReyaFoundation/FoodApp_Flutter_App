@@ -16,18 +16,18 @@ class ChefDashboardPage extends StatelessWidget {
       ),
       body: Container(
         color: Color(0xfff0f4f8),
-        child: Column(
-          children: [
-            ChefEarningReferralEarningToggle(
-              bgColor: Colors.white,
-              pageOne: ChefLocalDashboardPage(),
-              pageTwo: ReferralEarningCard(
-                userType: 'chef',
-                userData: userDataMap,
-              ),
-            )
-          ],
-        ),
+        // child: Column(
+        //   children: [
+        //     ChefEarningReferralEarningToggle(
+        //       bgColor: Colors.white,
+        //       pageOne: ChefLocalDashboardPage(),
+        //       pageTwo: ReferralEarningCard(
+        //         userType: 'chef',
+        //         userData: userDataMap,
+        //       ),
+        //     )
+        //   ],
+        // ),
       ),
     );
   }
