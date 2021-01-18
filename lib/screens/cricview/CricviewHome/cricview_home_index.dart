@@ -1,5 +1,6 @@
 // import 'package:better_player/better_player.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/size_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -26,6 +27,7 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   List<LatestVideos> listOfVideos;
   // BetterPlayerController _betterPlayerController;
   VideoPlayerController _controller;
+  ChewieController chewieController;
 
 
   @override
@@ -319,9 +321,13 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
               _controller.value.initialized
                   ? AspectRatio(
                 aspectRatio: _controller.value.aspectRatio,
-                child: VideoPlayer(_controller),
+                child: Chewie(
+                  controller: chewieController,
+                ),
               )
                   : Container(),
+
+
 
           RaisedButton(
             onPressed: () {
@@ -376,6 +382,11 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
         'https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4')
       ..initialize().then((_) {
         // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
+        chewieController = ChewieController(
+          videoPlayerController: _controller,
+          autoPlay: true,
+          looping: true,
+        );
         setState(() {});
       });
 
