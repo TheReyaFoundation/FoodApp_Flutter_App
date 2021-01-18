@@ -4,6 +4,7 @@ import 'package:foodapp_master/screens/cricview/CricviewHome/cricview_home_index
 import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart ';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 
 class CricViewMainScreen extends StatefulWidget {
 
@@ -33,10 +34,24 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text("Home"),
+        elevation: 0,
+        title: Container(
+          margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 4),
+            child: Image.asset("assets/icons/logo.png",height: 30,)),
+        actions: [
+          IconButton(
+            onPressed: () {  },
+            icon: Icon(Icons.auto_awesome_mosaic)
+          ),
+          IconButton(
+              onPressed: () {  },
+              icon: Icon(Icons.auto_awesome_mosaic)
+          ),
+        ],
       ),
       body: _buildScreens()[_selectedPage],
       bottomNavigationBar: BottomNavigationBar(

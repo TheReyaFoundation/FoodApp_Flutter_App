@@ -18,6 +18,9 @@ import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
 import 'package:foodapp_master/screens/cricview/index.dart';
+import 'package:foodapp_master/screens/cricview/CricviewHome/view_news_screen.dart';
+import 'package:foodapp_master/screens/cricview/CricviewHome/all_news_screen.dart';
+import 'package:foodapp_master/screens/cricview/video_player_test.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -130,6 +133,7 @@ class MyApp extends StatelessWidget {
                   textTheme: ButtonTextTheme.primary)),
           initialRoute: CricViewMainScreen.id,
           routes: {
+            "test" : (_) =>  App(),
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
             SplashScreen.id: (context) => SplashScreen(),
             OnBoarding.id: (context) => OnBoarding(),
@@ -138,7 +142,10 @@ class MyApp extends StatelessWidget {
             ChefOrdersList.id: (context) => ChefOrdersList(),
             OrderPickupScreen.id: (context) => OrderPickupScreen(),
 
-            CricViewMainScreen.id : (_) => CricViewMainScreen()
+            CricViewMainScreen.id : (_) => CricViewMainScreen(),
+            ViewNewsScreen.id : (_) => ViewNewsScreen(),
+            AllNewsScreen.id : (_) => AllNewsScreen()
+
 
           },
         );
