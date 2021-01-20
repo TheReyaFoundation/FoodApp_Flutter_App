@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/screens/webview_screen.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
@@ -9,6 +10,7 @@ import 'package:foodapp_master/models/cric_view_home_model.dart';
 import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
 import 'package:foodapp_master/screens/cricview/CricviewHome/components/news_card.dart';
 import 'package:foodapp_master/screens/cricview/CricviewHome/all_news_screen.dart';
+import 'package:liquid_progress_indicator/liquid_progress_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -24,9 +26,7 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
 
   bool isLoading = true;
   CricViewHomeModel data;
-  List<CircViewHomeModelNewsPost> listOfLatestNews = [];
-  List<CircViewHomeModelNewsPost> listOfAllNews = [];
-  List<LatestVideos> listOfVideos = [];
+
   // BetterPlayerController _betterPlayerController;
   VideoPlayerController _controller;
   ChewieController chewieController;
@@ -35,13 +35,36 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
-    // List<Data> listOfData = data.data;
-    // List<LatestCricview> listOfLatestPosts = listOfData.first.latestPosts;
-
+    final cricViewHomeProvider = Provider.of<CricviewHomeProvider>(context,listen: false);
     
 
     return  isLoading ? Container(
-        child: Center(child: CircularProgressIndicator())
+        child: Center(child: Container(
+          child: SizedBox(
+            width: SizeConfig.blockSizeHorizontal * 40,
+            height: SizeConfig.blockSizeHorizontal * 40,
+            child: LiquidCircularProgressIndicator(
+              value: 0.40, // Defaults to 0.5.
+              valueColor: AlwaysStoppedAnimation(Color.fromRGBO(212, 14, 81,1)), // Defaults to the current Theme's accentColor.
+              backgroundColor: Colors.white, // Defaults to the current Theme's backgroundColor.
+              borderColor: Color.fromRGBO(212, 14, 81,1),
+              borderWidth: 5.0,
+              direction: Axis.vertical, // The direction the liquid moves (Axis.vertical = bottom to top, Axis.horizontal = left to right). Defaults to Axis.vertical.
+              center: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset("assets/icons/logo.png",
+                  width: SizeConfig.blockSizeHorizontal * 35,),
+                  Text("Loading...",
+                    style: TextStyle(
+                      fontSize: SizeConfig.blockSizeVertical * 3,
+                    color: Colors.black,
+                  ),),
+                ],
+              ),
+            ),
+          ),
+        ),)
     ) : SingleChildScrollView(
       child: Container(
         child: Column(
@@ -283,14 +306,14 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                         fontSize: SizeConfig.blockSizeVertical * 2
                     ),),
 
-                  ...listOfLatestNews.map<Widget>((post){
+                  ...cricViewHomeProvider.getListOfLatestNews.map<Widget>((post){
                     return NewsCard(latestPost : post);
                   }),
 
 
                   FlatButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, AllNewsScreen.id,arguments: listOfAllNews);
+                      Navigator.pushNamed(context, AllNewsScreen.id,arguments: cricViewHomeProvider.getListOfAllNews);
                     },
                     child: Row(
                       children: [
@@ -332,98 +355,95 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                       ),),
                   ),
 
-                  // Container(
-                  //   margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 2,),
-                  //   child: CarouselSlider(
-                  //     options: CarouselOptions(
-                  //       height: 200.0,
-                  //       aspectRatio: 16/9,
-                  //       viewportFraction: 0.80,
-                  //       initialPage: 0,
-                  //       autoPlay: true,
-                  //       autoPlayInterval: Duration(seconds: 5),
-                  //       autoPlayAnimationDuration: Duration(seconds: 1),
-                  //       autoPlayCurve: Curves.fastOutSlowIn,
-                  //       enlargeCenterPage: true,
-                  //     ),
-                  //     items: listOfVideos.map((i) {
-                  //       return Builder(
-                  //         builder: (BuildContext context) {
-                  //           return GestureDetector(
-                  //             onTap: (){
-                  //               // print(i.url);
-                  //               // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
-                  //               //   return WebviewScreen("https://www.instagram.com/p/CKGioysHJhk");
-                  //               // }));
-                  //               launch(i.url);
-                  //             },
-                  //             child: Stack(
-                  //               children: [
-                  //                 ClipRRect(
-                  //                   borderRadius: BorderRadius.circular(12),
-                  //                   child: Container(
-                  //                     width: SizeConfig.blockSizeHorizontal * 100,
-                  //                     height: SizeConfig.blockSizeVertical * 30,
-                  //                     decoration: BoxDecoration(
-                  //                         color: Colors.black,
-                  //                         gradient: LinearGradient(
-                  //                           colors: [
-                  //                             Color.fromRGBO(62, 46, 213,1),
-                  //                             Color.fromRGBO(212, 14, 81,1),
-                  //                           ],
-                  //                           begin: FractionalOffset(0.0, 0.0),
-                  //                           end:  FractionalOffset(0.0, 1.0),
-                  //                           stops: [0.0, 1.0],
-                  //                         ),
-                  //                         borderRadius: BorderRadius.circular(12)
-                  //                     ),
-                  //                     child: Image.network("${i.urlToImage}",),
-                  //                   ),
-                  //                 ),
-                  //                 Center(
-                  //                   child: Image.asset("assets/icons/youtube.png",
-                  //                     width: SizeConfig.blockSizeHorizontal *15,),
-                  //                 )
-                  //               ],
-                  //             ),
-                  //           );
-                  //         },
-                  //       );
-                  //     }).toList(),
-                  //   ),
-                  // ),
-
                   Container(
-                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 1),
-                      height: SizeConfig.blockSizeVertical * 23,
-                      width: SizeConfig.screenWidth,
-                      color: Colors.white,
-                      child: Image.asset("assets/images/ad1.png",fit: BoxFit.cover,)
+                    margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 2,),
+                    child: CarouselSlider(
+                      options: CarouselOptions(
+                        height: 200.0,
+                        aspectRatio: 16/9,
+                        viewportFraction: 0.80,
+                        initialPage: 0,
+                        autoPlay: true,
+                        autoPlayInterval: Duration(seconds: 5),
+                        autoPlayAnimationDuration: Duration(seconds: 1),
+                        autoPlayCurve: Curves.fastOutSlowIn,
+                        enlargeCenterPage: true,
+                      ),
+                      items: cricViewHomeProvider.getListOfVideos.map((i) {
+                        return Builder(
+                          builder: (BuildContext context) {
+                            return GestureDetector(
+                              onTap: (){
+                                // print(i.url);
+                                // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
+                                //   return WebviewScreen("https://www.instagram.com/p/CKGioysHJhk");
+                                // }));
+                                launch(i.url);
+                              },
+                              child: Stack(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Container(
+                                      width: SizeConfig.blockSizeHorizontal * 100,
+                                      height: SizeConfig.blockSizeVertical * 30,
+                                      decoration: BoxDecoration(
+                                          color: Colors.black,
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              Color.fromRGBO(62, 46, 213,1),
+                                              Color.fromRGBO(212, 14, 81,1),
+                                            ],
+                                            begin: FractionalOffset(0.0, 0.0),
+                                            end:  FractionalOffset(0.0, 1.0),
+                                            stops: [0.0, 1.0],
+                                          ),
+                                          borderRadius: BorderRadius.circular(12)
+                                      ),
+                                      child: Image.network("${i.urlToImage}",),
+                                    ),
+                                  ),
+                                  Center(
+                                    child: Image.asset("assets/icons/youtube.png",
+                                      width: SizeConfig.blockSizeHorizontal *15,),
+                                  )
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      }).toList(),
+                    ),
                   ),
 
-                  Container(
-                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 1),
-                      height: SizeConfig.blockSizeVertical * 23,
-                      width: SizeConfig.screenWidth,
-                      color: Colors.white,
-                      child: Image.asset("assets/images/ad2.png",fit: BoxFit.cover)
+                  BannerWidget(
+                    assetName: "ad1.png",
+                    onTap: (){
+                      Navigator.pushNamed(context, SelectRoleScreen.id);
+                    },
                   ),
 
-                  Container(
-                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 1),
-                      height: SizeConfig.blockSizeVertical * 23,
-                      width: SizeConfig.screenWidth,
-                      color: Colors.white,
-                      child: Image.asset("assets/images/ad3.png",fit: BoxFit.cover)
+                  BannerWidget(
+                    assetName: "ad2.png",
+                    onTap: (){
+
+                    },
                   ),
 
-                  Container(
-                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 1),
-                      height: SizeConfig.blockSizeVertical * 23,
-                      width: SizeConfig.screenWidth,
-                      color: Colors.white,
-                      child: Image.asset("assets/images/ad4.png",fit: BoxFit.cover)
+                  BannerWidget(
+                    assetName: "ad3.png",
+                    onTap: (){
+
+                    },
                   ),
+
+                  BannerWidget(
+                    assetName: "ad4.png",
+                    onTap: (){
+
+                    },
+                  ),
+
                 ],
               ),
             )
@@ -445,21 +465,27 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
     // Enable hybrid composition.
     if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView();
 
+    List<CircViewHomeModelNewsPost> listOfLatestNews = [];
+    List<CircViewHomeModelNewsPost> listOfAllNews = [];
+    List<LatestVideos> listOfVideos = [];
+
     Future.delayed(Duration.zero,() async{
       final cricViewHomeProvider = Provider.of<CricviewHomeProvider>(context,listen: false);
-
       if(cricViewHomeProvider.getListOfAllNews.isEmpty){
         var response = await CricViewHomeApiHandler.getLListOfAllNewsAndVideos();
         print(response);
         if(response !=null){
           response["data"][2]["latestCricview"].forEach((e){
             listOfLatestNews.add(CircViewHomeModelNewsPost.fromJson(e));
+            cricViewHomeProvider.setListOfLatestNews(listOfLatestNews);
           });
           response["data"][2]["cricviewCrawler"].forEach((e){
             listOfAllNews.add(CircViewHomeModelNewsPost.fromJson(e));
+            cricViewHomeProvider.setListOfAllNews(listOfAllNews);
           });
           data = CricViewHomeModel.fromJson(response);
           listOfVideos = data.data.first.latestVideos;
+          cricViewHomeProvider.setListOfVideos(listOfVideos);
           setState(() {
             isLoading = false;
           });
@@ -476,3 +502,25 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   }
 
 }
+
+class BannerWidget extends StatelessWidget {
+
+  final String assetName;
+  final Function onTap;
+  BannerWidget({ this.assetName, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return  GestureDetector(
+      onTap: onTap,
+      child: Container(
+          margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 1),
+          height: SizeConfig.blockSizeVertical * 30,
+          width: SizeConfig.screenWidth,
+          color: Colors.white,
+          child: Image.asset("assets/images/ad4.png",fit: BoxFit.cover)
+      ),
+    );
+  }
+}
+
