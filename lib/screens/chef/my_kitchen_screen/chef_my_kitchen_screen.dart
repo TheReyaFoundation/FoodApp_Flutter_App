@@ -188,7 +188,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'My Supplies',
+          'My Products',
         ).tr(),
         actions: [
           IconButton(

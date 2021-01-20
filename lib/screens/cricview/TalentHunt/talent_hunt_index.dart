@@ -12,6 +12,7 @@ import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
 class TalentHuntIndex extends StatefulWidget {
 
@@ -22,6 +23,7 @@ class TalentHuntIndex extends StatefulWidget {
 class _TalentHuntIndexState extends State<TalentHuntIndex> {
   List<String> _listOfCategory = ["Category 1", "Category 2", "Category 3"];
   List<String> _listOfSkills = ["Skill 1", "Skill 2", "Skill 3"];
+  List<String> listOfTopImages = ["carousel1.png", "carousel2.png", "carousel3.png"];
 
   String fullName;
   String email;
@@ -106,153 +108,197 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     return ModalProgressHUD(
       inAsyncCall: _loading,
       child: SingleChildScrollView(
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 2),
-          child: Form(
-            key: addVideomKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("Talent Hunt Registration",
-                  style: TextStyle(
-                      color: Colors.black,
-                      fontSize: SizeConfig.blockSizeVertical * 3
-                  ),),
-                Text("Please fill the form below",
-                  style: TextStyle(
-                      fontSize: SizeConfig.blockSizeVertical * 2
-                  ),),
-
-                // CustomTextField()
-                CustomTextField(
-                  hintLabelText: "Full Name",
-                  onSaved: (value){
-
-                  },
+        child: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.only(bottom: SizeConfig.blockSizeVertical * 2,),
+              child: CarouselSlider(
+                options: CarouselOptions(
+                  height: 200.0,
+                  aspectRatio: 16/9,
+                  viewportFraction: 1,
+                  initialPage: 0,
+                  autoPlay: true,
+                  autoPlayInterval: Duration(seconds: 4),
+                  autoPlayAnimationDuration: Duration(seconds: 1),
+                  autoPlayCurve: Curves.fastOutSlowIn,
+                  enlargeCenterPage: true,
                 ),
-                CustomTextField(
-                  hintLabelText: "Mobile Number",
-                  onSaved: (value){
-
-                  },
-                ),
-                CustomTextField(
-                  hintLabelText: "Email Address",
-                  onSaved: (value){
-
-                  },
-                ),
-                CustomTextField(
-                  hintLabelText: "Instagram Id",
-                  onSaved: (value){
-
-
-                  },
-                ),
-                CustomTextField(
-                  hintLabelText: "City Name",
-                  onSaved: (value){
-
-                  },
-                ),
-                CustomTextField(
-                  hintLabelText: "Role Model in Cricket",
-                  onSaved: (value){
-
-                  },
-                ),
-                _buildDropdownInput(_listOfSkills, skills),
-                SizedBox(height: 20,),
-                _buildDropdownInput(_listOfCategory, category),
-                SizedBox(height: 20,),
-                Text(
-                  'UPLOAD YOUR VIDEO',
-                  style: theme.textTheme.bodyText1,
-                ).tr(),
-                Text(
-                  'Make Sure your id proof should not be blur',
-                  style: theme.textTheme.headline3.copyWith(
-                      color: Color.fromRGBO(147, 159, 174, 1)),
-                ).tr(),
-                Text(
-                  'Do not upload any inappropriate video',
-                  style: theme.textTheme.headline3.copyWith(
-                      color: Colors.red),
-                ).tr(),
-                SizedBox(height: 20.0),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: _imagesForDisplay != null
-                      ? Row(
-                    children: List.generate(
-                        _imagesForDisplay.length,
-                            (index) => Stack(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(
-                                  bottom: 20.0, right: 5.0),
-                              width: 100.0,
-                              height: 100.0,
-                              child: ClipRRect(
-                                borderRadius:
-                                BorderRadius.circular(
-                                    5.0),
-                                child: CachedNetworkImage(
-                                  imageUrl: _imagesForDisplay[
-                                  index],
-                                  useOldImageOnUrlChange:
-                                  false,
-                                  fit: BoxFit.cover,
-                                  placeholder: (context,
-                                      url) =>
-                                      CircularProgressIndicator(),
-                                  errorWidget:
-                                      (context, url, error) =>
-                                      Icon(Icons.error),
-                                ),
-                              ),
+                items: listOfTopImages.map((i) {
+                  return Builder(
+                    builder: (BuildContext context) {
+                      return Container(
+                        width: SizeConfig.blockSizeHorizontal * 100,
+                        height: SizeConfig.blockSizeVertical * 30,
+                        decoration: BoxDecoration(
+                            color: Colors.black,
+                            gradient: LinearGradient(
+                              colors: [
+                                Color.fromRGBO(62, 46, 213,1),
+                                Color.fromRGBO(212, 14, 81,1),
+                              ],
+                              begin: FractionalOffset(0.0, 0.0),
+                              end:  FractionalOffset(0.0, 1.0),
+                              stops: [0.0, 1.0],
                             ),
-                            Positioned(
-                              right: -4.0,
-                              top: -9.0,
-                              child: IconButton(
-                                icon: Icon(
-                                  Icons.remove_circle,
-                                  color: Colors.white,
-                                ),
-                                onPressed: () {
-                                  _removeUploadedImage(index);
-                                },
-                              ),
-                            )
-                          ],
-                        )),
-                  )
-                      : null,
-                ),
-
-                GestureDetector(
-                  onTap: () {
-                    _showUploadVideoOptions(theme);
-                  },
-                  child: UploadBox(
-                    height: 80.0,
-                  ),
-                ),
-                SizedBox(height: 20.0),
-                Center(
-                  child: _buildSubmitButton(),
-                ),
-                SizedBox(height: 20.0),
-                Center(
-                  child: ShowMessage(
-                    message: _message,
-                    isError: true,
-                  ),
-                ),
-              ],
+                            borderRadius: BorderRadius.circular(12)
+                        ),
+                        child: Image.asset("assets/images/$i",fit: BoxFit.fill,),
+                      );
+                    },
+                  );
+                }).toList(),
+              ),
             ),
-          ),
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 2),
+              child: Form(
+                key: addVideomKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Talent Hunt Registration",
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: SizeConfig.blockSizeVertical * 3
+                      ),),
+                    Text("Please fill the form below",
+                      style: TextStyle(
+                          fontSize: SizeConfig.blockSizeVertical * 2
+                      ),),
+
+                    // CustomTextField()
+                    CustomTextField(
+                      hintLabelText: "Full Name",
+                      onSaved: (value){
+
+                      },
+                    ),
+                    CustomTextField(
+                      hintLabelText: "Mobile Number",
+                      onSaved: (value){
+
+                      },
+                    ),
+                    CustomTextField(
+                      hintLabelText: "Email Address",
+                      onSaved: (value){
+
+                      },
+                    ),
+                    CustomTextField(
+                      hintLabelText: "Instagram Id",
+                      onSaved: (value){
+
+
+                      },
+                    ),
+                    CustomTextField(
+                      hintLabelText: "City Name",
+                      onSaved: (value){
+
+                      },
+                    ),
+                    CustomTextField(
+                      hintLabelText: "Role Model in Cricket",
+                      onSaved: (value){
+
+                      },
+                    ),
+                    _buildDropdownInput(_listOfSkills, skills),
+                    SizedBox(height: 20,),
+                    _buildDropdownInput(_listOfCategory, category),
+                    SizedBox(height: 20,),
+                    Text(
+                      'UPLOAD YOUR VIDEO',
+                      style: theme.textTheme.bodyText1,
+                    ).tr(),
+                    Text(
+                      'Make Sure your id proof should not be blur',
+                      style: theme.textTheme.headline3.copyWith(
+                          color: Color.fromRGBO(147, 159, 174, 1)),
+                    ).tr(),
+                    Text(
+                      'Do not upload any inappropriate video',
+                      style: theme.textTheme.headline3.copyWith(
+                          color: Colors.red),
+                    ).tr(),
+                    SizedBox(height: 20.0),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: _imagesForDisplay != null
+                          ? Row(
+                        children: List.generate(
+                            _imagesForDisplay.length,
+                                (index) => Stack(
+                              children: [
+                                Container(
+                                  margin: EdgeInsets.only(
+                                      bottom: 20.0, right: 5.0),
+                                  width: 100.0,
+                                  height: 100.0,
+                                  child: ClipRRect(
+                                    borderRadius:
+                                    BorderRadius.circular(
+                                        5.0),
+                                    child: CachedNetworkImage(
+                                      imageUrl: _imagesForDisplay[
+                                      index],
+                                      useOldImageOnUrlChange:
+                                      false,
+                                      fit: BoxFit.cover,
+                                      placeholder: (context,
+                                          url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget:
+                                          (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  right: -4.0,
+                                  top: -9.0,
+                                  child: IconButton(
+                                    icon: Icon(
+                                      Icons.remove_circle,
+                                      color: Colors.white,
+                                    ),
+                                    onPressed: () {
+                                      _removeUploadedImage(index);
+                                    },
+                                  ),
+                                )
+                              ],
+                            )),
+                      )
+                          : null,
+                    ),
+
+                    GestureDetector(
+                      onTap: () {
+                        _showUploadVideoOptions(theme);
+                      },
+                      child: UploadBox(
+                        height: 80.0,
+                      ),
+                    ),
+                    SizedBox(height: 20.0),
+                    Center(
+                      child: _buildSubmitButton(),
+                    ),
+                    SizedBox(height: 20.0),
+                    Center(
+                      child: ShowMessage(
+                        message: _message,
+                        isError: true,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

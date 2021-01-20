@@ -10,7 +10,6 @@ class CricViewHomeApiHandler{
 
   static Future<Map<String, dynamic>> getLListOfAllNewsAndVideos() async{
     http.Response response = await networkHelper.getData(ApiEndpoints.getListOfAllNewsAndVideosApiUrl);
-    print(response.body);
     if(response.statusCode == 200 || response.statusCode == 201){
       Map<String, dynamic> jsonDecodedData = jsonDecode(response.body);
       // CricViewHomeModel data = CricViewHomeModel.fromJson(jsonDecodedData);

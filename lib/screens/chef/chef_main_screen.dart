@@ -11,6 +11,7 @@ import '../../utilities/shared_pref/shared_pref_util.dart';
 import '../select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/screens/chef/my_kitchen_screen/chef_my_kitchen_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/screens/chef/orders_list_screen/chef_orders_list.dart';
 
 class ChefMainScreen extends StatefulWidget {
   static String id = 'chef_main_screen';
@@ -28,9 +29,9 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
 
   List<Widget> _buildScreens() {
     return [
-      ChefOrdersScreen(),
+      ChefOrdersList(),
       ChefMyKitchenScreen(),
-      ChefDashboardPage(),
+      ChefOrdersScreen(),
       ChefMoreScreen(),
     ];
   }
@@ -69,18 +70,18 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
           type: BottomNavigationBarType.fixed,
           items: [
             BottomNavigationBarItem(
-              label: 'Home'.tr(),
+              label: 'Orders'.tr(),
               icon: Icon(
-                Icons.home,
+                Icons.store,
               ),
             ),
             BottomNavigationBarItem(
-              label: 'My Suppliers'.tr(),
+              label: 'Products'.tr(),
               icon: Icon(Icons.apartment_rounded),
             ),
             BottomNavigationBarItem(
-              label: 'Search'.tr(),
-              icon: Icon(Icons.search),
+              label: 'Dashboard'.tr(),
+              icon: Icon(Icons.dashboard),
             ),
             BottomNavigationBarItem(
               label: 'Account'.tr(),

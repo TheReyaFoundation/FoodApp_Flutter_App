@@ -6,6 +6,7 @@ import 'components/select_role_button.dart';
 import 'package:provider/provider.dart';
 import 'package:foodapp_master/providers/theme_color_provider.dart';
 import 'package:foodapp_master/screens/select_role_screen/components/custom_divider.dart';
+import 'package:foodapp_master/screens/cricview/index.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';
@@ -55,6 +56,26 @@ class SelectRoleScreen extends StatelessWidget {
                     top: 30.0,
                     child: LanguageDropdown(),
                   ),
+                  Positioned(
+                    left: 0,
+                    top: 30.0,
+                    child: FlatButton.icon(
+                        onPressed: (){
+                          Navigator.pushAndRemoveUntil(context,
+                              MaterialPageRoute(builder: (BuildContext context) {
+                                return CricViewMainScreen();
+                              })
+                              , (route) => false);
+                        },
+                        icon: Icon(Icons.arrow_back,color: Colors.white,),
+                        label: Center(
+                          child: Text("Go Back",
+                            style: TextStyle(
+                                color: Colors.white
+                          ),),
+                        )
+                    ),
+                  ),
                   Column(
                     children: <Widget>[
                       //header start
@@ -94,7 +115,7 @@ class SelectRoleScreen extends StatelessWidget {
                                 SizedBox(height: screenSize.width * 0.03),
                                 RoleSelectButton(
                                   imagePath: 'assets/icons/supplier_icon.png',
-                                  label: 'SUPPLIER'.tr(),
+                                  label: 'SELLER'.tr(),
                                   onPress: () async {
                                     context
                                         .read<ThemeColorProvider>()

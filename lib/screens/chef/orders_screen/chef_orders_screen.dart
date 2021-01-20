@@ -53,14 +53,6 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
           List<DishModel> activeLocalDishes = [];
           List<DishModel> activeGlobalDishes = [];
           for (DishModel d in dishes) {
-            //local / my client dishes
-            // if (d.publishStatus == 'Published' && d.servingArea == 'local') {
-            //   activeLocalDishes.add(d);
-            // }
-            // //global / All Users dishes
-            // if (d.publishStatus == 'Published' && d.servingArea == 'global') {
-            //   activeGlobalDishes.add(d);
-            // }
             activeGlobalDishes.add(d);
           }
           setState(() {
@@ -100,7 +92,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
-        title: Text('Orders'.tr()),
+        title: Text('Dashboard'.tr()),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -114,15 +106,15 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          FloatingActionButton(
-            heroTag: 'orders',
-            tooltip: 'See list of orders',
-            child: FaIcon(FontAwesomeIcons.listAlt),
-            onPressed: () async {
-              Navigator.pushNamed(context, ChefOrdersList.id);
-            },
-          ),
-          SizedBox(height: 10.0),
+          // FloatingActionButton(
+          //   heroTag: 'orders',
+          //   tooltip: 'See list of orders',
+          //   child: FaIcon(FontAwesomeIcons.listAlt),
+          //   onPressed: () async {
+          //     Navigator.pushNamed(context, ChefOrdersList.id);
+          //   },
+          // ),
+          // SizedBox(height: 10.0),
           FloatingActionButton(
             tooltip: 'Scan QR or Search by Order ID',
             child: FaIcon(FontAwesomeIcons.qrcode),

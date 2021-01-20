@@ -48,8 +48,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     var isLocationSelected =
         await showSearch(context: context, delegate: LocationSearch());
     if (isLocationSelected != null) {
-      Map selectedLocation =
-          jsonDecode(PreferenceUtils.getString('searchedLocation'));
+      Map selectedLocation = jsonDecode(PreferenceUtils.getString('searchedLocation'));
+      print("hoho _____-$selectedLocation");
       context.read<GlobalDishProvider>().fetchDishes(
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
@@ -86,6 +86,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         actions: [
           GestureDetector(
             onTap: () {
+              print("sdfghjkjhgfghjjhgfdfghj");
               changeLocation();
             },
             child: Row(

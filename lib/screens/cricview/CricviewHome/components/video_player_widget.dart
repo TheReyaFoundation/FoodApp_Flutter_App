@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:chewie/chewie.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
 
@@ -14,67 +16,75 @@ class VideoPlayerWidget extends StatefulWidget {
 class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
 
   VideoPlayerController videoPlayerController;
-  // ChewieController chewieController;
-  // BetterPlayerController _betterPlayerController;
+  ChewieController chewieController;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        width: MediaQuery.of(context).size.width,
-        margin: EdgeInsets.symmetric(horizontal: 5.0),
-        decoration: BoxDecoration(
-          color: Colors.red,
-          borderRadius: BorderRadius.circular(8),
+    return videoPlayerController.value.initialized ? AspectRatio(
+      aspectRatio: videoPlayerController.value.aspectRatio,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Chewie(
+          controller: chewieController,
         ),
-        child: AspectRatio(
-          aspectRatio: 16 / 9,
-          child: videoPlayerController.value.initialized? AspectRatio(aspectRatio: videoPlayerController.value.aspectRatio,
-    child: VideoPlayer(videoPlayerController),
-    )
-        : Container(),
       ),
-      )
+    ) :
+    Container(
+      margin: EdgeInsets.symmetric(horizontal: 10),
+      child: Center(
+        child: SizedBox(
+          width: 20,
+            height: 20,
+            child: CircularProgressIndicator()
+        ),
+      ),
+      width: SizeConfig.blockSizeHorizontal * 70,
+      decoration: BoxDecoration(
+        color: Colors.grey[300],
+        borderRadius: BorderRadius.circular(7)
+      ),
     );
   }
 
   @override
   void initState() {
     super.initState();
-    // BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-    //     BetterPlayerDataSourceType.network,
-    //     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4");
-    // _betterPlayerController = BetterPlayerController(
-    //     BetterPlayerConfiguration(),
-    //     betterPlayerDataSource: betterPlayerDataSource);
+    print("init");
+    videoPlayerController = VideoPlayerController.network(
+      "${widget.videoUrl}"
+    )
+      ..initialize().then((_) {
+        // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
+        chewieController = ChewieController(
+          videoPlayerController: videoPlayerController
+        );
+        setState(() {});
+      });
   }
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   // init();
-  // }
-  //
-  // void init()  async{
-  //   videoPlayerController = VideoPlayerController.network("${widget.videoUrl}");
-  //   await videoPlayerController.initialize();
-  //   setState(() {
-  //     chewieController = ChewieController(
-  //         videoPlayerController: videoPlayerController,
-  //         autoPlay: true,
-  //         looping: true,
-  //         autoInitialize: true,
-  //         aspectRatio: 16/9
-  //     );
-  //   });
-  // }
 
-  // @override
-  // void dispose() {
-  //   videoPlayerController.dispose();
-  //   chewieController.dispose();
-  //   super.dispose();
-  // }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
 
+    if(!videoPlayerController.value.initialized){
+      videoPlayerController = VideoPlayerController.network(
+          "${widget.videoUrl}"
+      )
+        ..initialize().then((_) {
+          // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
+          chewieController = ChewieController(
+              videoPlayerController: videoPlayerController
+          );
+          setState(() {});
+        });
+    }
+  }
+
+  @override
+  void dispose() {
+    videoPlayerController.dispose();
+    chewieController.dispose();
+    super.dispose();
+  }
 }

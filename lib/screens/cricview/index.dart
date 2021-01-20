@@ -5,6 +5,7 @@ import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dar
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
 class CricViewMainScreen extends StatefulWidget {
 
@@ -19,13 +20,12 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
 
   List<Widget> _buildScreens() {
     return [
-      // ChefOrdersScreen(),
-      // ChefMyKitchenScreen(),
-      // ChefDashboardPage(),
-      // ChefMoreScreen(),
       CricViewHomeIndex(),
       Container(),
       TalentHuntIndex(),
+      Container(
+        child: Center(child: Text("COMING SOON")),
+      ),
       Container(
         child: Center(child: Text("COMING SOON")),
       ),
@@ -45,12 +45,8 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
         actions: [
           IconButton(
             onPressed: () {  },
-            icon: Icon(Icons.auto_awesome_mosaic)
-          ),
-          IconButton(
-              onPressed: () {  },
-              icon: Icon(Icons.auto_awesome_mosaic)
-          ),
+            icon: Icon(Icons.notifications)
+          )
         ],
       ),
       body: _buildScreens()[_selectedPage],
@@ -68,7 +64,7 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
             ),
           ),
           BottomNavigationBarItem(
-            label: 'E-Com'.tr(),
+            label: 'Shop'.tr(),
             icon: Icon(
               Icons.shopping_cart,
             ),
@@ -83,6 +79,12 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
             label: 'Games'.tr(),
             icon: Icon(
               Icons.games,
+            ),
+          ),
+          BottomNavigationBarItem(
+            label: 'Acedmics'.tr(),
+            icon: Icon(
+              Icons.book,
             ),
           ),
         ],

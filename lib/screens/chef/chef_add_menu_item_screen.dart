@@ -68,9 +68,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   int _globalServeCount = 0;
   String _weightInOneServing;
   String _selectedUnitType;
-  String _dishSupplyStartDateTime = '';
-  String _dishSupplyCloseDateTime = '';
-  String _orderCloseDateTime = '';
   Address _supplyLocation;
   String _description;
   bool _isVeg = true;
@@ -82,6 +79,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String itemPrice;
   String itemMRP;
   double itemCount;
+  String sellingPrice;
 
   List<String> _imagesList = [];
 
@@ -126,40 +124,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     }
   }
 
-  // toggle My clients / local
-  void _toggleIsLocal() {
-    setState(() {
-      if (_isLocalSelected == true) {
-        _isLocalSelected = false;
-        _localServeCount = 0;
-      } else {
-        _isLocalSelected = true;
-      }
-    });
-  }
 
-  //toggle all users / global
-  void _toggleIsGlobal() {
-    setState(() {
-      if (_isGlobalSelected == true) {
-        _isGlobalSelected = false;
-        _globalServeCount = 0;
-      } else {
-        _isGlobalSelected = true;
-      }
-    });
-  }
 
-  //calculate total item quantity local + global
-  int _calculateTotal() {
-    if (_localServeCount == null) {
-      _localServeCount = 0;
-    }
-    if (_globalServeCount == null) {
-      _globalServeCount = 0;
-    }
-    return _localServeCount + _globalServeCount;
-  }
+
 
   //pick gallery image
   Future<void> _pickGalleryImage() async {
@@ -277,7 +244,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return DropdownButtonFormField(
       isExpanded: true,
       hint: Text(
-        'Saved Dishes',
+        'Saved Items',
         style: theme.textTheme.bodyText1,
       ),
       onChanged: (value) {},
@@ -320,51 +287,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildDishWeightInput(ThemeData theme) {
-    return TextFormField(
-      controller: _dishWeightInput,
-      style: theme.textTheme.bodyText1,
-      maxLength: 50,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please enter the equipment wight';
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Equipment Weight ( in Gms )'.tr(),
-        labelTextStr: 'Equipment Weight ( in Gms )'.tr(),
-      ),
-      onSaved: (value) {
-        setState(() {
-          _weightInOneServing = value;
-        });
-      },
-    );
-  }
-
-  TextFormField _buildItemPriceInput(ThemeData theme) {
-    return TextFormField(
-      controller: _itemPriceController,
-      style: theme.textTheme.bodyText1,
-      maxLength: 50,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please enter the equipment price';
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Equipment Price'.tr(),
-        labelTextStr: 'Equipment Price'.tr(),
-      ),
-      onSaved: (value) {
-        setState(() {
-          itemPrice = value;
-        });
-      },
-    );
-  }
 
   TextFormField _buildItemCountInput(ThemeData theme) {
     return TextFormField(
@@ -402,19 +324,19 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Equipment Price'.tr(),
-          labelTextStr: 'Equipment Price'.tr(),
+          hintTextStr: 'Selling Price'.tr(),
+          labelTextStr: 'Selling Price'.tr(),
           prefixText: '${_userData?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
-          _dishPrice = value;
+          sellingPrice = value;
         });
       },
       onSaved: (value) {
         setState(() {
-          _dishPrice = value;
+          sellingPrice = value;
         });
       },
     );
@@ -626,167 +548,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  TextFormField _buildOrderCloseDateTime(BuildContext context, ThemeData theme) {
-    return TextFormField(
-      controller: _orderCloseDateTimeInput,
-      readOnly: true,
-      style: theme.textTheme.bodyText1,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please select order close date & time';
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time'.tr(),
-          labelTextStr: 'Order Close Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
-      onTap: () {
-        DateTime today = DateTime.now();
-        DatePicker.showDatePicker(context,
-            showTitleActions: true,
-            minTime: DateTime.now().add(Duration(minutes: 45)),
-            maxTime: DateTime(today.year, today.month, today.day + 5),
-            onChanged: (date) {}, onConfirm: (date) {
-          String pickedDate = DateFormat("d MMMM y").format(date);
-          setState(() {
-            _orderCloseDate = date;
-          });
 
-          DatePicker.showTime12hPicker(context,
-              currentTime: DateTime.now().add(Duration(minutes: 30)),
-              onConfirm: (time) {
-            String pickedTime = DateFormat("h:mma").format(time);
-            setState(() {
-              _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-              selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
-            });
-          });
-        }, currentTime: DateTime.now(), locale: LocaleType.en);
-      },
-      onSaved: (value) {
-        setState(() {
-          _orderCloseDateTime = value;
-        });
-      },
-    );
-  }
-
-  TextFormField _buildDishSupplyStartDateTime(BuildContext context, ThemeData theme) {
-    return TextFormField(
-      controller: _supplyStartDateTimeInput,
-      readOnly: true,
-      style: theme.textTheme.bodyText1,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please select supply start date & time';
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Start Date & Time'.tr(),
-          labelTextStr: 'Dish Supply Start Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
-      onTap: () {
-        if (_orderCloseDate != null) {
-          DateTime today = DateTime.now();
-          DatePicker.showDatePicker(context,
-              showTitleActions: true,
-              minTime: _orderCloseDate,
-              maxTime: DateTime(today.year, today.month, today.day + 5),
-              onChanged: (date) {}, onConfirm: (date) {
-            String pickedDate = DateFormat("d MMMM y").format(date);
-            setState(() {
-              _pickedSupplyStartDate = date;
-            });
-
-            DatePicker.showTime12hPicker(context,
-                currentTime: selectedOrderCloseTime.add(Duration(minutes: 45)),
-                onConfirm: (time) {
-              String pickedTime = DateFormat("h:mma").format(time);
-              setState(() {
-                selectedSupplyStartTime =
-                    format.parse('$pickedTime, $pickedDate');
-                if (selectedSupplyStartTime
-                        .difference(selectedOrderCloseTime) >=
-                    Duration(minutes: 45)) {
-                  _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
-                } else {
-                  Toast.show('Minimum time gap is 45 mins, Please choose again',
-                      context,
-                      duration: Toast.LENGTH_LONG);
-                }
-              });
-            });
-          }, locale: LocaleType.en);
-        } else {
-          Toast.show("Please select order close date & time".tr(), context,
-              duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
-        }
-      },
-      onSaved: (value) {
-        setState(() {
-          _dishSupplyStartDateTime = value;
-        });
-      },
-    );
-  }
-
-  TextFormField _buildDishSupplyCloseDateTime(BuildContext context, ThemeData theme) {
-    return TextFormField(
-      controller: _supplyCloseDateTimeInput,
-      readOnly: true,
-      style: theme.textTheme.bodyText1,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please select supply close date & time';
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
-          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
-      onTap: () {
-        if (_pickedSupplyStartDate != null) {
-          DatePicker.showDatePicker(context,
-              showTitleActions: true,
-              minTime: _pickedSupplyStartDate,
-              maxTime: DateTime(_pickedSupplyStartDate.year,
-                  _pickedSupplyStartDate.month, _pickedSupplyStartDate.day + 5),
-              onChanged: (date) {}, onConfirm: (date) {
-            String pickedDate = DateFormat("d MMMM y").format(date);
-
-            DatePicker.showTime12hPicker(context,
-                currentTime: selectedSupplyStartTime.add(Duration(minutes: 45)),
-                onConfirm: (time) {
-              String pickedTime = DateFormat("h:mma").format(time);
-              setState(() {
-                if (format
-                        .parse('$pickedTime, $pickedDate')
-                        .difference(selectedSupplyStartTime) >=
-                    Duration(minutes: 45)) {
-                  _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-                } else {
-                  Toast.show('Minimum time gap is 45 mins, Please choose again',
-                      context,
-                      duration: Toast.LENGTH_LONG);
-                }
-              });
-            });
-          }, currentTime: DateTime.now(), locale: LocaleType.en);
-        } else {
-          Toast.show("Please select order supply start time".tr(), context,
-              duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
-        }
-      },
-      onSaved: (value) {
-        setState(() {
-          _dishSupplyCloseDateTime = value;
-        });
-      },
-    );
-  }
 
   DropdownButtonFormField _buildSupplyLocationDropdownInput(Size screenSize, ThemeData theme) {
     return DropdownButtonFormField<Address>(
@@ -1009,16 +771,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
       'servingArea': servingArea,
-      'servingCount': itemCount , //servingCount,
+      'servingCount': itemCount ,
       'dishWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
-      // 'orderCloseDateTime': "N/A",
-      // 'dishSupplyStartDateTime': "N/A",
-      // 'dishSupplyCloseDateTime': "N/A",
       'pickUpLocationId': _supplyLocation.addressId.toString(),
       'supplyLocation': _supplyLocation.address.toString(),
       'description': _description,
-      // 'foodType': "N/A",
+      'sellingPrice': sellingPrice,
       'images': _imagesList,
       'pickupLocation': {
         'Lat': _supplyLocation.pickupLocation.lat,
@@ -1029,6 +788,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'deliveryDistance': _deliveryDistance,
       'publishStatus': publishStatus,
       'createdAt': DateTime.now().toString(),
+      "isCodAvailable" : _isCODAvailable,
       "appId" : "cricview_ecom"
     };
     return postBody;
@@ -1259,11 +1019,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             },
             child: Column(
               children: [
-                // if (templates.length > 0)
-                //   Container(
-                //     padding: EdgeInsets.all(20.0),
-                //     child: _buildDishTemplateDropDown(theme),
-                //   ),
+                if (templates.length > 0)
+                  Container(
+                    padding: EdgeInsets.all(20.0),
+                    child: _buildDishTemplateDropDown(theme),
+                  ),
                 Container(
                   padding: EdgeInsets.all(20.0),
                   child: Form(

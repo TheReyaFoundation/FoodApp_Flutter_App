@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/components/dish_rating_icon_text.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
   CustomerDishDetailScreen({@required this.dish});
@@ -139,30 +140,13 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                               style: theme.textTheme.bodyText1,
                             ),
                           ),
-                          // OrderTimeLeftText(
-                          //   dish: widget.dish,
-                          // ),
                           SizedBox(height: 20.0),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Order Before:',
-                                style: theme.textTheme.headline3,
-                              ),
-                              Text(
-                                '${widget.dish.orderCloseDateTime}',
-                                style: theme.textTheme.headline3
-                                    .copyWith(color: kLightColor),
-                              )
-                            ],
-                          )
                         ],
                       ),
                       Spacer(),
                       Column(
                         children: [
-                          // DishRatingIconText(),
+                          DishRatingIconText("4.9"),
                           SizedBox(height: 10.0),
                           Text(
                             '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
@@ -208,7 +192,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                   ),
                 ),
                 SizedBox(height: 10.0),
-                CustomerPickupTimeCard(dish: widget.dish),
+                // CustomerPickupTimeCard(dish: widget.dish),
                 Expanded(
                   child: Container(
                     padding: EdgeInsets.all(20.0),

@@ -55,6 +55,7 @@ dependencies:
   flutter_html: ^1.2.0
   chewie: ^0.12.1
   video_player: ^1.0.0
+  flutter_webview_plugin: ^0.3.11
 #  video_player: ^0.10.11
 
 

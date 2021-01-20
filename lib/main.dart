@@ -21,6 +21,7 @@ import 'package:foodapp_master/screens/cricview/index.dart';
 import 'package:foodapp_master/screens/cricview/CricviewHome/view_news_screen.dart';
 import 'package:foodapp_master/screens/cricview/CricviewHome/all_news_screen.dart';
 import 'package:foodapp_master/screens/cricview/video_player_test.dart';
+import 'package:foodapp_master/providers/cricview_home_provider.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -58,6 +59,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeColorProvider()),
         ChangeNotifierProvider(create: (_) => GstAndCommissionProvider()),
         ChangeNotifierProvider(create: (_) => CartData()),
+        ChangeNotifierProvider(create: (_) => CricviewHomeProvider()),
       ],
       child: Consumer<ThemeColorProvider>(builder: (context, themeData, child) {
         return MaterialApp(
@@ -144,7 +146,8 @@ class MyApp extends StatelessWidget {
 
             CricViewMainScreen.id : (_) => CricViewMainScreen(),
             ViewNewsScreen.id : (_) => ViewNewsScreen(),
-            AllNewsScreen.id : (_) => AllNewsScreen()
+            AllNewsScreen.id : (_) => AllNewsScreen(),
+
 
 
           },
