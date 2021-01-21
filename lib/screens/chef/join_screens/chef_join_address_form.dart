@@ -12,7 +12,7 @@ import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';

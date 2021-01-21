@@ -9,7 +9,7 @@ import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
 import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
 import 'package:foodapp_master/screens/onboarding_help.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:strings/strings.dart';
 import 'package:url_launcher/url_launcher.dart';

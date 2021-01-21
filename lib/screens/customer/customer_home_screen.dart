@@ -17,6 +17,7 @@ import 'location_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   @override
@@ -88,7 +89,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         actions: [
           GestureDetector(
             onTap: () {
-              print("sdfghjkjhgfghjjhgfdfghj");
               changeLocation();
             },
             child: Row(
@@ -137,35 +137,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          SizedBox(height: 5.0),
-                          Container(
-                            margin: EdgeInsets.only(bottom: SizeConfig.blockSizeVertical * 2,),
-                            child: CarouselSlider(
-                              options: CarouselOptions(
-                                height: SizeConfig.blockSizeVertical * 30,
-                                aspectRatio: 16/9,
-                                viewportFraction: 1,
-                                initialPage: 0,
-                                autoPlay: true,
-                                autoPlayInterval: Duration(seconds: 5),
-                                autoPlayAnimationDuration: Duration(seconds: 1),
-                                autoPlayCurve: Curves.fastOutSlowIn,
-                                enlargeCenterPage: true,
-                              ),
-                              items: listOfTopImages.map((i) {
-                                return Builder(
-                                  builder: (BuildContext context) {
-                                    return Container(
-                                      color: Colors.black,
-                                      width: SizeConfig.blockSizeHorizontal * 100,
-                                      height: SizeConfig.blockSizeVertical * 30,
-                                      child: Image.asset("assets/images/$i",fit: BoxFit.fill,),
-                                    );
-                                  },
-                                );
-                              }).toList(),
-                            ),
-                          ),
                           Padding(
                             padding: EdgeInsets.only(
                                 left: 20.0, top: 10.0, bottom: 20.0, right: 20.0),
@@ -328,7 +299,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                               ),
                                       )
                                     : Center(
-                                        child: CircularProgressIndicator(),
+                                        child: loadingWidget(),
                                       ),
                               ],
                             ),

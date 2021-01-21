@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/screens/chef/orders_list_screen/components/item_details.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 
 class ChefOrdersList extends StatelessWidget {
   static String id = 'chef_orders_list';
@@ -215,7 +216,7 @@ class ChefOrdersList extends StatelessWidget {
               ),
             );
           } else {
-            return Center(child: CircularProgressIndicator());
+            return Center(child: loadingWidget());
           }
         },
       ),

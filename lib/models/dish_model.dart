@@ -38,6 +38,8 @@ class DishModel {
     this.currency,
     this.deliveryCharge,
     this.deliveryDistance,
+    this.sellingPrice,
+    this.isCodAvailable,
     this.isHomeDelivery,
     this.appId
   });
@@ -62,6 +64,7 @@ class DishModel {
   String dishSupplyStartDateTime;
   String productOfferingId;
   dynamic servingCount;
+  String sellingPrice;
   String productName;
   DateTime createdAt;
   String pickUpLocationId;
@@ -70,6 +73,7 @@ class DishModel {
   String currency;
   String deliveryCharge;
   String deliveryDistance;
+  String isCodAvailable;
   String isHomeDelivery;
   String appId;
 
@@ -100,10 +104,12 @@ class DishModel {
         totalQuantitySold: json["totalQuantitySold"] ?? '',
         pickedQuantity: json["pickedQuantity"] ?? 0,
         currency: json["currency"],
+        isCodAvailable: json["isCodAvailable"],
+        sellingPrice: json["sellingPrice"],
         isHomeDelivery: json["isHomeDelivery"] ?? 'false',
         deliveryCharge: json["deliveryCharge"] ?? '0',
         deliveryDistance: json['deliveryDistance'] ?? '0',
-        appId: json['appId']
+        appId: json['appId'],
       );
 
   Map<String, dynamic> toJson() => {
@@ -136,7 +142,9 @@ class DishModel {
         "isHomeDelivery": isHomeDelivery ?? 'false',
         "deliveryCharge": deliveryCharge ?? '',
         "deliveryDistance": deliveryDistance ?? '',
-        "appId" : appId
+        "appId" : appId,
+        "sellingPrice" : sellingPrice,
+        "isCodAvailable" : isCodAvailable,
       };
 }
 

@@ -8,7 +8,7 @@ import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:location/location.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:strings/strings.dart';
 

@@ -7,7 +7,7 @@ import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/utilities/address_pick_map.dart';
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:toast/toast.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerDeliveryAddresses extends StatefulWidget {

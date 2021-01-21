@@ -15,7 +15,7 @@ import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';

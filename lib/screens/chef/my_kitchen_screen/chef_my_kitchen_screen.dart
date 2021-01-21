@@ -8,7 +8,7 @@ import 'package:foodapp_master/components/small_button.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/chef/my_kitchen_screen/components/menu_item_card.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -135,8 +135,8 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     DishModel updatedDish = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ChefEditDishItemScreen(
-          dishData: _dishList[index],
+        builder: (context) => ChefEditItemScreen(
+          itemData: _dishList[index],
         ),
       ),
     );

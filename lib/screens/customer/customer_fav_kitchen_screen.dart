@@ -7,12 +7,13 @@ import 'package:foodapp_master/services/all_chef.dart';
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 
 class CustomerFavKitchenScreen extends StatefulWidget {
   @override
@@ -181,7 +182,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                             ),
                           ),
                   )
-                : CircularProgressIndicator(),
+                : loadingWidget(),
           ],
         ),
       ),

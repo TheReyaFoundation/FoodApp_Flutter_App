@@ -7,8 +7,7 @@ import 'package:foodapp_master/screens/chef/orders_screen/chef_global_orders_pag
 import 'package:foodapp_master/screens/chef/orders_screen/chef_local_orders_page.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/components/toggle_order_page.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import '../../../utilities/shared_pref/shared_pref_util.dart';
 import '../order_pickup_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -103,30 +102,16 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
           },
         ),
       ),
-      floatingActionButton: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          // FloatingActionButton(
-          //   heroTag: 'orders',
-          //   tooltip: 'See list of orders',
-          //   child: FaIcon(FontAwesomeIcons.listAlt),
-          //   onPressed: () async {
-          //     Navigator.pushNamed(context, ChefOrdersList.id);
-          //   },
-          // ),
-          // SizedBox(height: 10.0),
-          FloatingActionButton(
-            tooltip: 'Scan QR or Search by Order ID',
-            child: FaIcon(FontAwesomeIcons.qrcode),
-            onPressed: () async {
-              bool updateOrder = await Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => OrderPickupScreen()));
-              if (updateOrder != null && updateOrder) {
-                _fetchDishes();
-              }
-            },
-          ),
-        ],
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Scan QR or Search by Order ID',
+        child: FaIcon(FontAwesomeIcons.qrcode),
+        onPressed: () async {
+          bool updateOrder = await Navigator.push(context,
+              MaterialPageRoute(builder: (context) => OrderPickupScreen()));
+          if (updateOrder != null && updateOrder) {
+            _fetchDishes();
+          }
+        },
       ),
     );
   }

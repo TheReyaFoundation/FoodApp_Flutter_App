@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/invited_member_card.dart';
 import 'package:foodapp_master/services/user_data.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 
 class ChefInvitedMembersPage extends StatefulWidget {

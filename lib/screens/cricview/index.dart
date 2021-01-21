@@ -38,14 +38,15 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        elevation: 0,
+        elevation: 10,
+        backgroundColor: Colors.white,
         title: Container(
           margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 4),
             child: Image.asset("assets/icons/logo.png",height: 30,)),
         actions: [
           IconButton(
             onPressed: () {  },
-            icon: Icon(Icons.notifications)
+            icon: Icon(Icons.notifications,color: Colors.black,)
           )
         ],
       ),

@@ -20,7 +20,7 @@ import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
@@ -758,15 +758,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
-    double dishPriceWithCommission = ((int.parse(_dishPrice) *
-                context.read<GstAndCommissionProvider>().commission) /
-            100) +
-        int.parse(_dishPrice);
+    double dishPriceWithCommission = ((int.parse(_dishPrice) * context.read<GstAndCommissionProvider>().commission) / 100) + int.parse(_dishPrice);
+
     Map postBody = {
       'userId': PreferenceUtils.getString('userId'),
       'phoneNumber': PreferenceUtils.getString('userPhone'),
       'productName': _dishName,
-      'price': _dishPrice,
+      'price': itemMRP,
       'currency': _userData.currency,
       'priceWithCommission': dishPriceWithCommission.toString(),
       'dishPriceType': _selectedPriceType,
@@ -791,6 +789,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       "isCodAvailable" : _isCODAvailable,
       "appId" : "cricview_ecom"
     };
+    print(postBody);
     return postBody;
   }
 
@@ -871,14 +870,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         if (_addDishFormKey.currentState.validate()) {
           FocusScope.of(context).unfocus();
           _addDishFormKey.currentState.save();
-
-          // if (!_isLocalSelected && !_isGlobalSelected) {
-          //   setState(() {
-          //     _message =
-          //         'Please enter My Client or All Users serving count or both';
-          //   });
-          // }
-          // else {
             _addDishFormKey.currentState.save();
 
             if (_userData.userStatus == 'InActive' &&
@@ -889,38 +880,21 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               List<DishModel> addedDishes = [];
 
               // if (_isLocalSelected) {
-                Map postBody = await _postBody(isGlobal: true);
-                setState(() => _loading = true);
-                DishModel newDish = await Dish().addDish(postBody: postBody);
-                if (newDish != null) {
-                  addedDishes.add(newDish);
-                  setState(() {
-                    _loading = false;
-                    _message = '';
-                  });
-                } else {
-                  setState(() => _loading = false);
-                  print('Something went wrong');
-                }
-              // }
-              // if (_isGlobalSelected) {
-              //   Map postBody = await _postBody(isGlobal: true);
-              //   setState(() => _loading = true);
-              //   DishModel newDish = await Dish().addDish(postBody: postBody);
-              //   if (newDish != null) {
-              //     addedDishes.add(newDish);
-              //     setState(() {
-              //       _loading = false;
-              //       _message = '';
-              //     });
-              //   } else {
-              //     setState(() => _loading = false);
-              //     print('Something went wrong');
-              //   }
-              // }
+              Map postBody = await _postBody(isGlobal: true);
+              setState(() => _loading = true);
+              DishModel newDish = await Dish().addDish(postBody: postBody);
+              if (newDish != null) {
+                addedDishes.add(newDish);
+                setState(() {
+                  _loading = false;
+                  _message = '';
+                });
+              } else {
+                setState(() => _loading = false);
+                print('Something went wrong');
+              }
               Navigator.pop(context, addedDishes);
             }
-          // }
         } else {
           setState(() {
             _message = 'Please fill the required details';
@@ -1049,15 +1023,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                           ],
                         ),
                         SizedBox(height: 20.0),
-                        _dishPrice != null
+                        sellingPrice != null
                             ? Text(
                                 'You Will receive:'.tr() +
-                                    ' ${_userData?.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
+                                    ' ${_userData?.currency} ${totalPriceWithCommission(sellingPrice, commission)}',
                                 style: theme.textTheme.bodyText1,
                               )
                             : Text(''),
                         SizedBox(height: 5.0),
-
 
 
                         Row(

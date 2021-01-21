@@ -75,24 +75,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                 style: theme.textTheme.bodyText1,
                               ),
                               SizedBox(height: 25),
-                              IconTextDataCard(
-                                icon: Icons.access_time,
-                                topText: 'Order Close Date & Time',
-                                bottomText: _dish.orderCloseDateTime ?? '',
-                              ),
-                              SizedBox(height: 15),
-                              IconTextDataCard(
-                                icon: Icons.access_time,
-                                topText: 'Dish Supply Start Date & Time',
-                                bottomText: _dish.dishSupplyStartDateTime ?? '',
-                              ),
-                              SizedBox(height: 15),
-                              IconTextDataCard(
-                                icon: Icons.access_time,
-                                topText: 'Dish Supply Close Date & Time',
-                                bottomText: _dish.dishSupplyCloseDateTime ?? '',
-                              ),
-                              SizedBox(height: 15),
+
                               IconTextDataCard(
                                 icon: Icons.location_on,
                                 topText: 'Supply Location',
@@ -115,11 +98,13 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                     '${_dish.currency != null ? _dish.currency : '...'} ${_dish.price ?? ''}/ ${_dish.dishPriceType ?? ''}',
                               ),
                               SizedBox(height: 15),
-                              // IconTextDataCard(
-                              //   icon: Icons.group,
-                              //   topText: 'Total Serving Count',
-                              //   bottomText: _dish.servingCount.toString() ?? '',
-                              // ),
+                              IconTextDataCard(
+                                icon: Icons.monetization_on,
+                                topText: 'Selling Price',
+                                bottomText:
+                                '${_dish.currency != null ? _dish.currency : '...'} ${_dish.sellingPrice ?? ''}/ ${_dish.dishPriceType ?? ''}',
+                              ),
+                              SizedBox(height: 15),
                             ],
                           ),
                         ),
@@ -131,8 +116,8 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                             var updatedDish = Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) {
-                                return ChefEditDishItemScreen(
-                                  dishData: _dish,
+                                return ChefEditItemScreen(
+                                  itemData: _dish,
                                 );
                               }),
                             );

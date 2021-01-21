@@ -20,26 +20,26 @@ import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';
 
-class ChefEditDishItemScreen extends StatefulWidget {
-  ChefEditDishItemScreen({@required this.dishData});
-  final DishModel dishData;
+class ChefEditItemScreen extends StatefulWidget {
+  ChefEditItemScreen({@required this.itemData});
+  final DishModel itemData;
   @override
-  _ChefEditDishItemScreenState createState() => _ChefEditDishItemScreenState();
+  _ChefEditItemScreenState createState() => _ChefEditItemScreenState();
 }
 
-class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
+class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
   ProvideImage _provideImage = ProvideImage();
   User _userData;
-  DishModel dish;
-  String supplyStartDateTime;
-  DateTime _orderCloseDate;
-  DateTime _pickedSupplyStartDate;
-  String supplyCloseDateTime;
+  DishModel item;
+  // String supplyStartDateTime;
+  // DateTime _orderCloseDate;
+  // DateTime _pickedSupplyStartDate;
+  // String supplyCloseDateTime;
   String _orderCloseDateTime;
   bool _isVeg = false;
   List _imagesList = [];
@@ -55,23 +55,17 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   @override
   void initState() {
     super.initState();
-    dish = widget.dishData;
-    _orderCloseDateTimeInput =
-        TextEditingController(text: dish.orderCloseDateTime);
-    _supplyStartDateTimeInput =
-        TextEditingController(text: dish.dishSupplyStartDateTime);
-    _supplyCloseDateTimeInput =
-        TextEditingController(text: dish.dishSupplyCloseDateTime);
-    _isVeg = dish.foodType == 'veg' ? true : false;
-    _imagesList = dish.images;
+    item = widget.itemData;
+    
+    _imagesList = item.images;
 
-    _isLocalSelected = dish.servingArea == 'local' ? true : false;
-    _isGlobalSelected = dish.servingArea == 'global' ? true : false;
-    _isHomeDelivery = dish.isHomeDelivery == 'false' ? 'false' : 'true';
+    _isLocalSelected = item.servingArea == 'local' ? true : false;
+    _isGlobalSelected = item.servingArea == 'global' ? true : false;
+    _isHomeDelivery = item.isHomeDelivery == 'false' ? 'false' : 'true';
     _getUserData();
   }
 
-  final _updateDishFormKey = GlobalKey<FormState>();
+  final _updateitemFormKey = GlobalKey<FormState>();
   String _message;
   List<String> _priceTypeList = [
     'Per Unit',
@@ -83,19 +77,21 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
-  String _dishName;
-  String _dishPrice;
+  String _itemName;
+  // String itemMRP;
   String _selectedPriceType;
 
   int _localServeCount = 0;
   int _globalServeCount = 0;
   String _weightInOneServing;
   String _selectedUnitType;
-  String _dishSupplyStartDateTime = '';
-  String _dishSupplyCloseDateTime = '';
+  String _itemSupplyStartDateTime = '';
+  String _itemSupplyCloseDateTime = '';
   Address _supplyLocation;
   String _description;
   String publishStatus;
+  String itemMRP;
+  String sellingPrice;
 
   String selectedUnit;
   String _isHomeDelivery;
@@ -136,7 +132,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   double itemCount;
   TextFormField _buildItemCountInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.servingCount.toString(),
+      initialValue: item.servingCount.toString(),
       style: theme.textTheme.bodyText1,
       maxLength: 50,
       keyboardType: TextInputType.number,
@@ -254,7 +250,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'UPLOAD DISH IMAGES',
+                      'UPLOAD item IMAGES',
                       style: theme.textTheme.bodyText1
                           .copyWith(color: Colors.white),
                     ).tr(),
@@ -279,53 +275,81 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     );
   }
 
-  TextFormField _buildDishNameInput(ThemeData theme) {
+  TextFormField _builditemNameInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.productName,
+      initialValue: item.productName,
       maxLength: 50,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the dish name'.tr();
+          return 'Please enter the item name'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Dish Name'.tr(),
-        labelTextStr: 'Dish Name'.tr(),
+        hintTextStr: 'Item Name'.tr(),
+        labelTextStr: 'Item Name'.tr(),
       ),
       onSaved: (value) {
         setState(() {
-          _dishName = value;
+          _itemName = value;
         });
       },
     );
   }
 
-  TextFormField _buildDishPriceInput(ThemeData theme) {
+  TextFormField _builditemPriceInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.price,
+      initialValue: item.price,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the dish amount'.tr();
+          return 'Please enter the item MRP'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Price'.tr(),
-          labelTextStr: 'Dish Price'.tr(),
-          prefixText: '${dish?.currency} '),
+          hintTextStr: 'Item MRP'.tr(),
+          labelTextStr: 'Item MRP'.tr(),
+          prefixText: '${item?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
-          _dishPrice = value;
+          itemMRP = value;
         });
       },
       onSaved: (value) {
         setState(() {
-          _dishPrice = value;
+          itemMRP = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildItemMRPInput(ThemeData theme) {
+    return TextFormField(
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the item amount';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Item MRP'.tr(),
+          labelTextStr: 'Item MRP'.tr(),
+          prefixText: '${_userData?.currency} '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          itemMRP = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          itemMRP = value;
         });
       },
     );
@@ -334,7 +358,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   DropdownButtonFormField<String> _buildPriceTypeDropDownInput(
       ThemeData theme) {
     return DropdownButtonFormField(
-      value: dish.dishPriceType,
+      value: item.dishPriceType,
       onChanged: (value) {
         setState(() {
           _selectedPriceType = value;
@@ -367,7 +391,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           }
         });
       },
-      initialValue: dish.servingCount.toString(),
+      initialValue: item.servingCount.toString(),
       validator: (value) {
         if (_isLocalSelected == true) {
           if (value.isEmpty || value == '0') {
@@ -406,7 +430,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           }
         });
       },
-      initialValue: dish.servingCount.toString(),
+      initialValue: item.servingCount.toString(),
       validator: (value) {
         if (_isGlobalSelected == true) {
           if (value.isEmpty || value == '0') {
@@ -438,7 +462,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   TextFormField _buildIn1ServingInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.dishWeight,
+      initialValue: item.dishWeight,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -465,7 +489,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         'Select unit'.tr(),
         style: theme.textTheme.bodyText1,
       ),
-      value: dish.unitType.tr(),
+      value: item.unitType.tr(),
       onChanged: (value) {
         setState(() {
           _selectedUnitType = value;
@@ -489,163 +513,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     );
   }
 
-  TextFormField _buildOrderCloseDateTime(
-      BuildContext context, ThemeData theme) {
-    return TextFormField(
-      controller: _orderCloseDateTimeInput,
-      readOnly: true,
-      style: theme.textTheme.bodyText1,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please select supply start date & time'.tr();
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time'.tr(),
-          labelTextStr: 'Order Close Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
-      onTap: () {
-        DateTime today = DateTime.now();
-        DatePicker.showDatePicker(context,
-            showTitleActions: true,
-            minTime: DateTime(today.year, today.month, today.day),
-            maxTime: DateTime(today.year, today.month, today.day + 5),
-            onChanged: (date) {}, onConfirm: (date) {
-          String pickedDate = DateFormat("d MMMM y").format(date);
-          setState(() {
-            _orderCloseDate = date;
-          });
-
-          DatePicker.showTime12hPicker(context, onConfirm: (time) {
-            String pickedTime = DateFormat("h:mma").format(time);
-            setState(() {
-              _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-              selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
-            });
-          });
-        }, currentTime: DateTime.now(), locale: LocaleType.en);
-      },
-      onSaved: (value) {
-        setState(() {
-          _orderCloseDateTime = value;
-        });
-      },
-    );
-  }
-
-  TextFormField _buildDishSupplyStartDateTime(
-      BuildContext context, ThemeData theme) {
-    return TextFormField(
-      controller: _supplyStartDateTimeInput,
-      readOnly: true,
-      style: theme.textTheme.bodyText1,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please select supply start date & time'.tr();
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Date & Time'.tr(),
-          labelTextStr: 'Dish Supply Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
-      onTap: () {
-        DateTime today = DateTime.now();
-        DatePicker.showDatePicker(context,
-            showTitleActions: true,
-            minTime: _orderCloseDate,
-            maxTime: DateTime(today.year, today.month, today.day + 5),
-            onChanged: (date) {}, onConfirm: (date) {
-          String pickedDate = DateFormat("d MMMM y").format(date);
-          setState(() {
-            _pickedSupplyStartDate = date;
-          });
-
-          DatePicker.showTime12hPicker(context,
-              currentTime: selectedOrderCloseTime.add(Duration(minutes: 45)),
-              onConfirm: (time) {
-            String pickedTime = DateFormat("h:mma").format(time);
-            setState(() {
-              selectedSupplyStartTime =
-                  format.parse('$pickedTime, $pickedDate');
-              if (selectedSupplyStartTime.difference(selectedOrderCloseTime) >=
-                  Duration(minutes: 45)) {
-                _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
-              } else {
-                Toast.show(
-                    'Minimum time gap is 45 mins, Please choose again', context,
-                    duration: Toast.LENGTH_LONG);
-              }
-            });
-          });
-        }, currentTime: DateTime.now(), locale: LocaleType.en);
-      },
-      onSaved: (value) {
-        setState(() {
-          _dishSupplyStartDateTime = value;
-        });
-      },
-    );
-  }
-
-  TextFormField _buildDishSupplyCloseDateTime(
-      BuildContext context, ThemeData theme) {
-    return TextFormField(
-      controller: _supplyCloseDateTimeInput,
-      readOnly: true,
-      style: theme.textTheme.bodyText1,
-      validator: (value) {
-        if (value.isEmpty) {
-          return 'Please select supply close date & time'.tr();
-        }
-        return null;
-      },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
-          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
-      onTap: () {
-        DatePicker.showDatePicker(context,
-            showTitleActions: true,
-            minTime: _pickedSupplyStartDate,
-            maxTime: DateTime(_pickedSupplyStartDate.year,
-                _pickedSupplyStartDate.month, _pickedSupplyStartDate.day + 5),
-            onChanged: (date) {}, onConfirm: (date) {
-          String pickedDate = DateFormat("d MMMM y").format(date);
-
-          DatePicker.showTime12hPicker(context,
-              currentTime: selectedSupplyStartTime.add(Duration(minutes: 45)),
-              onConfirm: (time) {
-            String pickedTime = DateFormat("h:mma").format(time);
-            setState(() {
-              if (format
-                      .parse('$pickedTime, $pickedDate')
-                      .difference(selectedSupplyStartTime) >=
-                  Duration(minutes: 45)) {
-                _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-              } else {
-                Toast.show(
-                    'Minimum time gap is 45 mins, Please choose again', context,
-                    duration: Toast.LENGTH_LONG);
-              }
-            });
-          });
-        }, currentTime: DateTime.now(), locale: LocaleType.en);
-      },
-      onSaved: (value) {
-        setState(() {
-          _dishSupplyCloseDateTime = value;
-        });
-      },
-    );
-  }
 
   DropdownButtonFormField _buildSupplyLocationDropdownInput(ThemeData theme) {
     Address selectedAddress;
     if (_userData != null) {
       selectedAddress = _userData.addresses.singleWhere(
-          (element) => element.addressId == dish.pickUpLocationId,
+          (element) => element.addressId == item.pickUpLocationId,
           orElse: () => null);
     }
 
@@ -685,12 +558,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   TextFormField _buildDescriptionInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.description,
+      initialValue: item.description,
       maxLines: 4,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter a dish description'.tr();
+          return 'Please enter a item description'.tr();
         }
         return null;
       },
@@ -765,7 +638,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   TextFormField _buildDeliveryPriceInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.deliveryCharge,
+      initialValue: item.deliveryCharge,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -789,7 +662,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   TextFormField _buildDeliveryRadiusInput(ThemeData theme) {
     return TextFormField(
-      initialValue: dish.deliveryDistance,
+      initialValue: item.deliveryDistance,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -815,33 +688,33 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   Future<Map> _postBody() async {
     var servingCount;
 
-    if (dish.servingArea == 'global') {
+    if (item.servingArea == 'global') {
       servingCount = _globalServeCount;
     } else {
       servingCount = _localServeCount;
     }
 
-    double dishPriceWithCommission = ((int.parse(_dishPrice) *
+    double itemPriceWithCommission = ((int.parse(itemMRP) *
                 context.read<GstAndCommissionProvider>().commission) /
             100) +
-        int.parse(_dishPrice);
+        int.parse(itemMRP);
 
     Map postBody = {
-      "productOfferingId": dish.productOfferingId,
-      'userId': dish.userId,
-      'phoneNumber': dish.phoneNumber,
-      "productStatus": dish.productStatus,
-      'productName': _dishName,
-      'price': _dishPrice,
-      'priceWithCommission': dishPriceWithCommission.toString(),
-      'dishPriceType': _selectedPriceType,
-      'servingArea': dish.servingArea,
+      "productOfferingId": item.productOfferingId,
+      'userId': item.userId,
+      'phoneNumber': item.phoneNumber,
+      "productStatus": item.productStatus,
+      'productName': _itemName,
+      'price': itemMRP,
+      'priceWithCommission': itemPriceWithCommission.toString(),
+      'itemPriceType': _selectedPriceType,
+      'servingArea': item.servingArea,
       'servingCount': itemCount,
-      'dishWeight': _weightInOneServing,
+      'itemWeight': _weightInOneServing,
       'unitType': _selectedUnitType,
       'orderCloseDateTime': "N/A",
-      'dishSupplyStartDateTime': "N/A",
-      'dishSupplyCloseDateTime': "N/A",
+      'itemSupplyStartDateTime': "N/A",
+      'itemSupplyCloseDateTime': "N/A",
       'pickUpLocationId': _supplyLocation.addressId.toString(),
       'supplyLocation': _supplyLocation.address.toString(),
       'description': _description,
@@ -859,19 +732,19 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     return postBody;
   }
 
-  void _updateDish() async {
+  void _updateitem() async {
     setState(() {
       _loading = true;
     });
     Map postBody = await _postBody();
-    DishModel updatedDish =
-        await Dish().update(postBody: postBody, dishId: dish.productOfferingId);
-    if (updatedDish != null) {
+    DishModel updateditem =
+        await Dish().update(postBody: postBody, dishId: item.productOfferingId);
+    if (updateditem != null) {
       setState(() {
         _loading = false;
         _message = '';
       });
-      Navigator.pop(context, updatedDish);
+      Navigator.pop(context, updateditem);
     } else {
       setState(() {
         _loading = false;
@@ -893,13 +766,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             (String data) => DropdownMenuItem(
               value: data,
               child: Text(
-                data == 'Published' ? 'Activate My Dish' : 'Save My Dish',
+                data == 'Published' ? 'Activate My item' : 'Save My item',
                 style: theme.textTheme.bodyText1,
               ),
             ),
           )
           .toList(),
-      value: dish.publishStatus,
+      value: item.publishStatus,
       onChanged: (value) {
         setState(() {
           publishStatus = value;
@@ -916,17 +789,17 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   LargeButton _buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
-        if (_updateDishFormKey.currentState.validate()) {
-          _updateDishFormKey.currentState.save();
+        if (_updateitemFormKey.currentState.validate()) {
+          _updateitemFormKey.currentState.save();
 
-          _updateDish();
+          _updateitem();
         } else {
           setState(() {
             _message = 'Please fill the required details';
           });
         }
       },
-      text: 'UPDATE DISH'.tr(),
+      text: 'UPDATE ITEM'.tr(),
     );
   }
 
@@ -943,7 +816,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   void _getImageUrl() async {
     setState(() => _loading = true);
-    if (widget.dishData != null) {
+    if (widget.itemData != null) {
       ProvideImage provideImage = ProvideImage();
       if (_imagesList.length > 0) {
         List<String> urls = await provideImage.getImageUrlList(_imagesList);
@@ -956,10 +829,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     }
   }
 
-  String totalPriceWithCommission(String dishPrice, commission) {
-    if (dishPrice != '') {
+  String totalPriceWithCommission(String itemPrice, commission) {
+    if (itemPrice != '') {
       var total =
-          ((int.parse(dishPrice) * commission) / 100) + int.parse(dishPrice);
+          ((int.parse(itemPrice) * commission) / 100) + int.parse(itemPrice);
       return total.toString();
     } else {
       return 0.toString();
@@ -992,24 +865,36 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             child: Container(
               padding: EdgeInsets.all(20.0),
               child: Form(
-                key: _updateDishFormKey,
+                key: _updateitemFormKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildDishNameInput(theme),
+                    _builditemNameInput(theme),
                     _buildItemCountInput(theme),
                     SizedBox(height: 20.0),
-                    if (_dishPrice != null)
+                    if (itemMRP != null)
                       Text(
                         'Total Price:'.tr() +
-                            ' ${dish?.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
+                            ' ${item?.currency} ${totalPriceWithCommission(itemMRP, commission)}',
                         style: theme.textTheme.bodyText1,
                       ),
                     SizedBox(height: 5.0),
                     Row(
                       children: [
                         Expanded(
-                          child: _buildDishPriceInput(theme),
+                          child: _builditemPriceInput(theme),
+                        ),
+                        SizedBox(width: 10.0),
+                        SizedBox(
+                          width: 150.0,
+                          child: _buildPriceTypeDropDownInput(theme),
+                        )
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildItemMRPInput(theme),
                         ),
                         SizedBox(width: 10.0),
                         SizedBox(
@@ -1026,7 +911,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     // SizedBox(height: 20.0),
                     // Row(
                     //   children: [
-                    //     dish.servingArea == 'local'
+                    //     item.servingArea == 'local'
                     //         ? Expanded(
                     //             child: Row(
                     //               children: [
@@ -1057,7 +942,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     //             ),
                     //           )
                     //         : Container(),
-                    //     dish.servingArea == 'global'
+                    //     item.servingArea == 'global'
                     //         ? Expanded(
                     //             child: Row(
                     //               children: [
@@ -1107,9 +992,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     // SizedBox(height: 10.0),
                     // _buildOrderCloseDateTime(context, theme),
                     // SizedBox(height: 10.0),
-                    // _buildDishSupplyStartDateTime(context, theme),
+                    // _builditemSupplyStartDateTime(context, theme),
                     // SizedBox(height: 10.0),
-                    // _buildDishSupplyCloseDateTime(context, theme),
+                    // _builditemSupplyCloseDateTime(context, theme),
                     SizedBox(height: 30.0),
                     Text(
                       'Select Supply Location:',
@@ -1124,7 +1009,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     // _buildVegNonVegToggle(theme),
                     SizedBox(height: 20.0),
                     Text(
-                      'ADD DISH IMAGES',
+                      'ADD item IMAGES',
                       style: theme.textTheme.bodyText1,
                     ),
                     Text(

@@ -11,7 +11,7 @@ import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
 import 'package:foodapp_master/services/payment.dart';
 import 'package:foodapp_master/providers/cart_data.dart';
 import 'package:foodapp_master/utilities/constants.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:toast/toast.dart';
@@ -1045,7 +1045,7 @@ class ClearCartAlert extends StatelessWidget {
               child: ListBody(
                 children: <Widget>[
                   Text(
-                      'If confirmed all the data in the cart will be removed.'),
+                      'If confirmed all the item in the cart will be removed.'),
                 ],
               ),
             ),

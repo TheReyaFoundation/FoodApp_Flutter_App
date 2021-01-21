@@ -9,6 +9,7 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
   final refreshController = RefreshController();
@@ -192,7 +193,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                     ),
                                   ),
                           )
-                        : Center(child: CircularProgressIndicator()),
+                        : Center(child: loadingWidget()),
                   );
                 },
               ),

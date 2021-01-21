@@ -13,8 +13,8 @@ class Dish {
   Future<DishModel> addDish({postBody}) async {
     String url = kApiBaseUrl + '/addOffering?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
-    http.Response response =
-        await networkHelper.postData(url: url, postBody: postBody);
+    http.Response response = await networkHelper.postData(url: url, postBody: postBody);
+    print("RESPONSEAYYA_______${response.body}");
     if (response.statusCode == 200) {
       if (response != null) {
         var dishData = jsonDecode(response.body)['productOffering'];
@@ -313,7 +313,6 @@ class Dish {
     String url = kApiBaseUrl + '/offering/getProviderOfferingTemplates/$userId?appId=cricview_ecom';
 
     http.Response response = await networkHelper.getData(url);
-
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       if (responseData['offeringTemplates'].length > 0) {

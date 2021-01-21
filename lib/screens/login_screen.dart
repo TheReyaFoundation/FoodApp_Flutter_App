@@ -8,7 +8,7 @@ import 'package:foodapp_master/services/otp.dart';
 import 'package:foodapp_master/screens/otp_screen/otp_screen.dart';
 import 'package:foodapp_master/components/login_screen_header.dart';
 import 'package:foodapp_master/utilities/country_phone_codes.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 import 'package:easy_localization/easy_localization.dart';
