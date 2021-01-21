@@ -10,6 +10,7 @@ import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/screens/cricview/index.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -99,7 +100,6 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
       },
     );
   }
-
 
 
   @override
@@ -577,7 +577,37 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
         if (addVideomKey.currentState.validate()) {
           FocusScope.of(context).unfocus();
           addVideomKey.currentState.save();
-
+          setState(() {
+            _loading = true;
+          });
+          Future.delayed(Duration(seconds: 2),(){
+            setState(() {
+              _loading = false;
+            });
+            showDialog(
+              barrierDismissible: false,
+                context: context,
+                builder: (context){
+                  return AlertDialog(
+                    title: Text("Congratulations"),
+                    content: Text("You have successfully registered for Talent Hunt Contest."),
+                    actions: [
+                      FlatButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                          Navigator.pushAndRemoveUntil(context,
+                              MaterialPageRoute(builder: (BuildContext context) {
+                                return CricViewMainScreen();
+                              })
+                              , (route) => false);
+                        },
+                        child: Text("OK"),
+                      )
+                    ],
+                  );
+                }
+            );
+          });
 
         } else {
           setState(() {
