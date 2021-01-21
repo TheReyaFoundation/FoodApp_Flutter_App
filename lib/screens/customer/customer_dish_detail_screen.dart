@@ -152,6 +152,13 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                             '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
                             style: theme.textTheme.bodyText1,
                           ),
+                          Text(
+                            '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
+                            style: TextStyle(
+                                decoration: TextDecoration.lineThrough,
+                              color: Colors.red
+                            ),
+                          ),
                         ],
                       )
                     ],

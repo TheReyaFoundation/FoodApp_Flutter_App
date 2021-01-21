@@ -7,6 +7,7 @@ import 'package:map_launcher/map_launcher.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/screens/chef/orders_list_screen/components/item_details.dart';
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:foodapp_master/screens/track_orders.dart';
 
 class ChefOrdersList extends StatelessWidget {
   static String id = 'chef_orders_list';
@@ -94,119 +95,124 @@ class ChefOrdersList extends StatelessWidget {
                 itemCount: orderData.length,
                 itemBuilder: (context, index) {
                   if (orderData[index]['orderStatus'] != 'created') {
-                    return ListTile(
-                      title: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text('Date: ', style: theme.textTheme.bodyText1),
-                              Text(
-                                '${orderData[index]['createdAt']}',
-                                style: theme.textTheme.bodyText2,
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 3.0),
-                          if (orderData[index]['customerName'] != null)
+                    return GestureDetector(
+                      onTap: (){
+                        Navigator.pushNamed(context, PackageDeliveryTrackingPage.id );
+                      },
+                      child: ListTile(
+                        title: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Row(
                               children: [
+                                Text('Date: ', style: theme.textTheme.bodyText1),
                                 Text(
-                                  'Name: ',
-                                  style: theme.textTheme.bodyText1,
-                                ),
-                                Text(
-                                  '${orderData[index]['customerName']}',
+                                  '${orderData[index]['createdAt']}',
                                   style: theme.textTheme.bodyText2,
                                 ),
                               ],
                             ),
-                          SizedBox(height: 3.0),
-                          if (orderData[index]['customerPhone'] != null)
-                            Row(
-                              children: [
-                                SizedBox(height: 3.0),
-                                Text(
-                                  'Phone: ',
-                                  style: theme.textTheme.bodyText1,
-                                ),
-                                InkWell(
-                                  onTap: () {
-                                    _launchPhoneCall(
-                                        orderData[index]['customerPhone']);
-                                  },
-                                  child: Text(
-                                    '${orderData[index]['customerPhone']}',
-                                    style: theme.textTheme.bodyText2
-                                        .copyWith(color: theme.primaryColor),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          if (orderData[index]['customerName'] != null)
                             SizedBox(height: 3.0),
-                          if (orderData[index]['deliveryAddress'] != null &&
-                              orderData[index]['deliveryAddress'] is Map)
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Address: ',
-                                  style: theme.textTheme.bodyText1,
-                                ),
-                                InkWell(
-                                  onTap: () {
-                                    _openMap(
-                                        orderData[index]['deliveryAddress']);
-                                  },
-                                  child: Container(
-                                    width: screenSize.width * 0.7,
+                            if (orderData[index]['customerName'] != null)
+                              Row(
+                                children: [
+                                  Text(
+                                    'Name: ',
+                                    style: theme.textTheme.bodyText1,
+                                  ),
+                                  Text(
+                                    '${orderData[index]['customerName']}',
+                                    style: theme.textTheme.bodyText2,
+                                  ),
+                                ],
+                              ),
+                            SizedBox(height: 3.0),
+                            if (orderData[index]['customerPhone'] != null)
+                              Row(
+                                children: [
+                                  SizedBox(height: 3.0),
+                                  Text(
+                                    'Phone: ',
+                                    style: theme.textTheme.bodyText1,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      _launchPhoneCall(
+                                          orderData[index]['customerPhone']);
+                                    },
                                     child: Text(
-                                      '${orderData[index]['deliveryAddress']['address']}',
+                                      '${orderData[index]['customerPhone']}',
                                       style: theme.textTheme.bodyText2
-                                          .copyWith(color: Colors.blue),
+                                          .copyWith(color: theme.primaryColor),
                                     ),
                                   ),
+                                ],
+                              ),
+                            if (orderData[index]['customerName'] != null)
+                              SizedBox(height: 3.0),
+                            if (orderData[index]['deliveryAddress'] != null &&
+                                orderData[index]['deliveryAddress'] is Map)
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Address: ',
+                                    style: theme.textTheme.bodyText1,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      _openMap(
+                                          orderData[index]['deliveryAddress']);
+                                    },
+                                    child: Container(
+                                      width: screenSize.width * 0.7,
+                                      child: Text(
+                                        '${orderData[index]['deliveryAddress']['address']}',
+                                        style: theme.textTheme.bodyText2
+                                            .copyWith(color: Colors.blue),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            if (orderData[index]['deliveryAddress'] != null &&
+                                orderData[index]['deliveryAddress'] is Map)
+                              SizedBox(height: 3.0),
+                            Row(
+                              children: [
+                                Text('Status: ',
+                                    style: theme.textTheme.bodyText1),
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 4.0),
+                                  child: SmallChip(
+                                    label: _getStatus(orderData[index]
+                                            ['orderStatus']
+                                        .toLowerCase()),
+                                    color: _getColor(orderData[index]
+                                            ['orderStatus']
+                                        .toLowerCase()),
+                                  ),
                                 ),
                               ],
                             ),
-                          if (orderData[index]['deliveryAddress'] != null &&
-                              orderData[index]['deliveryAddress'] is Map)
                             SizedBox(height: 3.0),
-                          Row(
-                            children: [
-                              Text('Status: ',
-                                  style: theme.textTheme.bodyText1),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 4.0),
-                                child: SmallChip(
-                                  label: _getStatus(orderData[index]
-                                          ['orderStatus']
-                                      .toLowerCase()),
-                                  color: _getColor(orderData[index]
-                                          ['orderStatus']
-                                      .toLowerCase()),
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 3.0),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Items: ', style: theme.textTheme.bodyText1),
-                              Column(children: [
-                                for (var dishId in orderData[index]
-                                        ['productOfferingIds']
-                                    .keys)
-                                  ItemDetails(
-                                    orderData: orderData[index],
-                                    dishId: dishId,
-                                  ),
-                              ]),
-                            ],
-                          ),
-                        ],
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Items: ', style: theme.textTheme.bodyText1),
+                                Column(children: [
+                                  for (var dishId in orderData[index]
+                                          ['productOfferingIds']
+                                      .keys)
+                                    ItemDetails(
+                                      orderData: orderData[index],
+                                      dishId: dishId,
+                                    ),
+                                ]),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     );
                   } else {

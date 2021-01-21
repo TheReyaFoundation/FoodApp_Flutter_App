@@ -74,6 +74,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     var customerData = context.watch<CustomerDataProvider>().customerData;
