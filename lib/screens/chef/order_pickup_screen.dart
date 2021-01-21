@@ -258,23 +258,22 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             children: [
               Stack(
                 children: [
-                  Container(
-                    height: screenSize.height / 4,
-                    width: double.infinity,
-                    child: Image.asset(
-                      'assets/images/main_top.png',
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  // Container(
+                  //   height: screenSize.height / 4,
+                  //   width: double.infinity,
+                  //   child: Image.asset(
+                  //     'assets/images/main_top.png',
+                  //     fit: BoxFit.cover,
+                  //   ),
+                  // ),
                   Positioned(
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: Icon(Icons.shopping_cart)
-                    //   Container(
-                    //   width: screenSize.height / 14,
-                    //   padding: EdgeInsets.only(top: 40.0),
-                    //   child: Image.asset('assets/images/logo-white@3x.png'),
-                    // ),
+                      child: Container(
+                      width: screenSize.height / 4,
+                      padding: EdgeInsets.only(top: 40.0),
+                      child: Image.asset('assets/images/pickup.jpeg'),
+                    ),
                     ),
                   ),
                 ],

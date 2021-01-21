@@ -26,7 +26,6 @@ class CustomerHomeScreen extends StatefulWidget {
 
 class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   var notificationToken = NotificationToken();
-  List<String> listOfTopImages = [ "ad1.png", "ad2.png", "ad3.png","ad4.png"];
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 

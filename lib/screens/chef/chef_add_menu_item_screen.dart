@@ -758,7 +758,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
-    double dishPriceWithCommission = ((int.parse(_dishPrice) * context.read<GstAndCommissionProvider>().commission) / 100) + int.parse(_dishPrice);
+    double dishPriceWithCommission = 1200.0;
+    // ((int.parse(_dishPrice) * context.read<GstAndCommissionProvider>().commission) / 100) + int.parse(_dishPrice)
 
     Map postBody = {
       'userId': PreferenceUtils.getString('userId'),
@@ -867,6 +868,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   LargeButton _buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
+        print("yo");
         if (_addDishFormKey.currentState.validate()) {
           FocusScope.of(context).unfocus();
           _addDishFormKey.currentState.save();

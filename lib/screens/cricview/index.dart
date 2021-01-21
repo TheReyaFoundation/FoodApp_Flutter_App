@@ -83,7 +83,7 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
             ),
           ),
           BottomNavigationBarItem(
-            label: 'Acedmics'.tr(),
+            label: 'Academy'.tr(),
             icon: Icon(
               Icons.book,
             ),
