@@ -95,7 +95,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
+    double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateOrderId(
         gstPercentage, currency, customerData, deliveryAddressData);
     setState(() {
@@ -171,7 +171,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    int gstPercentage = await context.read<GstAndCommissionProvider>().gst;
+    double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateCODOrder(
         gstPercentage, currency, customerData, deliveryAddressData);
     setState(() {
@@ -537,7 +537,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final Map customerData = context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
-    final int gst = context.watch<GstAndCommissionProvider>().gst;
+    final double gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
         title: Text('Cart').tr(),

@@ -25,6 +25,7 @@ import 'package:provider/provider.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'chef_image_library_screen.dart';
 
 class ChefAddMenuItemScreen extends StatefulWidget {
   @override
@@ -167,10 +168,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImage = await UploadS3().uploadFile(
+          filePicked: croppedFile,
+          productName: _dishNameInput.text,
+        );
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/${_dishNameInput.text}/$uploadedImage';
         setState(() {
-          _imagesList.add(uploadedImage);
+          _imagesList.add(imageKey);
           _loading = false;
         });
         _getImageUrl();
@@ -189,10 +194,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImage = await UploadS3().uploadFile(
+          filePicked: croppedFile,
+          productName: _dishNameInput.text,
+        );
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/${_dishNameInput.text}/$uploadedImage';
         setState(() {
-          _imagesList.add(uploadedImage);
+          _imagesList.add(imageKey);
           _loading = false;
         });
         _getImageUrl();
@@ -220,7 +229,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return Container(
           color: Color(0xff737373),
           child: Container(
-            height: 210.0,
+            height: 250.0,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
@@ -260,6 +269,24 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   icon: Icons.camera_alt,
                   text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
+                ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Image Library'.tr(),
+                  onPressed: () async {
+                    List<String> selectedLibraryImages = await Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => ChefImageLibraryScreen(),
+                        ));
+                    if (selectedLibraryImages != null) {
+                      setState(() {
+                        _imagesList += selectedLibraryImages;
+                      });
+                      Navigator.pop(context);
+                      _getImageUrl();
+                    }
+                  },
                 ),
               ],
             ),
@@ -309,6 +336,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         hintTextStr: 'Dish Name'.tr(),
         labelTextStr: 'Dish Name'.tr(),
       ),
+      onChanged: (value) {
+        setState(() {
+          _dishName = value;
+        });
+      },
       onSaved: (value) {
         setState(() {
           _dishName = value;
@@ -849,10 +881,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       servingArea = 'global';
       servingCount = _globalServeCount;
     }
-    double dishPriceWithCommission = ((int.parse(_dishPrice) *
+    double dishPriceWithCommission = ((double.parse(_dishPrice) *
                 context.read<GstAndCommissionProvider>().commission) /
             100) +
-        int.parse(_dishPrice);
+        double.parse(_dishPrice);
     Map postBody = {
       'userId': PreferenceUtils.getString('userId'),
       'phoneNumber': PreferenceUtils.getString('userPhone'),
@@ -1013,7 +1045,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _descriptionInput.text = dishTemplate.description;
     _isVeg = dishTemplate.foodType == 'veg' ? true : false;
     _imagesList = dishTemplate.images ?? [];
-    print('images list $_imagesList');
     if (dishTemplate.isHomeDelivery != null &&
         dishTemplate.isHomeDelivery == 'true') {
       _isHomeDelivery = dishTemplate.isHomeDelivery;
@@ -1035,8 +1066,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   String totalPriceWithCommission(String dishPrice, commission) {
     if (dishPrice != '') {
-      var total =
-          ((int.parse(dishPrice) * commission) / 100) + int.parse(dishPrice);
+      var total = ((double.parse(dishPrice) * commission) / 100) +
+          double.parse(dishPrice);
       return total.toString();
     } else {
       return 0.toString();
@@ -1060,7 +1091,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final int commission = context.watch<GstAndCommissionProvider>().commission;
+    final double commission =
+        context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
         title: Text('Add Menu Item').tr(),
@@ -1277,7 +1309,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            _showUploadImageOptions(theme);
+                            if (_dishNameInput.text == '') {
+                              Toast.show('Please enter the dish name', context,
+                                  duration: Toast.LENGTH_LONG);
+                            } else {
+                              FocusScope.of(context).unfocus();
+                              _showUploadImageOptions(theme);
+                            }
                           },
                           child: UploadBox(
                             height: 80.0,

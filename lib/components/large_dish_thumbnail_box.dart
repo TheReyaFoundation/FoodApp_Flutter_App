@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/services/provide_image.dart';
@@ -34,18 +32,6 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
     _getImageUrl();
     super.initState();
   }
-
-  // void _getImageUrl() async {
-  //   if (widget.imagePath != null) {
-  //     ProvideImage provideImage = ProvideImage();
-  //     String url = await provideImage.getImageUrl(widget.imagePath);
-  //     if (this.mounted && imageUrl == null) {
-  //       setState(() {
-  //         imageUrl = url;
-  //       });
-  //     }
-  //   }
-  // }
 
   void _getImageUrl() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

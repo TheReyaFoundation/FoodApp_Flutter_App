@@ -14,6 +14,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 // ignore: must_be_immutable
 class ChefUpdateDocumentForm extends StatefulWidget {
@@ -54,6 +55,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
     if (widget.userData != null) {
       ProvideImage provideImage = ProvideImage();
       String imageUrl = await provideImage.getImageUrl(filePath);
+      print(imageUrl);
       setState(() {
         _profileImageView = imageUrl;
       });
@@ -75,15 +77,17 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       File croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         setState(() => _loading = true);
-        String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImageUrl = await UploadS3()
+            .uploadFile(filePicked: croppedFile, productName: 'document');
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/document/$uploadedImageUrl';
         if (uploadedImageUrl != null) {
           setState(() {
-            _profileImage = uploadedImageUrl;
+            _profileImage = imageKey;
             _loading = false;
             showSnackBar(text: 'File uploaded successfully');
           });
-          _getFileUrl(_profileImage);
+          _getFileUrl(imageKey);
         } else {
           setState(() => _loading = false);
           showSnackBar(
@@ -103,13 +107,16 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload document
-        String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImageUrl = await UploadS3()
+            .uploadFile(filePicked: croppedFile, productName: 'document');
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/document/$uploadedImageUrl';
         setState(() {
-          _document = uploadedImageUrl;
+          _document = imageKey;
           _loading = false;
         });
-        String documentImageUrl = await ProvideImage().getImageUrl(_document);
+
+        String documentImageUrl = await ProvideImage().getImageUrl(imageKey);
         setState(() {
           _documentImageToDisplay = documentImageUrl;
         });

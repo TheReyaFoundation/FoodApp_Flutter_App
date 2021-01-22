@@ -397,18 +397,18 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
                         buildStateInput(theme),
                         SizedBox(height: 25.0),
                         buildCountryInput(theme),
-                        SizedBox(height: 30.0),
-                        if (_address != '')
-                          FlatButton.icon(
-                            onPressed: () async {
-                              LocationResult result = await showLocationPicker(
-                                  context, kGoogleApiKey);
-                            },
-                            icon: Icon(Icons.location_on),
-                            label: Text(
-                                    'Use this as pickup location'.toUpperCase())
-                                .tr(),
-                          )
+                        // SizedBox(height: 30.0),
+                        // if (_address != '')
+                        //   FlatButton.icon(
+                        //     onPressed: () async {
+                        //       LocationResult result = await showLocationPicker(
+                        //           context, kGoogleApiKey);
+                        //     },
+                        //     icon: Icon(Icons.location_on),
+                        //     label: Text(
+                        //             'Use this as pickup location'.toUpperCase())
+                        //         .tr(),
+                        //   )
                       ],
                     ),
                   ),

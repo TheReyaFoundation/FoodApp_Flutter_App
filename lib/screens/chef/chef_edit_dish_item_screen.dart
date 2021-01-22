@@ -24,6 +24,8 @@ import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'chef_image_library_screen.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
   ChefEditDishItemScreen({@required this.dishData});
@@ -155,10 +157,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImage = await UploadS3()
+            .uploadFile(filePicked: croppedFile, productName: dish.productName);
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/${dish.productName}/$uploadedImage';
         setState(() {
-          _imagesList.add(uploadedImage);
+          _imagesList.add(imageKey);
           _loading = false;
         });
         _getImageUrl();
@@ -177,10 +181,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImage = await UploadS3()
+            .uploadFile(filePicked: croppedFile, productName: dish.productName);
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/${dish.productName}/$uploadedImage';
         setState(() {
-          _imagesList.add(uploadedImage);
+          _imagesList.add(imageKey);
           _loading = false;
         });
         _getImageUrl();
@@ -206,7 +212,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         return Container(
           color: Color(0xff737373),
           child: Container(
-            height: 210.0,
+            height: 250.0,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
@@ -246,6 +252,24 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   icon: Icons.camera_alt,
                   text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
+                ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Image Library'.tr(),
+                  onPressed: () async {
+                    List<String> selectedLibraryImages = await Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => ChefImageLibraryScreen(),
+                        ));
+                    if (selectedLibraryImages != null) {
+                      setState(() {
+                        _imagesList += selectedLibraryImages;
+                      });
+                      Navigator.pop(context);
+                      _getImageUrl();
+                    }
+                  },
                 ),
               ],
             ),
@@ -952,7 +976,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final int commission = context.watch<GstAndCommissionProvider>().commission;
+    final double commission =
+        context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Menu Item'),

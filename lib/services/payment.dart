@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 class Payment {
-  Future<Map> generateOrderId(int gst, String currency, Map customerData,
+  Future<Map> generateOrderId(double gst, String currency, Map customerData,
       Map deliveryAddressData) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
@@ -65,7 +65,7 @@ class Payment {
     }
   }
 
-  Future<Map> generateCODOrder(int gst, String currency, Map customerData,
+  Future<Map> generateCODOrder(double gst, String currency, Map customerData,
       Map deliveryAddressData) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
@@ -122,7 +122,7 @@ class Payment {
     }
   }
 
-  double _calculateTotalPriceWithTax(double amount, int gst) {
+  double _calculateTotalPriceWithTax(double amount, double gst) {
     double total = (((amount * gst) / 100) + amount);
     return total;
   }
