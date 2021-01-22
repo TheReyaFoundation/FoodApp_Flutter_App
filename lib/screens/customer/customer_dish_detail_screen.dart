@@ -107,121 +107,181 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            iconTheme: IconThemeData(
-              color: Colors.white,
-            ),
-            pinned: true,
-            title: Text(''),
-            expandedHeight: pHeight * 0.35,
-            flexibleSpace: CustomerImageSlider(
-              images: widget.dish.images.length > 0 ? widget.dish.images : [],
-            ),
-          ),
-          SliverFillRemaining(
-            hasScrollBody: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(20.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: pWidth * 0.50,
-                            child: Text(
-                              camelize(widget.dish.productName) ?? '',
-                              style: theme.textTheme.bodyText1,
-                            ),
-                          ),
-                          SizedBox(height: 20.0),
-                        ],
-                      ),
-                      Spacer(),
-                      Column(
-                        children: [
-                          DishRatingIconText("4.9"),
-                          SizedBox(height: 10.0),
-                          Text(
-                            '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
-                            style: theme.textTheme.bodyText1,
-                          ),
-                          Text(
-                            '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
-                            style: TextStyle(
-                                decoration: TextDecoration.lineThrough,
-                              color: Colors.red
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
+      body: Column(
+        children: [
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                SliverAppBar(
+                  iconTheme: IconThemeData(
+                    color: Colors.white,
+                  ),
+                  pinned: true,
+                  title: Text(''),
+                  expandedHeight: pHeight * 0.35,
+                  flexibleSpace: CustomerImageSlider(
+                    images:
+                        widget.dish.images.length > 0 ? widget.dish.images : [],
                   ),
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                SliverFillRemaining(
+                  hasScrollBody: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Pickup Location:',
-                        style: theme.textTheme.headline3,
-                      ).tr(),
-                      Row(
-                        children: [
-                          Container(
-                            width: pWidth * 0.6,
-                            child: Text(
-                              widget.dish.supplyLocation,
-                              style: TextStyle(
-                                fontSize: 14.0,
+                      Container(
+                        padding: EdgeInsets.all(20.0),
+                        child: Column(
+                          children: [
+                            Container(
+                              width: pWidth,
+                              child: Text(
+                                camelize(widget.dish.productName) ?? '',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
-                          ),
-                          IconButton(
-                            icon: FaIcon(
-                              FontAwesomeIcons.directions,
-                              color: kCustomerPrimaryColor,
+                            SizedBox(height: 20.0),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      '\u20B9389',
+                                      style: TextStyle(
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 3,
+                                    ),
+                                    Text(
+                                      '\u20B91499',
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          decoration:
+                                              TextDecoration.lineThrough,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.grey),
+                                    ),
+                                    SizedBox(
+                                      width: 3,
+                                    ),
+                                    Text(
+                                      '73% off',
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.green),
+                                    )
+                                  ],
+                                ),
+                                SizedBox(height: 10.0),
+                                DishRatingIconText("4.9"),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Pickup Location:',
+                              style: theme.textTheme.headline3,
+                            ).tr(),
+                            Row(
+                              children: [
+                                Container(
+                                  width: pWidth * 0.6,
+                                  child: Text(
+                                    widget.dish.supplyLocation,
+                                    style: TextStyle(
+                                      fontSize: 14.0,
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: FaIcon(
+                                    FontAwesomeIcons.directions,
+                                    color: kCustomerPrimaryColor,
+                                  ),
+                                  onPressed: () {
+                                    _openMap();
+                                  },
+                                )
+                              ],
                             ),
-                            onPressed: () {
-                              _openMap();
-                            },
-                          )
-                        ],
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 10.0),
+                      // CustomerPickupTimeCard(dish: widget.dish),
+                      Expanded(
+                        child: Container(
+                          padding: EdgeInsets.all(20.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Highlights:',
+                                style: theme.textTheme.headline3,
+                              ).tr(),
+                              Text(
+                                '''${widget.dish.description}''',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 16.0),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 10.0),
-                // CustomerPickupTimeCard(dish: widget.dish),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.all(20.0),
-                    child: Text(
-                      '''${widget.dish.description}''',
-                      style: TextStyle(
-                          fontWeight: FontWeight.w500, fontSize: 16.0),
+              ],
+            ),
+          ),
+          Container(
+            height: pHeight * 0.075,
+            decoration: BoxDecoration(boxShadow: [
+              new BoxShadow(
+                color: Colors.grey,
+                blurRadius: 20.0,
+              ),
+            ]),
+            child: Row(
+              children: [
+                Container(
+                  width: pWidth / 2,
+                  color: Colors.white,
+                  child: Center(
+                      child: Text(
+                    'ADD TO CART',
+                    style: TextStyle(
+                      color: Colors.black,
                     ),
-                  ),
+                  )),
                 ),
                 Container(
-                  padding: EdgeInsets.only(bottom: 20.0),
+                  width: pWidth / 2,
+                  color: Colors.deepOrange,
                   child: Center(
-                    child: LargeButton(
-                      color: kCustomerPrimaryColor,
-                      text: 'ADD TO CART'.tr(),
-                      onPressed: () {
-                        _addToCart(widget.dish);
-                      },
+                      child: Text(
+                    'BUY NOW',
+                    style: TextStyle(
+                      color: Colors.black,
                     ),
-                  ),
-                )
+                  )),
+                ),
               ],
             ),
           ),

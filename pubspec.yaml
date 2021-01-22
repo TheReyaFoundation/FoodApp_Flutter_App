@@ -58,6 +58,7 @@ dependencies:
   flutter_webview_plugin: ^0.3.11
   liquid_progress_indicator: ^0.3.2
   timelines: ^0.0.2+1
+  flutter_rating_bar: ^3.2.0+1
 #  video_player: ^0.10.11
 
 

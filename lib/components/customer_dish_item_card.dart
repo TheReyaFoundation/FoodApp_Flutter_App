@@ -16,6 +16,7 @@ import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
 import 'order_time_left_text.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
@@ -78,41 +79,55 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        GestureDetector(
-          onTap: () {
-            // if (_isClosed() == false) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CustomerDishDetailScreen(
-                    dish: widget.dish,
-                  ),
-                ),
-              );
-            // }
-          },
-          child: Container(
-            width: screenSize.width * 0.80,
-            child: Text(
-              camelize(widget.dish.productName) ?? '',
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontSize: screenSize.width * 0.037,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black87),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        // if (_isClosed() == false) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CustomerDishDetailScreen(
+              dish: widget.dish,
             ),
           ),
-        ),
-        SizedBox(height: 2.0),
-        Row(
-          children: [
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                // if (_isClosed() == false) {
+        );
+        // }
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // GestureDetector(
+          //   onTap: () {
+          //     // if (_isClosed() == false) {
+          //       Navigator.push(
+          //         context,
+          //         MaterialPageRoute(
+          //           builder: (context) => CustomerDishDetailScreen(
+          //             dish: widget.dish,
+          //           ),
+          //         ),
+          //       );
+          //     // }
+          //   },
+          //   child: Container(
+          //     width: screenSize.width * 0.80,
+          //     child: Text(
+          //       camelize(widget.dish.productName) ?? '',
+          //       overflow: TextOverflow.ellipsis,
+          //       style: TextStyle(
+          //           fontSize: screenSize.width * 0.037,
+          //           fontWeight: FontWeight.w500,
+          //           color: Colors.black87),
+          //     ),
+          //   ),
+          // ),
+          // SizedBox(height: 2.0),
+          Row(
+            children: [
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  // if (_isClosed() == false) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -121,113 +136,87 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                       ),
                     ),
                   );
-                // }
-              },
-              child: Row(
-                children: [
-                  LargeDishThumbnailBox(
-                    imagePath: widget.dish.images != null &&
-                            widget.dish.images.length > 0
-                        ? widget.dish.images[0]
-                        : null,
-                    isVeg: widget.dish.foodType == 'veg' ? true : false,
-                    isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
-                  ),
-                  SizedBox(width: 14.0),
-                  Container(
-                    width: screenSize.width * 0.38,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 5.0),
-                                  child: CustomerNameFromDish(
-                                    phoneNumber: widget.dish.phoneNumber,
-                                  ),
-                                ),
-                                SizedBox(width: 10.0),
-                                Text(
-                                  '${_calculateDistance()} KM',
-                                  style: TextStyle(
-                                    color: Color.fromRGBO(147, 159, 174, 1),
-                                    fontSize: screenSize.width * 0.035,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                SizedBox(width: 10.0),
-                                if (widget.dish.isHomeDelivery != null &&
-                                    widget.dish.isHomeDelivery == 'true')
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 7.0),
-                                    child: FaIcon(
-                                      FontAwesomeIcons.biking,
-                                      color: theme.primaryColor,
-                                      size: screenSize.width * 0.03,
-                                    ),
-                                  )
-                              ],
-                            ),
-                            Text("Weight - ${widget.dish.dishWeight} ${widget.dish.unitType}",
-                            style: TextStyle(
-                              fontSize: screenSize.width * 0.035,
-                              fontWeight: FontWeight.w500,
-                            ),)
-                          ],
-                        ),
-                        // Text(
-                        //   'ORDER BEFORE:',
-                        //   style: TextStyle(fontSize: 6),
-                        // ),
-                        // Text(
-                        //   '${widget.dish.orderCloseDateTime}',
-                        //   style: TextStyle(fontSize: screenSize.width * 0.024),
-                        // ),
-                        SizedBox(height: 5.0),
-                        // OrderTimeLeftText(dish: widget.dish)
-                      ],
+                  // }
+                },
+                child: Row(
+                  children: [
+                    LargeDishThumbnailBox(
+                      imagePath: widget.dish.images != null &&
+                              widget.dish.images.length > 0
+                          ? widget.dish.images[0]
+                          : null,
+                      isVeg: widget.dish.foodType == 'veg' ? true : false,
+                      isNonVeg:
+                          widget.dish.foodType == 'non-veg' ? true : false,
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Spacer(),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    style: TextStyle(
-                        color: Colors.black, fontSize: screenSize.width * 0.04),
-                    text:
-                        '${widget.dish.currency} ${widget.dish.priceWithCommission}',
-                    children: <TextSpan>[
-                      TextSpan(
-                        text: '\n ${widget.dish.dishPriceType}',
-                        style: TextStyle(fontSize: 10.0),
-                      )
-                    ],
-                  ),
+                    SizedBox(width: 14.0),
+                    Container(
+                      width: screenSize.width * 0.5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            camelize(widget.dish.productName) ?? '',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: screenSize.width * 0.05,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black87),
+                          ),
+                          SizedBox(height: 2.0),
+                          Container(
+                              height: MediaQuery.of(context).size.height / 20,
+                              width: MediaQuery.of(context).size.width * 0.4,
+                              child: RatingBar(
+                                  initialRating: 3.5,
+                                  allowHalfRating: true,
+                                  itemCount: 5,
+                                  itemSize: 20,
+                                  ratingWidget: RatingWidget(
+                                      full: Icon(
+                                        Icons.star,
+                                      ),
+                                      half: Icon(
+                                        Icons.star_half,
+                                      ),
+                                      empty: Icon(
+                                        Icons.star_outline,
+                                      )),
+                                  onRatingUpdate: null)),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('\u20B9',style: TextStyle(
+                                color: Colors.black,
+                              ),),
+                              Text('389',style: TextStyle(
+                                fontSize: 28,
+                                color: Colors.black,
+                              ),),
+                              Padding(
+                                padding: const EdgeInsets.all(3.0),
+                                child: Text('\u20B91499', style: TextStyle(decoration: TextDecoration.lineThrough)),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(5.0),
+                                child: Text('Save \u20B91110(73%)',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                ),),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 5.0),
-                // if (_isSold() == false && _isClosed() == false)
-                  OrderCountButton(dish: widget.dish),
-                // if (_isSold() == true)
-                //   Text(
-                //     'Sold Out',
-                //     style: TextStyle(fontSize: 10.0, color: Colors.grey),
-                //   )
-              ],
-            ),
-            SizedBox(width: 1),
-          ],
-        ),
-      ],
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
