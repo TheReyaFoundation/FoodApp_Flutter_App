@@ -14,6 +14,7 @@ import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/components/dish_rating_icon_text.dart';
+import 'customer_cart_screen.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
   CustomerDishDetailScreen({@required this.dish});
@@ -106,29 +107,42 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     final theme = Theme.of(context);
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
-    return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  iconTheme: IconThemeData(
-                    color: Colors.white,
-                  ),
-                  pinned: true,
-                  title: Text(''),
-                  expandedHeight: pHeight * 0.35,
-                  flexibleSpace: CustomerImageSlider(
-                    images:
-                        widget.dish.images.length > 0 ? widget.dish.images : [],
-                  ),
-                ),
-                SliverFillRemaining(
-                  hasScrollBody: true,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text("Product Details"),
+          actions: [
+            IconButton(
+              icon: Icon(Icons.shopping_cart,color: Colors.white,),
+              onPressed: (){
+                Navigator.push(context, MaterialPageRoute(builder: (_){
+                  return CustomerCartScreen();
+                }));
+              },
+            )
+          ],
+        ),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    // crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Container(
+                        height:  pHeight * 0.35,
+                        child: Stack(
+                          children: [
+                            CustomerImageSlider(
+                              images:
+                              widget.dish.images.length > 0 ? widget.dish.images : [],
+                            ),
+                          ],
+                        ),
+                      ),
+
                       Container(
                         padding: EdgeInsets.all(20.0),
                         child: Column(
@@ -165,7 +179,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                       style: TextStyle(
                                           fontSize: 16,
                                           decoration:
-                                              TextDecoration.lineThrough,
+                                          TextDecoration.lineThrough,
                                           fontWeight: FontWeight.w600,
                                           color: Colors.grey),
                                     ),
@@ -245,47 +259,75 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                         ),
                       ),
                     ],
+                  )
+                ),
+                Container(
+                  height: pHeight * 0.075,
+                  decoration: BoxDecoration(boxShadow: [
+                    new BoxShadow(
+                      color: Colors.grey,
+                      blurRadius: 20.0,
+                    ),
+                  ]),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: (){
+                          _addToCart(widget.dish);
+                        },
+                        child: Container(
+                          width: pWidth / 2,
+                          color: Colors.white,
+                          child: Center(
+                              child: Text(
+                            'ADD TO CART',
+                            style: TextStyle(
+                              color: Colors.black,
+                            ),
+                          )),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: (){
+                          _addToCart(widget.dish);
+                          Navigator.push(context, MaterialPageRoute(builder: (_){
+                            return CustomerCartScreen();
+                          }));
+                        },
+                        child: Container(
+                          width: pWidth / 2,
+                          color: Colors.deepOrange,
+                          child: Center(
+                              child: Text(
+                            'BUY NOW',
+                            style: TextStyle(
+                              color: Colors.black,
+                            ),
+                          )),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-          Container(
-            height: pHeight * 0.075,
-            decoration: BoxDecoration(boxShadow: [
-              new BoxShadow(
-                color: Colors.grey,
-                blurRadius: 20.0,
-              ),
-            ]),
-            child: Row(
-              children: [
-                Container(
-                  width: pWidth / 2,
-                  color: Colors.white,
-                  child: Center(
-                      child: Text(
-                    'ADD TO CART',
-                    style: TextStyle(
-                      color: Colors.black,
-                    ),
-                  )),
-                ),
-                Container(
-                  width: pWidth / 2,
-                  color: Colors.deepOrange,
-                  child: Center(
-                      child: Text(
-                    'BUY NOW',
-                    style: TextStyle(
-                      color: Colors.black,
-                    ),
-                  )),
-                ),
-              ],
-            ),
-          ),
-        ],
+            // Padding(
+            //   padding: const EdgeInsets.all(15.0),
+            //   child: Align(
+            //     alignment: Alignment.topRight,
+            //     child: Container(
+            //       width: 65,
+            //       height: 65,
+            //       child: Icon(Icons.shopping_cart),
+            //       decoration: BoxDecoration(
+            //         borderRadius: BorderRadius.circular(50),
+            //         color: Colors.deepOrange
+            //       ),
+            //     ),
+            //   ),
+            // ),
+          ],
+        ),
       ),
     );
   }
