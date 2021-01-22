@@ -17,7 +17,7 @@ import 'order_count_button.dart';
 import 'order_time_left_text.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-
+import 'package:foodapp_master/utilities/size_config.dart';
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
       {@required this.dish, @required this.userLocation, this.isRefresh});
@@ -176,37 +176,51 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                   ratingWidget: RatingWidget(
                                       full: Icon(
                                         Icons.star,
+                                        color: Colors.amber,
                                       ),
                                       half: Icon(
                                         Icons.star_half,
+                                        color: Colors.amber,
                                       ),
                                       empty: Icon(
                                         Icons.star_outline,
+                                        color: Colors.amber,
                                       )),
                                   onRatingUpdate: null)),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text('\u20B9',style: TextStyle(
-                                color: Colors.black,
+                                color: Color(0xFF8B0000),
                               ),),
-                              Text('389',style: TextStyle(
-                                fontSize: 28,
-                                color: Colors.black,
+                              Text('${widget.dish.priceWithCommission.split(".").first}',style: TextStyle(
+                                fontSize: SizeConfig.blockSizeVertical * 3,
+                                color: Color(0xFF8B0000),
                               ),),
+
                               Padding(
                                 padding: const EdgeInsets.all(3.0),
-                                child: Text('\u20B91499', style: TextStyle(decoration: TextDecoration.lineThrough)),
+                                child: Text('\u20B91499',
+                                    style: TextStyle(decoration: TextDecoration.lineThrough,
+                                        fontSize: SizeConfig.blockSizeVertical * 2,
+                                        color: Colors.black
+                                    )),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(5.0),
-                                child: Text('Save \u20B91110(73%)',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                ),),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(5.0),
+                                  child: Text('73% off',
+                                    style: TextStyle(
+                                        fontSize: 13,
+                                        color: Colors.green
+                                    ),),
+                                ),
                               ),
+
                             ],
                           ),
+
+
                         ],
                       ),
                     ),

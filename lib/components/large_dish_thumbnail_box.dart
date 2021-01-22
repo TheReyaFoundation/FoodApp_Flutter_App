@@ -96,7 +96,7 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
       children: [
         Container(
           width: screenSize.width * 0.35,
-          height: screenSize.width * 0.5,
+          height: screenSize.width * 0.4,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5.0),
             child: _image != null
