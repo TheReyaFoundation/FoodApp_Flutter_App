@@ -45,6 +45,7 @@ class CustomerOrdersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
+    final double blockSize = MediaQuery.of(context).size.height/100;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -94,7 +95,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                     itemBuilder: (context, index) {
                                       return Column(
                                         children: [
-                                          ListTile(
+                                          GestureDetector(
                                             onTap: () {
                                               Navigator.push(
                                                   context,
@@ -111,61 +112,166 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                                       index]
                                                                   .orderStatus)));
                                             },
-                                            leading: FaIcon(
-                                              FontAwesomeIcons.shoppingBag,
-                                              color: theme.primaryColor,
-                                            ),
-                                            title: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                SizedBox(height: 5.0),
-                                                RichText(
-                                                  text: TextSpan(
-                                                    text: 'Order ID: ',
-                                                    style: theme
-                                                        .textTheme.headline3
-                                                        .copyWith(
-                                                            color: kLightColor),
-                                                    children: <TextSpan>[
-                                                      TextSpan(
-                                                        text:
-                                                            '${data[index].userOrderId}',
-                                                        style: theme.textTheme
-                                                            .headline3,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                SizedBox(height: 5.0),
-                                                Row(
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.all(12.0),
+                                              child: Container(
+                                                height: screenSize.height / 3.6,
+                                                width: screenSize.width,
+                                                child: Column(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                   children: [
-                                                    Text(
-                                                      '${data[index].createdAt.day}/${data[index].createdAt.month}/${data[index].createdAt.year}',
-                                                      style: theme
-                                                          .textTheme.headline4,
+                                                    Row(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Container(
+                                                            height: screenSize
+                                                                    .height /
+                                                                9,
+                                                            width: screenSize
+                                                                    .width /
+                                                                4,
+                                                            child: Image.asset(
+                                                              'assets/images/no-dish-image-customer.png',
+                                                              fit: BoxFit.fill,
+                                                            )),
+                                                        SizedBox(
+                                                          width: 20,
+                                                        ),
+                                                        Container(
+                                                          height: screenSize.height / 10,
+                                                          child: Column(
+                                                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              Text(
+                                                                'Product Name',
+                                                                style: theme
+                                                                    .textTheme
+                                                                    .headline1,
+                                                              ),
+                                                              Text(
+                                                                'Seller Name',
+                                                                style: theme
+                                                                    .textTheme
+                                                                    .headline3,
+                                                              ),
+                                                              RichText(
+                                                                text: TextSpan(
+                                                                  text:
+                                                                      'Order ID: ',
+                                                                  style: theme
+                                                                      .textTheme
+                                                                      .headline3
+                                                                      .copyWith(
+                                                                          color:
+                                                                              kLightColor),
+                                                                  children: <
+                                                                      TextSpan>[
+                                                                    TextSpan(
+                                                                      text:
+                                                                          '${data[index].userOrderId}',
+                                                                      style: theme
+                                                                          .textTheme
+                                                                          .headline3,
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ],
                                                     ),
-                                                    SizedBox(width: 5.0),
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              bottom: 5.0),
-                                                      child: SmallChip(
-                                                          label: _orderStatus(
-                                                              data[index]
-                                                                  .orderStatus),
-                                                          color: _getStatusColor(
-                                                              data[index]
-                                                                  .orderStatus)),
-                                                    )
+                                                    SizedBox(height:6,),
+                                                    Row(
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      children: [
+                                                        Text('Quantity',style: TextStyle(
+                                                          fontSize: blockSize*1.8,
+                                                        ),),
+                                                        Text('07',style: TextStyle(
+                                                            fontSize: blockSize*1.8,
+                                                        ),),
+                                                      ],
+                                                    ),
+                                                    Row(
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      children: [
+                                                        Text('Status',style: TextStyle(
+                                                            fontSize: blockSize*1.8,
+                                                        ),),
+                                                        Text('Pending',style: TextStyle(
+                                                            fontSize: blockSize*1.8,
+                                                        ),),
+                                                      ],
+                                                    ),
+                                                    Row(
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      children: [
+                                                        Text('Amount Paid',style: TextStyle(
+                                                            fontSize: blockSize*1.8,
+                                                        ),),
+                                                        Text('200',style: TextStyle(
+                                                            fontSize: blockSize*1.8,
+                                                        ),),
+                                                      ],
+                                                    ),
+                                                    Row(
+                                                      mainAxisAlignment:MainAxisAlignment.spaceAround,
+                                                      children: [
+                                                        GestureDetector(
+                                                          onTap: (){
+                                                            final snackBar = SnackBar(
+                                                              content: Text('This service is not available yet'),
+                                                            );
+                                                            Scaffold.of(context).showSnackBar(snackBar);
+                                                          },
+                                                          child: Container(
+                                                            height: screenSize.height * 0.05,
+                                                            width: screenSize.width/2.5,
+                                                            child: Center(
+                                                              child: Text('Add Review',style: TextStyle(
+                                                                  fontSize: blockSize*1.8,
+                                                                color: Colors.white,
+                                                              ),),
+                                                            ),
+                                                            decoration: BoxDecoration(
+                                                              color: Colors.purple
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        GestureDetector(
+                                                          onTap: (){
+                                                            final snackBar = SnackBar(
+                                                              content: Text('This service is not available yet'),
+                                                            );
+                                                            Scaffold.of(context).showSnackBar(snackBar);
+                                                          },
+                                                          child: Container(
+                                                            height: screenSize.height * 0.05,
+                                                            width: screenSize.width/2.5,
+                                                            child: Center(
+                                                              child: Text('Return Product',style: TextStyle(
+                                                                fontSize: blockSize*1.8,
+                                                                color: Colors.purple,
+                                                              ),),
+                                                            ),
+                                                            decoration: BoxDecoration(
+                                                                color: Colors.white,
+                                                                border: Border.all(color: Colors.purple)
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ],
                                                 ),
-                                                SizedBox(height: 5.0),
-                                              ],
-                                            ),
-                                            trailing: Text(
-                                              '${data[index].currency ?? '...'} ${data[index].amount}',
-                                              style: theme.textTheme.headline3,
+                                              ),
                                             ),
                                           ),
                                           Divider(),

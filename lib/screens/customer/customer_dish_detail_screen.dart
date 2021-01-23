@@ -152,7 +152,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
-                                    '73%',
+                                    '${((double.parse(widget.dish.priceWithCommission)-double.parse(widget.dish.price))/(double.parse(widget.dish.priceWithCommission))*100).toStringAsFixed(0)}%',
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 18
@@ -200,7 +200,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           Row(
                             children: [
                               Text(
-                                '\u20B9${widget.dish.priceWithCommission.split(".").first}',
+                                '\u20B9${double.parse(widget.dish.price).toStringAsFixed(0)}',
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w600,
@@ -211,7 +211,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 width: 3,
                               ),
                               Text(
-                                '\u20B91499',
+                                '\u20B9${widget.dish.priceWithCommission}',
                                 style: TextStyle(
                                     fontSize: 16,
                                     decoration: TextDecoration.lineThrough,
@@ -222,7 +222,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 width: 3,
                               ),
                               Text(
-                                '73% off',
+                                  '${((double.parse(widget.dish.priceWithCommission)-double.parse(widget.dish.price))/(double.parse(widget.dish.priceWithCommission))*100).toStringAsFixed(0)}% Off',
                                 style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
@@ -248,7 +248,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Text(
-                    'Name',
+                    "name",
                     style: TextStyle(
                       fontSize: 14.0,
                     ),
@@ -308,6 +308,171 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                         ),
                         Text('Item Color: '),
                         Text('Age Group: '),
+                        Divider(thickness: 3,height: 40,),
+                        Text('Top Reviews',style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Container(
+                                        width: MediaQuery.of(context).size.width/7,
+                                        decoration: BoxDecoration(
+                                          color: Colors.green,
+                                          borderRadius: BorderRadius.circular(12),
+                                        ),
+                                        child: Row(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.star,
+                                              size: 14,
+                                              color: Colors.white,
+                                            ),
+                                            SizedBox(width: 3,),
+                                            Padding(
+                                              padding: const EdgeInsets.only(top: 6.0),
+                                              child: Text(
+                                                "4.8",
+                                                style: TextStyle(
+                                                    color: Colors.white
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                      child: Text('Amazing Product',
+                                        style: TextStyle(
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.w600
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim ullamcorper libero et vestibulum. Nam vitae molestie diam. Nullam leo enim, aliquam vel massa quis, pharetra lacinia lectus. Fusce eu cursus dolor.'),
+                                ),
+                                Row(
+                                  children: [
+                                   Container(
+                                     height: pHeight * 0.10,
+                                     width: pWidth * 0.25,
+                                     child: Image.asset('assets/images/no-dish-image-customer.png',
+                                       fit: BoxFit.fill,
+                                     ),),
+                                    SizedBox(width: 10,),
+                                    Container(
+                                      height: pHeight * 0.10,
+                                      width: pWidth * 0.25,
+                                      child: Image.asset('assets/images/no-dish-image-customer.png',
+                                        fit: BoxFit.fill,
+                                      ),),
+                                  ]
+                                ),
+                                SizedBox(height: 20,),
+                                Text('Buyer Name',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
+                                ),),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Divider(thickness: 3,),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Container(
+                                        width: MediaQuery.of(context).size.width/7,
+                                        decoration: BoxDecoration(
+                                          color: Colors.green,
+                                          borderRadius: BorderRadius.circular(12),
+                                        ),
+                                        child: Row(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.star,
+                                              size: 14,
+                                              color: Colors.white,
+                                            ),
+                                            SizedBox(width: 3,),
+                                            Padding(
+                                              padding: const EdgeInsets.only(top: 6.0),
+                                              child: Text(
+                                                "4.0",
+                                                style: TextStyle(
+                                                    color: Colors.white
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                      child: Text('Amazing Product',
+                                        style: TextStyle(
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.w600
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim ullamcorper libero et vestibulum. Nam vitae molestie diam. Nullam leo enim, aliquam vel massa quis, pharetra lacinia lectus. Fusce eu cursus dolor.'),
+                                ),
+                                Row(
+                                    children: [
+                                      Container(
+                                        height: pHeight * 0.10,
+                                        width: pWidth * 0.25,
+                                        child: Image.asset('assets/images/no-dish-image-customer.png',
+                                          fit: BoxFit.fill,
+                                        ),),
+                                      SizedBox(width: 10,),
+                                    ]
+                                ),
+                                SizedBox(height: 20,),
+                                Text('Buyer Name',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w600,
+                                  ),),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

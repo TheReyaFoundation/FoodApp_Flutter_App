@@ -300,7 +300,7 @@ class _InnerTimeline extends StatelessWidget {
 
             return Padding(
               padding: EdgeInsets.only(left: 8.0),
-              child: Text(messages[index - 1].toString()),
+              child: Container(height: MediaQuery.of(context).size.height/7,),
             );
           },
           itemExtentBuilder: (_, index) => isEdgeIndex(index) ? 10.0 : 30.0,
@@ -327,60 +327,77 @@ class _DeliveryProcesses extends StatelessWidget {
         fontSize: 12.5,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.only(left: 20.0),
         child: FixedTimeline.tileBuilder(
           theme: TimelineThemeData(
             nodePosition: 0,
-            color: Color(0xff989898),
+            color: Theme.of(context).primaryColor,
             indicatorTheme: IndicatorThemeData(
               position: 0,
-              size: 20.0,
+              size: 40.0,
             ),
             connectorTheme: ConnectorThemeData(
-              thickness: 2.5,
+              thickness: 6,
             ),
           ),
           builder: TimelineTileBuilder.connected(
             connectionDirection: ConnectionDirection.before,
-            itemCount: processes.length,
+            itemCount: processes.length-1,
             contentsBuilder: (_, index) {
               if (processes[index].isCompleted) return null;
 
               return Padding(
-                padding: EdgeInsets.only(left: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      processes[index].name,
-                      style: DefaultTextStyle.of(context).style.copyWith(
-                        fontSize: 18.0,
+                padding: EdgeInsets.all((MediaQuery.of(context).size.height/100)*1),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: Container(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        processes[index].name,
+                        style: DefaultTextStyle.of(context).style.copyWith(
+                          fontSize: 18.0,
+                        ),
                       ),
                     ),
-                    _InnerTimeline(messages: processes[index].messages),
-                  ],
+                  ),
                 ),
               );
             },
             indicatorBuilder: (_, index) {
               if (processes[index].isCompleted) {
-                return DotIndicator(
-                  color: Color(0xff66c97f),
-                  child: Icon(
-                    Icons.check,
-                    color: Colors.white,
-                    size: 12.0,
+                return ContainerIndicator(
+                  child: Container(
+                    height: MediaQuery.of(context).size.height * 0.2,
+                    width: MediaQuery.of(context).size.height * 0.2,
+                    color: Colors.grey,
+                    child: Icon(
+                      Icons.check,
+                      color: Colors.white,
+                      size: 12.0,
+                    ),
                   ),
                 );
               } else {
-                return OutlinedDotIndicator(
-                  borderWidth: 2.5,
+                return ContainerIndicator(
+                  child: Container(
+                    height: MediaQuery.of(context).size.height * 0.2,
+                    width: MediaQuery.of(context).size.height * 0.2,
+                    color: Theme.of(context).primaryColor,
+                    child: Icon(
+                      Icons.check,
+                      color: Colors.white,
+                      size: 12.0,
+                    ),
+                  ),
                 );
               }
             },
-            connectorBuilder: (_, index, ___) => SolidLineConnector(
-              color: processes[index].isCompleted ? Color(0xff66c97f) : null,
+            connectorBuilder: (_, index, ___) => SizedBox(
+              height: 60,
+              child: SolidLineConnector(
+                color: processes[index].isCompleted ? Theme.of(context).primaryColor : null,
+              ),
             ),
           ),
         ),
@@ -450,18 +467,17 @@ _OrderInfo _data(int id) => _OrderInfo(
   ),
   deliveryProcesses: [
     _DeliveryProcess(
-      'Package Process',
-      messages: [
-        _DeliveryMessage('8:30am', 'Package received by driver'),
-        _DeliveryMessage('11:30am', 'Reached halfway mark'),
-      ],
+      'Ordered',
     ),
     _DeliveryProcess(
       'In Transit',
-      messages: [
-        _DeliveryMessage('13:00pm', 'Driver arrived at destination'),
-        _DeliveryMessage('11:35am', 'Package delivered by m.vassiliades'),
-      ],
+    ),
+    _DeliveryProcess(
+      'Out For Delivery',
+    ),
+
+    _DeliveryProcess(
+      'Completed',
     ),
     _DeliveryProcess.complete(),
   ],
