@@ -33,6 +33,8 @@ class ChefAddMenuItemScreen extends StatefulWidget {
 
 class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   var _dishNameInput = TextEditingController();
+  var _dishItemColor = TextEditingController();
+  var _dishAgeGroup = TextEditingController();
   var _priceInput = TextEditingController();
   var _dishWeightInput = TextEditingController();
   var _descriptionInput = TextEditingController();
@@ -60,6 +62,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;
+  String _itemColor;
+  String _ageGroup;
   String _dishPrice;
   String _selectedPriceType;
   bool _isLocalSelected = false;
@@ -320,6 +324,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       validator: (value) {
         if (value.isEmpty) {
           return 'Please enter the item amount';
+        }
+        else if(int.parse(value)>=int.parse(itemMRP)){
+          return 'Selling Price can\'t be greater than MRP';
         }
         return null;
       },
@@ -587,6 +594,52 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       onSaved: (value) {
         setState(() {
           _supplyLocation = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildItemColor(ThemeData theme) {
+    return TextFormField(
+      controller: _dishItemColor,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the Item Color';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Item Color'.tr(),
+        labelTextStr: 'Item Color'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _itemColor = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildAgeGroup(ThemeData theme) {
+    return TextFormField(
+      controller: _dishAgeGroup,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the Item Color';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Age Group'.tr(),
+        labelTextStr: 'Age Group'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _ageGroup = value;
         });
       },
     );
@@ -869,7 +922,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return LargeButton(
       onPressed: () async {
         print("yo");
-        if (_addDishFormKey.currentState.validate()) {
+        if (_addDishFormKey.currentState.validate() &&  _imagesList.length > 0) {
           FocusScope.of(context).unfocus();
           _addDishFormKey.currentState.save();
             _addDishFormKey.currentState.save();
@@ -899,7 +952,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             }
         } else {
           setState(() {
-            _message = 'Please fill the required details';
+            _message = 'Please fill the required details and Upload atleast 1 image';
           });
         }
       },
@@ -1151,6 +1204,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         SizedBox(height: 10.0),
                         _buildSupplyLocationDropdownInput(screenSize, theme),
                         SizedBox(height: 20.0),
+                        _buildItemColor(theme),
+                        _buildAgeGroup(theme),
                         _buildDescriptionInput(theme),
                         SizedBox(height: 10.0),
                         // _buildVegNonVegToggle(),

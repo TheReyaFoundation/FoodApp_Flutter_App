@@ -72,7 +72,7 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                         child: CachedNetworkImage(
                           imageUrl: _images[index],
                           useOldImageOnUrlChange: false,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.fitHeight,
                           placeholder: (context, url) =>
                               Container(child: Center(child: SizedBox(
                                 width: 50,
@@ -86,8 +86,8 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                 : Container(
                     width: double.infinity,
                     child: Image.asset(
-                      'assets/images/no-dish-image-customer.png',
-                      fit: BoxFit.cover,
+                      'assets/images/loading-dish-image-customer.png',
+                      fit: BoxFit.fitHeight,
                     ),
                   ),
           ),

@@ -103,10 +103,10 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
                 ? FadeInImage(
                     fit: BoxFit.cover,
                     placeholder:
-                        AssetImage('assets/images/no-dish-image-customer.png'),
+                        AssetImage('assets/images/loading-dish-image-customer.png'),
                     image: MemoryImage(_image),
                   )
-                : Image.asset('assets/images/no-dish-image-customer.png',
+                : Image.asset('assets/images/loading-dish-image-customer.png',
                     fit: BoxFit.cover),
           ),
         ),

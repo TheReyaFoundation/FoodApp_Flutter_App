@@ -216,11 +216,8 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                     ),),
                                 ),
                               ),
-
                             ],
                           ),
-
-
                         ],
                       ),
                     ),

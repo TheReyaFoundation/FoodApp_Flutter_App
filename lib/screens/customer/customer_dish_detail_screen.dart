@@ -131,7 +131,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                 child: ListView(
               children: [
                 Container(
-                  height: pHeight * 0.35,
+                  height: pHeight * 0.45,
                   child: Stack(
                     children: [
                       CustomerImageSlider(
@@ -237,6 +237,24 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                     ],
                   ),
                 ),
+                SizedBox(height: 5,),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Text(
+                    'Seller:',
+                    style: theme.textTheme.headline3,
+                  ).tr(),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Text(
+                    'Name',
+                    style: TextStyle(
+                      fontSize: 14.0,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10,),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
@@ -288,6 +306,8 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           style: TextStyle(
                               fontWeight: FontWeight.w500, fontSize: 16.0),
                         ),
+                        Text('Item Color: '),
+                        Text('Age Group: '),
                       ],
                     ),
                   ),

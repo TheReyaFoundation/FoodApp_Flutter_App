@@ -48,6 +48,8 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
   TextEditingController _supplyStartDateTimeInput;
   TextEditingController _supplyCloseDateTimeInput;
   TextEditingController _orderCloseDateTimeInput;
+  TextEditingController _dishAgeGroup;
+  TextEditingController _dishItemColor;
 
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
@@ -85,6 +87,8 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
   int _globalServeCount = 0;
   String _weightInOneServing;
   String _selectedUnitType;
+  String _ageGroup;
+  String _itemColor;
   String _itemSupplyStartDateTime = '';
   String _itemSupplyCloseDateTime = '';
   Address _supplyLocation;
@@ -304,13 +308,13 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter the item MRP'.tr();
+          return 'Please enter the Selling Price'.tr();
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Item MRP'.tr(),
-          labelTextStr: 'Item MRP'.tr(),
+          hintTextStr: 'Selling Price'.tr(),
+          labelTextStr: 'Selling Price'.tr(),
           prefixText: '${item?.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -551,6 +555,52 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       onSaved: (value) {
         setState(() {
           _supplyLocation = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildItemColor(ThemeData theme) {
+    return TextFormField(
+      controller: _dishItemColor,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the Item Color';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Item Color'.tr(),
+        labelTextStr: 'Item Color'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _itemColor = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildAgeGroup(ThemeData theme) {
+    return TextFormField(
+      controller: _dishAgeGroup,
+      style: theme.textTheme.bodyText1,
+      maxLength: 50,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the Item Color';
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Age Group'.tr(),
+        labelTextStr: 'Age Group'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _ageGroup = value;
         });
       },
     );
@@ -1003,7 +1053,8 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                     SizedBox(height: 10.0),
                     _buildSupplyLocationDropdownInput(theme),
                     SizedBox(height: 20.0),
-                    SizedBox(height: 10.0),
+                    _buildItemColor(theme),
+                    _buildAgeGroup(theme),
                     _buildDescriptionInput(theme),
                     // SizedBox(height: 10.0),
                     // _buildVegNonVegToggle(theme),
