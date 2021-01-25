@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:foodapp_master/components/upload_box.dart';
+import 'package:strings/strings.dart';
 
 class AddReview extends StatefulWidget {
   @override
@@ -15,7 +16,7 @@ class _AddReviewState extends State<AddReview> {
     final double blockHeight = MediaQuery.of(context).size.height / 100;
     return Scaffold(
       appBar: AppBar(
-        title: Text('History'),
+        title: Text(camelize('history')),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

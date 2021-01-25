@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:strings/strings.dart';
 
 class Return extends StatefulWidget {
   @override
@@ -56,7 +57,7 @@ class _ReturnState extends State<Return> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Product Name',
+                        camelize('Product Name'),
                         style: TextStyle(
                           fontSize: blockHeight * 3,
                         ),

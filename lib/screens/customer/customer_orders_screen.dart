@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:strings/strings.dart';
 import 'addReview.dart';
 import 'return.dart';
 
@@ -157,13 +158,13 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                                     .start,
                                                             children: [
                                                               Text(
-                                                                'Product Name',
+                                                                camelize('Product Name'),
                                                                 style: theme
                                                                     .textTheme
                                                                     .headline1,
                                                               ),
                                                               Text(
-                                                                'Seller Name',
+                                                                camelize('Seller Name'),
                                                                 style: theme
                                                                     .textTheme
                                                                     .headline3,
