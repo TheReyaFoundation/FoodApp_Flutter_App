@@ -8,12 +8,6 @@ class AddReview extends StatefulWidget {
 }
 
 class _AddReviewState extends State<AddReview> {
-  final _scaffoldKey = GlobalKey<ScaffoldState>();
-
-  _displaySnackBar(BuildContext context) {
-    final snackBar = SnackBar(content: Text('Service not available yet'));
-    _scaffoldKey.currentState.showSnackBar(snackBar);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -167,31 +161,37 @@ class _AddReviewState extends State<AddReview> {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Center(
-              child: GestureDetector(
-                onTap: (){
-                },
-                child: Container(
-                  height: blockHeight * 7,
-                  width: screenSize.width/1.2,
-                  child: Center(
-                    child: Text(
-                      'SUBMIT',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: blockHeight*3
+          Builder(
+            builder: (BuildContext context) {
+              return Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Center(
+                  child: GestureDetector(
+                    onTap: (){
+                      final snackBar = SnackBar(content: Text('Service not available yet'));
+                      Scaffold.of(context).showSnackBar(snackBar);
+                    },
+                    child: Container(
+                      height: blockHeight * 7,
+                      width: screenSize.width/1.2,
+                      child: Center(
+                        child: Text(
+                          'SUBMIT',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: blockHeight*3
+                          ),
+                        ),
+                      ),
+                      decoration: BoxDecoration(
+                        color: Color.fromRGBO(71, 17, 74,1),
+                        borderRadius: BorderRadius.circular(4.0),
                       ),
                     ),
                   ),
-                  decoration: BoxDecoration(
-                    color: Color.fromRGBO(71, 17, 74,1),
-                    borderRadius: BorderRadius.circular(4.0),
-                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ],
       ),
