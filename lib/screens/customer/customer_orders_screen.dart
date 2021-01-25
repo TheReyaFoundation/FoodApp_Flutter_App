@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'addReview.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
   final refreshController = RefreshController();
@@ -45,7 +46,7 @@ class CustomerOrdersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final double blockSize = MediaQuery.of(context).size.height/100;
+    final double blockSize = MediaQuery.of(context).size.height / 100;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -119,7 +120,9 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                 height: screenSize.height / 3.6,
                                                 width: screenSize.width,
                                                 child: Column(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceAround,
                                                   children: [
                                                     Row(
                                                       crossAxisAlignment:
@@ -141,9 +144,13 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                           width: 20,
                                                         ),
                                                         Container(
-                                                          height: screenSize.height / 10,
+                                                          height: screenSize
+                                                                  .height /
+                                                              10,
                                                           child: Column(
-                                                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceAround,
                                                             crossAxisAlignment:
                                                                 CrossAxisAlignment
                                                                     .start,
@@ -187,84 +194,147 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                         ),
                                                       ],
                                                     ),
-                                                    SizedBox(height:6,),
+                                                    SizedBox(
+                                                      height: 6,
+                                                    ),
                                                     Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
-                                                        Text('Quantity',style: TextStyle(
-                                                          fontSize: blockSize*1.8,
-                                                        ),),
-                                                        Text('07',style: TextStyle(
-                                                            fontSize: blockSize*1.8,
-                                                        ),),
+                                                        Text(
+                                                          'Quantity',
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                blockSize * 1.8,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                          '07',
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                blockSize * 1.8,
+                                                          ),
+                                                        ),
                                                       ],
                                                     ),
                                                     Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
-                                                        Text('Status',style: TextStyle(
-                                                            fontSize: blockSize*1.8,
-                                                        ),),
-                                                        Text('Pending',style: TextStyle(
-                                                            fontSize: blockSize*1.8,
-                                                        ),),
+                                                        Text(
+                                                          'Status',
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                blockSize * 1.8,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                          'Pending',
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                blockSize * 1.8,
+                                                          ),
+                                                        ),
                                                       ],
                                                     ),
                                                     Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
-                                                        Text('Amount Paid',style: TextStyle(
-                                                            fontSize: blockSize*1.8,
-                                                        ),),
-                                                        Text('200',style: TextStyle(
-                                                            fontSize: blockSize*1.8,
-                                                        ),),
+                                                        Text(
+                                                          'Amount Paid',
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                blockSize * 1.8,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                          '200',
+                                                          style: TextStyle(
+                                                            fontSize:
+                                                                blockSize * 1.8,
+                                                          ),
+                                                        ),
                                                       ],
                                                     ),
                                                     Row(
-                                                      mainAxisAlignment:MainAxisAlignment.spaceAround,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceAround,
                                                       children: [
                                                         GestureDetector(
-                                                          onTap: (){
-                                                            final snackBar = SnackBar(
-                                                              content: Text('This service is not available yet'),
-                                                            );
-                                                            Scaffold.of(context).showSnackBar(snackBar);
+                                                          onTap: () {
+                                                            Navigator.push(
+                                                                context,
+                                                                MaterialPageRoute(
+                                                                builder: (context) => AddReview()));
                                                           },
                                                           child: Container(
-                                                            height: screenSize.height * 0.05,
-                                                            width: screenSize.width/2.5,
+                                                            height: screenSize
+                                                                    .height *
+                                                                0.05,
+                                                            width: screenSize
+                                                                    .width /
+                                                                2.5,
                                                             child: Center(
-                                                              child: Text('Add Review',style: TextStyle(
-                                                                  fontSize: blockSize*1.8,
-                                                                color: Colors.white,
-                                                              ),),
+                                                              child: Text(
+                                                                'Add Review',
+                                                                style:
+                                                                    TextStyle(
+                                                                  fontSize:
+                                                                      blockSize *
+                                                                          1.8,
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
+                                                              ),
                                                             ),
-                                                            decoration: BoxDecoration(
-                                                              color: Colors.purple
-                                                            ),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                                    color: Colors
+                                                                        .purple),
                                                           ),
                                                         ),
                                                         GestureDetector(
-                                                          onTap: (){
-                                                            final snackBar = SnackBar(
-                                                              content: Text('This service is not available yet'),
+                                                          onTap: () {
+                                                            final snackBar =
+                                                                SnackBar(
+                                                              content: Text(
+                                                                  'This service is not available yet'),
                                                             );
-                                                            Scaffold.of(context).showSnackBar(snackBar);
+                                                            Scaffold.of(context)
+                                                                .showSnackBar(
+                                                                    snackBar);
                                                           },
                                                           child: Container(
-                                                            height: screenSize.height * 0.05,
-                                                            width: screenSize.width/2.5,
+                                                            height: screenSize
+                                                                    .height *
+                                                                0.05,
+                                                            width: screenSize
+                                                                    .width /
+                                                                2.5,
                                                             child: Center(
-                                                              child: Text('Return Product',style: TextStyle(
-                                                                fontSize: blockSize*1.8,
-                                                                color: Colors.purple,
-                                                              ),),
+                                                              child: Text(
+                                                                'Return Product',
+                                                                style:
+                                                                    TextStyle(
+                                                                  fontSize:
+                                                                      blockSize *
+                                                                          1.8,
+                                                                  color: Colors
+                                                                      .purple,
+                                                                ),
+                                                              ),
                                                             ),
                                                             decoration: BoxDecoration(
-                                                                color: Colors.white,
-                                                                border: Border.all(color: Colors.purple)
-                                                            ),
+                                                                color: Colors
+                                                                    .white,
+                                                                border: Border.all(
+                                                                    color: Colors
+                                                                        .purple)),
                                                           ),
                                                         ),
                                                       ],
