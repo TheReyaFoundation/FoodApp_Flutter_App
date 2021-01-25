@@ -55,7 +55,7 @@ class _AddReviewState extends State<AddReview> {
                       Container(
                           height: screenSize.height / 18,
                           child: RatingBar(
-                              initialRating: 3.5,
+                              initialRating: 1,
                               allowHalfRating: true,
                               itemCount: 5,
                               itemSize: 40,
@@ -72,7 +72,9 @@ class _AddReviewState extends State<AddReview> {
                                     Icons.star_outline,
                                     color: Colors.amber,
                                   )),
-                              onRatingUpdate: null)),
+                              onRatingUpdate: (value){
+
+                              })),
                     ],
                   ),
                 ),
@@ -132,7 +134,7 @@ class _AddReviewState extends State<AddReview> {
                 hintText: 'What did you like or dislike about the product? \n What did you use the product for?',
                 hintStyle: TextStyle(color: Colors.grey),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                  borderRadius: BorderRadius.all(Radius.circular(4.0)),
                 ),
               ),
             ),
@@ -160,7 +162,7 @@ class _AddReviewState extends State<AddReview> {
                 hintText: 'What\'s most important to know?',
                 hintStyle: TextStyle(color: Colors.grey),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                  borderRadius: BorderRadius.all(Radius.circular(4.0)),
                 ),
               ),
             ),
@@ -169,22 +171,23 @@ class _AddReviewState extends State<AddReview> {
             padding: const EdgeInsets.all(10.0),
             child: Center(
               child: GestureDetector(
-                onTap: (){},
+                onTap: (){
+                },
                 child: Container(
                   height: blockHeight * 7,
-                  width: screenSize.width/1.1,
+                  width: screenSize.width/1.2,
                   child: Center(
                     child: Text(
                       'SUBMIT',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: blockHeight*3.5
+                        fontSize: blockHeight*3
                       ),
                     ),
                   ),
                   decoration: BoxDecoration(
                     color: Color.fromRGBO(71, 17, 74,1),
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(4.0),
                   ),
                 ),
               ),

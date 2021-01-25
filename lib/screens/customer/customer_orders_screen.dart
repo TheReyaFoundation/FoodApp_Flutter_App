@@ -11,6 +11,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'addReview.dart';
+import 'return.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
   final refreshController = RefreshController();
@@ -300,14 +301,10 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                         ),
                                                         GestureDetector(
                                                           onTap: () {
-                                                            final snackBar =
-                                                                SnackBar(
-                                                              content: Text(
-                                                                  'This service is not available yet'),
-                                                            );
-                                                            Scaffold.of(context)
-                                                                .showSnackBar(
-                                                                    snackBar);
+                                                            Navigator.push(
+                                                                context,
+                                                                MaterialPageRoute(
+                                                                    builder: (context) => Return()));
                                                           },
                                                           child: Container(
                                                             height: screenSize
