@@ -10,6 +10,8 @@ import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/services/talent_hunt_service.dart';
+import 'package:foodapp_master/models/talent_hunt_model.dart';
 import 'package:foodapp_master/screens/cricview/index.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
@@ -28,9 +30,12 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
 
   String fullName;
   String email;
-  String instagramId;
+  String aadharId;
   String roleModelInCricket;
   String mobileNo;
+  String age;
+  String cityName;
+  String tShirtSize;
   String skills = "Skill 1";
   String category = "Category 1";
   List<String> _imagesForDisplay = [];
@@ -374,38 +379,66 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       CustomTextField(
                         hintLabelText: "Full Name",
                         onSaved: (value){
-
+                          setState(() {
+                            fullName = value;
+                          });
+                        },
+                      ),
+                      CustomTextField(
+                        hintLabelText: "Age",
+                        onSaved: (value){
+                          setState(() {
+                            age = value;
+                          });
                         },
                       ),
                       CustomTextField(
                         hintLabelText: "Mobile Number",
                         onSaved: (value){
-
+                          setState(() {
+                            mobileNo = value;
+                          });
                         },
                       ),
                       CustomTextField(
                         hintLabelText: "Email Address",
                         onSaved: (value){
+                          setState(() {
+                            email = value;
+                          });
+                        },
+                      ),
+                      CustomTextField(
+                        hintLabelText: "Aadhar Id",
+                        onSaved: (value){
+                          setState(() {
+                            aadharId = value;
+                          });
 
                         },
                       ),
                       CustomTextField(
-                        hintLabelText: "Instagram Id",
+                        hintLabelText: "T-Shirt Size",
                         onSaved: (value){
-
-
+                          setState(() {
+                            tShirtSize = value;
+                          });
                         },
                       ),
                       CustomTextField(
                         hintLabelText: "City Name",
                         onSaved: (value){
-
+                          setState(() {
+                            cityName = value;
+                          });
                         },
                       ),
                       CustomTextField(
                         hintLabelText: "Role Model in Cricket",
                         onSaved: (value){
-
+                          setState(() {
+                            roleModelInCricket = value;
+                          });
                         },
                       ),
                       _buildDropdownInput(_listOfSkills, skills),
@@ -512,12 +545,12 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     return DropdownButtonFormField<String>(
       isExpanded: true,
       hint: Text(
-        'Select unit'.tr(),
+        'Select From Here'.tr(),
         style: Theme.of(context).textTheme.bodyText1,
       ),
       validator: (value) {
         if (value == null) {
-          return 'Please select pickup location'.tr();
+          return 'Please select value from dropdown'.tr();
         }
         return null;
       },
@@ -582,36 +615,58 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
           setState(() {
             _loading = true;
           });
-          Future.delayed(Duration(seconds: 2), () {
-            setState(() {
-              _loading = false;
-            });
-            showDialog(
-                barrierDismissible: false,
-                context: context,
-                builder: (context) {
-                  return AlertDialog(
-                    title: Text("Congratulations"),
-                    content: Text(
-                        "You have successfully registered for Talent Hunt Contest."),
-                    actions: [
-                      FlatButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                          Navigator.pushAndRemoveUntil(context,
-                              MaterialPageRoute(
-                                  builder: (BuildContext context) {
-                                    return CricViewMainScreen();
-                                  })
-                              , (route) => false);
-                        },
-                        child: Text("OK"),
-                      )
-                    ],
-                  );
-                }
-            );
+
+         await  TalentHuntService.registerForTalentHunt(
+             TalentHuntModel.fromJson(
+              {
+                "name": fullName,
+                "age": age,
+                "phone": mobileNo,
+                "email": email,
+                "city": cityName,
+                "aadharid": aadharId,
+                "tshirtsize": tShirtSize,
+                "skills": skills,
+                "income": category,
+                "profile": {
+                  "data": "{}",
+                  "src": "blob:http://localhost:3000/f198a356-8e9d-44e8-99db-19ac77f26600"
+                },
+                "image": "https://wearetesting.s3-ap-south-1.amazonaws.com/1eff5bd7-8056-49d3-91f5-8b91ab988f6f.jpeg-1610872376002.jpeg",
+                "orderCreationId": "order_GQJEohcAuuoxOQ",
+                "order_id": "order_GQJEohcAuuoxOQ",
+                "razorpayPaymentId": "pay_GQJFATxBMblCSH",
+                "razorpaySignature": "dc475cd0580c59257bdd83f31148d87d4b1719555227e2fbd9808d918b5356a0"
+              }
+          ));
+          setState(() {
+            _loading = false;
           });
+          showDialog(
+              barrierDismissible: false,
+              context: context,
+              builder: (context) {
+                return AlertDialog(
+                  title: Text("Congratulations"),
+                  content: Text(
+                      "You have successfully registered for Talent Hunt Contest."),
+                  actions: [
+                    FlatButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        Navigator.pushAndRemoveUntil(context,
+                            MaterialPageRoute(
+                                builder: (BuildContext context) {
+                                  return CricViewMainScreen();
+                                })
+                            , (route) => false);
+                      },
+                      child: Text("OK"),
+                    )
+                  ],
+                );
+              }
+          );
         } else {
           setState(() {
             _message = 'Please fill the required details';
