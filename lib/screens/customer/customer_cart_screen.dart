@@ -122,8 +122,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
-  Future<void> _confirmCOD(screenContext, cartData, Map customerData,
-      Map deliveryAddressData) async {
+  Future<void> _confirmCOD(screenContext, cartData, Map customerData, Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Toast.show(
@@ -155,8 +154,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
               child: Text('Place Order'),
               onPressed: () {
                 Navigator.of(context).pop();
-                _cashOnDelivery(
-                    cartData.currency, customerData, deliveryAddressData);
+                _cashOnDelivery(cartData.currency, customerData, deliveryAddressData);
               },
             ),
           ],
@@ -172,8 +170,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       _loading = true;
     });
     double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
-    var createOrder = await payment.generateCODOrder(
-        gstPercentage, currency, customerData, deliveryAddressData);
+    var createOrder = await payment.generateCODOrder(gstPercentage, currency, customerData, deliveryAddressData);
     setState(() {
       _loading = false;
     });
@@ -966,20 +963,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             color: theme.primaryColor,
                                             onPressed: () async {
                                               if (_cartData.currency != null) {
-                                                if (expiredOrSoldItems(cart)
-                                                        .length >
-                                                    0) {
+                                                if (expiredOrSoldItems(cart).length > 0) {
                                                   _showWarningAlert();
                                                 } else {
-                                                  bool isValidate =
-                                                      await validateCart(cart);
+                                                  bool isValidate = await validateCart(cart);
                                                   if (isValidate) {
-                                                    _confirmCOD(
-                                                        context,
-                                                        _cartData,
-                                                        customerData,
-                                                        _cartData
-                                                            .deliveryAddressData);
+                                                    _confirmCOD(context, _cartData, customerData, _cartData.deliveryAddressData);
                                                   } else {
                                                     _showWarningAlert();
                                                   }

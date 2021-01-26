@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:strings/strings.dart';
 
+import 'package:foodapp_master/utilities/size_config.dart';
+
 class Return extends StatefulWidget {
   @override
   _ReturnState createState() => _ReturnState();
@@ -27,6 +29,7 @@ class _ReturnState extends State<Return> {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     final Size screenSize = MediaQuery.of(context).size;
     final double blockHeight = MediaQuery.of(context).size.height / 100;
     return Scaffold(
@@ -245,28 +248,21 @@ class _ReturnState extends State<Return> {
           Builder(
             builder: (BuildContext context) {
               return Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding: const EdgeInsets.all(16.0),
                 child: Center(
-                  child: GestureDetector(
-                    onTap: (){
+                  child: RaisedButton(
+                    padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                    onPressed: (){
                       final snackBar = SnackBar(content: Text('Service not available yet'));
                       Scaffold.of(context).showSnackBar(snackBar);
                     },
-                    child: Container(
-                      height: blockHeight * 7,
-                      width: screenSize.width/1.2,
-                      child: Center(
-                        child: Text(
-                          'CONTINUE',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: blockHeight*3
-                          ),
+                    child: Center(
+                      child: Text(
+                        'CONTINUE',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: blockHeight*2.5
                         ),
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color.fromRGBO(71, 17, 74,1),
-                        borderRadius: BorderRadius.circular(4.0),
                       ),
                     ),
                   ),

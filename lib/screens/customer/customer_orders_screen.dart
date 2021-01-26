@@ -12,6 +12,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:strings/strings.dart';
 import 'addReview.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 import 'return.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
@@ -46,13 +47,14 @@ class CustomerOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final double blockSize = MediaQuery.of(context).size.height / 100;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Orders',
+          'Order History',
         ).tr(),
       ),
       body: ChangeNotifierProvider(
@@ -119,12 +121,10 @@ class CustomerOrdersScreen extends StatelessWidget {
                                               padding:
                                                   const EdgeInsets.all(12.0),
                                               child: Container(
-                                                height: screenSize.height / 3.6,
+                                                // height: screenSize.height / 3.6,
                                                 width: screenSize.width,
                                                 child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceAround,
+                                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                   children: [
                                                     Row(
                                                       crossAxisAlignment:
@@ -145,195 +145,201 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                         SizedBox(
                                                           width: 20,
                                                         ),
-                                                        Container(
-                                                          height: screenSize
-                                                                  .height /
-                                                              10,
-                                                          child: Column(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceAround,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Text(
-                                                                camelize('Product Name'),
-                                                                style: theme
-                                                                    .textTheme
-                                                                    .headline1,
-                                                              ),
-                                                              Text(
-                                                                camelize('Seller Name'),
-                                                                style: theme
-                                                                    .textTheme
-                                                                    .headline3,
-                                                              ),
-                                                              RichText(
-                                                                text: TextSpan(
-                                                                  text:
-                                                                      'Order ID: ',
-                                                                  style: theme
-                                                                      .textTheme
-                                                                      .headline3
-                                                                      .copyWith(
-                                                                          color:
-                                                                              kLightColor),
-                                                                  children: <
-                                                                      TextSpan>[
-                                                                    TextSpan(
-                                                                      text:
-                                                                          '${data[index].userOrderId}',
-                                                                      style: theme
-                                                                          .textTheme
-                                                                          .headline3,
-                                                                    ),
-                                                                  ],
+                                                        Expanded(
+                                                          child: Container(
+                                                            child: Column(
+                                                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                                              children: [
+                                                                // Text(
+                                                                //   camelize('Product '),
+                                                                //   style: theme
+                                                                //       .textTheme
+                                                                //       .headline1,
+                                                                // ),
+                                                                // Text(
+                                                                //   camelize('Seller Name'),
+                                                                //   style: theme
+                                                                //       .textTheme
+                                                                //       .headline3,
+                                                                // ),
+                                                                RichText(
+                                                                  text: TextSpan(
+                                                                    text:
+                                                                        'Order ID:\n',
+                                                                    style: theme
+                                                                        .textTheme
+                                                                        .headline3
+                                                                        .copyWith(
+                                                                            color:
+                                                                                kLightColor),
+                                                                    children: <
+                                                                        TextSpan>[
+                                                                      TextSpan(
+                                                                        text:
+                                                                            '${data[index].userOrderId}',
+                                                                        style: theme.textTheme.headline2,
+                                                                      ),
+                                                                    ],
+                                                                  ),
                                                                 ),
-                                                              ),
-                                                            ],
+                                                                RichText(
+                                                                  text: TextSpan(
+                                                                    text:
+                                                                        'Status\n',
+                                                                    style: theme
+                                                                        .textTheme
+                                                                        .headline3
+                                                                        .copyWith(
+                                                                            color:
+                                                                                kLightColor),
+                                                                    children: <
+                                                                        TextSpan>[
+                                                                      TextSpan(
+                                                                        text: '${ _orderStatus(
+                                                                            data[index]
+                                                                                .orderStatus)}',
+                                                                        style: theme.textTheme.headline2.copyWith(color: _getStatusColor(
+                                                                            data[index]
+                                                                                .orderStatus) ),
+                                                                        ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
                                                           ),
                                                         ),
                                                       ],
                                                     ),
+                                                    // SizedBox(
+                                                    //   height: SizeConfig.blockSizeVertical * 1,
+                                                    // ),
+                                                    // Row(
+                                                    //   mainAxisAlignment:
+                                                    //       MainAxisAlignment
+                                                    //           .spaceBetween,
+                                                    //   children: [
+                                                    //     Text(
+                                                    //       'Quantity',
+                                                    //       style: TextStyle(
+                                                    //         fontSize:
+                                                    //             blockSize * 1.8,
+                                                    //       ),
+                                                    //     ),
+                                                    //     Text(
+                                                    //       '07',
+                                                    //       style: TextStyle(
+                                                    //         fontSize:
+                                                    //             blockSize * 1.8,
+                                                    //       ),
+                                                    //     ),
+                                                    //   ],
+                                                    // ),
+                                                    // Row(
+                                                    //   mainAxisAlignment:
+                                                    //       MainAxisAlignment
+                                                    //           .spaceBetween,
+                                                    //   children: [
+                                                    //     Text(
+                                                    //       'Status',
+                                                    //       style: TextStyle(
+                                                    //         fontSize:
+                                                    //             blockSize * 1.8,
+                                                    //         color:  _getStatusColor(
+                                                    //             data[index]
+                                                    //                 .orderStatus)
+                                                    //       ),
+                                                    //     ),
+                                                    //     Text(
+                                                    //       '${ _orderStatus(
+                                                    //           data[index]
+                                                    //               .orderStatus)}',
+                                                    //       style: TextStyle(
+                                                    //         fontSize:
+                                                    //             blockSize * 1.8,
+                                                    //         color:  _getStatusColor(
+                                                    //             data[index]
+                                                    //                 .orderStatus)
+                                                    //       ),
+                                                    //     ),
+                                                    //   ],
+                                                    // ),
+                                                    // Row(
+                                                    //   mainAxisAlignment:
+                                                    //       MainAxisAlignment
+                                                    //           .spaceBetween,
+                                                    //   children: [
+                                                    //     Text(
+                                                    //       'Amount Paid',
+                                                    //       style: TextStyle(
+                                                    //         fontSize:
+                                                    //             blockSize * 1.8,
+                                                    //       ),
+                                                    //     ),
+                                                    //     Text(
+                                                    //       '200',
+                                                    //       style: TextStyle(
+                                                    //         fontSize:
+                                                    //             blockSize * 1.8,
+                                                    //       ),
+                                                    //     ),
+                                                    //   ],
+                                                    // ),
                                                     SizedBox(
-                                                      height: 6,
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          'Quantity',
-                                                          style: TextStyle(
-                                                            fontSize:
-                                                                blockSize * 1.8,
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                          '07',
-                                                          style: TextStyle(
-                                                            fontSize:
-                                                                blockSize * 1.8,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          'Status',
-                                                          style: TextStyle(
-                                                            fontSize:
-                                                                blockSize * 1.8,
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                          'Pending',
-                                                          style: TextStyle(
-                                                            fontSize:
-                                                                blockSize * 1.8,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          'Amount Paid',
-                                                          style: TextStyle(
-                                                            fontSize:
-                                                                blockSize * 1.8,
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                          '200',
-                                                          style: TextStyle(
-                                                            fontSize:
-                                                                blockSize * 1.8,
-                                                          ),
-                                                        ),
-                                                      ],
+                                                      height: SizeConfig.blockSizeVertical * 3,
                                                     ),
                                                     Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
                                                               .spaceAround,
                                                       children: [
-                                                        GestureDetector(
-                                                          onTap: () {
+                                                        FlatButton(
+                                                          color: Colors.purple,
+                                                          padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                          onPressed: () {
                                                             Navigator.push(
                                                                 context,
                                                                 MaterialPageRoute(
                                                                 builder: (context) => AddReview()));
                                                           },
-                                                          child: Container(
-                                                            height: screenSize
-                                                                    .height *
-                                                                0.05,
-                                                            width: screenSize
-                                                                    .width /
-                                                                2.5,
-                                                            child: Center(
-                                                              child: Text(
-                                                                'Add Review',
-                                                                style:
-                                                                    TextStyle(
-                                                                  fontSize:
-                                                                      blockSize *
-                                                                          1.8,
-                                                                  color: Colors
-                                                                      .white,
-                                                                ),
+                                                          child: Center(
+                                                            child: Text(
+                                                              'Add Review',
+                                                              style:
+                                                                  TextStyle(
+                                                                fontSize:
+                                                                    blockSize *
+                                                                        1.8,
+                                                                color: Colors
+                                                                    .white,
                                                               ),
                                                             ),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                                    color: Colors
-                                                                        .purple),
                                                           ),
                                                         ),
-                                                        GestureDetector(
-                                                          onTap: () {
+                                                        OutlineButton(
+                                                          padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                          onPressed: () {
                                                             Navigator.push(
                                                                 context,
                                                                 MaterialPageRoute(
                                                                     builder: (context) => Return()));
                                                           },
-                                                          child: Container(
-                                                            height: screenSize
-                                                                    .height *
-                                                                0.05,
-                                                            width: screenSize
-                                                                    .width /
-                                                                2.5,
-                                                            child: Center(
-                                                              child: Text(
-                                                                'Return Product',
-                                                                style:
-                                                                    TextStyle(
-                                                                  fontSize:
-                                                                      blockSize *
-                                                                          1.8,
-                                                                  color: Colors
-                                                                      .purple,
-                                                                ),
+                                                          child: Center(
+                                                            child: Text(
+                                                              'Return Product',
+                                                              style:
+                                                                  TextStyle(
+                                                                fontSize:
+                                                                    blockSize *
+                                                                        1.8,
+                                                                color: Colors
+                                                                    .purple,
                                                               ),
                                                             ),
-                                                            decoration: BoxDecoration(
-                                                                color: Colors
-                                                                    .white,
-                                                                border: Border.all(
-                                                                    color: Colors
-                                                                        .purple)),
                                                           ),
+                                                          disabledBorderColor: Colors.purple,
+                                                          highlightedBorderColor: Colors.purple,
                                                         ),
                                                       ],
                                                     ),
