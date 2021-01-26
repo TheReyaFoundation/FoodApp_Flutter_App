@@ -16,6 +16,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:foodapp_master/providers/cricview_home_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
+import 'package:foodapp_master/coming_soon.dart';
+import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
 
 class CricViewHomeIndex extends StatefulWidget {
   @override
@@ -31,7 +33,14 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   // BetterPlayerController _betterPlayerController;
   VideoPlayerController _controller;
   ChewieController chewieController;
-  List<String> listOfTopImages = ["score_card", "ad1.png", "ad2.png", "ad3.png","ad4.png"];
+  List<CarouselClass> listOfTopImages = [
+    CarouselClass("score_card", ""),
+    CarouselClass("ad1.png", SelectRoleScreen.id),
+    CarouselClass("ad2.png", TalentHuntIndex.id),
+    CarouselClass("ad3.png", ComingSoon.id),
+    CarouselClass("ad4.png", ComingSoon.id),
+    // "score_card", "ad1.png", "ad2.png", "ad3.png","ad4.png"
+  ];
 
 
 
@@ -92,206 +101,206 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                         });
                       }
                   ),
-                  items: listOfTopImages.map((i) {
-                    return Builder(
-                      builder: (BuildContext context) {
-                        if(i == "score_card"){
-                          return Container(
-                            color: Colors.white,
-                            height: SizeConfig.blockSizeVertical * 30,
-                            child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    height:SizeConfig.blockSizeVertical * 25,
-                                    // margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
-                                    decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.only(topRight: Radius.circular(12),topLeft: Radius.circular(12))
-                                    ),
-                                    child: Center(
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                        children: [
+                  items: listOfTopImages.map<Widget>((CarouselClass i) {
+                    if(i.imgName == "score_card"){
+                      return Container(
+                        color: Colors.white,
+                        height: SizeConfig.blockSizeVertical * 30,
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height:SizeConfig.blockSizeVertical * 25,
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.only(topRight: Radius.circular(12),topLeft: Radius.circular(12))
+                                ),
+                                child: Center(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
 
-                                          Container(
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.center,
+                                      Container(
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Text("India",style: TextStyle(
+                                                color: Colors.black
+                                            ),),
+                                            SizedBox(height: SizeConfig.blockSizeVertical * 1,),
+                                            Row(
+                                              crossAxisAlignment: CrossAxisAlignment.center,
                                               children: [
-                                                Text("India",style: TextStyle(
-                                                    color: Colors.black
-                                                ),),
-                                                SizedBox(height: SizeConfig.blockSizeVertical * 1,),
-                                                Row(
-                                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                                  children: [
-                                                    CircleAvatar(
-                                                      radius: 45,
-                                                    ),
-                                                    SizedBox(width: SizeConfig.blockSizeHorizontal * 2,),
-                                                    Column(
-                                                        children : [
-                                                          Text("126/5",style: TextStyle(
-                                                              color: Colors.black,
-                                                              fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                          ),),
-                                                          Text("(34.1)",style: TextStyle(
-                                                            // fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                          ),)
-                                                        ]
-                                                    )
-                                                  ],
+                                                CircleAvatar(
+                                                  radius: 45,
                                                 ),
+                                                SizedBox(width: SizeConfig.blockSizeHorizontal * 2,),
+                                                Column(
+                                                    children : [
+                                                      Text("126/5",style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontSize: SizeConfig.blockSizeVertical * 2.7
+                                                      ),),
+                                                      Text("(34.1)",style: TextStyle(
+                                                        // fontSize: SizeConfig.blockSizeVertical * 2.7
+                                                      ),)
+                                                    ]
+                                                )
                                               ],
                                             ),
-                                          ),
+                                          ],
+                                        ),
+                                      ),
 
-                                          Container(
-                                            width: 1,
-                                            height: SizeConfig.blockSizeVertical * 10,
-                                            color: Colors.grey,
-                                          ),
+                                      Container(
+                                        width: 1,
+                                        height: SizeConfig.blockSizeVertical * 10,
+                                        color: Colors.grey,
+                                      ),
 
-                                          Column(
-                                            mainAxisAlignment: MainAxisAlignment.center,
+                                      Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Text("Australia",style: TextStyle(
+                                              color: Colors.black
+                                          ),),
+                                          SizedBox(height: SizeConfig.blockSizeVertical * 1,),
+                                          Row(
+                                            crossAxisAlignment: CrossAxisAlignment.center,
                                             children: [
-                                              Text("Australia",style: TextStyle(
-                                                  color: Colors.black
-                                              ),),
-                                              SizedBox(height: SizeConfig.blockSizeVertical * 1,),
-                                              Row(
-                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                children: [
-                                                  Column(
-                                                      children : [
-                                                        Text("126/5",style: TextStyle(
-                                                            color: Colors.black,
-                                                            fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                        ),),
-                                                        Text("(34.1)",style: TextStyle(
-                                                          // fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                        ),)
-                                                      ]
-                                                  ),
-                                                  SizedBox(width: SizeConfig.blockSizeHorizontal * 2,),
-                                                  CircleAvatar(
-                                                    radius: 45,
-                                                  ),
-
-
-                                                ],
+                                              Column(
+                                                  children : [
+                                                    Text("126/5",style: TextStyle(
+                                                        color: Colors.black,
+                                                        fontSize: SizeConfig.blockSizeVertical * 2.7
+                                                    ),),
+                                                    Text("(34.1)",style: TextStyle(
+                                                      // fontSize: SizeConfig.blockSizeVertical * 2.7
+                                                    ),)
+                                                  ]
                                               ),
+                                              SizedBox(width: SizeConfig.blockSizeHorizontal * 2,),
+                                              CircleAvatar(
+                                                radius: 45,
+                                              ),
+
+
                                             ],
                                           ),
-
-
                                         ],
                                       ),
-                                    ),
+
+
+                                    ],
                                   ),
-                                  Container(
-                                    // margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
-                                    padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
-                                    height: SizeConfig.blockSizeVertical * 5,
-                                    decoration: BoxDecoration(
-                                        color: Colors.grey[200],
-                                        borderRadius: BorderRadius.only(bottomRight: Radius.circular(12),bottomLeft: Radius.circular(12))
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        CircleAvatar(
-                                          radius: SizeConfig.blockSizeVertical * 2,
-                                        ),
-                                        Container(
-                                          height: SizeConfig.blockSizeVertical * 4,
-                                          width: SizeConfig.blockSizeVertical * 4,
-                                          decoration: BoxDecoration(
-                                            // borderRadius: BorderRadius.circular(50),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(color: Colors.pink,width: 3),
-                                          ),
-                                          child: Center(
-                                            child: Text("1"),
-                                          ),
-                                        ),
-                                        Container(
-                                          height: SizeConfig.blockSizeVertical * 4,
-                                          width: SizeConfig.blockSizeVertical * 4,
-                                          decoration: BoxDecoration(
-                                            // borderRadius: BorderRadius.circular(50),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(color: Colors.pink,width: 3),
-                                          ),
-                                          child: Center(
-                                            child: Text("1"),
-                                          ),
-                                        ),
-                                        Container(
-                                          height: SizeConfig.blockSizeVertical * 4,
-                                          width: SizeConfig.blockSizeVertical * 4,
-                                          decoration: BoxDecoration(
-                                            // borderRadius: BorderRadius.circular(50),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(color: Colors.pink,width: 3),
-                                          ),
-                                          child: Center(
-                                            child: Text("1"),
-                                          ),
-                                        ),
-                                        Container(
-                                          height: SizeConfig.blockSizeVertical * 4,
-                                          width: SizeConfig.blockSizeVertical * 4,
-                                          decoration: BoxDecoration(
-                                            // borderRadius: BorderRadius.circular(50),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(color: Colors.pink,width: 3),
-                                          ),
-                                          child: Center(
-                                            child: Text("1"),
-                                          ),
-                                        ),
-                                        Container(
-                                          height: SizeConfig.blockSizeVertical * 4,
-                                          width: SizeConfig.blockSizeVertical * 4,
-                                          decoration: BoxDecoration(
-                                            // borderRadius: BorderRadius.circular(50),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(color: Colors.pink,width: 3),
-                                          ),
-                                          child: Center(
-                                            child: Text("1"),
-                                          ),
-                                        ),
-                                        Container(
-                                          height: SizeConfig.blockSizeVertical * 4,
-                                          width: SizeConfig.blockSizeVertical * 4,
-                                          decoration: BoxDecoration(
-                                            // borderRadius: BorderRadius.circular(50),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(color: Colors.pink,width: 3),
-                                          ),
-                                          child: Center(
-                                            child: Text("1"),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                ],
+                                ),
                               ),
-                            ),
-                          );
-                        }
-                        return Container(
-                          color: Colors.black,
-                          width: SizeConfig.blockSizeHorizontal * 100,
-                          height: SizeConfig.blockSizeVertical * 30,
-                          child: Image.asset("assets/images/$i",fit: BoxFit.fill,),
-                        );
+                              Container(
+                                // margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
+                                padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
+                                height: SizeConfig.blockSizeVertical * 5,
+                                decoration: BoxDecoration(
+                                    color: Colors.grey[200],
+                                    borderRadius: BorderRadius.only(bottomRight: Radius.circular(12),bottomLeft: Radius.circular(12))
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: SizeConfig.blockSizeVertical * 2,
+                                    ),
+                                    Container(
+                                      height: SizeConfig.blockSizeVertical * 4,
+                                      width: SizeConfig.blockSizeVertical * 4,
+                                      decoration: BoxDecoration(
+                                        // borderRadius: BorderRadius.circular(50),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.pink,width: 3),
+                                      ),
+                                      child: Center(
+                                        child: Text("1"),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: SizeConfig.blockSizeVertical * 4,
+                                      width: SizeConfig.blockSizeVertical * 4,
+                                      decoration: BoxDecoration(
+                                        // borderRadius: BorderRadius.circular(50),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.pink,width: 3),
+                                      ),
+                                      child: Center(
+                                        child: Text("1"),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: SizeConfig.blockSizeVertical * 4,
+                                      width: SizeConfig.blockSizeVertical * 4,
+                                      decoration: BoxDecoration(
+                                        // borderRadius: BorderRadius.circular(50),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.pink,width: 3),
+                                      ),
+                                      child: Center(
+                                        child: Text("1"),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: SizeConfig.blockSizeVertical * 4,
+                                      width: SizeConfig.blockSizeVertical * 4,
+                                      decoration: BoxDecoration(
+                                        // borderRadius: BorderRadius.circular(50),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.pink,width: 3),
+                                      ),
+                                      child: Center(
+                                        child: Text("1"),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: SizeConfig.blockSizeVertical * 4,
+                                      width: SizeConfig.blockSizeVertical * 4,
+                                      decoration: BoxDecoration(
+                                        // borderRadius: BorderRadius.circular(50),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.pink,width: 3),
+                                      ),
+                                      child: Center(
+                                        child: Text("1"),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: SizeConfig.blockSizeVertical * 4,
+                                      width: SizeConfig.blockSizeVertical * 4,
+                                      decoration: BoxDecoration(
+                                        // borderRadius: BorderRadius.circular(50),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.pink,width: 3),
+                                      ),
+                                      child: Center(
+                                        child: Text("1"),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+                    return GestureDetector(
+                      onTap: (){
+                        Navigator.pushNamed(context, i.routeName);
                       },
+                      child: Container(
+                        color: Colors.black,
+                        width: SizeConfig.blockSizeHorizontal * 100,
+                        height: SizeConfig.blockSizeVertical * 30,
+                        child: Image.asset("assets/images/${i.imgName}",fit: BoxFit.fill,),
+                      ),
                     );
                   }).toList(),
                 ),
@@ -464,14 +473,14 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                   BannerWidget(
                     assetName: "ad3.png",
                     onTap: (){
-
+                      Navigator.pushNamed(context, ComingSoon.id);
                     },
                   ),
 
                   BannerWidget(
                     assetName: "ad4.png",
                     onTap: (){
-
+                      Navigator.pushNamed(context, ComingSoon.id);
                     },
                   ),
 
@@ -556,5 +565,12 @@ class BannerWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+
+class CarouselClass{
+  String routeName;
+  String imgName;
+  CarouselClass(this.imgName,this.routeName);
 }
 

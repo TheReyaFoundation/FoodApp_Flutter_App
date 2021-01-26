@@ -11,12 +11,11 @@ import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/screens/cricview/index.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:toast/toast.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
 class TalentHuntIndex extends StatefulWidget {
 
+  static final id = "/talent_hunt";
   @override
   _TalentHuntIndexState createState() => _TalentHuntIndexState();
 }
@@ -25,6 +24,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
   List<String> _listOfCategory = ["Category 1", "Category 2", "Category 3"];
   List<String> _listOfSkills = ["Skill 1", "Skill 2", "Skill 3"];
   List<String> listOfTopImages = ["carousel1.png", "carousel2.png", "carousel3.png"];
+
 
   String fullName;
   String email;
@@ -582,25 +582,27 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
           setState(() {
             _loading = true;
           });
-          Future.delayed(Duration(seconds: 2),(){
+          Future.delayed(Duration(seconds: 2), () {
             setState(() {
               _loading = false;
             });
             showDialog(
-              barrierDismissible: false,
+                barrierDismissible: false,
                 context: context,
-                builder: (context){
+                builder: (context) {
                   return AlertDialog(
                     title: Text("Congratulations"),
-                    content: Text("You have successfully registered for Talent Hunt Contest."),
+                    content: Text(
+                        "You have successfully registered for Talent Hunt Contest."),
                     actions: [
                       FlatButton(
                         onPressed: () {
                           Navigator.pop(context);
                           Navigator.pushAndRemoveUntil(context,
-                              MaterialPageRoute(builder: (BuildContext context) {
-                                return CricViewMainScreen();
-                              })
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) {
+                                    return CricViewMainScreen();
+                                  })
                               , (route) => false);
                         },
                         child: Text("OK"),
@@ -610,7 +612,6 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                 }
             );
           });
-
         } else {
           setState(() {
             _message = 'Please fill the required details';

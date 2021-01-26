@@ -22,7 +22,9 @@ import 'package:foodapp_master/screens/cricview/CricviewHome/view_news_screen.da
 import 'package:foodapp_master/screens/cricview/CricviewHome/all_news_screen.dart';
 import 'package:foodapp_master/screens/cricview/video_player_test.dart';
 import 'package:foodapp_master/providers/cricview_home_provider.dart';
+import 'package:foodapp_master/coming_soon.dart';
 import 'package:foodapp_master/screens/track_orders.dart';
+import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -144,11 +146,12 @@ class MyApp extends StatelessWidget {
             ChefMainScreen.id: (context) => ChefMainScreen(),
             ChefOrdersList.id: (context) => ChefOrdersList(),
             OrderPickupScreen.id: (context) => OrderPickupScreen(),
-
             CricViewMainScreen.id : (_) => CricViewMainScreen(),
             ViewNewsScreen.id : (_) => ViewNewsScreen(),
             AllNewsScreen.id : (_) => AllNewsScreen(),
-            PackageDeliveryTrackingPage.id : (_) => PackageDeliveryTrackingPage()
+            PackageDeliveryTrackingPage.id : (_) => PackageDeliveryTrackingPage(),
+            ComingSoon.id : (_) => ComingSoon(),
+            TalentHuntIndex.id : (_) => TalentHuntIndex(),
 
 
           },
