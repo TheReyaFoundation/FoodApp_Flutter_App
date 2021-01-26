@@ -17,9 +17,10 @@ import 'package:foodapp_master/components/dish_rating_icon_text.dart';
 import 'customer_cart_screen.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
-  CustomerDishDetailScreen({@required this.dish});
+  CustomerDishDetailScreen({@required this.dish, this.rating});
 
   final DishModel dish;
+  final double rating;
 
   @override
   _CustomerDishDetailScreenState createState() =>
@@ -46,18 +47,17 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     int itemRemaining = dish.servingCount - dish.totalQuantitySold;
     int _count = _getAddedItemCount(dish);
     if (_count + 1 <= itemRemaining) {
-      if (_canAddDish(dish)) {
+      // if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
         Toast.show('Item added to cart'.tr(), context,
             duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
-        Navigator.pop(context);
-      } else {
-        Toast.show(
-            'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
-                .tr(),
-            context,
-            duration: Toast.LENGTH_LONG);
-      }
+      // } else {
+      //   Toast.show(
+      //       'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
+      //           .tr(),
+      //       context,
+      //       duration: Toast.LENGTH_LONG);
+      // }
     } else {
       Toast.show('Out of stock'.tr(), context, duration: Toast.LENGTH_LONG);
     }
@@ -233,7 +233,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                             ],
                           ),
                           SizedBox(height: 10.0),
-                          DishRatingIconText("4.9"),
+                          DishRatingIconText("${widget.rating.toStringAsFixed(1)}"),
                         ],
                       )
                     ],
@@ -293,190 +293,188 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                 ),
                 SizedBox(height: 10.0),
                 // CustomerPickupTimeCard(dish: widget.dish),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.all(20.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Highlights:',
-                          style: theme.textTheme.headline3,
-                        ).tr(),
-                        Text(
-                          '''${widget.dish.description}''',
-                          style: TextStyle(
-                              fontWeight: FontWeight.w500, fontSize: 16.0),
-                        ),
-                        Text('Item Color: ${widget.dish.itemColor}'),
-                        Text('Age Group: ${widget.dish.ageGroup}'),
-                        Divider(thickness: 3,height: 40,),
-                        Text('Top Reviews',style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                        ),),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0),
-                          child: Container(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Container(
-                                        width: MediaQuery.of(context).size.width/7,
-                                        decoration: BoxDecoration(
-                                          color: Colors.green,
-                                          borderRadius: BorderRadius.circular(12),
-                                        ),
-                                        child: Row(
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.star,
-                                              size: 14,
-                                              color: Colors.white,
-                                            ),
-                                            SizedBox(width: 3,),
-                                            Padding(
-                                              padding: const EdgeInsets.only(top: 6.0),
-                                              child: Text(
-                                                "4.8",
-                                                style: TextStyle(
-                                                    color: Colors.white
-                                                ),
+                Container(
+                  padding: EdgeInsets.all(20.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Highlights:',
+                        style: theme.textTheme.headline3,
+                      ).tr(),
+                      Text(
+                        '''${widget.dish.description}''',
+                        style: TextStyle(
+                            fontWeight: FontWeight.w500, fontSize: 16.0),
+                      ),
+                      Text('Item Color: ${widget.dish.itemColor}'),
+                      Text('Age Group: ${widget.dish.ageGroup}'),
+                      Divider(thickness: 3,height: 40,),
+                      Text('Top Reviews',style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: Container(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Container(
+                                      width: MediaQuery.of(context).size.width/7,
+                                      decoration: BoxDecoration(
+                                        color: Colors.green,
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.star,
+                                            size: 14,
+                                            color: Colors.white,
+                                          ),
+                                          SizedBox(width: 3,),
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 6.0),
+                                            child: Text(
+                                              "4.8",
+                                              style: TextStyle(
+                                                  color: Colors.white
                                               ),
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                                      child: Text('Amazing Product',
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.w600
-                                        ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                    child: Text('Amazing Product',
+                                      style: TextStyle(
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.w600
                                       ),
                                     ),
-                                  ],
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim ullamcorper libero et vestibulum. Nam vitae molestie diam. Nullam leo enim, aliquam vel massa quis, pharetra lacinia lectus. Fusce eu cursus dolor.'),
-                                ),
-                                Row(
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim ullamcorper libero et vestibulum. Nam vitae molestie diam. Nullam leo enim, aliquam vel massa quis, pharetra lacinia lectus. Fusce eu cursus dolor.'),
+                              ),
+                              Row(
+                                children: [
+                                 Container(
+                                   height: pHeight * 0.10,
+                                   width: pWidth * 0.25,
+                                   child: Image.asset('assets/images/no-dish-image-customer.png',
+                                     fit: BoxFit.fill,
+                                   ),),
+                                  SizedBox(width: 10,),
+                                  Container(
+                                    height: pHeight * 0.10,
+                                    width: pWidth * 0.25,
+                                    child: Image.asset('assets/images/no-dish-image-customer.png',
+                                      fit: BoxFit.fill,
+                                    ),),
+                                ]
+                              ),
+                              SizedBox(height: 20,),
+                              Text('Buyer Name',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Divider(thickness: 3,),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: Container(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Container(
+                                      width: MediaQuery.of(context).size.width/7,
+                                      decoration: BoxDecoration(
+                                        color: Colors.green,
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.star,
+                                            size: 14,
+                                            color: Colors.white,
+                                          ),
+                                          SizedBox(width: 3,),
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 6.0),
+                                            child: Text(
+                                              "4.0",
+                                              style: TextStyle(
+                                                  color: Colors.white
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                    child: Text('Amazing Product',
+                                      style: TextStyle(
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.w600
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim ullamcorper libero et vestibulum. Nam vitae molestie diam. Nullam leo enim, aliquam vel massa quis, pharetra lacinia lectus. Fusce eu cursus dolor.'),
+                              ),
+                              Row(
                                   children: [
-                                   Container(
-                                     height: pHeight * 0.10,
-                                     width: pWidth * 0.25,
-                                     child: Image.asset('assets/images/no-dish-image-customer.png',
-                                       fit: BoxFit.fill,
-                                     ),),
-                                    SizedBox(width: 10,),
                                     Container(
                                       height: pHeight * 0.10,
                                       width: pWidth * 0.25,
                                       child: Image.asset('assets/images/no-dish-image-customer.png',
                                         fit: BoxFit.fill,
                                       ),),
+                                    SizedBox(width: 10,),
                                   ]
-                                ),
-                                SizedBox(height: 20,),
-                                Text('Buyer Name',
+                              ),
+                              SizedBox(height: 20,),
+                              Text('Buyer Name',
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w600,
                                 ),),
-                              ],
-                            ),
+                            ],
                           ),
                         ),
-                        Divider(thickness: 3,),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0),
-                          child: Container(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Container(
-                                        width: MediaQuery.of(context).size.width/7,
-                                        decoration: BoxDecoration(
-                                          color: Colors.green,
-                                          borderRadius: BorderRadius.circular(12),
-                                        ),
-                                        child: Row(
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.star,
-                                              size: 14,
-                                              color: Colors.white,
-                                            ),
-                                            SizedBox(width: 3,),
-                                            Padding(
-                                              padding: const EdgeInsets.only(top: 6.0),
-                                              child: Text(
-                                                "4.0",
-                                                style: TextStyle(
-                                                    color: Colors.white
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                                      child: Text('Amazing Product',
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.w600
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dignissim ullamcorper libero et vestibulum. Nam vitae molestie diam. Nullam leo enim, aliquam vel massa quis, pharetra lacinia lectus. Fusce eu cursus dolor.'),
-                                ),
-                                Row(
-                                    children: [
-                                      Container(
-                                        height: pHeight * 0.10,
-                                        width: pWidth * 0.25,
-                                        child: Image.asset('assets/images/no-dish-image-customer.png',
-                                          fit: BoxFit.fill,
-                                        ),),
-                                      SizedBox(width: 10,),
-                                    ]
-                                ),
-                                SizedBox(height: 20,),
-                                Text('Buyer Name',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                  ),),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ],

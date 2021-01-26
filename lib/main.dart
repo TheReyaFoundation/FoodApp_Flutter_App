@@ -22,6 +22,7 @@ import 'package:foodapp_master/screens/cricview/CricviewHome/view_news_screen.da
 import 'package:foodapp_master/screens/cricview/CricviewHome/all_news_screen.dart';
 import 'package:foodapp_master/screens/cricview/video_player_test.dart';
 import 'package:foodapp_master/providers/cricview_home_provider.dart';
+import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/coming_soon.dart';
 import 'package:foodapp_master/screens/track_orders.dart';
 import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
@@ -63,6 +64,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => GstAndCommissionProvider()),
         ChangeNotifierProvider(create: (_) => CartData()),
         ChangeNotifierProvider(create: (_) => CricviewHomeProvider()),
+        ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
       ],
       child: Consumer<ThemeColorProvider>(builder: (context, themeData, child) {
         return MaterialApp(

@@ -102,12 +102,11 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
             child: _image != null
                 ? FadeInImage(
                     fit: BoxFit.cover,
-                    placeholder:
-                        AssetImage('assets/images/loading-dish-image-customer.png'),
+                    placeholder: AssetImage('assets/images/loading-dish-image-customer.png'),
                     image: MemoryImage(_image),
                   )
                 : Image.asset('assets/images/loading-dish-image-customer.png',
-                    fit: BoxFit.cover),
+                    ),
           ),
         ),
         //Set the veg or non veg icon accordingly if passed any of one true

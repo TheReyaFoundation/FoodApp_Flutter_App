@@ -14,6 +14,8 @@ import 'package:strings/strings.dart';
 import 'large_dish_thumbnail_box.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:foodapp_master/utilities/size_config.dart';
+import 'dart:math';
+
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
       {@required this.dish, @required this.userLocation, this.isRefresh});
@@ -27,8 +29,12 @@ class CustomerDishItemCard extends StatefulWidget {
 }
 
 class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
+
+
   String currency;
   bool _isRefresh = false;
+  var rng =  Random();
+
 
   initState() {
     super.initState();
@@ -49,11 +55,12 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   }
 
 
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final percentageOff = 100 - (double.parse(widget.dish.sellingPrice) / double.parse(widget.dish.price)) * 100;
-
+    final randomRating = rng.nextDouble() *5;
     final Size screenSize = MediaQuery.of(context).size;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -82,6 +89,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                     MaterialPageRoute(
                       builder: (context) => CustomerDishDetailScreen(
                         dish: widget.dish,
+                        rating: randomRating,
                       ),
                     ),
                   );
@@ -118,7 +126,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               height: MediaQuery.of(context).size.height / 20,
                               width: MediaQuery.of(context).size.width * 0.4,
                               child: RatingBar(
-                                  initialRating: 3.5,
+                                  initialRating: randomRating,
                                   allowHalfRating: true,
                                   itemCount: 5,
                                   itemSize: 20,
@@ -235,6 +243,9 @@ class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
       },
     );
   }
+
+
+
 }
 
 class StrikeThroughWidget extends StatelessWidget {
@@ -255,3 +266,4 @@ class StrikeThroughWidget extends StatelessWidget {
     );
   }
 }
+
