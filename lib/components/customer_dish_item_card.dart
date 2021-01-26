@@ -11,11 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
 import 'package:strings/strings.dart';
-
 import 'large_dish_thumbnail_box.dart';
-import 'order_count_button.dart';
-import 'order_time_left_text.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:foodapp_master/utilities/size_config.dart';
 class CustomerDishItemCard extends StatefulWidget {
@@ -52,37 +48,16 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     return km.round();
   }
 
-  //chef is dish is closed
-  // bool _isClosed() {
-  //   DateTime timeNow = DateTime.now();
-  //   var format = DateFormat("h:mma, dd MMMM yyyy");
-  //   DateTime endTime = format.parse(widget.dish.orderCloseDateTime);
-  //   if (timeNow.isBefore(endTime)) {
-  //     return false;
-  //   } else {
-  //     return true;
-  //   }
-  // }
-  //
-  // //check if dish is sold out
-  // bool _isSold() {
-  //   int totalQty = widget.dish.servingCount;
-  //   int orderSold = widget.dish.totalQuantitySold;
-  //   if ((totalQty - orderSold) <= 0) {
-  //     return true;
-  //   } else {
-  //     return false;
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final percentageOff = 100 - (double.parse(widget.dish.sellingPrice) / double.parse(widget.dish.price)) * 100;
+
     final Size screenSize = MediaQuery.of(context).size;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
-        // if (_isClosed() == false) {
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -96,32 +71,6 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // GestureDetector(
-          //   onTap: () {
-          //     // if (_isClosed() == false) {
-          //       Navigator.push(
-          //         context,
-          //         MaterialPageRoute(
-          //           builder: (context) => CustomerDishDetailScreen(
-          //             dish: widget.dish,
-          //           ),
-          //         ),
-          //       );
-          //     // }
-          //   },
-          //   child: Container(
-          //     width: screenSize.width * 0.80,
-          //     child: Text(
-          //       camelize(widget.dish.productName) ?? '',
-          //       overflow: TextOverflow.ellipsis,
-          //       style: TextStyle(
-          //           fontSize: screenSize.width * 0.037,
-          //           fontWeight: FontWeight.w500,
-          //           color: Colors.black87),
-          //     ),
-          //   ),
-          // ),
-          // SizedBox(height: 2.0),
           Row(
             children: [
               GestureDetector(
@@ -190,17 +139,18 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('\u20B9',style: TextStyle(
+                              Text('${widget.dish.currency}',style: TextStyle(
                                 color: Color(0xFF8B0000),
                               ),),
-                              Text('${widget.dish.priceWithCommission.split(".").first}',style: TextStyle(
+                              Text('${widget.dish.sellingPrice}',style: TextStyle(
                                 fontSize: SizeConfig.blockSizeVertical * 3,
                                 color: Color(0xFF8B0000),
                               ),),
 
-                              Padding(
+                              Container(
+                                // color: Colors.amber,
                                 padding: const EdgeInsets.all(3.0),
-                                child: Text('\u20B91499',
+                                child: Text("${widget.dish.currency} ${widget.dish.price}",
                                     style: TextStyle(decoration: TextDecoration.lineThrough,
                                         fontSize: SizeConfig.blockSizeVertical * 2,
                                         color: Colors.black
@@ -209,7 +159,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               Expanded(
                                 child: Padding(
                                   padding: const EdgeInsets.all(5.0),
-                                  child: Text('73% off',
+                                  child: Text('${percentageOff.toDouble().floor()}% off',
                                     style: TextStyle(
                                         fontSize: 13,
                                         color: Colors.green
@@ -283,6 +233,25 @@ class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
           );
         }
       },
+    );
+  }
+}
+
+class StrikeThroughWidget extends StatelessWidget {
+  final Widget _child;
+
+  StrikeThroughWidget({Key key, @required Widget child})
+      : this._child = child,
+        super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: _child,
+      // padding: EdgeInsets.symmetric(horizontal: 8), // this line is optional to make strikethrough effect outside a text
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage('assets/images/strike_through.png'), fit: BoxFit.fitWidth),
+      ),
     );
   }
 }

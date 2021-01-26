@@ -84,6 +84,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   String itemMRP;
   double itemCount;
   String sellingPrice;
+  // String itemColor;
+  // String ageGroup;
 
   List<String> _imagesList = [];
 
@@ -800,19 +802,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   }
 
   //this the main post body which will be sent
-  Future<Map> _postBody({isLocal, isGlobal}) async {
+  Future<Map> _postBody(commission) async {
     String servingArea;
-    int servingCount;
-    if (isLocal == true) {
-      servingArea = 'local';
-      servingCount = _localServeCount;
-    }
-    else if (isGlobal == true) {
-      servingArea = 'global';
-      servingCount = _globalServeCount;
-    }
-    double dishPriceWithCommission = 1200.0;
-    // ((int.parse(_dishPrice) * context.read<GstAndCommissionProvider>().commission) / 100) + int.parse(_dishPrice)
+    String dishPriceWithCommission = totalPriceWithCommission(sellingPrice, commission);
 
     Map postBody = {
       'userId': PreferenceUtils.getString('userId'),
@@ -820,7 +812,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'productName': _dishName,
       'price': itemMRP,
       'currency': _userData.currency,
-      'priceWithCommission': dishPriceWithCommission.toString(),
+      'priceWithCommission': dishPriceWithCommission,
       'dishPriceType': _selectedPriceType,
       'servingArea': servingArea,
       'servingCount': itemCount ,
@@ -841,6 +833,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       'publishStatus': publishStatus,
       'createdAt': DateTime.now().toString(),
       "isCodAvailable" : _isCODAvailable,
+      "itemColor" : _itemColor,
+      "ageGroup": _ageGroup,
+      "sellerName": "sellerName from api" ,//todo
       "appId" : "cricview_ecom"
     };
     print(postBody);
@@ -918,10 +913,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     );
   }
 
-  LargeButton _buildSubmitButton() {
+  LargeButton _buildSubmitButton(commission) {
     return LargeButton(
       onPressed: () async {
-        print("yo");
         if (_addDishFormKey.currentState.validate() &&  _imagesList.length > 0) {
           FocusScope.of(context).unfocus();
           _addDishFormKey.currentState.save();
@@ -935,7 +929,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               List<DishModel> addedDishes = [];
 
               // if (_isLocalSelected) {
-              Map postBody = await _postBody(isGlobal: true);
+              Map postBody = await _postBody(commission);
               setState(() => _loading = true);
               DishModel newDish = await Dish().addDish(postBody: postBody);
               if (newDish != null) {
@@ -1302,7 +1296,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         _buildPublishDropdownInput(theme),
                         SizedBox(height: 20.0),
                         Center(
-                          child: _buildSubmitButton(),
+                          child: _buildSubmitButton(commission),
                         ),
                         SizedBox(height: 20.0),
                         Center(

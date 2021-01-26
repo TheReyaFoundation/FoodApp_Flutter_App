@@ -24,7 +24,10 @@ class DishModel {
     this.images,
     this.foodType,
     this.description,
+    this.itemColor,
+    this.ageGroup,
     this.price,
+    this.sellerName,
     this.priceWithCommission,
     this.dishSupplyStartDateTime,
     this.productOfferingId,
@@ -66,6 +69,9 @@ class DishModel {
   dynamic servingCount;
   String sellingPrice;
   String productName;
+  String ageGroup;
+  String itemColor;
+  String sellerName;
   DateTime createdAt;
   String pickUpLocationId;
   String publishStatus;
@@ -92,6 +98,9 @@ class DishModel {
         foodType: json["foodType"] ?? '',
         description: json["description"] ?? '',
         price: json["price"] ?? '',
+        itemColor: json["itemColor"] ?? '',
+        ageGroup: json["ageGroup"] ?? '',
+        sellerName: json["sellerName"] ?? '',
         priceWithCommission: json["priceWithCommission"] ?? '',
         dishSupplyStartDateTime: json["dishSupplyStartDateTime"] ?? '',
         productOfferingId: json["productOfferingId"] ?? '',
@@ -144,6 +153,9 @@ class DishModel {
         "deliveryDistance": deliveryDistance ?? '',
         "appId" : appId,
         "sellingPrice" : sellingPrice,
+        "itemColor" : itemColor,
+        "ageGroup" : ageGroup,
+        "sellerName" : sellerName,
         "isCodAvailable" : isCodAvailable,
       };
 }

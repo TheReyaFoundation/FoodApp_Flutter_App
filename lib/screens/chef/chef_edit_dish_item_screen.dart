@@ -64,6 +64,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
     _isLocalSelected = item.servingArea == 'local' ? true : false;
     _isGlobalSelected = item.servingArea == 'global' ? true : false;
     _isHomeDelivery = item.isHomeDelivery == 'false' ? 'false' : 'true';
+    _isCODAvailable = item.isCodAvailable;
     _getUserData();
   }
 
@@ -89,18 +90,16 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
   String _selectedUnitType;
   String _ageGroup;
   String _itemColor;
-  String _itemSupplyStartDateTime = '';
-  String _itemSupplyCloseDateTime = '';
   Address _supplyLocation;
   String _description;
   String publishStatus;
   String itemMRP;
   String sellingPrice;
-
   String selectedUnit;
   String _isHomeDelivery;
   String _deliveryCharge;
   String _deliveryDistance;
+  String _isCODAvailable = 'false';
 
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime selectedOrderCloseTime;
@@ -304,7 +303,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
 
   TextFormField _builditemPriceInput(ThemeData theme) {
     return TextFormField(
-      initialValue: item.price,
+        initialValue: item.sellingPrice,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -333,6 +332,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
 
   TextFormField _buildItemMRPInput(ThemeData theme) {
     return TextFormField(
+      initialValue: item.price,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -562,7 +562,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
 
   TextFormField _buildItemColor(ThemeData theme) {
     return TextFormField(
-      controller: _dishItemColor,
+      initialValue: item.itemColor,
       style: theme.textTheme.bodyText1,
       maxLength: 50,
       validator: (value) {
@@ -585,7 +585,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
 
   TextFormField _buildAgeGroup(ThemeData theme) {
     return TextFormField(
-      controller: _dishAgeGroup,
+      initialValue: item.ageGroup,
       style: theme.textTheme.bodyText1,
       maxLength: 50,
       validator: (value) {
@@ -853,6 +853,29 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
     );
   }
 
+  Widget _buildCODCheckBox(ThemeData theme) {
+    return Row(
+      children: [
+        Text(
+          'Is COD available?'.toUpperCase(),
+          style: theme.textTheme.bodyText1,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Checkbox(
+            value: _isCODAvailable == 'false' ? false : true,
+            activeColor: theme.primaryColor,
+            onChanged: (value) {
+              setState(() {
+                _isCODAvailable = value.toString();
+              });
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget imageWidget(String imageUrl) {
     try {
       return Image.network(
@@ -922,6 +945,19 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                     _builditemNameInput(theme),
                     _buildItemCountInput(theme),
                     SizedBox(height: 20.0),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildItemMRPInput(theme),
+                        ),
+                        SizedBox(width: 10.0),
+                        SizedBox(
+                          width: 150.0,
+                          child: _buildPriceTypeDropDownInput(theme),
+                        )
+                      ],
+                    ),
+                    SizedBox(height: 20.0),
                     if (itemMRP != null)
                       Text(
                         'Total Price:'.tr() +
@@ -941,91 +977,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                         )
                       ],
                     ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildItemMRPInput(theme),
-                        ),
-                        SizedBox(width: 10.0),
-                        SizedBox(
-                          width: 150.0,
-                          child: _buildPriceTypeDropDownInput(theme),
-                        )
-                      ],
-                    ),
-                    SizedBox(height: 30.0),
-                    // Text(
-                    //   'Total Serving Count: ${_calculateTotal()}',
-                    //   style: theme.textTheme.bodyText1,
-                    // ),
-                    // SizedBox(height: 20.0),
-                    // Row(
-                    //   children: [
-                    //     item.servingArea == 'local'
-                    //         ? Expanded(
-                    //             child: Row(
-                    //               children: [
-                    //                 IconButton(
-                    //                   icon: Padding(
-                    //                     padding: EdgeInsets.only(bottom: 3.0),
-                    //                     child: Icon(
-                    //                       Icons.check_circle,
-                    //                       color: (_isLocalSelected == true)
-                    //                           ? kChefPrimaryColor
-                    //                           : Colors.black45,
-                    //                     ),
-                    //                   ),
-                    //                   onPressed: _toggleIsLocal,
-                    //                 ),
-                    //                 SizedBox(height: 10.0),
-                    //                 Text(
-                    //                   'My Clients',
-                    //                   style: kInputTextStyle,
-                    //                 ),
-                    //                 SizedBox(width: 20.0),
-                    //                 Expanded(
-                    //                   child: Container(
-                    //                     child: _buildLocalServeInput(),
-                    //                   ),
-                    //                 )
-                    //               ],
-                    //             ),
-                    //           )
-                    //         : Container(),
-                    //     item.servingArea == 'global'
-                    //         ? Expanded(
-                    //             child: Row(
-                    //               children: [
-                    //                 IconButton(
-                    //                   onPressed: () {},
-                    //                   icon: Padding(
-                    //                     padding: EdgeInsets.only(bottom: 3.0),
-                    //                     child: Icon(
-                    //                       Icons.check_circle,
-                    //                       color: (_isGlobalSelected == true)
-                    //                           ? kChefPrimaryColor
-                    //                           : Colors.black45,
-                    //                     ),
-                    //                   ),
-                    //                 ),
-                    //                 SizedBox(height: 10.0),
-                    //                 Text(
-                    //                   'All Users',
-                    //                   style: kInputTextStyle,
-                    //                 ),
-                    //                 SizedBox(width: 20.0),
-                    //                 Expanded(
-                    //                   child: Container(
-                    //                     child: _buildGlobalServeInput(),
-                    //                   ),
-                    //                 )
-                    //               ],
-                    //             ),
-                    //           )
-                    //         : Container(),
-                    //   ],
-                    // ),
-                    // SizedBox(height: 15.0),
+                    SizedBox(height: 20.0),
                     Row(
                       children: [
                         Expanded(
@@ -1124,7 +1076,8 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                       ),
                     ),
                     SizedBox(height: 20.0),
-                    // _buildHomeDeliveryCheckBox(theme),
+                    _buildCODCheckBox(theme),
+                    _buildHomeDeliveryCheckBox(theme),
                     if (_isHomeDelivery == 'true')
                       Row(
                         children: [

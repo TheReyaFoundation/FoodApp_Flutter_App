@@ -107,6 +107,8 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     final theme = Theme.of(context);
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
+    final percentageOff = 100 - (double.parse(widget.dish.sellingPrice) / double.parse(widget.dish.price)) * 100;
+
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
@@ -152,7 +154,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
-                                    '${((double.parse(widget.dish.priceWithCommission)-double.parse(widget.dish.price))/(double.parse(widget.dish.priceWithCommission))*100).toStringAsFixed(0)}%',
+                                    '${percentageOff.floor()}%',
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 18
@@ -200,7 +202,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           Row(
                             children: [
                               Text(
-                                '\u20B9${double.parse(widget.dish.price).toStringAsFixed(0)}',
+                                '${widget.dish.currency} ${double.parse(widget.dish.sellingPrice).toStringAsFixed(0)}',
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w600,
@@ -211,7 +213,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 width: 3,
                               ),
                               Text(
-                                '\u20B9${widget.dish.priceWithCommission}',
+                                '${widget.dish.currency} ${widget.dish.price}',
                                 style: TextStyle(
                                     fontSize: 16,
                                     decoration: TextDecoration.lineThrough,
@@ -222,7 +224,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                                 width: 3,
                               ),
                               Text(
-                                  '${((double.parse(widget.dish.priceWithCommission)-double.parse(widget.dish.price))/(double.parse(widget.dish.priceWithCommission))*100).toStringAsFixed(0)}% Off',
+                                  '${percentageOff.floor()} % Off',
                                 style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
@@ -248,7 +250,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Text(
-                    "name",
+                    "${widget.dish.sellerName}",
                     style: TextStyle(
                       fontSize: 14.0,
                     ),
@@ -306,8 +308,8 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           style: TextStyle(
                               fontWeight: FontWeight.w500, fontSize: 16.0),
                         ),
-                        Text('Item Color: '),
-                        Text('Age Group: '),
+                        Text('Item Color: ${widget.dish.itemColor}'),
+                        Text('Age Group: ${widget.dish.ageGroup}'),
                         Divider(thickness: 3,height: 40,),
                         Text('Top Reviews',style: TextStyle(
                           fontSize: 20,

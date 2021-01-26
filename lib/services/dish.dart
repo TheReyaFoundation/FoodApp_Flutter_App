@@ -7,14 +7,12 @@ import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:foodapp_master/services/dish_supply_alarm.dart';
 
 class Dish {
   Future<DishModel> addDish({postBody}) async {
     String url = kApiBaseUrl + '/addOffering?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.postData(url: url, postBody: postBody);
-    print("RESPONSEAYYA_______${response.body}");
     if (response.statusCode == 200) {
       if (response != null) {
         var dishData = jsonDecode(response.body)['productOffering'];
@@ -33,6 +31,11 @@ class Dish {
           foodType: dishData["foodType"] ?? '',
           description: dishData["description"] ?? '',
           price: dishData["price"] ?? '',
+          sellingPrice: dishData["sellingPrice"] ?? "",
+          isCodAvailable: dishData["isCodAvailable"] ?? "",
+            ageGroup: dishData["ageGroup"]??"",
+            itemColor: dishData["itemColor"]??"",
+            sellerName: dishData["sellerName"]??"",
           priceWithCommission: dishData['priceWithCommission'] ?? '',
           dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"] ?? '',
           productOfferingId: dishData["productOfferingId"] ?? '',
@@ -169,10 +172,8 @@ class Dish {
     };
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.postData(url: url, postBody: postBody);
-    print("BODY__STATUS2___________________${response.statusCode}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      print("BODY__STATUS___________________${response.statusCode}");
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
         DishModel listItem = DishModel(
@@ -186,6 +187,11 @@ class Dish {
           dishSupplyCloseDateTime: dish["dishSupplyCloseDateTime"],
           userId: dish["userId"],
           dishWeight: dish["dishWeight"],
+          sellingPrice: dish["sellingPrice"] ?? "",
+          isCodAvailable: dish["isCodAvailable"] ?? "",
+          ageGroup: dish["ageGroup"]??"",
+          itemColor: dish["itemColor"]??"",
+          sellerName: dish["sellerName"]??"",
           images: List<String>.from(dish["images"].map((x) => x)),
           foodType: dish["foodType"],
           description: dish["description"],
@@ -278,6 +284,11 @@ class Dish {
             foodType: dishData["foodType"],
             description: dishData["description"],
             price: dishData["price"],
+            sellingPrice: dishData["sellingPrice"] ?? "",
+            isCodAvailable: dishData["isCodAvailable"] ?? "",
+            ageGroup: dishData["ageGroup"]??"",
+            itemColor: dishData["itemColor"]??"",
+            sellerName: dishData["sellerName"]??"",
             priceWithCommission: dishData['priceWithCommission'] ?? '',
             dishSupplyStartDateTime: dishData["dishSupplyStartDateTime"],
             productOfferingId: dishData["productOfferingId"],

@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/webview_screen.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +15,7 @@ import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:foodapp_master/providers/cricview_home_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
 
 class CricViewHomeIndex extends StatefulWidget {
   @override
@@ -32,6 +32,8 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   VideoPlayerController _controller;
   ChewieController chewieController;
   List<String> listOfTopImages = ["score_card", "ad1.png", "ad2.png", "ad3.png","ad4.png"];
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -451,7 +453,11 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                   BannerWidget(
                     assetName: "ad2.png",
                     onTap: (){
-
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (BuildContext context) {
+                            return TalentHuntIndex();
+                          }
+                      ));
                     },
                   ),
 
@@ -488,6 +494,9 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
 
   void init(){
     // Enable hybrid composition.
+
+
+
     if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView();
 
     List<CircViewHomeModelNewsPost> listOfLatestNews = [];
