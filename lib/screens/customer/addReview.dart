@@ -5,6 +5,7 @@ import 'package:strings/strings.dart';
 import 'package:foodapp_master/services/review_ratings_service.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/components/dish_thumbnail_box.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
 
 class AddReview extends StatefulWidget {
@@ -186,11 +187,12 @@ class _AddReviewState extends State<AddReview> {
                 child: Center(
                   child: GestureDetector(
                     onTap: (){
+                      String userId = PreferenceUtils.getString('customerId');
                       if(titleController.text.isNotEmpty && descriptionController.text.isNotEmpty){
                         ReviewRatingHandler.createReview({
-                          "userId" : "${widget.item.userId}",
+                          "userId" : "$userId",
                           "productId": "${widget.item.productOfferingId}",
-                          "rating": rating,
+                          "rating": "$rating",
                           "review": "${titleController.text}",
                           "description": "${descriptionController.text}"
                         });
