@@ -8,6 +8,7 @@ import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
+import 'package:foodapp_master/chef_image_library_screen.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
@@ -201,7 +202,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return Container(
           color: Color(0xff737373),
           child: Container(
-            height: 210.0,
+            height: 250.0,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
@@ -225,7 +226,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'UPLOAD DISH IMAGES',
+                      'UPLOAD ITEM IMAGES',
                       style: theme.textTheme.bodyText1
                           .copyWith(color: Colors.white),
                     ).tr(),
@@ -241,6 +242,24 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   icon: Icons.camera_alt,
                   text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
+                ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Image Library'.tr(),
+                  onPressed: () async {
+                    List<String> selectedLibraryImages = await Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => ChefImageLibraryScreen(),
+                        ));
+                    if (selectedLibraryImages != null) {
+                      setState(() {
+                        _imagesList += selectedLibraryImages;
+                      });
+                      Navigator.pop(context);
+                      _getImageUrl();
+                    }
+                  },
                 ),
               ],
             ),

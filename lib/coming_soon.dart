@@ -13,6 +13,7 @@ import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
@@ -45,12 +46,13 @@ class ComingSoon extends StatelessWidget {
 /////////////////////////////////////
 
 
-class ChefAddMenuItemScreen extends StatefulWidget {
+class ChefAddMenuItemScreenUpdated extends StatefulWidget {
+  static String id = "/uphh";
   @override
-  _ChefAddMenuItemScreenState createState() => _ChefAddMenuItemScreenState();
+  _ChefAddMenuItemScreenUpdatedState createState() => _ChefAddMenuItemScreenUpdatedState();
 }
 
-class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
+class _ChefAddMenuItemScreenUpdatedState extends State<ChefAddMenuItemScreenUpdated> {
   var _dishNameInput = TextEditingController();
   var _priceInput = TextEditingController();
   var _dishWeightInput = TextEditingController();
@@ -1107,6 +1109,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final double commission =

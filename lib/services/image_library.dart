@@ -7,7 +7,7 @@ import 'dart:convert';
 
 class ImageLibrary {
   static Future<ImageLibraryModel> fetchImages({String searchString}) async {
-    String url = kApiBaseUrl + '/s3/listAllImages';
+    String url = kApiBaseUrl + '/s3/listAllImages?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     Map postBody = {
       "dishName": searchString ?? 'none',

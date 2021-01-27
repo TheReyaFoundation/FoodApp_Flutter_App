@@ -140,7 +140,7 @@ class MyApp extends StatelessWidget {
                   padding: EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
                   textTheme: ButtonTextTheme.primary)),
-          initialRoute:CricViewMainScreen.id ,
+          initialRoute:CricViewMainScreen.id,
           routes: {
             "test" : (_) =>  App(),
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
@@ -156,6 +156,7 @@ class MyApp extends StatelessWidget {
             PackageDeliveryTrackingPage.id : (_) => PackageDeliveryTrackingPage(),
             ComingSoon.id : (_) => ComingSoon(),
             TalentHuntIndex.id : (_) => TalentHuntIndex(),
+            // ChefAddMenuItemScreenUpdated.id : (_) => ChefAddMenuItemScreenUpdated(),
 
 
           },

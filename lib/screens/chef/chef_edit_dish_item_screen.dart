@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foodapp_master/components/button_list_tile.dart';
 import 'package:foodapp_master/components/large_button.dart';
+import 'package:foodapp_master/chef_image_library_screen.dart';
 import 'package:foodapp_master/components/show_message.dart';
 import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/dish_model.dart';
@@ -229,7 +230,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
         return Container(
           color: Color(0xff737373),
           child: Container(
-            height: 210.0,
+            height: 250.0,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
@@ -253,7 +254,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'UPLOAD item IMAGES',
+                      'UPLOAD ITEM IMAGES',
                       style: theme.textTheme.bodyText1
                           .copyWith(color: Colors.white),
                     ).tr(),
@@ -270,6 +271,24 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                   text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
                 ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Image Library'.tr(),
+                  onPressed: () async {
+                    List<String> selectedLibraryImages = await Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => ChefImageLibraryScreen(),
+                        ));
+                    if (selectedLibraryImages != null) {
+                      setState(() {
+                        _imagesList += selectedLibraryImages;
+                      });
+                      Navigator.pop(context);
+                      _getImageUrl();
+                    }
+                  },
+                ),
               ],
             ),
           ),
@@ -277,6 +296,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       },
     );
   }
+
 
   TextFormField _builditemNameInput(ThemeData theme) {
     return TextFormField(
