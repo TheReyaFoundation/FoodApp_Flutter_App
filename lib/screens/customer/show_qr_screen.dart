@@ -262,56 +262,6 @@ class _OrderTitle extends StatelessWidget {
   }
 }
 
-class _InnerTimeline extends StatelessWidget {
-  const _InnerTimeline({
-    @required this.messages,
-  });
-
-  final List<_DeliveryMessage> messages;
-
-  @override
-  Widget build(BuildContext context) {
-    bool isEdgeIndex(int index) {
-      return index == 0 || index == messages.length + 1;
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: FixedTimeline.tileBuilder(
-        theme: TimelineTheme.of(context).copyWith(
-          nodePosition: 0,
-          connectorTheme: TimelineTheme.of(context).connectorTheme.copyWith(
-            thickness: 1.0,
-          ),
-          indicatorTheme: TimelineTheme.of(context).indicatorTheme.copyWith(
-            size: 10.0,
-            position: 0.5,
-          ),
-        ),
-        builder: TimelineTileBuilder(
-          indicatorBuilder: (_, index) =>
-          !isEdgeIndex(index) ? Indicator.outlined(borderWidth: 1.0) : null,
-          startConnectorBuilder: (_, index) => Connector.solidLine(),
-          endConnectorBuilder: (_, index) => Connector.solidLine(),
-          contentsBuilder: (_, index) {
-            if (isEdgeIndex(index)) {
-              return null;
-            }
-
-            return Padding(
-              padding: EdgeInsets.only(left: 8.0),
-              child: Container(height: MediaQuery.of(context).size.height/7,),
-            );
-          },
-          itemExtentBuilder: (_, index) => isEdgeIndex(index) ? 10.0 : 30.0,
-          nodeItemOverlapBuilder: (_, index) =>
-          isEdgeIndex(index) ? true : null,
-          itemCount: messages.length + 2,
-        ),
-      ),
-    );
-  }
-}
 
 class _DeliveryProcesses extends StatelessWidget {
   const _DeliveryProcesses({Key key, @required this.processes})
@@ -428,30 +378,17 @@ class _OnTimeBar extends StatelessWidget {
             },
             elevation: 0,
             shape: StadiumBorder(),
-            color: Color(0xff66c97f),
+            color: Theme.of(context).primaryColor,
             textColor: Colors.white,
             child: Text('On-time'),
           ),
         ),
         Spacer(),
         Text(
-          'Driver\n${driver.name}',
+          'Delivered With\nBlueDart',
           textAlign: TextAlign.center,
         ),
         SizedBox(width: 12.0),
-        Container(
-          width: 40.0,
-          height: 40.0,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              fit: BoxFit.fitWidth,
-              image: NetworkImage(
-                driver.thumbnailUrl,
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }

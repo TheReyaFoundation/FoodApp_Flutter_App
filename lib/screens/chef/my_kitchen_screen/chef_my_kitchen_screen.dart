@@ -36,6 +36,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   void initState() {
     super.initState();
     _fetchDishes();
+    var chefData = context.watch<ChefDataProvider>().chefData;
   }
 
   Future<String> getUserId() async {

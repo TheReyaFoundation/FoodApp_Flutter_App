@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:timelines/timelines.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 
 class PackageDeliveryTrackingPage extends StatelessWidget {
 
@@ -7,41 +8,46 @@ class PackageDeliveryTrackingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('Package Delivery Tracking'),
       ),
-      body: ListView.builder(
-        itemCount: 1,
-        itemBuilder: (context, index) {
-          final data = _data(index + 1);
-          return Center(
+      body: ListView(
+        children: [
+          Container(
+            margin: EdgeInsets.all(20),
+              child: Image.asset("assets/images/courier.png")),
+          SizedBox(
+            height: SizeConfig.blockSizeVertical * 2,
+          ),
+          Center(
             child: Container(
-              width: 360.0,
+              width: SizeConfig.blockSizeHorizontal * 90,
               child: Card(
-                margin: EdgeInsets.all(20.0),
+                // margin: EdgeInsets.all(20.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: _OrderTitle(
-                        orderInfo: data,
+                        orderInfo: _data(1),
                       ),
                     ),
                     Divider(height: 1.0),
-                    _DeliveryProcesses(processes: data.deliveryProcesses),
+                    _DeliveryProcesses(processes: _data(1).deliveryProcesses),
                     Divider(height: 1.0),
                     Padding(
                       padding: const EdgeInsets.all(20.0),
-                      child: _OnTimeBar(driver: data.driverInfo),
+                      child: _OnTimeBar(driver: _data(1).driverInfo),
                     ),
                   ],
                 ),
               ),
             ),
-          );
-        },
+          ),
+        ],
       ),
     );
   }
@@ -78,56 +84,6 @@ class _OrderTitle extends StatelessWidget {
   }
 }
 
-class _InnerTimeline extends StatelessWidget {
-  const _InnerTimeline({
-    @required this.messages,
-  });
-
-  final List<_DeliveryMessage> messages;
-
-  @override
-  Widget build(BuildContext context) {
-    bool isEdgeIndex(int index) {
-      return index == 0 || index == messages.length + 1;
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: FixedTimeline.tileBuilder(
-        theme: TimelineTheme.of(context).copyWith(
-          nodePosition: 0,
-          connectorTheme: TimelineTheme.of(context).connectorTheme.copyWith(
-            thickness: 1.0,
-          ),
-          indicatorTheme: TimelineTheme.of(context).indicatorTheme.copyWith(
-            size: 10.0,
-            position: 0.5,
-          ),
-        ),
-        builder: TimelineTileBuilder(
-          indicatorBuilder: (_, index) =>
-          !isEdgeIndex(index) ? Indicator.outlined(borderWidth: 1.0) : null,
-          startConnectorBuilder: (_, index) => Connector.solidLine(),
-          endConnectorBuilder: (_, index) => Connector.solidLine(),
-          contentsBuilder: (_, index) {
-            if (isEdgeIndex(index)) {
-              return null;
-            }
-
-            return Padding(
-              padding: EdgeInsets.only(left: 8.0),
-              child: Text(messages[index - 1].toString()),
-            );
-          },
-          itemExtentBuilder: (_, index) => isEdgeIndex(index) ? 10.0 : 30.0,
-          nodeItemOverlapBuilder: (_, index) =>
-          isEdgeIndex(index) ? true : null,
-          itemCount: messages.length + 2,
-        ),
-      ),
-    );
-  }
-}
 
 class _DeliveryProcesses extends StatelessWidget {
   const _DeliveryProcesses({Key key, @required this.processes})
@@ -143,60 +99,77 @@ class _DeliveryProcesses extends StatelessWidget {
         fontSize: 12.5,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.only(left: 20.0),
         child: FixedTimeline.tileBuilder(
           theme: TimelineThemeData(
             nodePosition: 0,
-            color: Color(0xff989898),
+            color: Theme.of(context).primaryColor,
             indicatorTheme: IndicatorThemeData(
               position: 0,
-              size: 20.0,
+              size: 40.0,
             ),
             connectorTheme: ConnectorThemeData(
-              thickness: 2.5,
+              thickness: 6,
             ),
           ),
           builder: TimelineTileBuilder.connected(
             connectionDirection: ConnectionDirection.before,
-            itemCount: processes.length,
+            itemCount: processes.length-1,
             contentsBuilder: (_, index) {
               if (processes[index].isCompleted) return null;
 
               return Padding(
-                padding: EdgeInsets.only(left: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      processes[index].name,
-                      style: DefaultTextStyle.of(context).style.copyWith(
-                        fontSize: 18.0,
+                padding: EdgeInsets.all((MediaQuery.of(context).size.height/100)*1),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: Container(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        processes[index].name,
+                        style: DefaultTextStyle.of(context).style.copyWith(
+                          fontSize: 18.0,
+                        ),
                       ),
                     ),
-                    _InnerTimeline(messages: processes[index].messages),
-                  ],
+                  ),
                 ),
               );
             },
             indicatorBuilder: (_, index) {
               if (processes[index].isCompleted) {
-                return DotIndicator(
-                  color: Color(0xff66c97f),
-                  child: Icon(
-                    Icons.check,
-                    color: Colors.white,
-                    size: 12.0,
+                return ContainerIndicator(
+                  child: Container(
+                    height: MediaQuery.of(context).size.height * 0.2,
+                    width: MediaQuery.of(context).size.height * 0.2,
+                    color: Colors.grey,
+                    child: Icon(
+                      Icons.check,
+                      color: Colors.white,
+                      size: 12.0,
+                    ),
                   ),
                 );
               } else {
-                return OutlinedDotIndicator(
-                  borderWidth: 2.5,
+                return ContainerIndicator(
+                  child: Container(
+                    height: MediaQuery.of(context).size.height * 0.2,
+                    width: MediaQuery.of(context).size.height * 0.2,
+                    color: Theme.of(context).primaryColor,
+                    child: Icon(
+                      Icons.check,
+                      color: Colors.white,
+                      size: 12.0,
+                    ),
+                  ),
                 );
               }
             },
-            connectorBuilder: (_, index, ___) => SolidLineConnector(
-              color: processes[index].isCompleted ? Color(0xff66c97f) : null,
+            connectorBuilder: (_, index, ___) => SizedBox(
+              height: 60,
+              child: SolidLineConnector(
+                color: processes[index].isCompleted ? Theme.of(context).primaryColor : null,
+              ),
             ),
           ),
         ),
@@ -227,30 +200,17 @@ class _OnTimeBar extends StatelessWidget {
             },
             elevation: 0,
             shape: StadiumBorder(),
-            color: Color(0xff66c97f),
+            color: Theme.of(context).primaryColor,
             textColor: Colors.white,
             child: Text('On-time'),
           ),
         ),
         Spacer(),
         Text(
-          'Driver\n${driver.name}',
+          'Delivered With\nBlueDart',
           textAlign: TextAlign.center,
         ),
         SizedBox(width: 12.0),
-        Container(
-          width: 40.0,
-          height: 40.0,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              fit: BoxFit.fitWidth,
-              image: NetworkImage(
-                driver.thumbnailUrl,
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -266,18 +226,17 @@ _OrderInfo _data(int id) => _OrderInfo(
   ),
   deliveryProcesses: [
     _DeliveryProcess(
-      'Package Process',
-      messages: [
-        _DeliveryMessage('8:30am', 'Package received by driver'),
-        _DeliveryMessage('11:30am', 'Reached halfway mark'),
-      ],
+      'Ordered',
     ),
     _DeliveryProcess(
       'In Transit',
-      messages: [
-        _DeliveryMessage('13:00pm', 'Driver arrived at destination'),
-        _DeliveryMessage('11:35am', 'Package delivered by m.vassiliades'),
-      ],
+    ),
+    _DeliveryProcess(
+      'Out For Delivery',
+    ),
+
+    _DeliveryProcess(
+      'Completed',
     ),
     _DeliveryProcess.complete(),
   ],
@@ -334,3 +293,4 @@ class _DeliveryMessage {
     return '$createdAt $message';
   }
 }
+

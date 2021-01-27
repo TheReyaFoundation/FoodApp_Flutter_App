@@ -532,9 +532,24 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final Map customerData = context.watch<CustomerDataProvider>().customerData;
-    final cart = context.watch<CartData>().savedCart.values.toList();
+    var cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
     final double gst = context.watch<GstAndCommissionProvider>().gst;
+    final _cartData = Provider.of<CartData>(context);
+    final globalDishProvider = context.watch<GlobalDishProvider>();
+
+    // var cart = [];
+    if (_cartData == null) {
+      cart = [];
+    } else {
+      cart = _cartData.savedCart.values.toList();
+      if (cart.length > 0) {
+        _cartData.setCurrency(
+            currency: cart[0]['dish']['currency'],
+            isListen: false);
+      }
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Cart').tr(),
@@ -555,461 +570,897 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                 child: Column(
                   children: [
                     Container(
-                      child: Consumer<CartData>(
-                        builder: (context, _cartData, child) {
-                          var cart = [];
-                          if (_cartData == null) {
-                            cart = [];
-                          } else {
-                            cart = _cartData.savedCart.values.toList();
-                            if (cart.length > 0) {
-                              _cartData.setCurrency(
-                                  currency: cart[0]['dish']['currency'],
-                                  isListen: false);
-                            }
-                          }
-
-                          return cart.length > 0
-                              ? Container(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: 20.0, horizontal: 20.0),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      AnimatedSwitcher(
-                                        duration: Duration(milliseconds: 200),
-                                        transitionBuilder: (Widget child,
-                                            Animation<double> animation) {
-                                          return ScaleTransition(
-                                              child: child, scale: animation);
-                                        },
-                                        child: _cartData.isHomeDelivery
-                                            ? Column(
-                                                children: [
-                                                  Container(
-                                                    padding:
-                                                        EdgeInsets.all(15.0),
-                                                    decoration: BoxDecoration(
-                                                        color:
-                                                            Colors.grey.shade50,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(
-                                                                    10.0)),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Row(
-                                                          children: [
-                                                            Text(
-                                                              'Delivery Address',
-                                                              style: theme
-                                                                  .textTheme
-                                                                  .bodyText1,
-                                                            ).tr(),
-                                                            Spacer(),
-                                                            if (customerData[
-                                                                    'deliveryAddresses'] !=
-                                                                null)
-                                                              TextButton(
-                                                                onPressed: () {
-                                                                  _addressChangeDialog(
-                                                                      context,
-                                                                      theme,
-                                                                      customerData);
-                                                                },
-                                                                child: Text(
-                                                                        'Change')
-                                                                    .tr(),
-                                                              ),
-                                                            TextButton(
-                                                              onPressed:
-                                                                  () async {
-                                                                _addDeliveryAddress(
-                                                                    context,
-                                                                    customerData);
-                                                              },
-                                                              child: Text(
-                                                                      'Add New')
-                                                                  .tr(),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        customerData['deliveryAddresses'] !=
-                                                                    null &&
-                                                                customerData[
-                                                                        'deliveryAddresses'] !=
-                                                                    []
-                                                            ? Text(
-                                                                _cartData.deliveryAddressData !=
-                                                                        null
-                                                                    ? _cartData
-                                                                            .deliveryAddressData[
-                                                                        'address']
-                                                                    : 'Please select a delivery address',
-                                                                style: theme
-                                                                    .textTheme
-                                                                    .subtitle2,
-                                                              )
-                                                            : Text(
-                                                                'No address found, please add a new address',
-                                                                style: theme
-                                                                    .textTheme
-                                                                    .headline3
-                                                                    .copyWith(
-                                                                        color:
-                                                                            kLightColor),
-                                                              ).tr(),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                      height:
-                                                          screenSize.height *
-                                                              0.03),
-                                                ],
-                                              )
-                                            : SizedBox(),
-                                      ),
-                                      Column(
-                                        children: List.generate(
-                                          cart.length,
-                                          (index) {
-                                            DishModel dish = DishModel.fromJson(
-                                                cart[index]['dish']);
-                                            return Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                CustomerDishItemCard(
-                                                  dish: dish,
-                                                  userLocation: context
-                                                      .watch<
-                                                          GlobalDishProvider>()
-                                                      .userLatLong,
-                                                ),
-                                                if (dish.isHomeDelivery !=
-                                                        null &&
-                                                    dish.isHomeDelivery ==
-                                                        'true' &&
-                                                    !deliveryNotAvailableForDishes
-                                                        .contains(dish
-                                                            .productOfferingId))
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        'Home Delivery'
-                                                            .toUpperCase(),
-                                                        style: theme.textTheme
-                                                            .bodyText2,
-                                                      ).tr(),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .only(
-                                                                bottom: 8.0),
-                                                        child: Checkbox(
-                                                          value: cart[index][
-                                                                      'isHomeDelivery'] !=
-                                                                  'true'
-                                                              ? false
-                                                              : true,
-                                                          activeColor: theme
-                                                              .primaryColor,
-                                                          onChanged: (value) {
-                                                            _cartData
-                                                                .toggleHomeDelivery(
-                                                              dish,
-                                                              value.toString(),
-                                                            );
-                                                            _selectDefaultDeliveryAddress(
-                                                                customerData);
-                                                            _isHomeDeliveryAvailable(
-                                                              _cartData,
-                                                              customerData,
-                                                            );
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                if (deliveryNotAvailableForDishes
-                                                    .contains(
-                                                        dish.productOfferingId))
-                                                  Padding(
-                                                    padding: const EdgeInsets
-                                                            .symmetric(
-                                                        vertical: 10.0),
-                                                    child: Text(
-                                                      'Home delivery not available for current address',
-                                                      style: theme
-                                                          .textTheme.headline3
-                                                          .copyWith(
-                                                              color:
-                                                                  kLightColor),
-                                                    ).tr(),
-                                                  ),
-                                                Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                      vertical: 5.0),
-                                                  child: Divider(),
-                                                ),
-                                              ],
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                      SizedBox(
-                                          height: screenSize.height * 0.02),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                            border: Border.all(),
-                                            borderRadius:
-                                                BorderRadius.circular(5.0)),
-                                        child: Row(
+                      child:  cart.length > 0
+                          ? Container(
+                        padding: EdgeInsets.symmetric(
+                            vertical: 20.0, horizontal: 20.0),
+                        child: Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                          children: [
+                            AnimatedSwitcher(
+                              duration: Duration(milliseconds: 200),
+                              transitionBuilder: (Widget child,
+                                  Animation<double> animation) {
+                                return ScaleTransition(
+                                    child: child, scale: animation);
+                              },
+                              child: _cartData.isHomeDelivery
+                                  ? Column(
+                                children: [
+                                  Container(
+                                    padding:
+                                    EdgeInsets.all(15.0),
+                                    decoration: BoxDecoration(
+                                        color:
+                                        Colors.grey.shade50,
+                                        borderRadius:
+                                        BorderRadius
+                                            .circular(
+                                            10.0)),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment
+                                          .start,
+                                      children: [
+                                        Row(
                                           children: [
-                                            Expanded(
-                                              flex: 2,
-                                              child: Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 10.0),
-                                                child: TextFormField(
-                                                  decoration: InputDecoration(
-                                                    hintText:
-                                                        'Enter Coupon Code'
-                                                            .tr(),
-                                                    border: InputBorder.none,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: Container(
-                                                color: Colors.blueGrey,
-                                                child: FlatButton(
-                                                  padding: EdgeInsets.all(15.0),
-                                                  child: Text(
-                                                    'APPLY',
-                                                    style: TextStyle(
-                                                        color: Colors.white),
-                                                  ).tr(),
-                                                  color: Colors.blueGrey,
-                                                  onPressed: () {},
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(height: 30.0),
-                                      if (expiredOrSoldDishes.length > 0)
-                                        Container(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 10.0, vertical: 10.0),
-                                          color: Colors.red.shade50,
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                'This cart contains sold or closed items, please clear them before proceeding',
-                                                style:
-                                                    theme.textTheme.bodyText1,
-                                                textAlign: TextAlign.center,
-                                              ),
+                                            Text(
+                                              'Delivery Address',
+                                              style: theme
+                                                  .textTheme
+                                                  .bodyText1,
+                                            ).tr(),
+                                            Spacer(),
+                                            if (customerData[
+                                            'deliveryAddresses'] !=
+                                                null)
                                               TextButton(
                                                 onPressed: () {
-                                                  _clearExpiredOrSoldDishes(
-                                                      expiredOrSoldDishes,
-                                                      _cartData);
+                                                  _addressChangeDialog(
+                                                      context,
+                                                      theme,
+                                                      customerData);
                                                 },
-                                                child: Text('Clear'),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      SizedBox(height: 30.0),
-                                      _cartData.currency != null && gst != null
-                                          ? Column(
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Spacer(),
-                                                    Text(
-                                                      'Cart Value:',
-                                                      style: theme
-                                                          .textTheme.headline3
-                                                          .copyWith(
-                                                              color:
-                                                                  kLightColor),
-                                                    ).tr(),
-                                                    SizedBox(width: 20.0),
-                                                    Text(
-                                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
-                                                      style: theme
-                                                          .textTheme.headline3,
-                                                    )
-                                                  ],
-                                                ),
-                                                if (_cartData.deliveryCharge >
-                                                    0)
-                                                  Row(
-                                                    children: [
-                                                      Spacer(),
-                                                      Text(
-                                                        'Delivery Charge:',
-                                                        style: theme
-                                                            .textTheme.headline3
-                                                            .copyWith(
-                                                                color:
-                                                                    kLightColor),
-                                                      ).tr(),
-                                                      SizedBox(width: 20.0),
-                                                      Text(
-                                                        '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
-                                                        style: theme.textTheme
-                                                            .headline3,
-                                                      )
-                                                    ],
-                                                  ),
-                                                if (gst != null)
-                                                  Row(
-                                                    children: [
-                                                      Spacer(),
-                                                      Text(
-                                                        'GST (${gst ?? ''}%):',
-                                                        style: theme
-                                                            .textTheme.headline3
-                                                            .copyWith(
-                                                                color:
-                                                                    kLightColor),
-                                                      ),
-                                                      SizedBox(width: 20.0),
-                                                      Text(
-                                                        '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
-                                                            '',
-                                                        style: theme.textTheme
-                                                            .headline3,
-                                                      )
-                                                    ],
-                                                  ),
-                                                if (gst != null &&
-                                                    _cartData != null)
-                                                  Row(
-                                                    children: [
-                                                      Spacer(),
-                                                      Text(
-                                                        'Total Amount:',
-                                                        style: theme.textTheme
-                                                            .bodyText1,
-                                                      ).tr(),
-                                                      SizedBox(width: 20.0),
-                                                      Text(
-                                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
-                                                            '',
-                                                        style: theme.textTheme
-                                                            .headline3,
-                                                      )
-                                                    ],
-                                                  ),
-                                              ],
-                                            )
-                                          : Center(
-                                              child:
-                                                  CircularProgressIndicator()),
-                                      SizedBox(height: 30.0),
-                                      if (gst != null)
-                                        Center(
-                                          child: LargeButton(
-                                            text: 'ONLINE PAYMENT'.tr(),
-                                            color: theme.primaryColor,
-                                            onPressed: () async {
-                                              List<DishModel>
-                                                  expiredAndSoldList =
-                                                  expiredOrSoldItems(cart);
-                                              if (_cartData.currency != null) {
-                                                if (expiredAndSoldList.length >
-                                                    0) {
-                                                  _showWarningAlert();
-                                                } else {
-                                                  bool isValidate =
-                                                      await validateCart(cart);
-                                                  if (isValidate) {
-                                                    _initiatePayment(
-                                                        _cartData.currency,
-                                                        customerData,
-                                                        _cartData
-                                                            .deliveryAddressData);
-                                                  } else {
-                                                    _showWarningAlert();
-                                                  }
-                                                }
-                                              } else {
-                                                Toast.show(
-                                                    'Something went wrong, please clear the cart and try again',
+                                                child: Text(
+                                                    'Change')
+                                                    .tr(),
+                                              ),
+                                            TextButton(
+                                              onPressed:
+                                                  () async {
+                                                _addDeliveryAddress(
                                                     context,
-                                                    duration:
-                                                        Toast.LENGTH_LONG);
-                                              }
-                                            },
-                                          ),
+                                                    customerData);
+                                              },
+                                              child: Text(
+                                                  'Add New')
+                                                  .tr(),
+                                            ),
+                                          ],
                                         ),
-                                      SizedBox(height: 20.0),
-                                      if (gst != null)
-                                        Center(
-                                          child: LargeButton(
-                                            text: 'CASH ON DELIVERY'.tr(),
-                                            color: theme.primaryColor,
-                                            onPressed: () async {
-                                              if (_cartData.currency != null) {
-                                                if (expiredOrSoldItems(cart).length > 0) {
-                                                  _showWarningAlert();
-                                                } else {
-                                                  bool isValidate = await validateCart(cart);
-                                                  if (isValidate) {
-                                                    _confirmCOD(context, _cartData, customerData, _cartData.deliveryAddressData);
-                                                  } else {
-                                                    _showWarningAlert();
-                                                  }
-                                                }
-                                              } else {
-                                                Toast.show(
-                                                    'Something went wrong, please clear the cart and try again',
-                                                    context,
-                                                    duration:
-                                                        Toast.LENGTH_LONG);
-                                              }
-                                            },
-                                          ),
-                                        ),
-                                      SizedBox(
-                                          height: screenSize.height * 0.02),
-                                    ],
-                                  ),
-                                )
-                              : Center(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 50.0),
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          width: screenSize.width * 0.7,
-                                          child: Image.asset(
-                                              'assets/images/empty_cart.png'),
-                                        ),
-                                        SizedBox(height: 20.0),
-                                        Text(
-                                          'Your cart is empty',
-                                          style: TextStyle(fontSize: 20.0),
+                                        customerData['deliveryAddresses'] !=
+                                            null &&
+                                            customerData[
+                                            'deliveryAddresses'] !=
+                                                []
+                                            ? Text(
+                                          _cartData.deliveryAddressData !=
+                                              null
+                                              ? _cartData
+                                              .deliveryAddressData[
+                                          'address']
+                                              : 'Please select a delivery address',
+                                          style: theme
+                                              .textTheme
+                                              .subtitle2,
+                                        )
+                                            : Text(
+                                          'No address found, please add a new address',
+                                          style: theme
+                                              .textTheme
+                                              .headline3
+                                              .copyWith(
+                                              color:
+                                              kLightColor),
                                         ).tr(),
-                                        SizedBox(height: 20.0),
                                       ],
                                     ),
                                   ),
-                                );
-                        },
-                      ),
+                                  SizedBox(
+                                      height:
+                                      screenSize.height *
+                                          0.03),
+                                ],
+                              )
+                                  : SizedBox(),
+                            ),
+                            Column(
+                              children: List.generate(
+                                cart.length,
+                                    (index) {
+                                  DishModel dish = DishModel.fromJson(
+                                      cart[index]['dish']);
+                                  return Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      CustomerDishItemCard(
+                                        dish: dish,
+                                        userLocation: globalDishProvider.userLatLong,
+                                      ),
+                                      if (dish.isHomeDelivery !=
+                                          null &&
+                                          dish.isHomeDelivery ==
+                                              'true' &&
+                                          !deliveryNotAvailableForDishes
+                                              .contains(dish
+                                              .productOfferingId))
+                                        Row(
+                                          children: [
+                                            Text(
+                                              'Home Delivery'
+                                                  .toUpperCase(),
+                                              style: theme.textTheme
+                                                  .bodyText2,
+                                            ).tr(),
+                                            Padding(
+                                              padding:
+                                              const EdgeInsets
+                                                  .only(
+                                                  bottom: 8.0),
+                                              child: Checkbox(
+                                                value: cart[index][
+                                                'isHomeDelivery'] !=
+                                                    'true'
+                                                    ? false
+                                                    : true,
+                                                activeColor: theme
+                                                    .primaryColor,
+                                                onChanged: (value) {
+                                                  _cartData
+                                                      .toggleHomeDelivery(
+                                                    dish,
+                                                    value.toString(),
+                                                  );
+                                                  _selectDefaultDeliveryAddress(
+                                                      customerData);
+                                                  _isHomeDeliveryAvailable(
+                                                    _cartData,
+                                                    customerData,
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      if (deliveryNotAvailableForDishes
+                                          .contains(
+                                          dish.productOfferingId))
+                                        Padding(
+                                          padding: const EdgeInsets
+                                              .symmetric(
+                                              vertical: 10.0),
+                                          child: Text(
+                                            'Home delivery not available for current address',
+                                            style: theme
+                                                .textTheme.headline3
+                                                .copyWith(
+                                                color:
+                                                kLightColor),
+                                          ).tr(),
+                                        ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 5.0),
+                                        child: Divider(),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ),
+                            SizedBox(
+                                height: screenSize.height * 0.02),
+                            Container(
+                              decoration: BoxDecoration(
+                                  border: Border.all(),
+                                  borderRadius:
+                                  BorderRadius.circular(5.0)),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    flex: 2,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 10.0),
+                                      child: TextFormField(
+                                        decoration: InputDecoration(
+                                          hintText:
+                                          'Enter Coupon Code'
+                                              .tr(),
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Container(
+                                      color: Colors.blueGrey,
+                                      child: FlatButton(
+                                        padding: EdgeInsets.all(15.0),
+                                        child: Text(
+                                          'APPLY',
+                                          style: TextStyle(
+                                              color: Colors.white),
+                                        ).tr(),
+                                        color: Colors.blueGrey,
+                                        onPressed: () {},
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 30.0),
+                            if (expiredOrSoldDishes.length > 0)
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 10.0, vertical: 10.0),
+                                color: Colors.red.shade50,
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      'This cart contains sold or closed items, please clear them before proceeding',
+                                      style:
+                                      theme.textTheme.bodyText1,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        _clearExpiredOrSoldDishes(
+                                            expiredOrSoldDishes,
+                                            _cartData);
+                                      },
+                                      child: Text('Clear'),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            SizedBox(height: 30.0),
+                            _cartData.currency != null && gst != null
+                                ? Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    Spacer(),
+                                    Text(
+                                      'Cart Value:',
+                                      style: theme
+                                          .textTheme.headline3
+                                          .copyWith(
+                                          color:
+                                          kLightColor),
+                                    ).tr(),
+                                    SizedBox(width: 20.0),
+                                    Text(
+                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
+                                      style: theme
+                                          .textTheme.headline3,
+                                    )
+                                  ],
+                                ),
+                                if (_cartData.deliveryCharge >
+                                    0)
+                                  Row(
+                                    children: [
+                                      Spacer(),
+                                      Text(
+                                        'Delivery Charge:',
+                                        style: theme
+                                            .textTheme.headline3
+                                            .copyWith(
+                                            color:
+                                            kLightColor),
+                                      ).tr(),
+                                      SizedBox(width: 20.0),
+                                      Text(
+                                        '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
+                                        style: theme.textTheme
+                                            .headline3,
+                                      )
+                                    ],
+                                  ),
+                                if (gst != null)
+                                  Row(
+                                    children: [
+                                      Spacer(),
+                                      Text(
+                                        'GST (${gst ?? ''}%):',
+                                        style: theme
+                                            .textTheme.headline3
+                                            .copyWith(
+                                            color:
+                                            kLightColor),
+                                      ),
+                                      SizedBox(width: 20.0),
+                                      Text(
+                                        '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
+                                            '',
+                                        style: theme.textTheme
+                                            .headline3,
+                                      )
+                                    ],
+                                  ),
+                                if (gst != null &&
+                                    _cartData != null)
+                                  Row(
+                                    children: [
+                                      Spacer(),
+                                      Text(
+                                        'Total Amount:',
+                                        style: theme.textTheme
+                                            .bodyText1,
+                                      ).tr(),
+                                      SizedBox(width: 20.0),
+                                      Text(
+                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
+                                            '',
+                                        style: theme.textTheme
+                                            .headline3,
+                                      )
+                                    ],
+                                  ),
+                              ],
+                            )
+                                : Center(
+                                child:
+                                CircularProgressIndicator()),
+                            SizedBox(height: 30.0),
+                            if (gst != null)
+                              Center(
+                                child: LargeButton(
+                                  text: 'ONLINE PAYMENT'.tr(),
+                                  color: theme.primaryColor,
+                                  onPressed: () async {
+                                    List<DishModel>
+                                    expiredAndSoldList =
+                                    expiredOrSoldItems(cart);
+                                    if (_cartData.currency != null) {
+                                      if (expiredAndSoldList.length >
+                                          0) {
+                                        _showWarningAlert();
+                                      } else {
+                                        bool isValidate =
+                                        await validateCart(cart);
+                                        if (isValidate) {
+                                          _initiatePayment(
+                                              _cartData.currency,
+                                              customerData,
+                                              _cartData
+                                                  .deliveryAddressData);
+                                        } else {
+                                          _showWarningAlert();
+                                        }
+                                      }
+                                    } else {
+                                      Toast.show(
+                                          'Something went wrong, please clear the cart and try again',
+                                          context,
+                                          duration:
+                                          Toast.LENGTH_LONG);
+                                    }
+                                  },
+                                ),
+                              ),
+                            SizedBox(height: 20.0),
+                            if (gst != null)
+                              Center(
+                                child: LargeButton(
+                                  text: 'CASH ON DELIVERY'.tr(),
+                                  color: theme.primaryColor,
+                                  onPressed: () async {
+                                    if (_cartData.currency != null) {
+                                      if (expiredOrSoldItems(cart).length > 0) {
+                                        _showWarningAlert();
+                                      } else {
+                                        bool isValidate = await validateCart(cart);
+                                        if (isValidate) {
+                                          _confirmCOD(context, _cartData, customerData, _cartData.deliveryAddressData);
+                                        } else {
+                                          _showWarningAlert();
+                                        }
+                                      }
+                                    } else {
+                                      Toast.show(
+                                          'Something went wrong, please clear the cart and try again',
+                                          context,
+                                          duration:
+                                          Toast.LENGTH_LONG);
+                                    }
+                                  },
+                                ),
+                              ),
+                            SizedBox(
+                                height: screenSize.height * 0.02),
+                          ],
+                        ),
+                      )
+                          : Center(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 50.0),
+                          child: Column(
+                            children: [
+                              Container(
+                                width: screenSize.width * 0.7,
+                                child: Image.asset(
+                                    'assets/images/empty_cart.png'),
+                              ),
+                              SizedBox(height: 20.0),
+                              Text(
+                                'Your cart is empty',
+                                style: TextStyle(fontSize: 20.0),
+                              ).tr(),
+                              SizedBox(height: 20.0),
+                            ],
+                          ),
+                        ),
+                      )
+                      // Consumer<CartData>(
+                      //   builder: (context, _cartData, child) {
+                      //     var cart = [];
+                      //     if (_cartData == null) {
+                      //       cart = [];
+                      //     } else {
+                      //       cart = _cartData.savedCart.values.toList();
+                      //       if (cart.length > 0) {
+                      //         _cartData.setCurrency(
+                      //             currency: cart[0]['dish']['currency'],
+                      //             isListen: false);
+                      //       }
+                      //     }
+                      //
+                      //     return cart.length > 0
+                      //         ? Container(
+                      //             padding: EdgeInsets.symmetric(
+                      //                 vertical: 20.0, horizontal: 20.0),
+                      //             child: Column(
+                      //               crossAxisAlignment:
+                      //                   CrossAxisAlignment.start,
+                      //               children: [
+                      //                 AnimatedSwitcher(
+                      //                   duration: Duration(milliseconds: 200),
+                      //                   transitionBuilder: (Widget child,
+                      //                       Animation<double> animation) {
+                      //                     return ScaleTransition(
+                      //                         child: child, scale: animation);
+                      //                   },
+                      //                   child: _cartData.isHomeDelivery
+                      //                       ? Column(
+                      //                           children: [
+                      //                             Container(
+                      //                               padding:
+                      //                                   EdgeInsets.all(15.0),
+                      //                               decoration: BoxDecoration(
+                      //                                   color:
+                      //                                       Colors.grey.shade50,
+                      //                                   borderRadius:
+                      //                                       BorderRadius
+                      //                                           .circular(
+                      //                                               10.0)),
+                      //                               child: Column(
+                      //                                 crossAxisAlignment:
+                      //                                     CrossAxisAlignment
+                      //                                         .start,
+                      //                                 children: [
+                      //                                   Row(
+                      //                                     children: [
+                      //                                       Text(
+                      //                                         'Delivery Address',
+                      //                                         style: theme
+                      //                                             .textTheme
+                      //                                             .bodyText1,
+                      //                                       ).tr(),
+                      //                                       Spacer(),
+                      //                                       if (customerData[
+                      //                                               'deliveryAddresses'] !=
+                      //                                           null)
+                      //                                         TextButton(
+                      //                                           onPressed: () {
+                      //                                             _addressChangeDialog(
+                      //                                                 context,
+                      //                                                 theme,
+                      //                                                 customerData);
+                      //                                           },
+                      //                                           child: Text(
+                      //                                                   'Change')
+                      //                                               .tr(),
+                      //                                         ),
+                      //                                       TextButton(
+                      //                                         onPressed:
+                      //                                             () async {
+                      //                                           _addDeliveryAddress(
+                      //                                               context,
+                      //                                               customerData);
+                      //                                         },
+                      //                                         child: Text(
+                      //                                                 'Add New')
+                      //                                             .tr(),
+                      //                                       ),
+                      //                                     ],
+                      //                                   ),
+                      //                                   customerData['deliveryAddresses'] !=
+                      //                                               null &&
+                      //                                           customerData[
+                      //                                                   'deliveryAddresses'] !=
+                      //                                               []
+                      //                                       ? Text(
+                      //                                           _cartData.deliveryAddressData !=
+                      //                                                   null
+                      //                                               ? _cartData
+                      //                                                       .deliveryAddressData[
+                      //                                                   'address']
+                      //                                               : 'Please select a delivery address',
+                      //                                           style: theme
+                      //                                               .textTheme
+                      //                                               .subtitle2,
+                      //                                         )
+                      //                                       : Text(
+                      //                                           'No address found, please add a new address',
+                      //                                           style: theme
+                      //                                               .textTheme
+                      //                                               .headline3
+                      //                                               .copyWith(
+                      //                                                   color:
+                      //                                                       kLightColor),
+                      //                                         ).tr(),
+                      //                                 ],
+                      //                               ),
+                      //                             ),
+                      //                             SizedBox(
+                      //                                 height:
+                      //                                     screenSize.height *
+                      //                                         0.03),
+                      //                           ],
+                      //                         )
+                      //                       : SizedBox(),
+                      //                 ),
+                      //                 Column(
+                      //                   children: List.generate(
+                      //                     cart.length,
+                      //                     (index) {
+                      //                       DishModel dish = DishModel.fromJson(
+                      //                           cart[index]['dish']);
+                      //                       return Column(
+                      //                         crossAxisAlignment:
+                      //                             CrossAxisAlignment.start,
+                      //                         children: [
+                      //                           CustomerDishItemCard(
+                      //                             dish: dish,
+                      //                             userLocation: context
+                      //                                 .watch<
+                      //                                     GlobalDishProvider>()
+                      //                                 .userLatLong,
+                      //                           ),
+                      //                           if (dish.isHomeDelivery !=
+                      //                                   null &&
+                      //                               dish.isHomeDelivery ==
+                      //                                   'true' &&
+                      //                               !deliveryNotAvailableForDishes
+                      //                                   .contains(dish
+                      //                                       .productOfferingId))
+                      //                             Row(
+                      //                               children: [
+                      //                                 Text(
+                      //                                   'Home Delivery'
+                      //                                       .toUpperCase(),
+                      //                                   style: theme.textTheme
+                      //                                       .bodyText2,
+                      //                                 ).tr(),
+                      //                                 Padding(
+                      //                                   padding:
+                      //                                       const EdgeInsets
+                      //                                               .only(
+                      //                                           bottom: 8.0),
+                      //                                   child: Checkbox(
+                      //                                     value: cart[index][
+                      //                                                 'isHomeDelivery'] !=
+                      //                                             'true'
+                      //                                         ? false
+                      //                                         : true,
+                      //                                     activeColor: theme
+                      //                                         .primaryColor,
+                      //                                     onChanged: (value) {
+                      //                                       _cartData
+                      //                                           .toggleHomeDelivery(
+                      //                                         dish,
+                      //                                         value.toString(),
+                      //                                       );
+                      //                                       _selectDefaultDeliveryAddress(
+                      //                                           customerData);
+                      //                                       _isHomeDeliveryAvailable(
+                      //                                         _cartData,
+                      //                                         customerData,
+                      //                                       );
+                      //                                     },
+                      //                                   ),
+                      //                                 ),
+                      //                               ],
+                      //                             ),
+                      //                           if (deliveryNotAvailableForDishes
+                      //                               .contains(
+                      //                                   dish.productOfferingId))
+                      //                             Padding(
+                      //                               padding: const EdgeInsets
+                      //                                       .symmetric(
+                      //                                   vertical: 10.0),
+                      //                               child: Text(
+                      //                                 'Home delivery not available for current address',
+                      //                                 style: theme
+                      //                                     .textTheme.headline3
+                      //                                     .copyWith(
+                      //                                         color:
+                      //                                             kLightColor),
+                      //                               ).tr(),
+                      //                             ),
+                      //                           Padding(
+                      //                             padding: EdgeInsets.symmetric(
+                      //                                 vertical: 5.0),
+                      //                             child: Divider(),
+                      //                           ),
+                      //                         ],
+                      //                       );
+                      //                     },
+                      //                   ),
+                      //                 ),
+                      //                 SizedBox(
+                      //                     height: screenSize.height * 0.02),
+                      //                 Container(
+                      //                   decoration: BoxDecoration(
+                      //                       border: Border.all(),
+                      //                       borderRadius:
+                      //                           BorderRadius.circular(5.0)),
+                      //                   child: Row(
+                      //                     children: [
+                      //                       Expanded(
+                      //                         flex: 2,
+                      //                         child: Container(
+                      //                           padding: EdgeInsets.symmetric(
+                      //                               horizontal: 10.0),
+                      //                           child: TextFormField(
+                      //                             decoration: InputDecoration(
+                      //                               hintText:
+                      //                                   'Enter Coupon Code'
+                      //                                       .tr(),
+                      //                               border: InputBorder.none,
+                      //                             ),
+                      //                           ),
+                      //                         ),
+                      //                       ),
+                      //                       Expanded(
+                      //                         child: Container(
+                      //                           color: Colors.blueGrey,
+                      //                           child: FlatButton(
+                      //                             padding: EdgeInsets.all(15.0),
+                      //                             child: Text(
+                      //                               'APPLY',
+                      //                               style: TextStyle(
+                      //                                   color: Colors.white),
+                      //                             ).tr(),
+                      //                             color: Colors.blueGrey,
+                      //                             onPressed: () {},
+                      //                           ),
+                      //                         ),
+                      //                       )
+                      //                     ],
+                      //                   ),
+                      //                 ),
+                      //                 SizedBox(height: 30.0),
+                      //                 if (expiredOrSoldDishes.length > 0)
+                      //                   Container(
+                      //                     padding: EdgeInsets.symmetric(
+                      //                         horizontal: 10.0, vertical: 10.0),
+                      //                     color: Colors.red.shade50,
+                      //                     child: Column(
+                      //                       children: [
+                      //                         Text(
+                      //                           'This cart contains sold or closed items, please clear them before proceeding',
+                      //                           style:
+                      //                               theme.textTheme.bodyText1,
+                      //                           textAlign: TextAlign.center,
+                      //                         ),
+                      //                         TextButton(
+                      //                           onPressed: () {
+                      //                             _clearExpiredOrSoldDishes(
+                      //                                 expiredOrSoldDishes,
+                      //                                 _cartData);
+                      //                           },
+                      //                           child: Text('Clear'),
+                      //                         )
+                      //                       ],
+                      //                     ),
+                      //                   ),
+                      //                 SizedBox(height: 30.0),
+                      //                 _cartData.currency != null && gst != null
+                      //                     ? Column(
+                      //                         children: [
+                      //                           Row(
+                      //                             children: [
+                      //                               Spacer(),
+                      //                               Text(
+                      //                                 'Cart Value:',
+                      //                                 style: theme
+                      //                                     .textTheme.headline3
+                      //                                     .copyWith(
+                      //                                         color:
+                      //                                             kLightColor),
+                      //                               ).tr(),
+                      //                               SizedBox(width: 20.0),
+                      //                               Text(
+                      //                                 '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
+                      //                                 style: theme
+                      //                                     .textTheme.headline3,
+                      //                               )
+                      //                             ],
+                      //                           ),
+                      //                           if (_cartData.deliveryCharge >
+                      //                               0)
+                      //                             Row(
+                      //                               children: [
+                      //                                 Spacer(),
+                      //                                 Text(
+                      //                                   'Delivery Charge:',
+                      //                                   style: theme
+                      //                                       .textTheme.headline3
+                      //                                       .copyWith(
+                      //                                           color:
+                      //                                               kLightColor),
+                      //                                 ).tr(),
+                      //                                 SizedBox(width: 20.0),
+                      //                                 Text(
+                      //                                   '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
+                      //                                   style: theme.textTheme
+                      //                                       .headline3,
+                      //                                 )
+                      //                               ],
+                      //                             ),
+                      //                           if (gst != null)
+                      //                             Row(
+                      //                               children: [
+                      //                                 Spacer(),
+                      //                                 Text(
+                      //                                   'GST (${gst ?? ''}%):',
+                      //                                   style: theme
+                      //                                       .textTheme.headline3
+                      //                                       .copyWith(
+                      //                                           color:
+                      //                                               kLightColor),
+                      //                                 ),
+                      //                                 SizedBox(width: 20.0),
+                      //                                 Text(
+                      //                                   '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
+                      //                                       '',
+                      //                                   style: theme.textTheme
+                      //                                       .headline3,
+                      //                                 )
+                      //                               ],
+                      //                             ),
+                      //                           if (gst != null &&
+                      //                               _cartData != null)
+                      //                             Row(
+                      //                               children: [
+                      //                                 Spacer(),
+                      //                                 Text(
+                      //                                   'Total Amount:',
+                      //                                   style: theme.textTheme
+                      //                                       .bodyText1,
+                      //                                 ).tr(),
+                      //                                 SizedBox(width: 20.0),
+                      //                                 Text(
+                      //                                   '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
+                      //                                       '',
+                      //                                   style: theme.textTheme
+                      //                                       .headline3,
+                      //                                 )
+                      //                               ],
+                      //                             ),
+                      //                         ],
+                      //                       )
+                      //                     : Center(
+                      //                         child:
+                      //                             CircularProgressIndicator()),
+                      //                 SizedBox(height: 30.0),
+                      //                 if (gst != null)
+                      //                   Center(
+                      //                     child: LargeButton(
+                      //                       text: 'ONLINE PAYMENT'.tr(),
+                      //                       color: theme.primaryColor,
+                      //                       onPressed: () async {
+                      //                         List<DishModel>
+                      //                             expiredAndSoldList =
+                      //                             expiredOrSoldItems(cart);
+                      //                         if (_cartData.currency != null) {
+                      //                           if (expiredAndSoldList.length >
+                      //                               0) {
+                      //                             _showWarningAlert();
+                      //                           } else {
+                      //                             bool isValidate =
+                      //                                 await validateCart(cart);
+                      //                             if (isValidate) {
+                      //                               _initiatePayment(
+                      //                                   _cartData.currency,
+                      //                                   customerData,
+                      //                                   _cartData
+                      //                                       .deliveryAddressData);
+                      //                             } else {
+                      //                               _showWarningAlert();
+                      //                             }
+                      //                           }
+                      //                         } else {
+                      //                           Toast.show(
+                      //                               'Something went wrong, please clear the cart and try again',
+                      //                               context,
+                      //                               duration:
+                      //                                   Toast.LENGTH_LONG);
+                      //                         }
+                      //                       },
+                      //                     ),
+                      //                   ),
+                      //                 SizedBox(height: 20.0),
+                      //                 if (gst != null)
+                      //                   Center(
+                      //                     child: LargeButton(
+                      //                       text: 'CASH ON DELIVERY'.tr(),
+                      //                       color: theme.primaryColor,
+                      //                       onPressed: () async {
+                      //                         if (_cartData.currency != null) {
+                      //                           if (expiredOrSoldItems(cart).length > 0) {
+                      //                             _showWarningAlert();
+                      //                           } else {
+                      //                             bool isValidate = await validateCart(cart);
+                      //                             if (isValidate) {
+                      //                               _confirmCOD(context, _cartData, customerData, _cartData.deliveryAddressData);
+                      //                             } else {
+                      //                               _showWarningAlert();
+                      //                             }
+                      //                           }
+                      //                         } else {
+                      //                           Toast.show(
+                      //                               'Something went wrong, please clear the cart and try again',
+                      //                               context,
+                      //                               duration:
+                      //                                   Toast.LENGTH_LONG);
+                      //                         }
+                      //                       },
+                      //                     ),
+                      //                   ),
+                      //                 SizedBox(
+                      //                     height: screenSize.height * 0.02),
+                      //               ],
+                      //             ),
+                      //           )
+                      //         : Center(
+                      //             child: Padding(
+                      //               padding: const EdgeInsets.only(top: 50.0),
+                      //               child: Column(
+                      //                 children: [
+                      //                   Container(
+                      //                     width: screenSize.width * 0.7,
+                      //                     child: Image.asset(
+                      //                         'assets/images/empty_cart.png'),
+                      //                   ),
+                      //                   SizedBox(height: 20.0),
+                      //                   Text(
+                      //                     'Your cart is empty',
+                      //                     style: TextStyle(fontSize: 20.0),
+                      //                   ).tr(),
+                      //                   SizedBox(height: 20.0),
+                      //                 ],
+                      //               ),
+                      //             ),
+                      //           );
+                      //   },
+                      // ),
                     ),
                   ],
                 ),

@@ -91,7 +91,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.white),
-        title: Text('Dashboard'.tr()),
+        title: Text('Dashboard $chefData'.tr()),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
