@@ -11,6 +11,7 @@ import 'package:foodapp_master/components/upload_box.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
+import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
@@ -96,11 +97,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   //////////
   DateTime selectedOrderCloseTime;
   DateTime selectedSupplyStartTime;
+  var chefData;
 
   initState() {
     super.initState();
     _getUserData();
     _getTemplates();
+    chefData = Provider.of<ChefDataProvider>(context,listen: false).chefData;
   }
 
   String selectedUnit;
@@ -1028,6 +1031,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     final Size screenSize = MediaQuery.of(context).size;
     final double commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: (){
+          print(chefData);
+        },
+      ),
       appBar: AppBar(
         centerTitle: true,
         title: Text('Add Supplies').tr(),

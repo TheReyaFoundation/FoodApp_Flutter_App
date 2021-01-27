@@ -11,6 +11,7 @@ import 'screens/select_role_screen/select_role_screen.dart';
 import 'screens/splash_screen/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
+import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:foodapp_master/services/local_notification.dart';
 import 'package:foodapp_master/providers/theme_color_provider.dart';
@@ -65,6 +66,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CartData()),
         ChangeNotifierProvider(create: (_) => CricviewHomeProvider()),
         ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
+        ChangeNotifierProvider(create: (_) => ChefDataProvider()),
       ],
       child: Consumer<ThemeColorProvider>(builder: (context, themeData, child) {
         return MaterialApp(

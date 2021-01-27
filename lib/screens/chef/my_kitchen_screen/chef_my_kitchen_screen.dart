@@ -11,6 +11,7 @@ import 'package:foodapp_master/screens/chef/my_kitchen_screen/components/menu_it
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toast/toast.dart';
+import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:provider/provider.dart';
@@ -36,7 +37,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   void initState() {
     super.initState();
     _fetchDishes();
-    var chefData = context.watch<ChefDataProvider>().chefData;
+    // var chefData = context.watch<ChefDataProvider>().chefData;
   }
 
   Future<String> getUserId() async {
