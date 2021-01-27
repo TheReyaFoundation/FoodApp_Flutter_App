@@ -37,4 +37,14 @@ class PreferenceUtils {
     var prefs = await _instance;
     return prefs?.setDouble(key, value) ?? Future.value(false);
   }
+
+  static int getInt(String key, [String defValue]) {
+    return _prefsInstance.getInt(key) ?? defValue ?? null;
+  }
+
+  static Future<void> setInt(String key, int value) async {
+    var prefs = await _instance;
+    prefs?.setInt(key, value);
+  }
+
 }

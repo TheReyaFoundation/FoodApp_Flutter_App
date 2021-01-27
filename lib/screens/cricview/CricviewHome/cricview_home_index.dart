@@ -4,6 +4,10 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:foodapp_master/providers/theme_color_provider.dart';
+import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/cricview/CricviewHome/api_handler.dart';
 import 'package:foodapp_master/models/cric_view_home_model.dart';
 import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
@@ -17,7 +21,8 @@ import 'package:foodapp_master/providers/cricview_home_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
 import 'package:foodapp_master/coming_soon.dart';
-import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 
 class CricViewHomeIndex extends StatefulWidget {
   @override
@@ -48,7 +53,6 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     final cricViewHomeProvider = Provider.of<CricviewHomeProvider>(context,listen: false);
-    
 
     return  isLoading ? Container(
         child: Center(child: Container(
@@ -455,7 +459,23 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                   BannerWidget(
                     assetName: "ad1.png",
                     onTap: (){
-                      Navigator.pushNamed(context, SelectRoleScreen.id);
+                      int userType = PreferenceUtils.getInt("userTypeForRole");
+                      // print()
+                      if(userType != userTypeBuyer && userType != userTypeSeller){
+                        Navigator.pushNamed(context, SelectRoleScreen.id);
+                      }else{
+                        if(userType == userTypeBuyer){
+                          context.read<ThemeColorProvider>().changeThemeColor('customer');
+                          customerPage(context);
+                        }else{
+                          context
+                              .read<ThemeColorProvider>()
+                              .changeThemeColor('chef');
+                          chefPage(context);
+                        }
+                      }
+
+
                     },
                   ),
 

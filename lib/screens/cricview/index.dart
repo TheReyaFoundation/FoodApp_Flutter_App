@@ -6,6 +6,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
 import 'package:foodapp_master/utilities/size_config.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:foodapp_master/providers/theme_color_provider.dart';
+import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
+
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:foodapp_master/utilities/constants.dart';
+import 'package:provider/provider.dart';
 
 class CricViewMainScreen extends StatefulWidget {
 
@@ -35,6 +41,7 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
+    // final colorProvider = Provider.of<>(context);
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
@@ -91,7 +98,21 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
         ],
         onTap: (index){
           if(index == 1){
-            Navigator.pushNamed(context, SelectRoleScreen.id);
+            int userType = PreferenceUtils.getInt("userTypeForRole");
+            print(userType == userTypeSeller);
+            if(userType != userTypeBuyer && userType != userTypeSeller){
+              Navigator.pushNamed(context, SelectRoleScreen.id);
+            }else{
+              if(userType == userTypeBuyer){
+                context.read<ThemeColorProvider>().changeThemeColor('customer');
+                customerPage(context);
+              }else{
+                context
+                    .read<ThemeColorProvider>()
+                    .changeThemeColor('chef');
+                chefPage(context);
+              }
+            }
           }else{
             setState(() {
               _selectedPage = index;

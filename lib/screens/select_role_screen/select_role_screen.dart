@@ -7,9 +7,20 @@ import 'package:provider/provider.dart';
 import 'package:foodapp_master/providers/theme_color_provider.dart';
 import 'package:foodapp_master/screens/select_role_screen/components/custom_divider.dart';
 import 'package:foodapp_master/screens/cricview/index.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:foodapp_master/utilities/constants.dart';
 
-class SelectRoleScreen extends StatelessWidget {
+class SelectRoleScreen extends StatefulWidget {
   static String id = 'select_role_screen';
+
+  @override
+  _SelectRoleScreenState createState() => _SelectRoleScreenState();
+}
+
+class _SelectRoleScreenState extends State<SelectRoleScreen> {
+
+
+
   @override
   Widget build(BuildContext context) {
     Intl.defaultLocale = 'en_US';
@@ -102,6 +113,7 @@ class SelectRoleScreen extends StatelessWidget {
                                   imagePath: 'assets/icons/buyer_icon.png',
                                   label: 'BUYER'.tr(),
                                   onPress: () {
+                                    PreferenceUtils.setInt("userTypeForRole", userTypeBuyer);
                                     context
                                         .read<ThemeColorProvider>()
                                         .changeThemeColor('customer');
@@ -117,6 +129,7 @@ class SelectRoleScreen extends StatelessWidget {
                                   imagePath: 'assets/icons/supplier_icon.png',
                                   label: 'SELLER'.tr(),
                                   onPress: () async {
+                                    PreferenceUtils.setInt("userTypeForRole", userTypeSeller);
                                     context
                                         .read<ThemeColorProvider>()
                                         .changeThemeColor('chef');

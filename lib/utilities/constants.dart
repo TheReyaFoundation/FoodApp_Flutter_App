@@ -32,3 +32,6 @@ const kInputTextStyle = TextStyle(
   fontSize: 20.0,
   fontWeight: FontWeight.w500,
 );
+
+const int userTypeBuyer = 0;
+const int userTypeSeller = 1;
