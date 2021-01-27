@@ -143,7 +143,7 @@ class MyApp extends StatelessWidget {
                   padding: EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
                   textTheme: ButtonTextTheme.primary)),
-          initialRoute:CricViewMainScreen.id,
+          initialRoute:SplashScreen.id,
           routes: {
             "test" : (_) =>  App(),
             SelectRoleScreen.id: (context) => SelectRoleScreen(),

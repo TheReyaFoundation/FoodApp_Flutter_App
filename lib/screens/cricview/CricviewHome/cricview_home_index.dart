@@ -513,7 +513,6 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                     assetName: "ad1.png",
                     onTap: (){
                       int userType = PreferenceUtils.getInt("userTypeForRole");
-                      // print()
                       if(userType != userTypeBuyer && userType != userTypeSeller){
                         Navigator.pushNamed(context, SelectRoleScreen.id);
                       }else{
@@ -631,7 +630,7 @@ class BannerWidget extends StatelessWidget {
       onTap: onTap,
       child: Container(
           margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 1),
-          height: SizeConfig.blockSizeVertical * 30,
+          height: SizeConfig.blockSizeVertical * 20,
           width: SizeConfig.screenWidth,
           color: Colors.white,
           child: Image.asset("assets/images/$assetName",fit: BoxFit.cover)

@@ -4,28 +4,33 @@ import 'package:foodapp_master/classes/intro_slides.dart';
 class OnBoardingSlides {
   List<Widget> slides = [
     IntroSlide(
-      imagePath: 'assets/images/onboarding/Onbarding1@3x.gif',
-      title: 'Homemade Food',
+      imagePath: 'assets/images/onboarding/Onboarding1@3x.png',
+      title: 'Biggest E-Mall in India',
       description:
-          'Discover local homebased Star Chefs in your neighborhood & let them do the cooking for you!',
+          'Biggest & only e-mall of India. We bring the best cricket Equipment at you doorstep',
     ),
     IntroSlide(
-      imagePath: 'assets/images/onboarding/Onbarding2@3x.gif',
-      title: 'Curbside Pickup',
+      imagePath: 'assets/images/onboarding/Onboarding2@3x.png',
+      title: 'News & Updates',
       description:
-          'Browse unique menus, order, pickup and sell food in your local community.',
+          'Follow LIVE Cricket score with Cricview',
     ),
     IntroSlide(
-      imagePath: 'assets/images/onboarding/Onbarding3@3x.gif',
-      title: 'Safety Precautions for you',
+      imagePath: 'assets/images/onboarding/Onboarding3@3x.png',
+      title: 'Come and Play',
       description:
-          'Eat Healthy & Eat Safe! Highly sanitized kitchens for a great meal!',
+          'Play cricket Tambola and win attractive cash prizes',
     ),
     IntroSlide(
-      imagePath: 'assets/images/onboarding/Onbarding4@3x.gif',
-      title: 'Unlimited Income',
+      imagePath: 'assets/images/onboarding/Onboarding4@3x.png',
+      title: 'Talent Hunt',
       description:
-          'Make Unlimited income by referring Chef’s, foodie\'s in your social network!',
+          "India's biggest Cricket Talent Hunt Register for it now to show your talent.",
+    ),
+    IntroSlide(
+      imagePath: 'assets/images/onboarding/Onboarding5@3x.png',
+      title: 'Academic',
+      description: "We connect & enroll you India and International academies with accredited ICC coach and a member of Cricket Coaches India, Australia, New Zeland",
     ),
   ];
 }

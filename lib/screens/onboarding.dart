@@ -5,6 +5,7 @@ import 'package:foodapp_master/utilities/intro_slides.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'select_role_screen/select_role_screen.dart';
+import 'package:foodapp_master/screens/cricview/index.dart';
 
 class OnBoarding extends StatefulWidget {
   static String id = 'on_boarding_screen';
@@ -119,7 +120,7 @@ class _OnBoardingState extends State<OnBoarding> {
                       onPressed: () {
                         _setHasSeenCustomerIntroFlag();
                         Navigator.pushNamedAndRemoveUntil(
-                            context, SelectRoleScreen.id, (route) => false);
+                            context, CricViewMainScreen.id, (route) => false);
                       },
                       child: Text(
                         'Get Started',

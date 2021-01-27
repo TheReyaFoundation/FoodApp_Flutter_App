@@ -49,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
               ),
               Image.asset(
-                'assets/icons/logo.png',
+                'assets/images/splash_image.png',
               ),
               SpinKitWanderingCubes(
                 color: Colors.orange,
