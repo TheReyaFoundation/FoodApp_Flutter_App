@@ -125,92 +125,70 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                 width: screenSize.width,
                                                 child: Column(
                                                   mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Row(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Container(
-                                                            height: screenSize
-                                                                    .height /
-                                                                9,
-                                                            width: screenSize
-                                                                    .width /
-                                                                4,
-                                                            child: Image.asset(
-                                                              'assets/images/no-dish-image-customer.png',
-                                                              fit: BoxFit.fill,
-                                                            )),
-                                                        SizedBox(
-                                                          width: 20,
-                                                        ),
-                                                        Expanded(
-                                                          child: Container(
-                                                            child: Column(
-                                                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                              children: [
-                                                                // Text(
-                                                                //   camelize('Product '),
-                                                                //   style: theme
-                                                                //       .textTheme
-                                                                //       .headline1,
-                                                                // ),
-                                                                // Text(
-                                                                //   camelize('Seller Name'),
-                                                                //   style: theme
-                                                                //       .textTheme
-                                                                //       .headline3,
-                                                                // ),
-                                                                RichText(
-                                                                  text: TextSpan(
-                                                                    text:
-                                                                        'Order ID:\n',
-                                                                    style: theme
-                                                                        .textTheme
-                                                                        .headline3
-                                                                        .copyWith(
-                                                                            color:
-                                                                                kLightColor),
-                                                                    children: <
-                                                                        TextSpan>[
-                                                                      TextSpan(
-                                                                        text:
-                                                                            '${data[index].userOrderId}',
-                                                                        style: theme.textTheme.headline2,
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                                RichText(
-                                                                  text: TextSpan(
-                                                                    text:
-                                                                        'Status\n',
-                                                                    style: theme
-                                                                        .textTheme
-                                                                        .headline3
-                                                                        .copyWith(
-                                                                            color:
-                                                                                kLightColor),
-                                                                    children: <
-                                                                        TextSpan>[
-                                                                      TextSpan(
-                                                                        text: '${ _orderStatus(
-                                                                            data[index]
-                                                                                .orderStatus)}',
-                                                                        style: theme.textTheme.headline2.copyWith(color: _getStatusColor(
-                                                                            data[index]
-                                                                                .orderStatus) ),
-                                                                        ),
-                                                                    ],
-                                                                  ),
+                                                    Container(
+                                                      child: Column(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          // Text(
+                                                          //   camelize('Product '),
+                                                          //   style: theme
+                                                          //       .textTheme
+                                                          //       .headline1,
+                                                          // ),
+                                                          // Text(
+                                                          //   camelize('Seller Name'),
+                                                          //   style: theme
+                                                          //       .textTheme
+                                                          //       .headline3,
+                                                          // ),
+                                                          RichText(
+                                                            text: TextSpan(
+                                                              text:
+                                                                  'Order ID:\n',
+                                                              style: theme
+                                                                  .textTheme
+                                                                  .headline3
+                                                                  .copyWith(
+                                                                      color:
+                                                                          kLightColor),
+                                                              children: <
+                                                                  TextSpan>[
+                                                                TextSpan(
+                                                                  text:
+                                                                      '${data[index].userOrderId}',
+                                                                  style: theme.textTheme.headline2,
                                                                 ),
                                                               ],
                                                             ),
                                                           ),
-                                                        ),
-                                                      ],
+                                                          RichText(
+                                                            text: TextSpan(
+                                                              text:
+                                                                  'Status\n',
+                                                              style: theme
+                                                                  .textTheme
+                                                                  .headline3
+                                                                  .copyWith(
+                                                                      color:
+                                                                          kLightColor),
+                                                              children: <
+                                                                  TextSpan>[
+                                                                TextSpan(
+                                                                  text: '${ _orderStatus(
+                                                                      data[index]
+                                                                          .orderStatus)}',
+                                                                  style: theme.textTheme.headline2.copyWith(color: _getStatusColor(
+                                                                      data[index]
+                                                                          .orderStatus) ),
+                                                                  ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
                                                     ),
                                                     // SizedBox(
                                                     //   height: SizeConfig.blockSizeVertical * 1,
