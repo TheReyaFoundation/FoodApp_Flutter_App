@@ -97,7 +97,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   //////////
   DateTime selectedOrderCloseTime;
   DateTime selectedSupplyStartTime;
-  var chefData;
+  User chefData;
 
   initState() {
     super.initState();
@@ -105,6 +105,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _getTemplates();
     chefData = Provider.of<ChefDataProvider>(context,listen: false).chefData;
   }
+
+
 
   String selectedUnit;
 
@@ -838,8 +840,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       "isCodAvailable" : _isCODAvailable,
       "itemColor" : _itemColor,
       "ageGroup": _ageGroup,
-      "sellerName": "sellerName from api" ,//todo
-      "appId" : "cricview_ecom"
+      "sellerName": "${_userData.fullName}" ,
+      "appId" : "cricview_ecom",
+
     };
     print(postBody);
     return postBody;
@@ -1031,11 +1034,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     final Size screenSize = MediaQuery.of(context).size;
     final double commission = context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: (){
-          print(chefData);
-        },
-      ),
       appBar: AppBar(
         centerTitle: true,
         title: Text('Add Supplies').tr(),

@@ -735,7 +735,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
   }
 
   //This is the final post body to be sent
-  Future<Map> _postBody() async {
+  Future<Map> _postBody(commission) async {
     var servingCount;
 
     if (item.servingArea == 'global') {
@@ -744,10 +744,6 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       servingCount = _localServeCount;
     }
 
-    double itemPriceWithCommission = ((int.parse(itemMRP) *
-                context.read<GstAndCommissionProvider>().commission) /
-            100) +
-        int.parse(itemMRP);
 
     Map postBody = {
       "productOfferingId": item.productOfferingId,
@@ -756,7 +752,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       "productStatus": item.productStatus,
       'productName': _itemName,
       'price': itemMRP,
-      'priceWithCommission': itemPriceWithCommission.toString(),
+      'priceWithCommission': totalPriceWithCommission(sellingPrice, commission),
       'itemPriceType': _selectedPriceType,
       'servingArea': item.servingArea,
       'servingCount': itemCount,
@@ -778,15 +774,16 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       'deliveryCharge': _deliveryCharge,
       'deliveryDistance': _deliveryDistance,
       'publishStatus': publishStatus,
+      "sellerName": "${_userData.fullName}"
     };
     return postBody;
   }
 
-  void _updateitem() async {
+  void _updateitem(commission) async {
     setState(() {
       _loading = true;
     });
-    Map postBody = await _postBody();
+    Map postBody = await _postBody(commission);
     DishModel updateditem =
         await Dish().update(postBody: postBody, dishId: item.productOfferingId);
     if (updateditem != null) {
@@ -836,13 +833,13 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
     );
   }
 
-  LargeButton _buildSubmitButton() {
+  LargeButton _buildSubmitButton(commission) {
     return LargeButton(
       onPressed: () async {
         if (_updateitemFormKey.currentState.validate()) {
           _updateitemFormKey.currentState.save();
 
-          _updateitem();
+          _updateitem(commission);
         } else {
           setState(() {
             _message = 'Please fill the required details';
@@ -1092,7 +1089,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                     _buildPublishDropdownInput(theme),
                     SizedBox(height: 20.0),
                     Center(
-                      child: _buildSubmitButton(),
+                      child: _buildSubmitButton(commission),
                     ),
                     SizedBox(height: 20.0),
                     Center(
