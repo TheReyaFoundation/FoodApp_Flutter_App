@@ -113,7 +113,7 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
             child: _image != null
                 ? FadeInImage(
                     fit: BoxFit.cover,
-                    placeholder: AssetImage('assets/images/no-image.png'),
+                    placeholder: AssetImage('assets/images/loading-dish-image-customer.png'),
                     image: MemoryImage(_image),
                   )
                 : Image.asset('assets/images/no-image.png', fit: BoxFit.cover),

@@ -289,60 +289,60 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                     SizedBox(
                                                       height: SizeConfig.blockSizeVertical * 3,
                                                     ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceAround,
-                                                      children: [
-                                                        FlatButton(
-                                                          color: Colors.purple,
-                                                          padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
-                                                          onPressed: () {
-                                                            Navigator.push(
-                                                                context,
-                                                                MaterialPageRoute(
-                                                                builder: (context) => AddReview()));
-                                                          },
-                                                          child: Center(
-                                                            child: Text(
-                                                              'Add Review',
-                                                              style:
-                                                                  TextStyle(
-                                                                fontSize:
-                                                                    blockSize *
-                                                                        1.8,
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        OutlineButton(
-                                                          padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
-                                                          onPressed: () {
-                                                            Navigator.push(
-                                                                context,
-                                                                MaterialPageRoute(
-                                                                    builder: (context) => Return()));
-                                                          },
-                                                          child: Center(
-                                                            child: Text(
-                                                              'Return Product',
-                                                              style:
-                                                                  TextStyle(
-                                                                fontSize:
-                                                                    blockSize *
-                                                                        1.8,
-                                                                color: Colors
-                                                                    .purple,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          disabledBorderColor: Colors.purple,
-                                                          highlightedBorderColor: Colors.purple,
-                                                        ),
-                                                      ],
-                                                    ),
+                                                    // Row(
+                                                    //   mainAxisAlignment:
+                                                    //       MainAxisAlignment
+                                                    //           .spaceAround,
+                                                    //   children: [
+                                                    //     FlatButton(
+                                                    //       color: Colors.purple,
+                                                    //       padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                    //       onPressed: () {
+                                                    //         Navigator.push(
+                                                    //             context,
+                                                    //             MaterialPageRoute(
+                                                    //             builder: (context) => AddReview()));
+                                                    //       },
+                                                    //       child: Center(
+                                                    //         child: Text(
+                                                    //           'Add Review',
+                                                    //           style:
+                                                    //               TextStyle(
+                                                    //             fontSize:
+                                                    //                 blockSize *
+                                                    //                     1.8,
+                                                    //             color: Colors
+                                                    //                 .white,
+                                                    //           ),
+                                                    //         ),
+                                                    //       ),
+                                                    //     ),
+                                                    //     OutlineButton(
+                                                    //       padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                    //       onPressed: () {
+                                                    //         Navigator.push(
+                                                    //             context,
+                                                    //             MaterialPageRoute(
+                                                    //                 builder: (context) => Return()));
+                                                    //       },
+                                                    //       child: Center(
+                                                    //         child: Text(
+                                                    //           'Return Product',
+                                                    //           style:
+                                                    //               TextStyle(
+                                                    //             fontSize:
+                                                    //                 blockSize *
+                                                    //                     1.8,
+                                                    //             color: Colors
+                                                    //                 .purple,
+                                                    //           ),
+                                                    //         ),
+                                                    //       ),
+                                                    //       disabledBorderColor: Colors.purple,
+                                                    //       highlightedBorderColor: Colors.purple,
+                                                    //     ),
+                                                    //   ],
+                                                    // ),
                                                   ],
                                                 ),
                                               ),

@@ -10,6 +10,9 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/components/small_chip.dart';
 import 'package:timelines/timelines.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
+import 'addReview.dart';
+import 'return.dart';
 
 class ShowQRScreen extends StatelessWidget {
   final String userOrderId;
@@ -65,6 +68,7 @@ class ShowQRScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
+    SizeConfig().init(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: SafeArea(
@@ -141,7 +145,8 @@ class ShowQRScreen extends StatelessWidget {
                                     DishModel dish = snapshot.data;
                                     var dishData = orders[0].values.toList();
                                     return Container(
-                                      width: screenSize.width * 0.8,
+                                      // width: screenSize.width * 0.8,
+                                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
                                       child: Column(
                                         children: [
                                           Row(
@@ -164,6 +169,61 @@ class ShowQRScreen extends StatelessWidget {
                                                   _openMap(dish);
                                                 },
                                               )
+
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment
+                                                .spaceAround,
+                                            children: [
+                                              FlatButton(
+                                                color: Colors.purple,
+                                                padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                onPressed: () {
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) => AddReview(dish)));
+                                                },
+                                                child: Center(
+                                                  child: Text(
+                                                    'Add Review',
+                                                    style:
+                                                    TextStyle(
+                                                      fontSize:
+                                                      SizeConfig.blockSizeVertical *
+                                                          1.8,
+                                                      color: Colors
+                                                          .white,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              OutlineButton(
+                                                padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                onPressed: () {
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) => Return()));
+                                                },
+                                                child: Center(
+                                                  child: Text(
+                                                    'Return Product',
+                                                    style:
+                                                    TextStyle(
+                                                      fontSize:
+                                                      SizeConfig.blockSizeVertical *
+                                                          1.8,
+                                                      color: Colors
+                                                          .purple,
+                                                    ),
+                                                  ),
+                                                ),
+                                                disabledBorderColor: Colors.purple,
+                                                highlightedBorderColor: Colors.purple,
+                                              ),
                                             ],
                                           ),
                                           Divider(),

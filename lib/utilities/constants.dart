@@ -35,3 +35,5 @@ const kInputTextStyle = TextStyle(
 
 const int userTypeBuyer = 0;
 const int userTypeSeller = 1;
+
+String createReviewUrl = kApiBaseUrl + "/createreview?appId=cricview_ecom";
