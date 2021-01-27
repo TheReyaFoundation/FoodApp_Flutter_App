@@ -24,6 +24,9 @@ import 'package:latlong/latlong.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerCartScreen extends StatefulWidget {
+
+  static String id = "/customer_cart_screen";
+
   @override
   _CustomerCartScreenState createState() => _CustomerCartScreenState();
 }
@@ -537,6 +540,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final double gst = context.watch<GstAndCommissionProvider>().gst;
     final _cartData = Provider.of<CartData>(context);
     final globalDishProvider = context.watch<GlobalDishProvider>();
+
 
     // var cart = [];
     if (_cartData == null) {

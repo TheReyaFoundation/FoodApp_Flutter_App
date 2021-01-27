@@ -96,9 +96,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                 color: Colors.white,
               ),
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) {
-                  return CustomerCartScreen();
-                }));
+                Navigator.pushNamed(context,CustomerCartScreen.id);
               },
             )
           ],
@@ -423,10 +421,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                   GestureDetector(
                     onTap: () {
                       _addToCart(widget.dish);
-                      Navigator.push(context,
-                          MaterialPageRoute(builder: (_) {
-                        return CustomerCartScreen();
-                      }));
+                      Navigator.pushNamed(context,CustomerCartScreen.id);
                     },
                     child: Container(
                       width: pWidth / 2,

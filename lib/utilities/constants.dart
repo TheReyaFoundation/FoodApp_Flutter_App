@@ -36,5 +36,6 @@ const kInputTextStyle = TextStyle(
 const int userTypeBuyer = 0;
 const int userTypeSeller = 1;
 
-String createReviewUrl = "https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release/createreview?appId=cricview_ecom";
+String createReviewUrl = "$kApiBaseUrl/createreview?appId=cricview_ecom";
 String getReviewForProductId(String productId) => kApiBaseUrl + "/getReviewByProductId/$productId?appId=cricview_ecom";
+String updateCourierStatus(String orderId) => kApiBaseUrl + "/order/updateOrder/$orderId?appId=cricview_ecom";

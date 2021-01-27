@@ -109,13 +109,13 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                     if(i.imgName == "score_card"){
                       return Container(
                         color: Colors.white,
-                        height: SizeConfig.blockSizeVertical * 30,
+                        height: SizeConfig.blockSizeVertical * 28,
                         child: Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Container(
-                                height:SizeConfig.blockSizeVertical * 25,
+                                height:SizeConfig.blockSizeVertical * 20,
                                 decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.only(topRight: Radius.circular(12),topLeft: Radius.circular(12))
@@ -396,37 +396,24 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                   ),
 
                   Container(
-                    margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 2,),
-                    child: CarouselSlider(
-                      options: CarouselOptions(
-                        height: 200.0,
-                        aspectRatio: 16/9,
-                        viewportFraction: 0.80,
-                        initialPage: 0,
-                        autoPlay: true,
-                        autoPlayInterval: Duration(seconds: 5),
-                        autoPlayAnimationDuration: Duration(seconds: 1),
-                        autoPlayCurve: Curves.fastOutSlowIn,
-                        enlargeCenterPage: true,
-                      ),
-                      items: cricViewHomeProvider.getListOfVideos.map((i) {
+                    height: 200,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: cricViewHomeProvider.getListOfVideos.map((i) {
                         return Builder(
                           builder: (BuildContext context) {
                             return GestureDetector(
                               onTap: (){
-                                // print(i.url);
-                                // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) {
-                                //   return WebviewScreen("https://www.instagram.com/p/CKGioysHJhk");
-                                // }));
                                 launch(i.url);
                               },
                               child: Stack(
                                 children: [
                                   ClipRRect(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(6),
                                     child: Container(
-                                      width: SizeConfig.blockSizeHorizontal * 100,
-                                      height: SizeConfig.blockSizeVertical * 30,
+                                      width: SizeConfig.blockSizeHorizontal * 40,
+                                      height: SizeConfig.blockSizeVertical * 20,
+                                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 2),
                                       decoration: BoxDecoration(
                                           color: Colors.black,
                                           gradient: LinearGradient(
@@ -438,15 +425,24 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                                             end:  FractionalOffset(0.0, 1.0),
                                             stops: [0.0, 1.0],
                                           ),
-                                          borderRadius: BorderRadius.circular(12)
+                                          borderRadius: BorderRadius.circular(6)
                                       ),
-                                      child: Image.network("${i.urlToImage}",),
+                                      child: Stack(
+                                        children: [
+                                          Image.network("${i.urlToImage}",fit: BoxFit.fill,
+                                            width: SizeConfig.blockSizeHorizontal * 40,
+                                            height: SizeConfig.blockSizeVertical * 20,
+                                          ),
+                                          Center(
+                                            child: Image.asset("assets/icons/youtube.png",
+                                              width: SizeConfig.blockSizeHorizontal *10,
+                                            ),
+                                          )
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                  Center(
-                                    child: Image.asset("assets/icons/youtube.png",
-                                      width: SizeConfig.blockSizeHorizontal *15,),
-                                  )
+
                                 ],
                               ),
                             );
@@ -455,6 +451,63 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                       }).toList(),
                     ),
                   ),
+
+                  // Container(
+                  //   margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 2,),
+                  //   child: CarouselSlider(
+                  //     options: CarouselOptions(
+                  //       height: 200.0,
+                  //       aspectRatio: 16/9,
+                  //       viewportFraction: 0.80,
+                  //       initialPage: 0,
+                  //       autoPlay: true,
+                  //       autoPlayInterval: Duration(seconds: 5),
+                  //       autoPlayAnimationDuration: Duration(seconds: 1),
+                  //       autoPlayCurve: Curves.fastOutSlowIn,
+                  //       enlargeCenterPage: true,
+                  //     ),
+                  //     items: cricViewHomeProvider.getListOfVideos.map((i) {
+                  //       return Builder(
+                  //         builder: (BuildContext context) {
+                  //           return GestureDetector(
+                  //             onTap: (){
+                  //               launch(i.url);
+                  //             },
+                  //             child: Stack(
+                  //               children: [
+                  //                 ClipRRect(
+                  //                   borderRadius: BorderRadius.circular(12),
+                  //                   child: Container(
+                  //                     width: SizeConfig.blockSizeHorizontal * 100,
+                  //                     height: SizeConfig.blockSizeVertical * 30,
+                  //                     decoration: BoxDecoration(
+                  //                         color: Colors.black,
+                  //                         gradient: LinearGradient(
+                  //                           colors: [
+                  //                             Color.fromRGBO(62, 46, 213,1),
+                  //                             Color.fromRGBO(212, 14, 81,1),
+                  //                           ],
+                  //                           begin: FractionalOffset(0.0, 0.0),
+                  //                           end:  FractionalOffset(0.0, 1.0),
+                  //                           stops: [0.0, 1.0],
+                  //                         ),
+                  //                         borderRadius: BorderRadius.circular(12)
+                  //                     ),
+                  //                     child: Image.network("${i.urlToImage}",),
+                  //                   ),
+                  //                 ),
+                  //                 Center(
+                  //                   child: Image.asset("assets/icons/youtube.png",
+                  //                     width: SizeConfig.blockSizeHorizontal *15,),
+                  //                 )
+                  //               ],
+                  //             ),
+                  //           );
+                  //         },
+                  //       );
+                  //     }).toList(),
+                  //   ),
+                  // ),
 
                   BannerWidget(
                     assetName: "ad1.png",

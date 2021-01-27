@@ -104,7 +104,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     super.initState();
     _getUserData();
     _getTemplates();
-    chefData = Provider.of<ChefDataProvider>(context,listen: false).chefData;
+    // chefData = Provider.of<ChefDataProvider>(context,listen: false).chefData;
   }
 
 

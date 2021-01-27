@@ -190,7 +190,7 @@ class _ChefAddMenuItemScreenUpdatedState extends State<ChefAddMenuItemScreenUpda
         setState(() => _loading = true);
         String uploadedImage = await UploadS3().uploadFile(
           filePicked: croppedFile,
-          productName: _dishNameInput.text,
+          // productName: _dishNameInput.text,
         );
         String imageKey =
             '${PreferenceUtils.getString('userId')}/${_dishNameInput.text}/$uploadedImage';
@@ -216,7 +216,7 @@ class _ChefAddMenuItemScreenUpdatedState extends State<ChefAddMenuItemScreenUpda
         setState(() => _loading = true);
         String uploadedImage = await UploadS3().uploadFile(
           filePicked: croppedFile,
-          productName: _dishNameInput.text,
+          // productName: _dishNameInput.text,
         );
         String imageKey =
             '${PreferenceUtils.getString('userId')}/${_dishNameInput.text}/$uploadedImage';

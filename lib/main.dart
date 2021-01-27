@@ -5,7 +5,9 @@ import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
 import 'package:foodapp_master/providers/cart_data.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:provider/provider.dart';
+import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
 import 'screens/chef/orders_list_screen/chef_orders_list.dart';
+import 'package:foodapp_master/providers/global_dish_provider.dart';
 import 'screens/chef/order_pickup_screen.dart';
 import 'screens/select_role_screen/select_role_screen.dart';
 import 'screens/splash_screen/splash_screen.dart';
@@ -67,6 +69,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CricviewHomeProvider()),
         ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
         ChangeNotifierProvider(create: (_) => ChefDataProvider()),
+        ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
       ],
       child: Consumer<ThemeColorProvider>(builder: (context, themeData, child) {
         return MaterialApp(
@@ -152,6 +155,7 @@ class MyApp extends StatelessWidget {
             OrderPickupScreen.id: (context) => OrderPickupScreen(),
             CricViewMainScreen.id : (_) => CricViewMainScreen(),
             ViewNewsScreen.id : (_) => ViewNewsScreen(),
+            CustomerCartScreen.id: (_) => CustomerCartScreen(),
             AllNewsScreen.id : (_) => AllNewsScreen(),
             PackageDeliveryTrackingPage.id : (_) => PackageDeliveryTrackingPage(),
             ComingSoon.id : (_) => ComingSoon(),
