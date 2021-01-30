@@ -8,6 +8,7 @@ import 'package:foodapp_master/components/small_chip.dart';
 import 'package:foodapp_master/screens/chef/orders_list_screen/components/item_details.dart';
 import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:foodapp_master/screens/track_orders.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 
 class ChefOrdersList extends StatelessWidget {
   static String id = 'chef_orders_list';
@@ -65,6 +66,7 @@ class ChefOrdersList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(

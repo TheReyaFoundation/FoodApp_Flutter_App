@@ -12,6 +12,7 @@ import 'package:foodapp_master/utilities/model_progress_hud.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toast/toast.dart';
 import 'package:foodapp_master/providers/chef_data_provider.dart';
+import 'package:foodapp_master/utilities/size_config.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:provider/provider.dart';
@@ -186,6 +187,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     var chefData = context.watch<ChefDataProvider>().chefData;
+    SizeConfig().init(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,

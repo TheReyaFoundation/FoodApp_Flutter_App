@@ -248,12 +248,12 @@ class _ReturnState extends State<Return> {
           Builder(
             builder: (BuildContext context) {
               return Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Center(
                   child: RaisedButton(
                     padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
                     onPressed: (){
-                      final snackBar = SnackBar(content: Text('Service not available yet'));
+                      final snackBar = SnackBar(content: Text('Service not available yet.\nPlease Email us at cricview15@gmail.com for further enquiry.'));
                       Scaffold.of(context).showSnackBar(snackBar);
                     },
                     child: Center(

@@ -61,11 +61,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     'Per Half Dozen'
   ];
   List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
+  List<String> _listOfAges = ["Under 10", "Under 14", "Under 16","Under 19","Under 23","Others"];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName;
   String _itemColor;
-  String _ageGroup;
+  String _ageGroup = "Under 23";
   String _dishPrice;
   String _selectedPriceType;
   bool _isLocalSelected = false;
@@ -89,6 +90,42 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   // String itemColor;
   // String ageGroup;
 
+
+  DropdownButtonFormField _buildDropdownInput(List<String> list,String mValue) {
+    return DropdownButtonFormField<String>(
+      isExpanded: true,
+      hint: Text(
+        'Select From Here'.tr(),
+        style: Theme.of(context).textTheme.bodyText1,
+      ),
+      validator: (value) {
+        if (value == null) {
+          return 'Please Select Age Group'.tr();
+        }
+        return null;
+      },
+      items: list
+          .map((data) => DropdownMenuItem(
+          value: data,
+          child: Text(
+            data ?? '',
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyText1,
+          )))
+          .toList(),
+      value: mValue,
+      onChanged: (value) {
+        setState(() {
+          mValue = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          mValue = value;
+        });
+      },
+    );
+  }
   List<String> _imagesList = [];
 
   List<String> _imagesForDisplay = [];
@@ -104,7 +141,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     super.initState();
     _getUserData();
     _getTemplates();
-    // chefData = Provider.of<ChefDataProvider>(context,listen: false).chefData;
+    Provider.of<GstAndCommissionProvider>(context,listen: false).getData();
   }
 
 
@@ -332,8 +369,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return null;
       },
       decoration: InputStyle.textFieldStyle(
-        hintTextStr: 'Count'.tr(),
-        labelTextStr: 'Count'.tr(),
+        hintTextStr: 'Inventory Count'.tr(),
+        labelTextStr: 'Inventory Count'.tr(),
       ),
       onSaved: (value) {
         setState(() {
@@ -352,7 +389,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           return 'Please enter the item amount';
         }
         else if(int.parse(value)>=int.parse(itemMRP)){
-          return 'Selling Price can\'t be greater than MRP';
+          return 'Selling Price has to be less than MRP';
         }
         return null;
       },
@@ -1026,7 +1063,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   }
 
   String totalPriceWithCommission(String dishPrice, commission) {
-    if (dishPrice != '') {
+    if (dishPrice != '' ) {
+      print("_dishPrice $_dishPrice");
       var total = int.parse(dishPrice) - ((int.parse(dishPrice) * commission) / 100);
       return total.toString();
     } else {
@@ -1224,7 +1262,14 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         _buildSupplyLocationDropdownInput(screenSize, theme),
                         SizedBox(height: 20.0),
                         _buildItemColor(theme),
-                        _buildAgeGroup(theme),
+                        // _buildAgeGroup(theme),
+                        SizedBox(height: 20.0),
+                        Text(
+                          'Select Age Group'.tr(),
+                          style: theme.textTheme.bodyText1,
+                        ),
+                        SizedBox(height: 10.0),
+                        _buildDropdownInput(_listOfAges,_ageGroup),
                         _buildDescriptionInput(theme),
                         SizedBox(height: 10.0),
                         // _buildVegNonVegToggle(),

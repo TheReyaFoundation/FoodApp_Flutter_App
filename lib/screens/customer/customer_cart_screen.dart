@@ -848,7 +848,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     ).tr(),
                                     SizedBox(width: 20.0),
                                     Text(
-                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
+                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue)}',
+                                          // + _cartData.deliveryCharge).toStringAsFixed(2)}',
                                       style: theme
                                           .textTheme.headline3,
                                     )
@@ -908,7 +909,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                       ).tr(),
                                       SizedBox(width: 20.0),
                                       Text(
-                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
+                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue +   _cartData.deliveryCharge).toStringAsFixed(2)}' ??
                                             '',
                                         style: theme.textTheme
                                             .headline3,

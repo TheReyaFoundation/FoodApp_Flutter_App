@@ -67,6 +67,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
     _isHomeDelivery = item.isHomeDelivery == 'false' ? 'false' : 'true';
     _isCODAvailable = item.isCodAvailable;
     _getUserData();
+    Provider.of<GstAndCommissionProvider>(context,listen: false).getData();
   }
 
   final _updateitemFormKey = GlobalKey<FormState>();
@@ -339,12 +340,12 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
-          itemMRP = value;
+          sellingPrice = value;
         });
       },
       onSaved: (value) {
         setState(() {
-          itemMRP = value;
+          sellingPrice = value;
         });
       },
     );
@@ -763,6 +764,9 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
     } else {
       servingCount = _localServeCount;
     }
+    print(sellingPrice);
+    print(commission);
+    String dishPriceWithCommission = totalPriceWithCommission(sellingPrice, commission);
 
 
     Map postBody = {
@@ -772,7 +776,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
       "productStatus": item.productStatus,
       'productName': _itemName,
       'price': itemMRP,
-      'priceWithCommission': totalPriceWithCommission(sellingPrice, commission),
+      'priceWithCommission': dishPriceWithCommission,
       'itemPriceType': _selectedPriceType,
       'servingArea': item.servingArea,
       'servingCount': itemCount,
@@ -922,7 +926,7 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
   String totalPriceWithCommission(String itemPrice, commission) {
     if (itemPrice != '') {
       var total =
-          ((int.parse(itemPrice) * commission) / 100) + int.parse(itemPrice);
+      int.parse(itemPrice) - ((int.parse(itemPrice) * commission) / 100) ;
       return total.toString();
     } else {
       return 0.toString();
@@ -975,10 +979,10 @@ class _ChefEditItemScreenState extends State<ChefEditItemScreen> {
                       ],
                     ),
                     SizedBox(height: 20.0),
-                    if (itemMRP != null)
+                    if (sellingPrice != null)
                       Text(
                         'Total Price:'.tr() +
-                            ' ${item?.currency} ${totalPriceWithCommission(itemMRP, commission)}',
+                            ' ${item?.currency} ${totalPriceWithCommission(sellingPrice, commission)}',
                         style: theme.textTheme.bodyText1,
                       ),
                     SizedBox(height: 5.0),

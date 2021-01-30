@@ -277,11 +277,11 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                         style: theme.textTheme.headline3,
                       ).tr(),
                       Text(
-                        '''${widget.dish.description}''',
+                        '''${camelize(widget.dish.description)}''',
                         style: TextStyle(
                             fontWeight: FontWeight.w500, fontSize: 16.0),
                       ),
-                      Text('Item Color: ${widget.dish.itemColor}'),
+                      Text('Item Color: ${camelize(widget.dish.itemColor)}'),
                       Text('Age Group: ${widget.dish.ageGroup}'),
                       Divider(thickness: 3,height: 40,),
                       Text(reviews.length> 0 ? 'Top Reviews': "",style: TextStyle(
