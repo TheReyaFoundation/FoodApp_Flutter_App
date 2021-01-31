@@ -30,7 +30,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
             dishList.length > 0
                 ? Column(
                     children: List.generate(dishList.length, (index) {
-                      if (dishList[index].servingArea == 'global') {
+                      // if (dishList[index].servingArea == 'global') {
                         return MenuItemDetails(
                           dish: dishList[index],
                           title: camelize(dishList[index].productName),
@@ -39,9 +39,9 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                           pickedUp: '${dishList[index].pickedQuantity}/${dishList[index].totalQuantitySold} Items',
                           orderCloseTime: '${dishList[index].orderCloseDateTime}',
                         );
-                      } else {
-                        return SizedBox();
-                      }
+                      // } else {
+                      //   return SizedBox();
+                      // }
                     }),
                   )
                 : Center(
