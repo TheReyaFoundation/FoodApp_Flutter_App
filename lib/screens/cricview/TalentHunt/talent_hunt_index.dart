@@ -23,8 +23,8 @@ class TalentHuntIndex extends StatefulWidget {
 }
 
 class _TalentHuntIndexState extends State<TalentHuntIndex> {
-  List<String> _listOfCategory = ["Category 1", "Category 2", "Category 3"];
-  List<String> _listOfSkills = ["Skill 1", "Skill 2", "Skill 3"];
+  List<String> _listOfCategory = ["OnField", "Online"];
+  List<String> _listOfSkills = ["Batting", "Bowling", "WicketKeeper","All-Rounder"];
   List<String> listOfTopImages = ["carousel1.png", "carousel2.png", "carousel3.png"];
 
 
@@ -36,8 +36,8 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
   String age;
   String cityName;
   String tShirtSize;
-  String skills = "Skill 1";
-  String category = "Category 1";
+  String skills = "Batting";
+  String type = "OnField";
   List<String> _imagesForDisplay = [];
   List<String> _imagesList = [];
   bool _loading = false;
@@ -441,9 +441,17 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                           });
                         },
                       ),
+                      Text("Choose your Skill Set",
+                      style: TextStyle(
+                        color: Colors.black
+                      ),),
                       _buildDropdownInput(_listOfSkills, skills),
                       SizedBox(height: 20,),
-                      _buildDropdownInput(_listOfCategory, category),
+                      Text("Choose your Trial Type",
+                        style: TextStyle(
+                            color: Colors.black
+                        ),),
+                      _buildDropdownInput(_listOfCategory, type),
                       SizedBox(height: 20,),
                       Text(
                         'UPLOAD YOUR VIDEO',
@@ -627,7 +635,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                 "aadharid": aadharId,
                 "tshirtsize": tShirtSize,
                 "skills": skills,
-                "income": category,
+                "income": type,
                 "profile": {
                   "data": "{}",
                   "src": "blob:http://localhost:3000/f198a356-8e9d-44e8-99db-19ac77f26600"

@@ -51,7 +51,7 @@ class KitchenSearch extends SearchDelegate {
       itemCount: chefsList.length,
       itemBuilder: (context, index) {
         return ListTile(
-          leading: Icon(Icons.restaurant_menu),
+          leading: Icon(Icons.add_shopping_cart),
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
