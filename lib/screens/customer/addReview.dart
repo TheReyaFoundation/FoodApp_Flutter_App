@@ -10,7 +10,7 @@ import 'package:toast/toast.dart';
 
 class AddReview extends StatefulWidget {
 
-  final DishModel item;
+  final Map<String,dynamic> item;
   AddReview(this.item);
 
   @override
@@ -22,11 +22,19 @@ class _AddReviewState extends State<AddReview> {
   final titleController = TextEditingController();
   final descriptionController = TextEditingController();
   double rating = 1.0;
+  var value;
+  var key;
 
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     final double blockHeight = MediaQuery.of(context).size.height / 100;
+    widget.item.values.forEach((v){
+      value =v;
+    });
+    widget.item.keys.forEach((v){
+      key =v;
+    });
     return Scaffold(
       appBar: AppBar(
         title: Text(camelize('history')),
@@ -39,11 +47,10 @@ class _AddReviewState extends State<AddReview> {
             child: Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: widget.item.images != null && widget.item.images.length > 0
-                        ? widget.item.images[0]
+                    imagePath: value["imageUrl"] != null
+                        ? value["imageUrl"]
                         : null,
-                    isVeg: widget.item.foodType == 'veg' ? true : false,
-                    isNonVeg: widget.item.foodType == 'non-veg' ? true : false),
+                    ),
                 SizedBox(
                   width: blockHeight * 1.5,
                 ),
@@ -55,7 +62,7 @@ class _AddReviewState extends State<AddReview> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${widget.item.productName}',
+                          '${value["dishName"]}',
                           style: TextStyle(
                             fontSize: blockHeight * 2.5,
                           ),
@@ -191,7 +198,7 @@ class _AddReviewState extends State<AddReview> {
                       if(titleController.text.isNotEmpty && descriptionController.text.isNotEmpty){
                         ReviewRatingHandler.createReview({
                           "userId" : "$userId",
-                          "productId": "${widget.item.productOfferingId}",
+                          "productId": "$key",
                           "rating": "$rating",
                           "review": "${titleController.text}",
                           "description": "${descriptionController.text}"

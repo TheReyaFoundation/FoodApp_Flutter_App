@@ -12,8 +12,8 @@ class DishThumbnailBox extends StatefulWidget {
   const DishThumbnailBox({
     Key key,
     @required this.imagePath,
-    @required this.isVeg,
-    @required this.isNonVeg,
+     this.isVeg,
+     this.isNonVeg,
   }) : super(key: key);
 
   final String imagePath;

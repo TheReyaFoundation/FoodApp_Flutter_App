@@ -17,48 +17,68 @@ class _SplashScreenState extends State<SplashScreen> {
     loadNextScreen(context);
   }
 
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: UpgradeAlert(
-        child: Container(
-          height: double.infinity,
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(
-                'assets/icons/splash_background.png',
-                fit: BoxFit.fill,
-              ),
-              Opacity(
-                opacity: 0.75,
-                child: Container(
-                  height: double.infinity,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                        colors: [
-                          Color.fromRGBO(62 ,46, 213,1),
-                          Color.fromRGBO(212 ,14, 81,1),
-                        ],
-                      begin: Alignment.topCenter,
-
-                    )
-                  ),
-                ),
-              ),
-              Image.asset(
-                'assets/images/splash_image.png',
-              ),
-              SpinKitWanderingCubes(
-                color: Colors.orange,
-                size: 50.0,
-              )
-            ],
+      body: Stack(
+        children: [
+          Container(
+            height: double.infinity,
+            width: double.infinity,
+            child: Image.asset("assets/images/splash_screen.png",fit: BoxFit.fill,),
           ),
-        ),
+          Center(
+            child: SpinKitWanderingCubes(
+              color: Colors.orange,
+              size: 50.0,
+            ),
+          )
+        ],
       ),
     );
   }
+
+  // @override
+  // Widget build(BuildContext context) {
+  //   return Scaffold(
+  //     body: UpgradeAlert(
+  //       child: Container(
+  //         height: double.infinity,
+  //         width: double.infinity,
+  //         child: Stack(
+  //           fit: StackFit.expand,
+  //           children: [
+  //             Image.asset(
+  //               'assets/icons/splash_background.png',
+  //               fit: BoxFit.fill,
+  //             ),
+  //             Opacity(
+  //               opacity: 0.75,
+  //               child: Container(
+  //                 height: double.infinity,
+  //                 width: double.infinity,
+  //                 decoration: BoxDecoration(
+  //                   gradient: LinearGradient(
+  //                       colors: [
+  //                         Color.fromRGBO(62 ,46, 213,1),
+  //                         Color.fromRGBO(212 ,14, 81,1),
+  //                       ],
+  //                     begin: Alignment.topCenter,
+  //
+  //                   )
+  //                 ),
+  //               ),
+  //             ),
+  //             Image.asset(
+  //               'assets/images/splash_image.png',
+  //             ),
+  //             SpinKitWanderingCubes(
+  //               color: Colors.orange,
+  //               size: 50.0,
+  //             )
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 }

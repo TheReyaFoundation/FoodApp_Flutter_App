@@ -181,10 +181,10 @@ class ShowQRScreen extends StatelessWidget {
                                                 color: Colors.purple,
                                                 padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
                                                 onPressed: () {
-                                                  Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) => AddReview(dish)));
+                                                  // Navigator.push(
+                                                  //     context,
+                                                  //     MaterialPageRoute(
+                                                  //         builder: (context) => AddReview(dish)));
                                                 },
                                                 child: Center(
                                                   child: Text(

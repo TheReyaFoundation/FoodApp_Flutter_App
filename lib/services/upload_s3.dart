@@ -78,6 +78,39 @@ class UploadS3 {
     }
   }
 
+
+  Future<String> uploadFileForOrderHistory({@required filePicked, @required dishName,@required providerId }) async {
+    var fileName = basename(filePicked.path);
+    Uint8List byteData = await filePicked.readAsBytes();
+    String url = 'https://api.fac1world.com/s3/getImagePresignedUrl';
+
+    Map postBodyToGetPresignedUrl = {
+      // "bucketName": "foodapp-upload",
+      // "fileKey": "foodapp/$fileName",
+      "dishName"  : "$dishName",
+      "providerId" : "$providerId",
+      "fileKey" : "$fileName",
+      "requestType": "put"
+    };
+
+    NetworkHelper networkHelper = NetworkHelper();
+    http.Response response = await networkHelper.postData(
+        url: url, postBody: postBodyToGetPresignedUrl);
+    if (response != null) {
+      String presignedUploadUrl = jsonDecode(response.body)['url'];
+      // try uploading
+      http.Response uploadFile =
+          await http.put(presignedUploadUrl, body: byteData);
+      if (uploadFile.statusCode == 200) {
+        return fileName;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }
+
     // Future<String> uploadFile(
     //     {@required filePicked, @required String productName}) async {
     //   var fileName = basename(filePicked.path);

@@ -5,8 +5,7 @@ import 'package:http/http.dart' as http;
 import 'network_helper.dart';
 
 class ProvideImage {
-  String url =
-      'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/s3/getPresignedUrl';
+  String url = 'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/s3/getPresignedUrl';
 
   Future<String> getImageUrl(fileName) async {
     Map postBodyToGetFileUrl = {

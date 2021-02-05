@@ -72,11 +72,10 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
                     top: 30.0,
                     child: FlatButton.icon(
                         onPressed: (){
-                          Navigator.pushAndRemoveUntil(context,
+                          Navigator.push(context,
                               MaterialPageRoute(builder: (BuildContext context) {
                                 return CricViewMainScreen();
-                              })
-                              , (route) => false);
+                              }));
                         },
                         icon: Icon(Icons.arrow_back,color: Colors.white,),
                         label: Center(

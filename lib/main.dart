@@ -29,6 +29,7 @@ import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/coming_soon.dart';
 import 'package:foodapp_master/screens/track_orders.dart';
 import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
+import 'package:foodapp_master/providers/customer_orders_provider.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -68,6 +69,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CartData()),
         ChangeNotifierProvider(create: (_) => CricviewHomeProvider()),
         ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
+        ChangeNotifierProvider(create: (_) => CustomerOrdersProvider()),
         ChangeNotifierProvider(create: (_) => ChefDataProvider()),
         ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
       ],

@@ -171,8 +171,7 @@ class GlobalDishProvider extends ChangeNotifier {
       }
     }
 
-    List<DishModel> dishes = await Dish().nearByDishList(
-        customerId: customerId, radius: 20, userLocation: userLocation);
+    List<DishModel> dishes = await Dish().nearByDishList(customerId: customerId, radius: 20, userLocation: userLocation);
 
     if (dishes != null) {
       if (dishes.length > 0) {

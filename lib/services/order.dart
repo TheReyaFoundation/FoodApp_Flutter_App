@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
-import 'package:foodapp_master/models/order_model.dart';
+// import 'package:foodapp_master/models/order_model.dart';
 import 'package:foodapp_master/services/network_helper.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
@@ -114,28 +114,29 @@ class Order {
     }
   }
 
-  Future<List<OrderModel>> consumerOrders() async {
-    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer?appId=cricview_ecom';
+  Future<List<dynamic>> consumerOrders() async {
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/provider?appId=cricview_ecom';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
-    Map putBody = {"userId": prefs.getString('customerId')};
+    Map putBody = {"providerId": prefs.getString('customerId')};
 
-    http.Response response =
-        await networkHelper.putData(url: url, putBody: putBody);
+    http.Response response = await networkHelper.putData(url: url, putBody: putBody);
+    print("JAYANT___________${response.body}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      if (responseData['orders'].length > 0) {
+      print("JAYANT___________$responseData");
+      // if (responseData['orders'].length > 0) {
         // print('orderData: ${responseData['orders']}');
-        List<OrderModel> ordersList = [];
-        for (var order in responseData['orders']) {
-          OrderModel orderModel = OrderModel.fromJson(order);
-          print(order);
-          ordersList.add(orderModel);
-        }
-        return ordersList;
-      } else {
-        return null;
-      }
+        // List<OrderModel> ordersList = [];
+        // for (var order in responseData['orders']) {
+        //   OrderModel orderModel = OrderModel.fromJson(order);
+        //   print(order);
+        //   ordersList.add(orderModel);
+        // }
+        return responseData["orders"];
+      // } else {
+      //   return null;
+      // }
     } else {
       return null;
     }

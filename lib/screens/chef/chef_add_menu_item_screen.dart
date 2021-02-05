@@ -17,6 +17,7 @@ import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 import 'package:foodapp_master/services/upload_s3.dart';
 import 'package:foodapp_master/services/user_data.dart';
+import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/utilities/crop_image.dart';
 import 'package:foodapp_master/utilities/input_decoration_style.dart';
@@ -178,16 +179,17 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
 
   //pick gallery image
-  Future<void> _pickGalleryImage() async {
+  Future<void> _pickImage(ImageSource imageSource,String providerId, String productName) async {
     ImagePicker picker = ImagePicker();
     try {
-      final pickedImage = await picker.getImage(source: ImageSource.gallery);
+      final pickedImage = await picker.getImage(source: imageSource);
       File croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImage = await UploadS3().uploadFile(filePicked: croppedFile);
+        print("uploadedImage $productName");
+        await UploadS3().uploadFileForOrderHistory(filePicked: croppedFile, providerId: providerId, dishName: productName,);
         setState(() {
           _imagesList.add(uploadedImage);
           _loading = false;
@@ -195,7 +197,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         _getImageUrl();
       }
     } catch (e) {
-      print(e);
+      print("error $e");
     }
   }
 
@@ -273,12 +275,19 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                 ButtonListTile(
                   icon: Icons.insert_photo,
                   text: 'Gallery'.tr(),
-                  onPressed: _pickGalleryImage,
+                  onPressed:(){
+                    String providerId =  PreferenceUtils.getString("userId");
+                    print(providerId);
+                    _pickImage(ImageSource.gallery,providerId,_dishName);
+                  },
                 ),
                 ButtonListTile(
                   icon: Icons.camera_alt,
                   text: 'Camera'.tr(),
-                  onPressed: _pickCameraImage,
+                  onPressed: (){
+                    String providerId =  PreferenceUtils.getString("userId");
+                    _pickImage(ImageSource.camera,providerId,_dishName);
+                  },
                 ),
                 ButtonListTile(
                   icon: Icons.camera_alt,
@@ -347,6 +356,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         labelTextStr: 'Equipment Name'.tr(),
       ),
       onSaved: (value) {
+        setState(() {
+          _dishName = value;
+        });
+      },
+      onChanged: (value) {
         setState(() {
           _dishName = value;
         });
@@ -1019,11 +1033,13 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   //this will generate a new url for the given image key
   //the url expires in few seconds, so it needs to be saved
   void _getImageUrl() async {
+    print("getImageUrl Id acalled");
     setState(() => _loading = true);
     if (_imagesList != null) {
       ProvideImage provideImage = ProvideImage();
       if (_imagesList.length > 0) {
         List<String> urls = await provideImage.getImageUrlList(_imagesList);
+        print("getImageUrl Id acalled $urls");
         setState(() {
           _imagesForDisplay = urls;
           _loading = false;
@@ -1292,7 +1308,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         SizedBox(height: 20.0),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
-                          child: _imagesForDisplay != null
+                          child: _imagesForDisplay.length > 0
                               ? Row(
                                   children: List.generate(
                                       _imagesForDisplay.length,
