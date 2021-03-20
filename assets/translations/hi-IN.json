@@ -150,7 +150,7 @@
   "Activate My Dish": "मेरेडिशकोएक्टिवेटकरे",
   "Save My Dish": "मेराडिशकोसेवकरे",
   "All Added Items": "सभीआईटम्स",
-  "Language": "Language",
+  "Language": "भाषा",
   "From": " से",
   "To": "तक",
   "Select Time Duration": "समय सीमा चुनें",
@@ -176,5 +176,12 @@
   "Upload clear images taken under good lighting.": "क्लियर फोटो अपलोड करें",
   "TOTAL REFERRAL \\nEARNINGS": "टोटल रेफेरल \\ आमदनी",
   "TOTAL REFERRAL \\nPAID": "टोटल रेफेरल \\पेड",
-  "TOTAL EARNING": "संपूर्ण आमदनी"
+  "TOTAL EARNING": "संपूर्ण आमदनी",
+  "Contact Us" : "संपर्क करें",
+  "Products" : "उत्पादों",
+  "Refer & Earn" : "देखें और कमाएँ",
+  "Delivery Addresses" : "विडिलिवरी का पता",
+  "Account" : "खाता",
+  "History" : "इतिहास",
+  "My Suppliers" : "मेरे आपूर्तिकर्ता"
 }

@@ -434,7 +434,7 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                                             height: SizeConfig.blockSizeVertical * 20,
                                           ),
                                           Center(
-                                            child: Image.asset("assets/icons/youtube.png",
+                                            child: Image.asset("assets/icons/instagram.png",
                                               width: SizeConfig.blockSizeHorizontal *10,
                                             ),
                                           )

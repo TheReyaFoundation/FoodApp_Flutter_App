@@ -167,7 +167,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   }
 
   void _launchPrivacyPolicy() async {
-    const url = 'https://fac1world.com/privacy-policy.html';
+    const url = 'https://www.cricview.in/privacypolicy.html';
     if (await canLaunch(url)) {
       await launch(url, forceWebView: true, enableJavaScript: true);
     } else {
@@ -176,7 +176,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   }
 
   void _launchTerms() async {
-    const url = 'https://fac1world.com/terms-and-conditions.html';
+    const url = 'https://www.cricview.in/termsandcondition.html';
     if (await canLaunch(url)) {
       await launch(url, forceWebView: true, enableJavaScript: true);
     } else {
@@ -413,7 +413,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                       OptionTextLink(
                         onPressed: () {
                           Share.share(
-                              'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\n\nAndroid Play Store\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nIOS App Store\nhttps://apps.apple.com/app/fac-kitchen-food-app/id1532452418\n\nReferral Code: ${_userData.referralCode}');
+                              'CricView is a platform where Cricket Lovers can see the related news also can shop for their favourite sports items.\nInstall and enjoy CricView referral program:\n\nAndroid Play Store:\nhttps://play.google.com/store/apps/details?id=com.nexgen.cricview\n\nReferral Code: ${_userData.referralCode}');
                         },
                         text: 'Refer & Earn'.tr(),
                       ),
@@ -499,10 +499,10 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         onPressed: _launchPrivacyPolicy,
                         text: 'Privacy Policy'.tr(),
                       ),
-                      OptionTextLink(
-                        onPressed: _launchFaq,
-                        text: 'FAQs'.tr(),
-                      ),
+                      // OptionTextLink(
+                      //   onPressed: _launchFaq,
+                      //   text: 'FAQs'.tr(),
+                      // ),
                       OptionTextLink(
                         onPressed: () {
                           Navigator.push((context),

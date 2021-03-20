@@ -322,7 +322,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'ADD KITCHEN VIDEO',
+                            'ADD Shop/Supply VIDEO',
                             style: theme.textTheme.bodyText1,
                           ).tr(),
                           Text(

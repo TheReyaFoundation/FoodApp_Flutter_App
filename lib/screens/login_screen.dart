@@ -98,7 +98,9 @@ class _LoginScreenState extends State<LoginScreen> {
       onPressed: () {
         if (_otpFormKey.currentState.validate()) {
           _otpFormKey.currentState.save();
-          if (phoneNumber.length < 12) {
+          if (phoneNumber.length < 12 && RegExp(
+              r"^[6-9]\d{9}$")
+              .hasMatch(phoneNumber)) {
             CustomSnackBar.showSnackBar(
                 context: context,
                 isError: true,
@@ -129,6 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: AppBar(),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: LayoutBuilder(

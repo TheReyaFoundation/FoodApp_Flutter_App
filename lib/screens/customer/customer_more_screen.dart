@@ -29,7 +29,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
 
   void _sendInvite(String referralCode) {
     Share.share(
-        'FAC App is a medium for connecting Home Chefs with their local community to serve homemade food.\n\nInstall and enjoy FAC referral program:\n\nAndroid Play Store\nhttps://play.google.com/store/apps/details?id=com.fac1world.foodapp\n\nIOS App Store\nhttps://apps.apple.com/app/fac-kitchen-food-app/id1532452418\n\nReferral Code: $referralCode');
+        'CricView is a platform where Cricket Lovers can see the related news also can shop for their favourite sports items.\nInstall and enjoy CricView referral program:\n\nAndroid Play Store:\nhttps://play.google.com/store/apps/details?id=com.nexgen.cricview\n\nReferral Code: $referralCode');
   }
 
   void _sendReferralCode(String referralCode) {
@@ -49,7 +49,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
     final Uri params = Uri(
       scheme: 'mailto',
       path: 'support@fac1world.com',
-      query: 'subject=Contact From FOOD APP',
+      query: 'subject=Contact From CricView APP',
     );
     var url = params.toString();
     if (await canLaunch(url)) {
@@ -69,7 +69,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   }
 
   void _launchPrivacyPolicy() async {
-    const url = 'https://fac1world.com/privacy-policy.html';
+    const url = 'https://www.cricview.in/privacypolicy.html';
     if (await canLaunch(url)) {
       await launch(url, forceWebView: true, enableJavaScript: true);
     } else {
@@ -78,7 +78,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   }
 
   void _launchTerms() async {
-    const url = 'https://fac1world.com/terms-and-conditions.html';
+    const url = 'https://www.cricview.in/termsandcondition.html';
     if (await canLaunch(url)) {
       await launch(url, forceWebView: true, enableJavaScript: true);
     } else {
@@ -219,7 +219,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Referral Code',
+                                'Referral Code'.tr(),
                                 style: theme.textTheme.headline3,
                               ),
                               // Spacer(),
@@ -289,7 +289,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                       child: Row(
                         children: [
                           Text(
-                            'Language',
+                            'Language'.tr(),
                             style: theme.textTheme.headline3,
                           ).tr(),
                           Spacer(),
@@ -323,10 +323,10 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             onPressed: _launchPrivacyPolicy,
                             text: 'Privacy Policy'.tr(),
                           ),
-                          OptionTextLink(
-                            onPressed: _launchFaq,
-                            text: 'FAQs'.tr(),
-                          ),
+                          // OptionTextLink(
+                          //   onPressed: _launchFaq,
+                          //   text: 'FAQs'.tr(),
+                          // ),
                           OptionTextLink(
                             onPressed: () {
                               Navigator.push((context),

@@ -226,5 +226,9 @@
   "Orders List": "Orders List",
   "Please select delete to remove the address": "Please select delete to remove the address",
   "Please add a delivery address to place the order": "Please add a delivery address to place the order",
-  "Home delivery not available for current address": "Home delivery not available for current address"
+  "Home delivery not available for current address": "Home delivery not available for current address",
+  "Products" : "Products",
+  "Account" : "Account",
+  "History" : "History",
+  "My Suppliers" : "My Suppliers"
 }

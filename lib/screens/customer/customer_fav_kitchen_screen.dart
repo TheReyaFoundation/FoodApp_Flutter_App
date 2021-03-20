@@ -168,12 +168,12 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                               child: Column(
                                 children: [
                                   Icon(
-                                    Icons.restaurant_menu,
+                                    Icons.assignment_ind,
                                     color: Colors.black12,
                                     size: screenSize.width * 0.25,
                                   ),
                                   Text(
-                                    'No Chefs Added',
+                                    'No Suppliers Added',
                                     style: theme.textTheme.headline3
                                         .copyWith(color: kLightColor),
                                   ).tr()

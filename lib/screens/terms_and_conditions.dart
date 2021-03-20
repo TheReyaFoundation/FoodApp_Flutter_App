@@ -21,7 +21,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: WebView(
-            initialUrl: 'https://fac1world.com/terms-and-conditions.html',
+            initialUrl: 'https://www.cricview.in/termsandcondition.html',
             onPageFinished: (data) {
               setState(() {
                 _loading = false;

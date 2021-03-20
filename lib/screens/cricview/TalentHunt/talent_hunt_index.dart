@@ -14,6 +14,7 @@ import 'package:foodapp_master/services/talent_hunt_service.dart';
 import 'package:foodapp_master/models/talent_hunt_model.dart';
 import 'package:foodapp_master/screens/cricview/index.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:foodapp_master/utilities/input_decoration_style.dart';
 
 class TalentHuntIndex extends StatefulWidget {
 
@@ -121,6 +122,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                 children: <Widget>[
                   CarouselSlider(
                     options: CarouselOptions(
+
                         height: SizeConfig.blockSizeVertical * 30,
                         aspectRatio: 16/9,
                         viewportFraction: 1,
@@ -392,22 +394,60 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                           });
                         },
                       ),
-                      CustomTextField(
-                        hintLabelText: "Mobile Number",
-                        onSaved: (value){
+                      // CustomTextField(
+                      //   hintLabelText: "Mobile Number",
+                      //   onSaved: (value){
+                      //     setState(() {
+                      //       mobileNo = value;
+                      //     });
+                      //   },
+                      // ),
+                      TextFormField(
+                        style: theme.textTheme.bodyText1,
+                        validator: (value) {
+                          if (!RegExp(
+                              r"^[6-9]\d{9}$")
+                              .hasMatch(value)) {
+                            return 'Please enter a valid email'.tr();
+                          }
+                          return null;
+                        },
+                        maxLength: 50,
+                        decoration: InputStyle.textFieldStyle(
+                            labelTextStr: "Mobile Number", hintTextStr: "Mobile Number"),
+                        onSaved: (value) {
                           setState(() {
                             mobileNo = value;
                           });
                         },
                       ),
-                      CustomTextField(
-                        hintLabelText: "Email Address",
-                        onSaved: (value){
-                          setState(() {
-                            email = value;
-                          });
-                        },
-                      ),
+                      // CustomTextField(
+                      //   hintLabelText: "Email Address",
+                      //   onSaved: (value){
+                      //     setState(() {
+                      //       email = value;
+                      //     });
+                      //   },
+                      // ),
+                      TextFormField(
+                    style: theme.textTheme.bodyText1,
+                    validator: (value) {
+                      if (!RegExp(
+                          r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                          .hasMatch(value)) {
+                        return 'Please enter a valid email'.tr();
+                      }
+                      return null;
+                    },
+                        maxLength: 50,
+                    decoration: InputStyle.textFieldStyle(
+                        labelTextStr: "Email Address", hintTextStr: "Email Address"),
+                    onSaved: (value) {
+                      setState(() {
+                        email = value;
+                      });
+                    },
+                  ),
                       CustomTextField(
                         hintLabelText: "Aadhar Id",
                         onSaved: (value){
@@ -618,6 +658,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     return LargeButton(
       onPressed: () async {
         if (addVideomKey.currentState.validate()) {
+
           FocusScope.of(context).unfocus();
           addVideomKey.currentState.save();
           setState(() {
