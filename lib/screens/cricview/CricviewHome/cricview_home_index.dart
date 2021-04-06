@@ -1,28 +1,28 @@
 import 'dart:io';
-import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
+import 'package:cricview/screens/select_role_screen/select_role_screen.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
-import 'package:foodapp_master/providers/theme_color_provider.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/screens/cricview/CricviewHome/api_handler.dart';
-import 'package:foodapp_master/models/cric_view_home_model.dart';
-import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
-import 'package:foodapp_master/screens/cricview/CricviewHome/components/news_card.dart';
-import 'package:foodapp_master/screens/cricview/CricviewHome/all_news_screen.dart';
+import 'package:cricview/utilities/size_config.dart';
+import 'package:cricview/providers/theme_color_provider.dart';
+import 'package:cricview/screens/select_role_screen/select_role_functions.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/screens/cricview/CricviewHome/api_handler.dart';
+import 'package:cricview/models/cric_view_home_model.dart';
+import 'package:cricview/models/circ_view_home_model_news_post.dart';
+import 'package:cricview/screens/cricview/CricviewHome/components/news_card.dart';
+import 'package:cricview/screens/cricview/CricviewHome/all_news_screen.dart';
 import 'package:liquid_progress_indicator/liquid_progress_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:foodapp_master/providers/cricview_home_provider.dart';
+import 'package:cricview/providers/cricview_home_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart';
-import 'package:foodapp_master/coming_soon.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
+import 'package:cricview/coming_soon.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class CricViewHomeIndex extends StatefulWidget {
   @override
@@ -39,7 +39,7 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   VideoPlayerController _controller;
   ChewieController chewieController;
   List<CarouselClass> listOfTopImages = [
-    CarouselClass("score_card", ""),
+    // CarouselClass("score_card", ""),
     CarouselClass("ad1.png", SelectRoleScreen.id),
     CarouselClass("ad2.png", TalentHuntIndex.id),
     CarouselClass("ad3.png", ComingSoon.id),
@@ -601,7 +601,7 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
           data = CricViewHomeModel.fromJson(response);
           listOfVideos = data.data.first.latestVideos;
           cricViewHomeProvider.setListOfVideos(listOfVideos);
-          setState(() {
+          if(this.mounted)setState(() {
             isLoading = false;
           });
         }

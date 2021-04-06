@@ -4,20 +4,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/customer_dish_item_card.dart';
-import 'package:foodapp_master/components/dish_search_header.dart';
-import 'package:foodapp_master/components/image_slider.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/providers/global_dish_provider.dart';
-import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/components/customer_dish_item_card.dart';
+import 'package:cricview/components/dish_search_header.dart';
+import 'package:cricview/components/image_slider.dart';
+import 'package:cricview/providers/customer_data_provider.dart';
+import 'package:cricview/providers/global_dish_provider.dart';
+import 'package:cricview/services/notification_token.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'package:provider/provider.dart';
 import 'location_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   @override
@@ -174,32 +174,32 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                           ),
                                           //Delivery Filter
                                           SizedBox(width: 8.0),
-                                          FaIcon(
-                                            FontAwesomeIcons.biking,
-                                            color: kCustomerPrimaryColor,
-                                            size: screenSize.width * 0.035,
-                                          ),
-                                          SizedBox(width: 5.0),
-                                          Switch(
-                                            value: _isDeliveryOnly,
-                                            onChanged: (value) {
-                                              setState(() {
-                                                _isDeliveryOnly = value;
-                                                if (value == true) {
-                                                  isRefresh = true;
-                                                } else {
-                                                  isRefresh = false;
-                                                }
-                                              });
-                                              context
-                                                  .read<GlobalDishProvider>()
-                                                  .filterDishes(
-                                                      isDeliveryOnly:
-                                                          _isDeliveryOnly,
-                                                      isVegOnly: _isOnlyVeg);
-                                              setState(() {});
-                                            },
-                                          ),
+                                          // FaIcon(
+                                          //   FontAwesomeIcons.biking,
+                                          //   color: kCustomerPrimaryColor,
+                                          //   size: screenSize.width * 0.035,
+                                          // ),
+                                          // SizedBox(width: 5.0),
+                                          // Switch(
+                                          //   value: _isDeliveryOnly,
+                                          //   onChanged: (value) {
+                                          //     setState(() {
+                                          //       _isDeliveryOnly = value;
+                                          //       if (value == true) {
+                                          //         isRefresh = true;
+                                          //       } else {
+                                          //         isRefresh = false;
+                                          //       }
+                                          //     });
+                                          //     context
+                                          //         .read<GlobalDishProvider>()
+                                          //         .filterDishes(
+                                          //             isDeliveryOnly:
+                                          //                 _isDeliveryOnly,
+                                          //             isVegOnly: _isOnlyVeg);
+                                          //     setState(() {});
+                                          //   },
+                                          // ),
                                         ],
                                       ),
                                     if (_showKMSlider)

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 

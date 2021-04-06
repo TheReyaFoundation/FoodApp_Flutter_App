@@ -1,20 +1,20 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/banks.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/show_message.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/services/user_account.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/banks.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/providers/country_data_provider.dart';
+import 'package:cricview/models/country_data_model.dart';
+import 'package:cricview/screens/chef/chef_main_screen.dart';
+import 'package:cricview/providers/country_data_provider.dart';
 
 // ignore: must_be_immutable
 class ChefJoinBankForm extends StatefulWidget {
@@ -298,12 +298,17 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       prefs.setString('userPhone', customerPhone);
       prefs.setString('userId', customerId);
       prefs.setString('userEmail', customerEmail);
-      Navigator.push(
+      // Navigator.push(
+      //   context,
+      //   MaterialPageRoute(builder: (context) {
+      //     return ChefMainScreen();
+      //   }),);
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) {
           return ChefMainScreen();
-        }),
-      );
+        }),);
+
     } else {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';
@@ -318,9 +323,9 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
     });
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Map userJoinBankData = {
-      'bankname': _bankName,
-      'accountNumber': _accountNumber,
-      'ifsc_code': _IFSCCode,
+      'bankname': _bankName??'',
+      'accountNumber': _accountNumber??'',
+      'ifsc_code': _IFSCCode??'',
     };
     prefs.setString('userJoinBankData', jsonEncode(userJoinBankData));
     print(widget.isCustomer);

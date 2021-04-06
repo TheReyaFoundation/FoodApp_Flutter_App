@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/models/dish_model.dart';
+import 'package:cricview/models/dish_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CartData extends ChangeNotifier {

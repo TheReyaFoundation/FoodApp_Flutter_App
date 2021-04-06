@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/providers/library_image_provider.dart';
+import 'package:cricview/providers/library_image_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class ChefImageLibraryScreen extends StatefulWidget {

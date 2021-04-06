@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 // import 'package:foodapp_master/models/order_model.dart';
-import 'package:foodapp_master/services/order.dart';
+import 'package:cricview/services/order.dart';
 
 class CustomerOrdersProvider extends ChangeNotifier {
   CustomerOrdersProvider() {

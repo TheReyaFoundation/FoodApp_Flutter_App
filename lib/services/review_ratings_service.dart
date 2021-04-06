@@ -1,6 +1,6 @@
-import 'package:foodapp_master/services/network_helper.dart';
+import 'package:cricview/services/network_helper.dart';
 import 'package:http/http.dart' as http;
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'dart:convert';
 
 class ReviewRatingHandler{

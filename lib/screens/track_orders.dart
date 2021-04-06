@@ -1,14 +1,85 @@
 import 'package:flutter/material.dart';
 import 'package:timelines/timelines.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
+import 'package:easy_localization/easy_localization.dart';
 
-class PackageDeliveryTrackingPage extends StatelessWidget {
+// List<String> _status = ['Ordered', 'In Transit','Completed'];
+String status1 ='Ordered';
+String status2 ='In Transit';
+String status3 ='';
+String status4 ='';
 
+class PackageDeliveryTrackingPage extends StatefulWidget {
   static final id = "track_orders_screen";
+
+  @override
+  _PackageDeliveryTrackingPageState createState() =>
+      _PackageDeliveryTrackingPageState();
+}
+
+class _PackageDeliveryTrackingPageState
+    extends State<PackageDeliveryTrackingPage> {
+  final _trackingFormKey = GlobalKey<FormState>();
+
+  var _trackingNameInput = TextEditingController();
+
+  var _trackingIdInput = TextEditingController();
+
+  String _trackingName;
+
+  String _trackingId;
+
+  Widget buildTrackingNameInputInput(ThemeData theme) {
+    return TextFormField(
+      controller: _trackingNameInput,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'please enter tracking company name'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        labelTextStr: "Tracking Company name".tr(),
+        // hintTextStr: "Country",
+      ),
+      onSaved: (value) {
+        setState(() {
+          _trackingName = value;
+        });
+      },
+    );
+  }
+
+  Widget buildTrackingIdInputInput(ThemeData theme) {
+    return TextFormField(
+      controller: _trackingIdInput,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'please enter tracking id'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        labelTextStr: "Tracking Id".tr(),
+        // hintTextStr: "Country",
+      ),
+      onSaved: (value) {
+        setState(() {
+          _trackingId = value;
+        });
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Package Delivery Tracking'),
@@ -16,10 +87,26 @@ class PackageDeliveryTrackingPage extends StatelessWidget {
       body: ListView(
         children: [
           Container(
-            margin: EdgeInsets.all(20),
+              margin: EdgeInsets.all(20),
               child: Image.asset("assets/images/courier.png")),
           SizedBox(
             height: SizeConfig.blockSizeVertical * 2,
+          ),
+          Form(
+            key: _trackingFormKey,
+            child: Padding(
+              padding:
+                  const EdgeInsets.only(right: 30.0, bottom: 30.0, left: 30.0),
+              child: Column(
+                children: [
+                  buildTrackingNameInputInput(theme),
+                  SizedBox(
+                    height: 20.0,
+                  ),
+                  buildTrackingIdInputInput(theme),
+                ],
+              ),
+            ),
           ),
           Center(
             child: Container(
@@ -84,13 +171,13 @@ class _OrderTitle extends StatelessWidget {
   }
 }
 
-
 class _DeliveryProcesses extends StatelessWidget {
   const _DeliveryProcesses({Key key, @required this.processes})
       : assert(processes != null),
         super(key: key);
 
   final List<_DeliveryProcess> processes;
+
   @override
   Widget build(BuildContext context) {
     return DefaultTextStyle(
@@ -114,12 +201,14 @@ class _DeliveryProcesses extends StatelessWidget {
           ),
           builder: TimelineTileBuilder.connected(
             connectionDirection: ConnectionDirection.before,
-            itemCount: processes.length-1,
+            itemCount: processes.length - 1,
             contentsBuilder: (_, index) {
-              if (processes[index].isCompleted) return null;
-
+              // if (processes[index].isCompleted) return null;  //this was true earlier
+              print(processes[index].name);
+              print(processes[index].isCompleted);
               return Padding(
-                padding: EdgeInsets.all((MediaQuery.of(context).size.height/100)*1),
+                padding: EdgeInsets.all(
+                    (MediaQuery.of(context).size.height / 100) * 1),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Container(
@@ -128,8 +217,8 @@ class _DeliveryProcesses extends StatelessWidget {
                       child: Text(
                         processes[index].name,
                         style: DefaultTextStyle.of(context).style.copyWith(
-                          fontSize: 18.0,
-                        ),
+                              fontSize: 18.0,
+                            ),
                       ),
                     ),
                   ),
@@ -137,7 +226,9 @@ class _DeliveryProcesses extends StatelessWidget {
               );
             },
             indicatorBuilder: (_, index) {
-              if (processes[index].isCompleted) {
+              print(processes);
+              if (!processes[index].isCompleted) {
+                //color logic
                 return ContainerIndicator(
                   child: Container(
                     height: MediaQuery.of(context).size.height * 0.2,
@@ -168,7 +259,9 @@ class _DeliveryProcesses extends StatelessWidget {
             connectorBuilder: (_, index, ___) => SizedBox(
               height: 60,
               child: SolidLineConnector(
-                color: processes[index].isCompleted ? Theme.of(context).primaryColor : null,
+                color: (processes[index].isCompleted) //color line
+                    ? Theme.of(context).primaryColor
+                    : Colors.grey,
               ),
             ),
           ),
@@ -217,30 +310,29 @@ class _OnTimeBar extends StatelessWidget {
 }
 
 _OrderInfo _data(int id) => _OrderInfo(
-  id: id,
-  date: DateTime.now(),
-  driverInfo: _DriverInfo(
-    name: 'Philipe',
-    thumbnailUrl:
-    'https://i.pinimg.com/originals/08/45/81/084581e3155d339376bf1d0e17979dc6.jpg',
-  ),
-  deliveryProcesses: [
-    _DeliveryProcess(
-      'Ordered',
-    ),
-    _DeliveryProcess(
-      'In Transit',
-    ),
-    _DeliveryProcess(
-      'Out For Delivery',
-    ),
-
-    _DeliveryProcess(
-      'Completed',
-    ),
-    _DeliveryProcess.complete(),
-  ],
-);
+      id: id,
+      date: DateTime.now(),
+      driverInfo: _DriverInfo(
+        name: 'Philipe',
+        thumbnailUrl:
+            'https://i.pinimg.com/originals/08/45/81/084581e3155d339376bf1d0e17979dc6.jpg',
+      ),
+      deliveryProcesses: [
+        _DeliveryProcess(
+          'Ordered',
+        ),
+        _DeliveryProcess(
+          'In Transit',
+        ),
+        _DeliveryProcess(
+          'Out For Delivery',
+        ),
+        _DeliveryProcess(
+          'Completed',
+        ),
+        _DeliveryProcess.complete(),
+      ],
+    );
 
 class _OrderInfo {
   const _OrderInfo({
@@ -268,9 +360,9 @@ class _DriverInfo {
 
 class _DeliveryProcess {
   const _DeliveryProcess(
-      this.name, {
-        this.messages = const [],
-      });
+    this.name, {
+    this.messages = const [],
+  });
 
   const _DeliveryProcess.complete()
       : this.name = 'Done',
@@ -279,7 +371,15 @@ class _DeliveryProcess {
   final String name;
   final List<_DeliveryMessage> messages;
 
-  bool get isCompleted => name == 'Done';
+  // bool get isCompleted {
+  //   for (String status in _status){
+  //     if (name.contains(status)) {
+  //       return true;
+  //     } else
+  //       return false;
+  //   }
+  // }
+  bool get isCompleted => name ==status1 || name ==status2 ||name ==status3 ||name == status4;
 }
 
 class _DeliveryMessage {
@@ -293,4 +393,3 @@ class _DeliveryMessage {
     return '$createdAt $message';
   }
 }
-

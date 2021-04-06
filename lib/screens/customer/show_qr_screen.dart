@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/order_item_card.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/order.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/order_item_card.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/services/order.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/components/small_chip.dart';
+import 'package:cricview/components/small_chip.dart';
 import 'package:timelines/timelines.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'addReview.dart';
 import 'return.dart';
 

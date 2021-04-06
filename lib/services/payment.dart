@@ -1,15 +1,15 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 class Payment {
   Future<Map> generateOrderId(double gst, String currency, Map customerData,
-      Map deliveryAddressData) async {
+      Map deliveryAddressData,String totalAmount) async {
     String url = kApiBaseUrl + '/order?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -25,7 +25,7 @@ class Payment {
             'dishName': dish.productName,
             'price': value['count'] * double.parse(dish.price),
             'count': value['count'],
-            'isHomeDelivery': value['isHomeDelivery'],
+            'isHomeDelivery': 'true', //value['isHomeDelivery']
             'deliveryCharge': dish.deliveryCharge,
           }
         };
@@ -34,15 +34,15 @@ class Payment {
           'dishName': dish.productName,
           'price': value['count'] * double.parse(dish.price),
           'count': value['count'],
-          'isHomeDelivery': value['isHomeDelivery'],
+          'isHomeDelivery': 'true', //value['isHomeDelivery']
           'deliveryCharge': dish.deliveryCharge,
         };
       }
     });
     DateTime today = DateTime.now();
     Map baseBody = {
-      "amount":
-          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) * 100,
+      "amount":int.parse(totalAmount)*100,
+          // _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) * 100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
       "userId": prefs.getString('customerId'),
@@ -65,7 +65,7 @@ class Payment {
   }
 
   Future<Map> generateCODOrder(double gst, String currency, Map customerData,
-      Map deliveryAddressData) async {
+      Map deliveryAddressData,String totalAmount) async {
     String url = kApiBaseUrl + '/order?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -81,7 +81,7 @@ class Payment {
             'dishName': dish.productName,
             'price': value['count'] * double.parse(dish.price),
             'count': value['count'],
-            'isHomeDelivery': value['isHomeDelivery'],
+            'isHomeDelivery': 'true', //value['isHomeDelivery']
             'deliveryCharge': dish.deliveryCharge,
           }
         };
@@ -90,16 +90,15 @@ class Payment {
           'dishName': dish.productName,
           'price': value['count'] * double.parse(dish.price),
           'count': value['count'],
-          'isHomeDelivery': value['isHomeDelivery'],
+          'isHomeDelivery': 'true', //value['isHomeDelivery']
           'deliveryCharge': dish.deliveryCharge,
         };
       }
     });
     DateTime today = DateTime.now();
     Map baseBody = {
-      "amount":
-          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
-              100,
+      "amount":int.parse(totalAmount)*100,
+          // _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) * 100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
       "userId": prefs.getString('customerId'),
@@ -110,6 +109,7 @@ class Payment {
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
+    print("113****$baseBody----");
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);

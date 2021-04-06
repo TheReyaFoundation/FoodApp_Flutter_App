@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/name_avatar.dart';
-import 'package:foodapp_master/screens/customer/kitchen_screen.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/name_avatar.dart';
+import 'package:cricview/screens/customer/kitchen_screen.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class KitchenCard extends StatelessWidget {
   const KitchenCard({

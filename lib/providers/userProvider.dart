@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/user_data.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/services/user_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserProvider extends ChangeNotifier {

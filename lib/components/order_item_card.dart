@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/small_chip.dart';
+import 'package:cricview/models/country_data_model.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/providers/gst_and_commission_provider.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 
@@ -88,10 +88,15 @@ class OrderItemCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      child: Text(
-                        camelize(dish.productName),
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.headline3,
+                      child: SizedBox(
+                        width: MediaQuery.of(context).size.width/2.5,
+                        child: Text(
+                          camelize(dish.productName),
+                          overflow: TextOverflow.ellipsis,
+                          softWrap: true,
+                          maxLines: 1,
+                          style: theme.textTheme.headline3,
+                        ),
                       ),
                     ),
                     Text(

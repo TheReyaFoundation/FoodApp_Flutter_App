@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
+import 'package:cricview/models/ConsumerOrdersModel.dart';
 // import 'package:foodapp_master/models/order_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -115,16 +115,17 @@ class Order {
   }
 
   Future<List<dynamic>> consumerOrders() async {
-    String url = kApiBaseUrl + '/order/getOrderByUsertype/provider?appId=cricview_ecom';
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer?appId=cricview_ecom';  //https://api.fac1world.com/order/getOrderByUsertype/consumer?appId=cricview_ecom
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
-    Map putBody = {"providerId": prefs.getString('customerId')};
+    print('####################Customer Id: ${prefs.getString('customerId')}');
+    Map putBody = {"userId": prefs.getString('customerId')};
 
     http.Response response = await networkHelper.putData(url: url, putBody: putBody);
-    print("JAYANT___________${response.body}");
+    print("*********124------${response.body}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      print("JAYANT___________$responseData");
+      print("**********127-----$responseData");
       // if (responseData['orders'].length > 0) {
         // print('orderData: ${responseData['orders']}');
         // List<OrderModel> ordersList = [];

@@ -1,19 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/image_slider.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/chef_global_orders_page.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/chef_local_orders_page.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/image_slider.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
+import 'package:cricview/screens/chef/orders_screen/chef_global_orders_page.dart';
+import 'package:cricview/screens/chef/orders_screen/chef_local_orders_page.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/services/notification_token.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import '../../../utilities/shared_pref/shared_pref_util.dart';
 import '../order_pickup_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/screens/chef/orders_list_screen/chef_orders_list.dart';
+import 'package:cricview/screens/chef/orders_list_screen/chef_orders_list.dart';
 import 'package:provider/provider.dart';
 
 class ChefOrdersScreen extends StatefulWidget {

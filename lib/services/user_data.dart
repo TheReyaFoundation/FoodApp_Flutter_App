@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 

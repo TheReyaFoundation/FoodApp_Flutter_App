@@ -1,20 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/services/auth.dart';
-import 'package:foodapp_master/services/otp.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/show_message.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/screens/chef/chef_main_screen.dart';
+import 'package:cricview/services/auth.dart';
+import 'package:cricview/services/otp.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:sms_autofill/sms_autofill.dart';
-import 'package:foodapp_master/screens/chef/join_screens/chef_join_screen.dart';
+import 'package:cricview/screens/chef/join_screens/chef_join_screen.dart';
 import '../customer/customer_join_screen.dart';
 import '../customer/customer_main_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/screens/select_role_screen/select_role_screen.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class OTPScreen extends StatefulWidget {
   OTPScreen({@required this.phoneNumber, @required this.role});
@@ -30,10 +30,13 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
   //error messages
   String _message = '';
   bool _isError;
+
   //check if otp was resent
   bool _otpResent = false;
+
   //save entered otp here
   String _otp;
+
   //Load page while working
   bool _loading = false;
 
@@ -79,6 +82,17 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
       setState(() {
         _loading = false;
       });
+
+      if (widget.role.toLowerCase() == 'supplier') {
+        print('----------------87---------');
+        print('${widget.role}');
+        PreferenceUtils.setInt("userTypeForRole", userTypeSeller);
+      } else {
+        PreferenceUtils.setInt("userTypeForRole", userTypeBuyer);
+        print('----------------92--------');
+        print('${widget.role}');
+      }
+
       //if role is supplier, redirect to supplier register
       if (widget.role.toLowerCase() == 'supplier') {
         //required params
@@ -107,10 +121,22 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
         _loading = false;
       });
 
+      if (widget.role.toLowerCase() == 'supplier') {
+        print('---------------125-----------');
+        print('${widget.role}');
+        PreferenceUtils.setInt("userTypeForRole", userTypeSeller);
+      } else {
+        PreferenceUtils.setInt("userTypeForRole", userTypeBuyer);
+        print('-----------------130---------');
+        print('${widget.role}');
+      }
+
       //if registered and role is supplier redirect to supplier home screen
       if (widget.role.toLowerCase() == 'supplier') {
+        print('-----------------136---------');
         //if user type is only consumer then migrate the user to provider_consumer
         if (response['User']['userType'] == 'consumer') {
+          print('-----------------139---------');
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
@@ -126,7 +152,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
           PreferenceUtils.setString('userId', userData.userId);
           PreferenceUtils.setString('userEmail', userData.email);
 
-          Navigator.pushNamed(context, ChefMainScreen.id);
+          Navigator.pushReplacementNamed(context, ChefMainScreen.id);
         }
       }
       //if registered and role is buyer redirect to buyer home screen
@@ -137,8 +163,10 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
         PreferenceUtils.setString('customerId', userData['userId']);
         PreferenceUtils.setString('customerEmail', userData['email']);
 
-        Navigator.pushNamed(context, CustomerMainScreen.id);
+        Navigator.pushReplacementNamed(context, CustomerMainScreen.id);
       }
+
+
     } else {
       //show error message
       setState(() {
@@ -167,6 +195,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
 //resend otp
   void resendOtp() async {
     final appSignature = await SmsAutoFill().getAppSignature;
+    print("****************---------***$appSignature");
     Otp otp = Otp(widget.phoneNumber, appSignature);
     await otp.sendOtp();
     setState(() {

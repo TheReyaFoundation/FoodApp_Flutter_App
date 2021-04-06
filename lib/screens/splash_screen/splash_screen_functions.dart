@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/onboarding.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/screens/cricview/index.dart';
+import 'package:cricview/screens/onboarding.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/screens/cricview/index.dart';
 
 void loadNextScreen(context) async {
   bool hasOnBoardingSeen = await _hasSeenOnBoarding();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dashboard_model.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/services/dashboard.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/models/dashboard_model.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
+import 'package:cricview/services/dashboard.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dish_model.dart';
+import 'package:cricview/models/dish_model.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:intl/intl.dart';
 

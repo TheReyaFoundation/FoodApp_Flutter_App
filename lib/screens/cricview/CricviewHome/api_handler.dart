@@ -1,7 +1,7 @@
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/models/cric_view_home_model.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/models/cric_view_home_model.dart';
 import 'package:http/http.dart' as http;
-import 'package:foodapp_master/utilities/api_endpoints.dart';
+import 'package:cricview/utilities/api_endpoints.dart';
 import 'dart:convert';
 
 class CricViewHomeApiHandler{

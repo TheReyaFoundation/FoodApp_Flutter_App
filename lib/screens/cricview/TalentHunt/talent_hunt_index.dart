@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
-import 'package:foodapp_master/screens/cricview/TalentHunt/custom_text_field.dart';
+import 'package:cricview/utilities/size_config.dart';
+import 'package:cricview/screens/cricview/TalentHunt/custom_text_field.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/components/upload_box.dart';
+import 'package:cricview/components/upload_box.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:foodapp_master/services/upload_s3.dart';
+import 'package:cricview/services/upload_s3.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
-import 'package:foodapp_master/components/button_list_tile.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/services/talent_hunt_service.dart';
-import 'package:foodapp_master/models/talent_hunt_model.dart';
-import 'package:foodapp_master/screens/cricview/index.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
+import 'package:cricview/components/button_list_tile.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/show_message.dart';
+import 'package:cricview/services/talent_hunt_service.dart';
+import 'package:cricview/models/talent_hunt_model.dart';
+import 'package:cricview/screens/cricview/index.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
 
 class TalentHuntIndex extends StatefulWidget {
 

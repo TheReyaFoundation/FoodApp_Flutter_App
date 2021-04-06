@@ -1,19 +1,19 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/components/veg_non_veg_icon.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/small_chip.dart';
+import 'package:cricview/components/veg_non_veg_icon.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/screens/customer/customer_dish_detail_screen.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
 import 'package:strings/strings.dart';
 import 'large_dish_thumbnail_box.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'dart:math';
 
 class CustomerDishItemCard extends StatefulWidget {
@@ -126,7 +126,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               height: MediaQuery.of(context).size.height / 20,
                               width: MediaQuery.of(context).size.width * 0.4,
                               child: RatingBar(
-                                  initialRating: randomRating,
+                                  initialRating: 3.5,
                                   allowHalfRating: true,
                                   itemCount: 5,
                                   itemSize: 20,

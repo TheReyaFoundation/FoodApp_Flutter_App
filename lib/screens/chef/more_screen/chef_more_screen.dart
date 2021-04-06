@@ -3,19 +3,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/custom_card.dart';
-import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/components/option_text_link.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
-import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
-import 'package:foodapp_master/screens/onboarding_help.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/custom_card.dart';
+import 'package:cricview/components/language_dropdown.dart';
+import 'package:cricview/components/option_text_link.dart';
+import 'package:cricview/components/small_chip.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/screens/chef/update_screens/chef_edit_profile_screen.dart';
+import 'package:cricview/screens/chef/chef_invited_members_page.dart';
+import 'package:cricview/screens/onboarding_help.dart';
+import 'package:cricview/services/user_account.dart';
+import 'package:cricview/services/provide_image.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
@@ -23,7 +23,9 @@ import 'package:strings/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/chef/more_screen/components/confirm_address_dialogue.dart';
+import 'package:cricview/screens/chef/more_screen/components/confirm_address_dialogue.dart';
+import 'package:cricview/screens/customer/customer_address_screen.dart';
+import 'package:cricview/screens/login_screen.dart';
 
 class ChefMoreScreen extends StatefulWidget {
   @override
@@ -85,14 +87,18 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   void _logOut(context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('userPhone', null);
-    Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => SelectRoleScreen()),
-        (route) => false);
+    // Navigator.pushAndRemoveUntil(
+    //     context,
+    //     MaterialPageRoute(builder: (context) => SelectRoleScreen()),
+    //     (route) => false);
+    // Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) =>
+    //     LoginScreen(role: 'Buyer')), (Route<dynamic> route) => false);
+    Navigator.pushReplacement(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: 'Buyer')));
   }
 
   Future<bool> _addPickUpLocation(
-      LocationResult addressData, String address) async {
+      Map addressData, String address) async {
     setState(() => _loading = true);
     List<Address> addresses = _userData.addresses ?? [];
     String chefId = _userData.userId;
@@ -107,8 +113,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
           addressId: newAddressId,
           address: address,
           pickupLocation: PickupLocation(
-              lat: addressData.latLng.latitude.toString(),
-              long: addressData.latLng.longitude.toString()));
+              lat: addressData['lati'].toString(),
+              long: addressData['longi'].toString()));
       addresses.add(newAddress);
       bool addAddresses = await UserAccount()
           .addPickUpAddress(addressList: addresses, userId: chefId);
@@ -136,7 +142,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     }
   }
 
-  void _showAddressConfirmDialog(context, LocationResult addressData) async {
+  void _showAddressConfirmDialog(context, Map addressData) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -351,9 +357,15 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             height: 30.0,
                             child: InkWell(
                               onTap: () async {
-                                LocationResult result =
-                                    await showLocationPicker(
-                                        context, kGoogleApiKey);
+                                // LocationResult result =
+                                //     await showLocationPicker(
+                                //         context, kGoogleApiKey);
+                                Map result = await  Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => CustomerAddressScreen(),
+                                  ),
+                                );
                                 if (result != null) {
                                   _showAddressConfirmDialog(context, result);
                                 }

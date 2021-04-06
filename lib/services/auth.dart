@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 
 import 'network_helper.dart';
 import 'package:http/http.dart' as http;

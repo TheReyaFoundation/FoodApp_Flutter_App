@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/services/provide_image.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/services/provide_image.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class ImageSlider extends StatefulWidget {

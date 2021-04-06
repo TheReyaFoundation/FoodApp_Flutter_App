@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 class LoginScreenHeader extends StatelessWidget {
@@ -26,7 +26,7 @@ class LoginScreenHeader extends StatelessWidget {
               ),
               SizedBox(height: 20.0),
               Text(
-                'Login As $joinAs',
+                'Login', //As $joinAs
                 style: theme.textTheme.headline2,
               ).tr(),
               SizedBox(height: 10.0),

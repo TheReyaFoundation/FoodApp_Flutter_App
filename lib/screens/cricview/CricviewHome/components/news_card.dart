@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
-import 'package:foodapp_master/screens/cricview/CricviewHome/view_news_screen.dart';
+import 'package:cricview/models/circ_view_home_model_news_post.dart';
+import 'package:cricview/screens/cricview/CricviewHome/view_news_screen.dart';
 
 class NewsCard extends StatelessWidget {
 
@@ -52,10 +52,12 @@ class NewsCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Spacer(),
-                    Text("${latestPost.publishedAt.toString().substring(11,16)} | ${latestPost.publishedAt.toString().substring(0,10)}",
-                      style: TextStyle(
-                          color: Colors.black
-                      ),)
+                    Expanded(
+                      child: Text("${latestPost.publishedAt.toString().substring(11,16)} | ${latestPost.publishedAt.toString().substring(0,10)}",
+                        style: TextStyle(
+                            color: Colors.black
+                        ),),
+                    )
                   ],
                 ),
               ),

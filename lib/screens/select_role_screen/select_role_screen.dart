@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
+import 'package:cricview/components/language_dropdown.dart';
+import 'package:cricview/screens/select_role_screen/select_role_functions.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'components/select_role_button.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/providers/theme_color_provider.dart';
-import 'package:foodapp_master/screens/select_role_screen/components/custom_divider.dart';
-import 'package:foodapp_master/screens/cricview/index.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/providers/theme_color_provider.dart';
+import 'package:cricview/screens/select_role_screen/components/custom_divider.dart';
+import 'package:cricview/screens/cricview/index.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class SelectRoleScreen extends StatefulWidget {
   static String id = 'select_role_screen';

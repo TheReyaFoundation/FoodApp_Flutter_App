@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 
 class ChefJoinBasicForm extends StatefulWidget {
   ChefJoinBasicForm({

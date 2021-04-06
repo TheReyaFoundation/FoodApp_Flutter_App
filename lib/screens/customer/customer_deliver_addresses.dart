@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/utilities/address_pick_map.dart';
-import 'package:foodapp_master/services/user_account.dart';
+import 'package:cricview/providers/customer_data_provider.dart';
+import 'package:cricview/components/small_chip.dart';
+import 'package:cricview/utilities/address_pick_map.dart';
+import 'package:cricview/services/user_account.dart';
 import 'package:toast/toast.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerDeliveryAddresses extends StatefulWidget {
   @override
@@ -23,7 +23,9 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
       CustomerDataProvider customerProvider) async {
     String customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
+    print("*****${customerData}");
     PickedAddressData newAddress = await pickAddress(context, customerData);
+    print('-------cust_add-28---------');
     if (newAddress.address != '') {
       if (customerData['deliveryAddresses'] != null &&
           customerData['deliveryAddresses'] != []) {

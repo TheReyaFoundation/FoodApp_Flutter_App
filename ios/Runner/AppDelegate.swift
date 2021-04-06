@@ -8,7 +8,7 @@ import GoogleMaps
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-  GMSServices.provideAPIKey("AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4")
+  GMSServices.provideAPIKey("AIzaSyAx3jZLohU8326U7EuYegX6LnZpkCiLEFk")
     GeneratedPluginRegistrant.register(with: self)
     if #available(iOS 10.0, *) {
       UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate

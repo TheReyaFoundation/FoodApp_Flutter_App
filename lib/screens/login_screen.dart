@@ -2,21 +2,29 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/services/otp.dart';
-import 'package:foodapp_master/screens/otp_screen/otp_screen.dart';
-import 'package:foodapp_master/components/login_screen_header.dart';
-import 'package:foodapp_master/utilities/country_phone_codes.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/show_message.dart';
+import 'package:cricview/services/otp.dart';
+import 'package:cricview/screens/otp_screen/otp_screen.dart';
+import 'package:cricview/components/login_screen_header.dart';
+import 'package:cricview/utilities/country_phone_codes.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/classes/custom_snack_bar.dart';
+import 'package:cricview/classes/custom_snack_bar.dart';
+import 'package:cricview/screens/customer/customer_main_screen.dart';
+
+import 'package:cricview/screens/select_role_screen/select_role_functions.dart';
+import 'package:provider/provider.dart';
+import 'package:cricview/providers/theme_color_provider.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class LoginScreen extends StatefulWidget {
   LoginScreen({@required this.role});
+
   final String role;
+
   @override
   _LoginScreenState createState() => _LoginScreenState();
 }
@@ -30,10 +38,14 @@ class _LoginScreenState extends State<LoginScreen> {
   String _message;
   bool _isError;
   String _selectedPhoneCode = '+91';
+
+  String radioItem = 'buyer';
+
   initState() {
     super.initState();
     myFocusNode = FocusNode();
     //This for keypad to focus on load
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       FocusScope.of(context).requestFocus(myFocusNode);
     });
@@ -57,8 +69,11 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
           context,
           CupertinoPageRoute(
-              builder: (context) =>
-                  OTPScreen(phoneNumber: phoneNumber, role: widget.role)));
+              builder: (context) => OTPScreen(
+                  phoneNumber: phoneNumber,
+                  role: radioItem),
+          ),
+      ); //role:widget.role
     } else if (otpStatus == 'not_valid_phone') {
       setState(() {
         _isError = true;
@@ -98,9 +113,8 @@ class _LoginScreenState extends State<LoginScreen> {
       onPressed: () {
         if (_otpFormKey.currentState.validate()) {
           _otpFormKey.currentState.save();
-          if (phoneNumber.length < 12 && RegExp(
-              r"^[6-9]\d{9}$")
-              .hasMatch(phoneNumber)) {
+          if (phoneNumber.length < 12 &&
+              RegExp(r"^[6-9]\d{9}$").hasMatch(phoneNumber)) {
             CustomSnackBar.showSnackBar(
                 context: context,
                 isError: true,
@@ -129,6 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(),
@@ -200,7 +215,79 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ],
                           ),
-                          SizedBox(height: screenSize.width * 0.08),
+                          SizedBox(height: screenSize.width * 0.04),
+                          Container(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          radioItem = 'buyer';
+                                        });
+                                        context
+                                            .read<ThemeColorProvider>()
+                                            .changeThemeColor('customer');
+                                        // Navigator.pushNamed(context, CustomerMainScreen.id);
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Radio(
+                                            groupValue: radioItem,
+                                            // title: Text('Buyer').tr(),
+                                            value: 'buyer',
+                                            onChanged: (val) {
+                                              setState(() {
+                                                radioItem = val;
+                                              });
+                                              context
+                                                  .read<ThemeColorProvider>()
+                                                  .changeThemeColor('customer');
+                                            },
+                                          ),
+                                          Text("Buyer")
+                                        ],
+                                      ),
+                                    ),
+                                    GestureDetector(
+                                      onTap: () async {
+                                        setState(() {
+                                          radioItem = 'supplier';
+                                        });
+                                        context
+                                            .read<ThemeColorProvider>()
+                                            .changeThemeColor('chef');
+                                        // chefPage(context);
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Radio(
+                                            groupValue: radioItem,
+                                            // title: Text('Buyer').tr(),
+                                            value: 'supplier',
+                                            onChanged: (val) {
+                                              setState(() {
+                                                radioItem = val;
+                                              });
+                                              context
+                                                  .read<ThemeColorProvider>()
+                                                  .changeThemeColor('chef');
+                                            },
+                                          ),
+                                          Text("Seller")
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(height: screenSize.width * 0.04),
                           // INPUT Button
                           Container(
                             margin: EdgeInsets.symmetric(
@@ -209,7 +296,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           SizedBox(height: screenSize.width * 0.07),
                           ShowMessage(message: _message, isError: _isError),
-                          SizedBox(height: screenSize.width * 0.07),
+                          // SizedBox(height: screenSize.width * 0.07),
                         ],
                       ),
                     ),

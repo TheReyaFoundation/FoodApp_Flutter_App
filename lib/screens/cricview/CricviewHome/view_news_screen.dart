@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/models/circ_view_home_model_news_post.dart';
+import 'package:cricview/utilities/size_config.dart';
 
 class ViewNewsScreen extends StatelessWidget {
 

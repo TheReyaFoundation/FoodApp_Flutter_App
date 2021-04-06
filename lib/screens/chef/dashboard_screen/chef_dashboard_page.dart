@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/chef_earning_referral_earning_toggle.dart';
-import 'package:foodapp_master/components/referral_earning_card.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
+import 'package:cricview/screens/chef/dashboard_screen/components/chef_earning_referral_earning_toggle.dart';
+import 'package:cricview/components/referral_earning_card.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:provider/provider.dart';
 import 'chef_local_dashboard_page.dart';

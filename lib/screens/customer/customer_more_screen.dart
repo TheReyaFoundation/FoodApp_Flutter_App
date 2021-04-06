@@ -2,22 +2,23 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/custom_card.dart';
-import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/components/option_text_link.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
-import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
-import 'package:foodapp_master/screens/onboarding_help.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/custom_card.dart';
+import 'package:cricview/components/language_dropdown.dart';
+import 'package:cricview/components/option_text_link.dart';
+import 'package:cricview/providers/customer_data_provider.dart';
+import 'package:cricview/screens/customer/customer_referral_earning_screen.dart';
+import 'package:cricview/screens/customer/update_bank_details_screen.dart';
+import 'package:cricview/screens/onboarding_help.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:strings/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/screens/customer/customer_deliver_addresses.dart';
+import 'package:cricview/screens/customer/customer_deliver_addresses.dart';
 import '../select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/screens/login_screen.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -41,8 +42,12 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
     PreferenceUtils.setString('customerPhone', null);
     PreferenceUtils.setString('customerEmail', null);
 
-    Navigator.pushNamedAndRemoveUntil(
-        context, SelectRoleScreen.id, (route) => false);
+    // Navigator.pushNamedAndRemoveUntil(
+    //     context, SelectRoleScreen.id, (route) => false);
+    // Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) =>
+    //     LoginScreen(role: 'Buyer')), (Route<dynamic> route) => false);
+    Navigator.pushReplacement(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: 'Buyer')));
   }
 
   void _openEmail() async {

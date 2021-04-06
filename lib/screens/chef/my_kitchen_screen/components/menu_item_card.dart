@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/order_time_left_text.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/order_time_left_text.dart';
+import 'package:cricview/components/small_chip.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:strings/strings.dart';
 

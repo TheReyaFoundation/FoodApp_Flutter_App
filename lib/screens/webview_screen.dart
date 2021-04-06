@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebviewScreen extends StatelessWidget {

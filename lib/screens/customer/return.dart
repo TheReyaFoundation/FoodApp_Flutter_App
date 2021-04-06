@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:strings/strings.dart';
 
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
 
 class Return extends StatefulWidget {
   @override

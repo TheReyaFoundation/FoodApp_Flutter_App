@@ -2,26 +2,26 @@ import 'dart:async';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/customer_dish_item_card.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/global_dish_provider.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
-import 'package:foodapp_master/services/payment.dart';
-import 'package:foodapp_master/providers/cart_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/customer_dish_item_card.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/providers/global_dish_provider.dart';
+import 'package:cricview/providers/gst_and_commission_provider.dart';
+import 'package:cricview/screens/customer/customer_orders_screen.dart';
+import 'package:cricview/services/payment.dart';
+import 'package:cricview/providers/cart_data.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/utilities/address_pick_map.dart';
-import 'package:foodapp_master/services/user_account.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/providers/customer_data_provider.dart';
+import 'package:cricview/utilities/address_pick_map.dart';
+import 'package:cricview/services/user_account.dart';
 import 'package:latlong/latlong.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerCartScreen extends StatefulWidget {
 
@@ -35,7 +35,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Razorpay _razorpay;
   bool _loading = false;
   List<String> deliveryNotAvailableForDishes = [];
-
+  String totalAmount='';
   @override
   void initState() {
     super.initState();
@@ -85,7 +85,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //
   void _initiatePayment(
-      String currency, Map customerData, Map deliveryAddressData) async {
+      String currency, Map customerData, Map deliveryAddressData,String totalAmount) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Toast.show(
@@ -94,13 +94,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       return;
     }
 
+    print('============$customerData');
+
     Payment payment = Payment();
     setState(() {
       _loading = true;
     });
     double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
     var createOrder = await payment.generateOrderId(
-        gstPercentage, currency, customerData, deliveryAddressData);
+        gstPercentage, currency, customerData, deliveryAddressData,totalAmount);
+    print('============$createOrder');
+    print('107 $totalAmount');
     setState(() {
       _loading = false;
     });
@@ -108,6 +112,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     String customerEmail = await PreferenceUtils.getString('customerEmail');
     var options = {
       'key': razorPayLiveKey,
+      'amount': int.parse(totalAmount)*100,  //(createOrder['orderDetails']['amount']*100).toStringAsFixed(0),
       'order_id': createOrder['orderDetails']['razorpayOrderId'],
       'currency': currency,
       'prefill': {
@@ -115,7 +120,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         'email': customerEmail,
       },
       "theme": {"color": "#fe772c"}
-    };
+    };    print('============$options');
+
     try {
       if (createOrder != null) {
         _razorpay.open(options);
@@ -125,7 +131,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
-  Future<void> _confirmCOD(screenContext, cartData, Map customerData, Map deliveryAddressData) async {
+  Future<void> _confirmCOD(screenContext, cartData, Map customerData, Map deliveryAddressData,String totalAmount) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Toast.show(
@@ -133,6 +139,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
           duration: Toast.LENGTH_LONG);
       return;
     }
+
     return showDialog<void>(
       context: screenContext,
       barrierDismissible: false, // user must tap button!
@@ -156,8 +163,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
             TextButton(
               child: Text('Place Order'),
               onPressed: () {
+
                 Navigator.of(context).pop();
-                _cashOnDelivery(cartData.currency, customerData, deliveryAddressData);
+                _cashOnDelivery(cartData.currency, customerData, deliveryAddressData,totalAmount);
               },
             ),
           ],
@@ -167,13 +175,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   void _cashOnDelivery(
-      String currency, Map customerData, Map deliveryAddressData) async {
+      String currency, Map customerData, Map deliveryAddressData,String totalAmount) async {
+
     Payment payment = Payment();
     setState(() {
       _loading = true;
     });
     double gstPercentage = await context.read<GstAndCommissionProvider>().gst;
-    var createOrder = await payment.generateCODOrder(gstPercentage, currency, customerData, deliveryAddressData);
+    var createOrder = await payment.generateCODOrder(gstPercentage, currency, customerData, deliveryAddressData,totalAmount);
+    print('-------------************-------------'+'$createOrder');
     setState(() {
       _loading = false;
     });
@@ -434,6 +444,19 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
+  void _newDefaultDeliveryAddress(Map customerData) {
+    CartData cartData = Provider.of<CartData>(context,listen: false);
+    Timer(Duration(seconds: 1),(){if (cartData.deliveryAddressData == null &&
+        customerData!=null &&customerData['deliveryAddresses'] != null &&
+        customerData['deliveryAddresses'].length > 0) {
+      for (Map address in customerData['deliveryAddresses']) {
+        if (address['isDefault'] == 'true') {
+          cartData.setAddress(address);
+        }
+      }
+    }});
+  }
+
   //address list to select from
   Future<void> _addressChangeDialog(
       BuildContext context, ThemeData theme, customerData) async {
@@ -524,6 +547,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {});
   }
 
+  _cartDelivery(DishModel dish){
+    final _cartData = Provider.of<CartData>(context,listen: false);
+    _cartData
+        .toggleHomeDelivery(
+      dish,
+      'true',
+    );
+  }
+
   @override
   void dispose() {
     _razorpay.clear();
@@ -540,7 +572,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final double gst = context.watch<GstAndCommissionProvider>().gst;
     final _cartData = Provider.of<CartData>(context);
     final globalDishProvider = context.watch<GlobalDishProvider>();
-
+    _newDefaultDeliveryAddress(customerData);
 
     // var cart = [];
     if (_cartData == null) {
@@ -685,6 +717,24 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     (index) {
                                   DishModel dish = DishModel.fromJson(
                                       cart[index]['dish']);
+                                  print(index);
+                                  print(cart.length);
+                                  // Future.delayed(Duration.zero, () async {
+                                  WidgetsBinding.instance.addPostFrameCallback((_){
+                                      if(index <cart.length )_cartDelivery(dish); //<cart.length
+                                      // _selectDefaultDeliveryAddress(
+                                      //     customerData);
+                                      // Add Your Code here.
+                                    });
+                                  // });
+
+                                  // if(isLoad)Future.delayed(Duration.zero, () async {
+                                  //   _cartDelivery(dish);
+                                  //   if(this.mounted)setState(() {
+                                  //     isLoad = false;
+                                  //   });
+                                  // });
+
                                   return Column(
                                     crossAxisAlignment:
                                     CrossAxisAlignment.start,
@@ -693,67 +743,68 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                         dish: dish,
                                         userLocation: globalDishProvider.userLatLong,
                                       ),
-                                      if (dish.isHomeDelivery !=
-                                          null &&
-                                          dish.isHomeDelivery ==
-                                              'true' &&
-                                          !deliveryNotAvailableForDishes
-                                              .contains(dish
-                                              .productOfferingId))
-                                        Row(
-                                          children: [
-                                            Text(
-                                              'Home Delivery'
-                                                  .toUpperCase(),
-                                              style: theme.textTheme
-                                                  .bodyText2,
-                                            ).tr(),
-                                            Padding(
-                                              padding:
-                                              const EdgeInsets
-                                                  .only(
-                                                  bottom: 8.0),
-                                              child: Checkbox(
-                                                value: cart[index][
-                                                'isHomeDelivery'] !=
-                                                    'true'
-                                                    ? false
-                                                    : true,
-                                                activeColor: theme
-                                                    .primaryColor,
-                                                onChanged: (value) {
-                                                  _cartData
-                                                      .toggleHomeDelivery(
-                                                    dish,
-                                                    value.toString(),
-                                                  );
-                                                  _selectDefaultDeliveryAddress(
-                                                      customerData);
-                                                  _isHomeDeliveryAvailable(
-                                                    _cartData,
-                                                    customerData,
-                                                  );
-                                                },
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      if (deliveryNotAvailableForDishes
-                                          .contains(
-                                          dish.productOfferingId))
-                                        Padding(
-                                          padding: const EdgeInsets
-                                              .symmetric(
-                                              vertical: 10.0),
-                                          child: Text(
-                                            'Home delivery not available for current address',
-                                            style: theme
-                                                .textTheme.headline3
-                                                .copyWith(
-                                                color:
-                                                kLightColor),
-                                          ).tr(),
-                                        ),
+                                      // if (dish.isHomeDelivery !=
+                                      //     null &&
+                                      //     dish.isHomeDelivery ==
+                                      //         'true' &&
+                                      //     !deliveryNotAvailableForDishes
+                                      //         .contains(dish
+                                      //         .productOfferingId))
+                                      //   Row(
+                                      //     children: [
+                                      //       Text(
+                                      //         'Home Delivery'
+                                      //             .toUpperCase(),
+                                      //         style: theme.textTheme
+                                      //             .bodyText2,
+                                      //       ).tr(),
+                                      //       Padding(
+                                      //         padding:
+                                      //         const EdgeInsets
+                                      //             .only(
+                                      //             bottom: 8.0),
+                                      //         child: Checkbox(
+                                      //           value: cart[index][
+                                      //           'isHomeDelivery'] !=
+                                      //               'true'
+                                      //               ? false
+                                      //               : true,
+                                      //           activeColor: theme
+                                      //               .primaryColor,
+                                      //           onChanged: (value) {
+                                      //             print('*730********'+value.toString());
+                                      //             _cartData
+                                      //                 .toggleHomeDelivery(
+                                      //               dish,
+                                      //               value.toString(),
+                                      //             );
+                                      //             _selectDefaultDeliveryAddress(
+                                      //                 customerData);
+                                      //             _isHomeDeliveryAvailable(
+                                      //               _cartData,
+                                      //               customerData,
+                                      //             );
+                                      //           },
+                                      //         ),
+                                      //       ),
+                                      //     ],
+                                      //   ),
+                                      // if (deliveryNotAvailableForDishes
+                                      //     .contains(
+                                      //     dish.productOfferingId))
+                                      //   Padding(
+                                      //     padding: const EdgeInsets
+                                      //         .symmetric(
+                                      //         vertical: 10.0),
+                                      //     child: Text(
+                                      //       'Home delivery not available for current address',
+                                      //       style: theme
+                                      //           .textTheme.headline3
+                                      //           .copyWith(
+                                      //           color:
+                                      //           kLightColor),
+                                      //     ).tr(),
+                                      //   ),
                                       Padding(
                                         padding: EdgeInsets.symmetric(
                                             vertical: 5.0),
@@ -848,15 +899,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     ).tr(),
                                     SizedBox(width: 20.0),
                                     Text(
-                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue)}',
-                                          // + _cartData.deliveryCharge).toStringAsFixed(2)}',
+                                      '${_cartData.currency} ${_cartData.totalSavedCartValue.toStringAsFixed(0)}',
+                                      //+ _cartData.deliveryCharge.toStringAsFixed(0)
                                       style: theme
                                           .textTheme.headline3,
                                     )
                                   ],
                                 ),
-                                if (_cartData.deliveryCharge >
-                                    0)
+                                if (_cartData.deliveryCharge!=null && (_cartData.deliveryCharge >
+                                    0))
                                   Row(
                                     children: [
                                       Spacer(),
@@ -881,7 +932,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     children: [
                                       Spacer(),
                                       Text(
-                                        'GST (${gst ?? ''}%):',
+                                        'GST (${gst.toStringAsFixed(0) ?? ''}%):',
                                         style: theme
                                             .textTheme.headline3
                                             .copyWith(
@@ -890,7 +941,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                       ),
                                       SizedBox(width: 20.0),
                                       Text(
-                                        '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
+                                        '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(0)}' ??
                                             '',
                                         style: theme.textTheme
                                             .headline3,
@@ -908,8 +959,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             .bodyText1,
                                       ).tr(),
                                       SizedBox(width: 20.0),
-                                      Text(
-                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue +   _cartData.deliveryCharge).toStringAsFixed(0)}' ??
+                                      if(_cartData.deliveryCharge!=null)Text(
+                                        '${_cartData.currency} ${(int.parse(((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(0)) + int.parse(_cartData.totalSavedCartValue.toStringAsFixed(0)) + int.parse(_cartData.deliveryCharge.toStringAsFixed(0))).toStringAsFixed(0)}' ??
                                             '',
                                         style: theme.textTheme
                                             .headline3,
@@ -943,7 +994,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               _cartData.currency,
                                               customerData,
                                               _cartData
-                                                  .deliveryAddressData);
+                                                  .deliveryAddressData,'${(int.parse(((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(0)) + int.parse(_cartData.totalSavedCartValue.toStringAsFixed(0)) + int.parse(_cartData.deliveryCharge.toStringAsFixed(0))).toStringAsFixed(0)}');
                                         } else {
                                           _showWarningAlert();
                                         }
@@ -971,7 +1022,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                       } else {
                                         bool isValidate = await validateCart(cart);
                                         if (isValidate) {
-                                          _confirmCOD(context, _cartData, customerData, _cartData.deliveryAddressData);
+                                          _confirmCOD(context, _cartData, customerData, _cartData.deliveryAddressData,
+                                              '${(int.parse(((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(0)) + int.parse(_cartData.totalSavedCartValue.toStringAsFixed(0)) + int.parse(_cartData.deliveryCharge.toStringAsFixed(0))).toStringAsFixed(0)}');
                                         } else {
                                           _showWarningAlert();
                                         }

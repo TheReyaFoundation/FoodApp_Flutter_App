@@ -1,14 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/customer_dish_item_card.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/services/user_data.dart';
+import 'package:cricview/components/customer_dish_item_card.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/services/locationHelper.dart';
+import 'package:cricview/services/provide_image.dart';
+import 'package:cricview/services/user_data.dart';
 import 'package:location/location.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:strings/strings.dart';
 

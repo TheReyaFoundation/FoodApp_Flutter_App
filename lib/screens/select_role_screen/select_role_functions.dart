@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
-import 'package:foodapp_master/screens/login_screen.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/screens/customer/customer_main_screen.dart';
+import 'package:cricview/screens/login_screen.dart';
+import 'package:cricview/screens/chef/chef_main_screen.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 
 //customer section
 void customerPage(BuildContext context) async {

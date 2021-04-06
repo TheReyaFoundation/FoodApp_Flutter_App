@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'package:liquid_progress_indicator/liquid_progress_indicator.dart';
 
 class ModalProgressHUD extends StatelessWidget {

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/dashboard_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/models/dashboard_model.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
@@ -51,8 +51,8 @@ class Dashboard {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId');
-    String url = kApiBaseUrl +
-        '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today&appId=cricview_ecom';
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/provider?appId=cricview_ecom';
+        // '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today&appId=cricview_ecom';
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
       var data = jsonDecode(response.body);

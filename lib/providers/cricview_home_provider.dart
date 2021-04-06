@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/cric_view_home_model.dart';
-import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
+import 'package:cricview/models/cric_view_home_model.dart';
+import 'package:cricview/models/circ_view_home_model_news_post.dart';
 
 class CricviewHomeProvider extends ChangeNotifier{
   List<CircViewHomeModelNewsPost> _listOfLatestNews = [];

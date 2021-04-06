@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class ButtonListTile extends StatelessWidget {
   ButtonListTile({this.onPressed, @required this.icon, @required this.text});

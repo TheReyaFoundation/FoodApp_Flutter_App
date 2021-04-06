@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/classes/steps_tab.dart';
-import 'package:foodapp_master/components/circle_tab_indicator.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_update_basic_form.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_update_tabs.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/classes/steps_tab.dart';
+import 'package:cricview/components/circle_tab_indicator.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/screens/chef/update_screens/chef_update_basic_form.dart';
+import 'package:cricview/screens/chef/update_screens/chef_update_tabs.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'chef_update_address_form.dart';
 import 'chef_update_bank_form.dart';
 import 'chef_update_document_form.dart';

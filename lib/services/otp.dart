@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'network_helper.dart';
@@ -21,6 +21,8 @@ class Otp {
       'autoReadHash': '$appSignature',
       "appId" : "cricview_ecom"
     };
+    print('==24');
+    print(postBody);
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
     if (response != null) {

@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/services/provide_image.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/services/provide_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 

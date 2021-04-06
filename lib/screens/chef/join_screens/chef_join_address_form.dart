@@ -1,22 +1,22 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/providers/country_data_provider.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/show_message.dart';
+import 'package:cricview/models/country_data_model.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/providers/country_data_provider.dart';
+import 'package:cricview/screens/chef/chef_main_screen.dart';
+import 'package:cricview/services/locationHelper.dart';
+import 'package:cricview/services/user_account.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
   ChefJoinAddressForm(
@@ -397,17 +397,17 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
                         SizedBox(height: 25.0),
                         buildCountryInput(theme),
                         SizedBox(height: 30.0),
-                        if (_address != '')
-                          FlatButton.icon(
-                            onPressed: () async {
-                              LocationResult result = await showLocationPicker(
-                                  context, kGoogleApiKey);
-                            },
-                            icon: Icon(Icons.location_on),
-                            label: Text(
-                                    'Use this as pickup location'.toUpperCase())
-                                .tr(),
-                          )
+                        // if (_address != '')
+                        //   FlatButton.icon(
+                        //     onPressed: () async {
+                        //       LocationResult result = await showLocationPicker(
+                        //           context, kGoogleApiKey);
+                        //     },
+                        //     icon: Icon(Icons.location_on),
+                        //     label: Text(
+                        //             'Use this as pickup location'.toUpperCase())
+                        //         .tr(),
+                        //   )
                       ],
                     ),
                   ),

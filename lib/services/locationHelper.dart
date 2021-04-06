@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/geo_code_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
+import 'package:cricview/models/geo_code_model.dart';
+import 'package:cricview/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart' as gps;
 import 'package:toast/toast.dart';
 
 // AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4
 class LocationHelper {
-  final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
+  final String _googleApikey = 'AIzaSyAx3jZLohU8326U7EuYegX6LnZpkCiLEFk';
 
   Future<Map> getLatLong({String address}) async {
     print(address);
@@ -40,7 +40,7 @@ class LocationHelper {
   Future<String> fetchAddressFromGeoCode(
       {gps.LocationData locationData}) async {
     String latLong = '${locationData.latitude},${locationData.longitude}';
-    print(latLong);
+    print(latLong); print('--------------------43------------');
 
     String url = 'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
     NetworkHelper networkHelper = NetworkHelper();
@@ -69,6 +69,8 @@ class LocationHelper {
         'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
+    print(';*********************');
+    print(response);
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       if (responseData['status'] == 'OK') {

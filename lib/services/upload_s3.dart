@@ -41,12 +41,12 @@
 
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/services/network_helper.dart';
+import 'package:cricview/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 
 class UploadS3 {
   Future<String> uploadFile({@required filePicked}) async {

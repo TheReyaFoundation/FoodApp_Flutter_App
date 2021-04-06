@@ -13,9 +13,9 @@ const kApiHeaders = {
 //   'X-api-key': 'TdBMyovpMz7tZlb9i7LVke8oFkCWXLGaxKRRdNke',
 // };
 
-const kGoogleApiKey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
-// const razorPayLiveKey = 'rzp_live_6sNP2CzTwYhLOG';
-const razorPayLiveKey = 'rzp_live_q1XrUfxKIDaSCC';
+const kGoogleApiKey = 'AIzaSyAx3jZLohU8326U7EuYegX6LnZpkCiLEFk';
+const razorPayLiveKey = 'rzp_live_6sNP2CzTwYhLOG';
+// const razorPayLiveKey = 'rzp_live_q1XrUfxKIDaSCC';
 
 const kChefPrimaryColor = Color.fromRGBO(201, 16, 90,1);
 const kCustomerPrimaryColor = Color.fromRGBO(71, 17, 74,1);

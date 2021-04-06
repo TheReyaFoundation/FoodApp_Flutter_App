@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:intl/intl.dart';
 import 'package:easy_localization/easy_localization.dart';
 

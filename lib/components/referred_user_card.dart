@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/name_avatar.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/name_avatar.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:strings/strings.dart';
 
 class ReferredUserCard extends StatelessWidget {

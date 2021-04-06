@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/total_earning_card.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/screens/chef/dashboard_screen/components/total_earning_card.dart';
 import 'dashboard_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 

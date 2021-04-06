@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/all_order_earning_card.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/daily_order_earning_card.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/monthly_earning_card.dart';
-import 'package:foodapp_master/models/dashboard_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
-import 'package:foodapp_master/services/dashboard.dart';
+import 'package:cricview/screens/chef/dashboard_screen/components/all_order_earning_card.dart';
+import 'package:cricview/screens/chef/dashboard_screen/components/daily_order_earning_card.dart';
+import 'package:cricview/screens/chef/dashboard_screen/components/monthly_earning_card.dart';
+import 'package:cricview/models/dashboard_model.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
+import 'package:cricview/screens/chef/update_screens/chef_edit_profile_screen.dart';
+import 'package:cricview/services/dashboard.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 

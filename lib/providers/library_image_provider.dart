@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/models/ImageModel.dart';
-import 'package:foodapp_master/models/ImageLibraryModel.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/services/image_library.dart';
+import 'package:cricview/models/ImageModel.dart';
+import 'package:cricview/models/ImageLibraryModel.dart';
+import 'package:cricview/services/provide_image.dart';
+import 'package:cricview/services/image_library.dart';
 
 class LibraryImageProvider extends ChangeNotifier {
   LibraryImageProvider() {

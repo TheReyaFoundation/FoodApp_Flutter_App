@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/veg_non_veg_icon.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/screens/chef/chef_edit_dish_item_screen.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/screens/chef/dish_detail_screen/components/image_slider.dart';
-import 'package:foodapp_master/screens/chef/dish_detail_screen/components/icon_text_data_card.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/veg_non_veg_icon.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/screens/chef/chef_edit_dish_item_screen.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/screens/chef/dish_detail_screen/components/image_slider.dart';
+import 'package:cricview/screens/chef/dish_detail_screen/components/icon_text_data_card.dart';
 import 'package:strings/strings.dart';
 
 // ignore: must_be_immutable

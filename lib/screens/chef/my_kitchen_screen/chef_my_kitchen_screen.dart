@@ -1,22 +1,22 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_add_menu_item_screen.dart';
-import 'package:foodapp_master/screens/chef/dish_detail_screen/chef_dish_detail_screen.dart';
-import 'package:foodapp_master/components/small_button.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/screens/chef/my_kitchen_screen/components/menu_item_card.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/screens/chef/chef_add_menu_item_screen.dart';
+import 'package:cricview/screens/chef/dish_detail_screen/chef_dish_detail_screen.dart';
+import 'package:cricview/components/small_button.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/screens/chef/my_kitchen_screen/components/menu_item_card.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toast/toast.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
 
 import '../chef_edit_dish_item_screen.dart';
 

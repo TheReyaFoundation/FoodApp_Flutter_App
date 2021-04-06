@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/services/dashboard.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/services/dashboard.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:map_launcher/map_launcher.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/screens/chef/orders_list_screen/components/item_details.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
-import 'package:foodapp_master/screens/track_orders.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/components/small_chip.dart';
+import 'package:cricview/screens/chef/orders_list_screen/components/item_details.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
+import 'package:cricview/screens/track_orders.dart';
+import 'package:cricview/utilities/size_config.dart';
+import 'dart:convert';
+import 'package:cricview/services/network_helper.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ChefOrdersList extends StatelessWidget {
   static String id = 'chef_orders_list';
@@ -19,6 +23,35 @@ class ChefOrdersList extends StatelessWidget {
       await launch(url);
     } else {
       throw 'Could not call $phoneNumber';
+    }
+  }
+
+  Future<dynamic> sellerOrders() async {
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/provider?appId=cricview_ecom';  //https://api.fac1world.com/order/getOrderByUsertype/consumer?appId=cricview_ecom
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    NetworkHelper networkHelper = NetworkHelper();
+    print('####################Customer Id: ${prefs.getString('userId')}');
+    Map putBody = {"providerId": prefs.getString('userId')};
+
+    http.Response response = await networkHelper.putData(url: url, putBody: putBody);
+    print("*********124------${response.body}");
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      print("**********127-----$responseData");
+      // if (responseData['orders'].length > 0) {
+      // print('orderData: ${responseData['orders']}');
+      // List<OrderModel> ordersList = [];
+      // for (var order in responseData['orders']) {
+      //   OrderModel orderModel = OrderModel.fromJson(order);
+      //   print(order);
+      //   ordersList.add(orderModel);
+      // }
+      return responseData;
+      // } else {
+      //   return null;
+      // }
+    } else {
+      return null;
     }
   }
 
@@ -66,6 +99,7 @@ class ChefOrdersList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
@@ -76,16 +110,20 @@ class ChefOrdersList extends StatelessWidget {
         backgroundColor: kChefPrimaryColor,
       ),
       body: FutureBuilder(
-        future: Dashboard().getChefOrdersDataByRange(),
+        future: sellerOrders(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
+            print(82);
             List<dynamic> orderData;
             if (snapshot.data != null &&
-                snapshot.data['providerOrderLists'] != {}) {
-              orderData = snapshot.data['providerOrderLists']['Items'];
+                snapshot.data['orders'] != {}) {
+              orderData = snapshot.data['orders'];
               orderData
                   .sort((a, b) => b['createdAt'].compareTo(a['createdAt']));
             }
+            print(orderData);
+            print(125);
+            print(orderData.length);
             return Container(
               padding: EdgeInsets.only(top: 10.0),
               child: ListView.separated(
@@ -98,6 +136,7 @@ class ChefOrdersList extends StatelessWidget {
                 },
                 itemCount: orderData.length,
                 itemBuilder: (context, index) {
+                  print(orderData[index]);
                   if (orderData[index]['orderStatus'] != 'created') {
                     return GestureDetector(
                       onTap: (){
@@ -200,21 +239,21 @@ class ChefOrdersList extends StatelessWidget {
                               ],
                             ),
                             SizedBox(height: 3.0),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('Items: ', style: theme.textTheme.bodyText1),
-                                Column(children: [
-                                  for (var dishId in orderData[index]
-                                          ['productOfferingIds']
-                                      .keys)
-                                    ItemDetails(
-                                      orderData: orderData[index],
-                                      dishId: dishId,
-                                    ),
-                                ]),
-                              ],
-                            ),
+                            // Column(
+                            //   crossAxisAlignment: CrossAxisAlignment.start,
+                            //   children: [
+                            //     Text('Items: ', style: theme.textTheme.bodyText1),
+                            //     Column(children: [
+                            //       for (var dishId in orderData[index]
+                            //               ['productOfferingIds']
+                            //           .keys)
+                            //         ItemDetails(
+                            //           orderData: orderData[index],
+                            //           dishId: dishId,
+                            //         ),
+                            //     ]),
+                            //   ],
+                            // ),
                           ],
                         ),
                       ),

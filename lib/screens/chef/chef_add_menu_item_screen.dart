@@ -4,28 +4,28 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foodapp_master/components/button_list_tile.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/components/upload_box.dart';
-import 'package:foodapp_master/chef_image_library_screen.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/services/upload_s3.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/crop_image.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:cricview/components/button_list_tile.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/show_message.dart';
+import 'package:cricview/components/upload_box.dart';
+import 'package:cricview/chef_image_library_screen.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/providers/gst_and_commission_provider.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
+import 'package:cricview/services/dish.dart';
+import 'package:cricview/services/provide_image.dart';
+import 'package:cricview/services/upload_s3.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/crop_image.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -81,7 +81,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   bool _isVeg = true;
   String publishStatus;
   String _isCODAvailable = 'false';
-  String _isHomeDelivery = 'false';
+  String _isHomeDelivery = 'true';
   String _deliveryCharge = '0';
   String _deliveryDistance = '0';
   String itemPrice;
@@ -786,21 +786,21 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     return Row(
       children: [
         Text(
-          'Is home delivery available?'.toUpperCase(),
+          'Home Delivery Charges'.toUpperCase(),
           style: theme.textTheme.bodyText1,
         ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 5.0),
-          child: Checkbox(
-            value: _isHomeDelivery == 'false' ? false : true,
-            activeColor: theme.primaryColor,
-            onChanged: (value) {
-              setState(() {
-                _isHomeDelivery = value.toString();
-              });
-            },
-          ),
-        ),
+        // Padding(
+        //   padding: const EdgeInsets.only(bottom: 5.0),
+        //   child: Checkbox(
+        //     value: _isHomeDelivery == 'false' ? false : true,
+        //     activeColor: theme.primaryColor,
+        //     onChanged: (value) {
+        //       setState(() {
+        //         _isHomeDelivery = value.toString();
+        //       });
+        //     },
+        //   ),
+        // ),
       ],
     );
   }
@@ -1368,7 +1368,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         // SizedBox(height: 20.0),
                         _buildCODCheckBox(theme),
                         _buildHomeDeliveryCheckBox(theme),
-                        if (_isHomeDelivery == 'true')
+                        // if (_isHomeDelivery == 'true')
                           Row(
                             children: [
                               Expanded(child: _buildDeliveryPriceInput(theme)),

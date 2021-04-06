@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/services/user_account.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 
 class ChefUpdateBasicForm extends StatefulWidget {
   ChefUpdateBasicForm({

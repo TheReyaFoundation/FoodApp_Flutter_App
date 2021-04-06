@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'constants.dart';
-import 'package:foodapp_master/models/user_model.dart';
+import 'package:cricview/models/user_model.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:cricview/screens/customer/customer_address_screen.dart';
 
 String newAddress = '';
 double lat = 0;
@@ -20,11 +21,22 @@ Future<PickedAddressData> pickAddress(BuildContext context, Map user) async {
   newAddress = '';
   lat = 0;
   long = 0;
-  LocationResult result = await showLocationPicker(context, kGoogleApiKey);
+  print('************23address pick');
+  // LocationResult result = await showLocationPicker(context, kGoogleApiKey,);
+  Map result = await  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => CustomerAddressScreen(),
+    ),
+  );
+  print('-------$result---------');
+
   User userData = User.fromJson(user);
   if (result != null) {
-    lat = result.latLng.latitude;
-    long = result.latLng.longitude;
+    // lat = result.latLng.latitude;
+    // long = result.latLng.longitude;
+    lat = double.parse(result['lati']);
+    long = double.parse(result['longi']);
     await _showAddressConfirmDialog(context, result, userData);
   }
 
@@ -34,7 +46,8 @@ Future<PickedAddressData> pickAddress(BuildContext context, Map user) async {
 }
 
 void _showAddressConfirmDialog(
-    BuildContext context, LocationResult addressData, User userData) async {
+    BuildContext context, Map addressData, User userData) async {
+  print('********************$addressData');
   return showDialog<void>(
     context: context,
     barrierDismissible: false, // user must tap button!
@@ -57,7 +70,7 @@ void _showAddressConfirmDialog(
 }
 
 class ConfirmAddressDialogue extends StatefulWidget {
-  final LocationResult addressData;
+  final Map addressData;
   final User userData;
   final Function(bool value, String address) onUpdated;
 
@@ -71,7 +84,9 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
   String _address;
   initState() {
     super.initState();
-    _address = widget.addressData.address;
+    String address = widget.addressData['address'].toString()+','+widget.addressData['street'].toString()+','+widget.addressData['pincode'].toString()+','+widget.addressData['state'].toString()+','+widget.addressData['country'].toString();
+   print(address);
+    _address = address;
   }
 
   @override

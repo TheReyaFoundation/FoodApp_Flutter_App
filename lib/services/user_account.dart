@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/models/country_data_model.dart';
+import 'package:cricview/models/user_model.dart';
+import 'package:cricview/services/locationHelper.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/constants.dart';
 
 class StepTab extends StatelessWidget {
   StepTab({this.stepNumber, this.stepTitle});

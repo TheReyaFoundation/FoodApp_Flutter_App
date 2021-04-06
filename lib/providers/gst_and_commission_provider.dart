@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/services/network_helper.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 
 class GstAndCommissionProvider extends ChangeNotifier {

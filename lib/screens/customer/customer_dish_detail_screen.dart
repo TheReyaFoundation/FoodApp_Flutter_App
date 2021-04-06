@@ -1,21 +1,21 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/customer_image_slider.dart';
-import 'package:foodapp_master/components/customer_pickup_time_card.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/order_time_left_text.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/cart_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/components/customer_image_slider.dart';
+import 'package:cricview/components/customer_pickup_time_card.dart';
+import 'package:cricview/components/large_button.dart';
+import 'package:cricview/components/order_time_left_text.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/providers/cart_data.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/components/dish_rating_icon_text.dart';
+import 'package:cricview/components/dish_rating_icon_text.dart';
 import 'customer_cart_screen.dart';
-import 'package:foodapp_master/services/review_ratings_service.dart';
+import 'package:cricview/services/review_ratings_service.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
   CustomerDishDetailScreen({@required this.dish, this.rating});
@@ -449,7 +449,8 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     super.initState();
     ReviewRatingHandler.getReviewsByProductId(widget.dish.productOfferingId).then((value) {
       reviewData = value;
-      setState(() {
+      if(this.mounted)
+        setState(() {
         isRatingLoading = false;
       });
     });

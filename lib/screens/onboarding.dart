@@ -1,11 +1,11 @@
 import 'package:flutter/animation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/intro_slides.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/intro_slides.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/cricview/index.dart';
+import 'package:cricview/screens/cricview/index.dart';
 
 class OnBoarding extends StatefulWidget {
   static String id = 'on_boarding_screen';

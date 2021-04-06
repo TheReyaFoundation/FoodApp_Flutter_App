@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/dish_search_header.dart';
-import 'package:foodapp_master/components/kitchen_card.dart';
-import 'package:foodapp_master/providers/joined_chefs_provider.dart';
-import 'package:foodapp_master/screens/customer/kitchen_search.dart';
-import 'package:foodapp_master/services/all_chef.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/components/dish_search_header.dart';
+import 'package:cricview/components/kitchen_card.dart';
+import 'package:cricview/providers/joined_chefs_provider.dart';
+import 'package:cricview/services/all_chef.dart';
+import 'package:cricview/services/user_account.dart';
+import 'package:cricview/services/user_data.dart';
+import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:strings/strings.dart';
 import 'package:toast/toast.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/model_progress_hud.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/model_progress_hud.dart';
+
+import 'kitchen_search.dart';
 
 class CustomerFavKitchenScreen extends StatefulWidget {
   @override
@@ -30,9 +31,10 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
       _loading = true;
     });
     var chefList = await AllChef().getAllSuppliers();
-    setState(() {
-      _loading = false;
-    });
+    if (this.mounted)
+      setState(() {
+        _loading = false;
+      });
     await _getUserData();
     var chefId = await showSearch(
         context: context,

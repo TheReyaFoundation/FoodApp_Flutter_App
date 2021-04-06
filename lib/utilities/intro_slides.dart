@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/classes/intro_slides.dart';
+import 'package:cricview/classes/intro_slides.dart';
 
 class OnBoardingSlides {
   List<Widget> slides = [

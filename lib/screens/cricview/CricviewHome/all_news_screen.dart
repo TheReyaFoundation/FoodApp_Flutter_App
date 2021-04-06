@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/circ_view_home_model_news_post.dart';
-import 'package:foodapp_master/screens/cricview/CricviewHome/components/news_card.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/models/circ_view_home_model_news_post.dart';
+import 'package:cricview/screens/cricview/CricviewHome/components/news_card.dart';
+import 'package:cricview/utilities/size_config.dart';
 
 
 class AllNewsScreen extends StatelessWidget {

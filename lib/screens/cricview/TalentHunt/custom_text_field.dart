@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
+import 'package:cricview/utilities/input_decoration_style.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 class CustomTextField extends StatelessWidget {

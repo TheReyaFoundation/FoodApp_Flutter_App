@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/screens/cricview/CricviewHome/cricview_home_index.dart';
-import 'package:foodapp_master/screens/cricview/TalentHunt/talent_hunt_index.dart ';
+import 'package:cricview/screens/cricview/CricviewHome/cricview_home_index.dart';
+import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart ';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/utilities/size_config.dart';
+import 'package:cricview/screens/select_role_screen/select_role_screen.dart';
+import 'package:cricview/utilities/size_config.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:foodapp_master/providers/theme_color_provider.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
+import 'package:cricview/providers/theme_color_provider.dart';
+import 'package:cricview/screens/select_role_screen/select_role_functions.dart';
+import 'package:cricview/screens/login_screen.dart';
 
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/utilities/constants.dart';
 import 'package:provider/provider.dart';
 
 class CricViewMainScreen extends StatefulWidget {
@@ -50,12 +51,12 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
         title: Container(
           margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 4),
             child: Image.asset("assets/icons/logo.png",height: 30,)),
-        actions: [
-          IconButton(
-            onPressed: () {  },
-            icon: Icon(Icons.notifications,color: Colors.black,)
-          )
-        ],
+        // actions: [
+        //   IconButton(
+        //     onPressed: () {  },
+        //     icon: Icon(Icons.notifications,color: Colors.black,)
+        //   )
+        // ],
       ),
       body: _buildScreens()[_selectedPage],
       bottomNavigationBar: BottomNavigationBar(
@@ -101,7 +102,9 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
             int userType = PreferenceUtils.getInt("userTypeForRole");
             print(userType == userTypeSeller);
             if(userType != userTypeBuyer && userType != userTypeSeller){
-              Navigator.pushNamed(context, SelectRoleScreen.id);
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => LoginScreen(role: 'Buyer')));
+              // Navigator.pushNamed(context, SelectRoleScreen.id);
             }else{
               if(userType == userTypeBuyer){
                 context.read<ThemeColorProvider>().changeThemeColor('customer');

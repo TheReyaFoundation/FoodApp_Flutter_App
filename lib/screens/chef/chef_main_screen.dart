@@ -1,17 +1,17 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/chef_dashboard_page.dart';
-import 'package:foodapp_master/screens/chef/more_screen/chef_more_screen.dart';
-import 'package:foodapp_master/components/my_flutter_app_icons.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/chef_orders_screen.dart';
+import 'package:cricview/providers/chef_data_provider.dart';
+import 'package:cricview/screens/chef/dashboard_screen/chef_dashboard_page.dart';
+import 'package:cricview/screens/chef/more_screen/chef_more_screen.dart';
+import 'package:cricview/components/my_flutter_app_icons.dart';
+import 'package:cricview/screens/chef/orders_screen/chef_orders_screen.dart';
 import 'package:provider/provider.dart';
 import '../../utilities/shared_pref/shared_pref_util.dart';
 import '../select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/chef/my_kitchen_screen/chef_my_kitchen_screen.dart';
+import 'package:cricview/screens/chef/my_kitchen_screen/chef_my_kitchen_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/screens/chef/orders_list_screen/chef_orders_list.dart';
+import 'package:cricview/screens/chef/orders_list_screen/chef_orders_list.dart';
 
 class ChefMainScreen extends StatefulWidget {
   static String id = 'chef_main_screen';
@@ -44,16 +44,16 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return WillPopScope(
-      onWillPop: () {
-        if (Navigator.canPop(context)) {
-          Navigator.pushNamedAndRemoveUntil(
-              context, SelectRoleScreen.id, (route) => false);
-          return null;
-        }
-        return null;
-      },
-      child: Scaffold(
+    // return WillPopScope(
+    //   onWillPop: () {
+    //     if (Navigator.canPop(context)) {
+    //       Navigator.pushNamedAndRemoveUntil(
+    //           context, SelectRoleScreen.id, (route) => false);
+    //       return null;
+    //     }
+    //     return null;
+    //   }, child:
+      return Scaffold(
         body: MultiProvider(
           providers: [
             ChangeNotifierProvider(
@@ -94,7 +94,6 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
             });
           },
         ),
-      ),
-    );
+      );
   }
 }

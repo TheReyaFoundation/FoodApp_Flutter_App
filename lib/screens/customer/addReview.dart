@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:foodapp_master/components/upload_box.dart';
+import 'package:cricview/components/upload_box.dart';
 import 'package:strings/strings.dart';
-import 'package:foodapp_master/services/review_ratings_service.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/components/dish_thumbnail_box.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:cricview/services/review_ratings_service.dart';
+import 'package:cricview/models/dish_model.dart';
+import 'package:cricview/components/dish_thumbnail_box.dart';
+import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:toast/toast.dart';
 
 class AddReview extends StatefulWidget {
@@ -23,17 +23,27 @@ class _AddReviewState extends State<AddReview> {
   final descriptionController = TextEditingController();
   double rating = 1.0;
   var value;
-  var key;
+  // var key;
 
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     final double blockHeight = MediaQuery.of(context).size.height / 100;
-    widget.item.values.forEach((v){
-      value =v;
-    });
-    widget.item.keys.forEach((v){
-      key =v;
+    // widget.item.values.forEach((v){
+    //   value =v;
+    // });
+    // widget.item.keys.forEach((v){
+    //   key =v;
+    // });
+    widget.item.forEach((k, v) {
+      if (k != 'imageUrl') {
+        value = k;}
+      //   else {
+      //   imageUrl = v;
+      // }
+      print('110  $value');
+      print('110  $v');
+      // if(k=='imageUrl')
     });
     return Scaffold(
       appBar: AppBar(
@@ -47,8 +57,8 @@ class _AddReviewState extends State<AddReview> {
             child: Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: value["imageUrl"] != null
-                        ? value["imageUrl"]
+                    imagePath: widget.item["imageUrl"] != null
+                        ? widget.item["imageUrl"]
                         : null,
                     ),
                 SizedBox(
@@ -62,7 +72,7 @@ class _AddReviewState extends State<AddReview> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${value["dishName"]}',
+                          '${widget.item[value]["dishName"]}',
                           style: TextStyle(
                             fontSize: blockHeight * 2.5,
                           ),
@@ -198,7 +208,7 @@ class _AddReviewState extends State<AddReview> {
                       if(titleController.text.isNotEmpty && descriptionController.text.isNotEmpty){
                         ReviewRatingHandler.createReview({
                           "userId" : "$userId",
-                          "productId": "$key",
+                          "productId": "$value",
                           "rating": "$rating",
                           "review": "${titleController.text}",
                           "description": "${descriptionController.text}"
