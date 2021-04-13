@@ -301,7 +301,7 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                         if(i.routeName=='loginScreen'){
                           Navigator.push(context,
                               MaterialPageRoute(builder: (context) => LoginScreen(role: 'Buyer')));
-                        }
+                        }else
                         Navigator.pushNamed(context, i.routeName);
                       },
                       child: Container(
