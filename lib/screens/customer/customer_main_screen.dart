@@ -92,7 +92,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
             icon: Icon(Icons.home),
           ),
           BottomNavigationBarItem(
-            label: 'My Suppliers'.tr(),
+            label: 'Suppliers'.tr(),
             icon: Icon(Icons.apartment_rounded),
           ),
           BottomNavigationBarItem(

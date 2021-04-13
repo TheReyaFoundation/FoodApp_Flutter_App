@@ -230,9 +230,10 @@
   "Products" : "Products",
   "Account" : "Account",
   "History" : "History",
-  "My Suppliers" : "My Suppliers",
+  "Suppliers" : "Suppliers",
   "Shop": "Shop",
   "Games" : "Games",
   "Academy": "Academy",
-  "Talent Hunt" : "Talent Hunt"
+  "Talent Hunt" : "Talent Hunt",
+  "Live Games" : "Live Games"
 }

@@ -52,7 +52,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       setState(() {
         orderStatus = userOrders['orderStatus'];
       });
-      Map orders = userOrders['productOfferingIds'];
+      Map orders = userOrders['productOfferingIds'][0];
       setState(() {
         _products = orders;
       });

@@ -60,7 +60,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final percentageOff = 100 - (double.parse(widget.dish.sellingPrice) / double.parse(widget.dish.price)) * 100;
-    final randomRating = rng.nextDouble() *5;
+    final randomRating = 3.5;//rng.nextDouble() *5;
     final Size screenSize = MediaQuery.of(context).size;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,

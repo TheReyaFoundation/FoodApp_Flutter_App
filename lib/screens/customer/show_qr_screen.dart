@@ -130,20 +130,37 @@ class ShowQRScreen extends StatelessWidget {
                       future: Order().getOrderDetailForConsumer(orderId),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
-                          print(snapshot.data);
+                          print('133****///---');print(snapshot.data);
                           Map data = snapshot.data['products'];
-                          List orders = data.values.toList();
-                          List orderIds = orders[0].keys.toList();
+                          print(135);print(data.values.toList());
+                          List orders=[];
+                          data.forEach((key, value) {
+                            print(value);
+                            orders.add(value);
+                          });
+                          // List orders = data.values.toList();
+                          print(136);print(orders);
+                          List orderIds=[];
+                          orders.forEach((element) {
+                            orderIds.add(element.keys.toString().replaceAll('(','').replaceAll(')', ''));
+                          });
+                          // List orderIds = orders[0].keys.toList();
+                          print('137****///---');print(orders);
+                          print('138****///---');print(orderIds);
                           return Column(
                             children: List.generate(orderIds.length, (index) {
-                              print(index);
+                              print('149 index');print(index);
+                              print(orderIds[index]);
                               return FutureBuilder(
                                 future: Dish().getDish(orderIds[index]),
                                 builder: (context, snapshot) {
                                   if (snapshot.connectionState ==
                                       ConnectionState.done) {
                                     DishModel dish = snapshot.data;
-                                    var dishData = orders[0].values.toList();
+                                    var dishData = orders[index].values.toList();
+                                    print('149****');print(dishData);
+                                    print(dishData[0]['price']);
+                                    print(dishData[0]['count']);
                                     return Container(
                                       // width: screenSize.width * 0.8,
                                       margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
@@ -153,9 +170,9 @@ class ShowQRScreen extends StatelessWidget {
                                             children: [
                                               OrderItemCard(
                                                 dish: dish,
-                                                price: dishData[index]['price']
+                                                price: dishData[0]['price']
                                                     .toString(),
-                                                count: dishData[index]['count']
+                                                count: dishData[0]['count']
                                                     .toString(),
                                                 status: status,
                                                 showStatus: false,
@@ -181,10 +198,10 @@ class ShowQRScreen extends StatelessWidget {
                                                 color: Colors.purple,
                                                 padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
                                                 onPressed: () {
-                                                  // Navigator.push(
-                                                  //     context,
-                                                  //     MaterialPageRoute(
-                                                  //         builder: (context) => AddReview(dish)));
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) => AddReview(orders[index])));
                                                 },
                                                 child: Center(
                                                   child: Text(

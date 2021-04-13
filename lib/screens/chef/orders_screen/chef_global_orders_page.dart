@@ -46,7 +46,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                   )
                 : Center(
                     child: Padding(
-                      padding: const EdgeInsets.only(top: 50.0),
+                      padding: const EdgeInsets.only(top: 200.0),
                       child: Column(
                         children: [
                           Icon(

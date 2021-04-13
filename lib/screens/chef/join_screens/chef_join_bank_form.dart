@@ -261,7 +261,7 @@ class _ChefJoinBankFormState extends State<ChefJoinBankForm> {
       // prefs.setString('customerId', userData.user.userId);
       // prefs.setString('customerEmail', userData.user.email);
 
-      Navigator.push(
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) {
           return ChefMainScreen();

@@ -27,17 +27,20 @@ class ChefOrdersList extends StatelessWidget {
   }
 
   Future<dynamic> sellerOrders() async {
-    String url = kApiBaseUrl + '/order/getOrderByUsertype/provider?appId=cricview_ecom';  //https://api.fac1world.com/order/getOrderByUsertype/consumer?appId=cricview_ecom
+    String url = kApiBaseUrl +
+        '/order/getOrderByUsertype/provider?appId=cricview_ecom'; //https://api.fac1world.com/order/getOrderByUsertype/consumer?appId=cricview_ecom
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     print('####################Customer Id: ${prefs.getString('userId')}');
     Map putBody = {"providerId": prefs.getString('userId')};
 
-    http.Response response = await networkHelper.putData(url: url, putBody: putBody);
+    http.Response response =
+        await networkHelper.putData(url: url, putBody: putBody);
     print("*********124------${response.body}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       print("**********127-----$responseData");
+      print(responseData['products']);
       // if (responseData['orders'].length > 0) {
       // print('orderData: ${responseData['orders']}');
       // List<OrderModel> ordersList = [];
@@ -95,11 +98,8 @@ class ChefOrdersList extends StatelessWidget {
     }
   }
 
-
-
   @override
   Widget build(BuildContext context) {
-
     SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
@@ -115,8 +115,22 @@ class ChefOrdersList extends StatelessWidget {
           if (snapshot.connectionState == ConnectionState.done) {
             print(82);
             List<dynamic> orderData;
-            if (snapshot.data != null &&
-                snapshot.data['orders'] != {}) {
+            if (snapshot.data == null)
+              return Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.add_shopping_cart,
+                      color: Colors.black12,
+                      size: screenSize.width * 0.2,
+                    ),
+                    Text("No orders Yet"),
+                  ],
+                ),
+              );
+            if (snapshot.data != null && snapshot.data['orders'] != {}) {
               orderData = snapshot.data['orders'];
               orderData
                   .sort((a, b) => b['createdAt'].compareTo(a['createdAt']));
@@ -136,11 +150,11 @@ class ChefOrdersList extends StatelessWidget {
                 },
                 itemCount: orderData.length,
                 itemBuilder: (context, index) {
-                  print(orderData[index]);
                   if (orderData[index]['orderStatus'] != 'created') {
                     return GestureDetector(
-                      onTap: (){
-                        Navigator.pushNamed(context, PackageDeliveryTrackingPage.id );
+                      onTap: () {
+                        Navigator.pushNamed(
+                            context, PackageDeliveryTrackingPage.id);
                       },
                       child: ListTile(
                         title: Column(
@@ -148,7 +162,8 @@ class ChefOrdersList extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Text('Date: ', style: theme.textTheme.bodyText1),
+                                Text('Date: ',
+                                    style: theme.textTheme.bodyText1),
                                 Text(
                                   '${orderData[index]['createdAt']}',
                                   style: theme.textTheme.bodyText2,

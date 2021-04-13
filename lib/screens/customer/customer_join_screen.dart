@@ -131,12 +131,16 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
 
           CountryDataModel countryData =
               await CountryDataProvider().getCountryData();
+          print('------134');
+          print(countryData);
           if (countryData != null) {
             bool register =
                 await UserAccount().registerCustomer(userJoinData, countryData);
+            print('------139');
+            print(register);
             if (register == true) {
               setState(() => _loading = false);
-              Navigator.push(
+              Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => CustomerMainScreen()),
               );

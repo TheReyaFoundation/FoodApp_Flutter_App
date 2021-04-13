@@ -139,11 +139,12 @@
   "Delivery Addresses" : "বিতরণ ঠিকানা",
   "Account" : "হিসাব",
   "History" : "ইতিহাস",
-  "My Suppliers" : "আমার সরবরাহকারী",
+  "Suppliers" : "সরবরাহকারীদের",
   "Update Bank Details" : "ব্যাংক বিবরণ আপডেট করুন",
   "Cart" : "কার্ট",
   "Shop" : "দোকান",
   "Games" : "গেমস",
   "Academy" : "বিশ্ববিদ্যালয়",
-  "Talent Hunt" : "প্রতিভা হান্ট"
+  "Talent Hunt" : "প্রতিভা হান্ট",
+  "Live Games" : "লাইভ গেমস"
 }

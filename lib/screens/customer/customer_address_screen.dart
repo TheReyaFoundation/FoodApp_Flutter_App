@@ -74,7 +74,8 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
   }
 
   void _fetchAddressWithPinCode() async {
-    var addressData = await LocationHelper().fetchAddressWithPin(_pinCode);
+    var addressData = (_pinCode!= null)?await LocationHelper().fetchAddressWithPin(_pinCode):null;
+    print('*************---- $_pinCode');
     print(addressData);
     if (addressData != null) {
       for (var item in addressData[0]['address_components']) {

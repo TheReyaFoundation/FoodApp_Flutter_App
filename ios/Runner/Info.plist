@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>FAC Food</string>
+	<string>Cricview</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -40,7 +40,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>This application needs to access your microphone</string>
+	<string>We need access to your microphone to enable voice search.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Permission required to select image from gallery</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

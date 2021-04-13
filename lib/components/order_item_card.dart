@@ -26,15 +26,20 @@ class OrderItemCard extends StatelessWidget {
 
   String _calculatePrice(
       String price, GstAndCommissionProvider gstAndCommission) {
+    print('29 '+price);print(gstAndCommission.gst.toString());
     try {
       if (gstAndCommission != null && price != null) {
         double priceWithCommission = double.tryParse(price.toString());
-        int gst = int.parse(gstAndCommission.gst.toString());
+        print('33==='+priceWithCommission.toString());
+        int gst = int.parse(gstAndCommission.gst.toStringAsFixed(0));
+        print('35==='+gst.toString());
         double priceWithGst = ((priceWithCommission * gst) / 100).toDouble() +
             priceWithCommission;
-        return priceWithGst.toStringAsFixed(2);
+        print(priceWithGst.toStringAsFixed(0));
+        return priceWithGst.toStringAsFixed(0);
       }
     } catch (e) {
+      print('error');
       return '';
     }
   }
@@ -121,8 +126,8 @@ class OrderItemCard extends StatelessWidget {
                               bottom: 4.0, left: 5.0, right: 5.0),
                           child: Icon(Icons.adjust, size: 5.0),
                         ),
-                        Text(
-                          '${dish.currency ?? '...'} ${_calculatePrice(dish.priceWithCommission ?? '0', gstAndCommission)}',
+                        if(dish.priceWithCommission != null && gstAndCommission != null )Text(
+                          '${dish.currency ?? '...'} ${_calculatePrice(dish.priceWithCommission, gstAndCommission)}',
                           style: theme.textTheme.headline3
                               .copyWith(color: kLightColor),
                         ),

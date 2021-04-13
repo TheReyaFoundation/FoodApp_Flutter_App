@@ -97,7 +97,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
       if (widget.role.toLowerCase() == 'supplier') {
         //required params
         //otp & phoneNumber
-        Navigator.push(
+        Navigator.pushReplacement(
             context,
             MaterialPageRoute(
                 builder: (context) => ChefJoinScreen(
@@ -107,7 +107,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
       }
       //if role is buyer, redirect to buyer register
       if (widget.role.toLowerCase() == 'buyer') {
-        Navigator.push(
+        Navigator.pushReplacement(
             context,
             MaterialPageRoute(
                 builder: (context) => CustomerJoinScreen(
