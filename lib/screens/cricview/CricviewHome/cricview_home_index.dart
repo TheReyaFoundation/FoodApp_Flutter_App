@@ -23,6 +23,7 @@ import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
 import 'package:cricview/coming_soon.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:cricview/utilities/constants.dart';
+import 'package:cricview/screens/login_screen.dart';
 
 class CricViewHomeIndex extends StatefulWidget {
   @override
@@ -40,10 +41,10 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
   ChewieController chewieController;
   List<CarouselClass> listOfTopImages = [
     // CarouselClass("score_card", ""),
-    CarouselClass("ad1.png", SelectRoleScreen.id),
+    CarouselClass("ad1.png", 'loginScreen'),//SelectRoleScreen.id
     CarouselClass("ad2.png", TalentHuntIndex.id),
-    CarouselClass("ad3.png", ComingSoon.id),
-    CarouselClass("ad4.png", ComingSoon.id),
+    // CarouselClass("ad3.png", ComingSoon.id),
+    // CarouselClass("ad4.png", ComingSoon.id),
     // "score_card", "ad1.png", "ad2.png", "ad3.png","ad4.png"
   ];
 
@@ -297,6 +298,10 @@ class _CricViewHomeIndexState extends State<CricViewHomeIndex> {
                     }
                     return GestureDetector(
                       onTap: (){
+                        if(i.routeName=='loginScreen'){
+                          Navigator.push(context,
+                              MaterialPageRoute(builder: (context) => LoginScreen(role: 'Buyer')));
+                        }
                         Navigator.pushNamed(context, i.routeName);
                       },
                       child: Container(

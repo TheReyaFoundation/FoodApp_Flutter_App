@@ -17,17 +17,25 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cricview/utilities/input_decoration_style.dart';
 
 class TalentHuntIndex extends StatefulWidget {
-
   static final id = "/talent_hunt";
+
   @override
   _TalentHuntIndexState createState() => _TalentHuntIndexState();
 }
 
 class _TalentHuntIndexState extends State<TalentHuntIndex> {
   List<String> _listOfCategory = ["OnField", "Online"];
-  List<String> _listOfSkills = ["Batting", "Bowling", "WicketKeeper","All-Rounder"];
-  List<String> listOfTopImages = ["carousel1.png", "carousel2.png", "carousel3.png"];
-
+  List<String> _listOfSkills = [
+    "Batting",
+    "Bowling",
+    "WicketKeeper",
+    "All-Rounder"
+  ];
+  List<String> listOfTopImages = [
+    "carousel1.png",
+    "carousel2.png",
+    "carousel3.png"
+  ];
 
   String fullName;
   String email;
@@ -88,14 +96,14 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                 ButtonListTile(
                   icon: Icons.insert_photo,
                   text: 'Gallery'.tr(),
-                  onPressed: (){
+                  onPressed: () {
                     _pickVideo(ImageSource.gallery);
                   },
                 ),
                 ButtonListTile(
                   icon: Icons.camera_alt,
                   text: 'Camera'.tr(),
-                  onPressed: (){
+                  onPressed: () {
                     _pickVideo(ImageSource.camera);
                   },
                 ),
@@ -107,12 +115,35 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     SizeConfig().init(context);
     final theme = Theme.of(context);
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: true,
+        iconTheme: IconThemeData(
+          color: Colors.black,
+        ),
+        title: Column(
+          children: [
+            Text(
+              "Talent Hunt Registration",
+              style: TextStyle(
+                  color: Colors.black,
+                  fontSize: SizeConfig.blockSizeVertical * 3),
+            ),
+            Text(
+              "Please fill the form below",
+              style: TextStyle(
+                  fontSize: SizeConfig.blockSizeVertical * 2,
+                  color: Colors.grey),
+            ),
+          ],
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.white,
+      ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: SingleChildScrollView(
@@ -122,9 +153,8 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                 children: <Widget>[
                   CarouselSlider(
                     options: CarouselOptions(
-
                         height: SizeConfig.blockSizeVertical * 30,
-                        aspectRatio: 16/9,
+                        aspectRatio: 16 / 9,
                         viewportFraction: 1,
                         initialPage: 0,
                         autoPlay: true,
@@ -136,12 +166,11 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                           setState(() {
                             _current = index;
                           });
-                        }
-                    ),
+                        }),
                     items: listOfTopImages.map((i) {
                       return Builder(
                         builder: (BuildContext context) {
-                          if(i == "score_card"){
+                          if (i == "score_card") {
                             return Container(
                               color: Colors.white,
                               height: SizeConfig.blockSizeVertical * 30,
@@ -150,174 +179,245 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Container(
-                                      height:SizeConfig.blockSizeVertical * 25,
+                                      height: SizeConfig.blockSizeVertical * 25,
                                       // margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
                                       decoration: BoxDecoration(
                                           color: Colors.white,
-                                          borderRadius: BorderRadius.only(topRight: Radius.circular(12),topLeft: Radius.circular(12))
-                                      ),
+                                          borderRadius: BorderRadius.only(
+                                              topRight: Radius.circular(12),
+                                              topLeft: Radius.circular(12))),
                                       child: Center(
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
                                           children: [
-
                                             Container(
                                               child: Column(
-                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
                                                 children: [
-                                                  Text("India",style: TextStyle(
-                                                      color: Colors.black
-                                                  ),),
-                                                  SizedBox(height: SizeConfig.blockSizeVertical * 1,),
+                                                  Text(
+                                                    "India",
+                                                    style: TextStyle(
+                                                        color: Colors.black),
+                                                  ),
+                                                  SizedBox(
+                                                    height: SizeConfig
+                                                            .blockSizeVertical *
+                                                        1,
+                                                  ),
                                                   Row(
-                                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .center,
                                                     children: [
                                                       CircleAvatar(
                                                         radius: 45,
                                                       ),
-                                                      SizedBox(width: SizeConfig.blockSizeHorizontal * 2,),
-                                                      Column(
-                                                          children : [
-                                                            Text("126/5",style: TextStyle(
-                                                                color: Colors.black,
-                                                                fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                            ),),
-                                                            Text("(34.1)",style: TextStyle(
+                                                      SizedBox(
+                                                        width: SizeConfig
+                                                                .blockSizeHorizontal *
+                                                            2,
+                                                      ),
+                                                      Column(children: [
+                                                        Text(
+                                                          "126/5",
+                                                          style: TextStyle(
+                                                              color:
+                                                                  Colors.black,
+                                                              fontSize: SizeConfig
+                                                                      .blockSizeVertical *
+                                                                  2.7),
+                                                        ),
+                                                        Text(
+                                                          "(34.1)",
+                                                          style: TextStyle(
                                                               // fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                            ),)
-                                                          ]
-                                                      )
+                                                              ),
+                                                        )
+                                                      ])
                                                     ],
                                                   ),
                                                 ],
                                               ),
                                             ),
-
                                             Container(
                                               width: 1,
-                                              height: SizeConfig.blockSizeVertical * 10,
+                                              height:
+                                                  SizeConfig.blockSizeVertical *
+                                                      10,
                                               color: Colors.grey,
                                             ),
-
                                             Column(
-                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
                                               children: [
-                                                Text("Australia",style: TextStyle(
-                                                    color: Colors.black
-                                                ),),
-                                                SizedBox(height: SizeConfig.blockSizeVertical * 1,),
+                                                Text(
+                                                  "Australia",
+                                                  style: TextStyle(
+                                                      color: Colors.black),
+                                                ),
+                                                SizedBox(
+                                                  height: SizeConfig
+                                                          .blockSizeVertical *
+                                                      1,
+                                                ),
                                                 Row(
-                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
                                                   children: [
-                                                    Column(
-                                                        children : [
-                                                          Text("126/5",style: TextStyle(
-                                                              color: Colors.black,
-                                                              fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                          ),),
-                                                          Text("(34.1)",style: TextStyle(
+                                                    Column(children: [
+                                                      Text(
+                                                        "126/5",
+                                                        style: TextStyle(
+                                                            color: Colors.black,
+                                                            fontSize: SizeConfig
+                                                                    .blockSizeVertical *
+                                                                2.7),
+                                                      ),
+                                                      Text(
+                                                        "(34.1)",
+                                                        style: TextStyle(
                                                             // fontSize: SizeConfig.blockSizeVertical * 2.7
-                                                          ),)
-                                                        ]
+                                                            ),
+                                                      )
+                                                    ]),
+                                                    SizedBox(
+                                                      width: SizeConfig
+                                                              .blockSizeHorizontal *
+                                                          2,
                                                     ),
-                                                    SizedBox(width: SizeConfig.blockSizeHorizontal * 2,),
                                                     CircleAvatar(
                                                       radius: 45,
                                                     ),
-
-
                                                   ],
                                                 ),
                                               ],
                                             ),
-
-
                                           ],
                                         ),
                                       ),
                                     ),
                                     Container(
                                       // margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
-                                      padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal:
+                                              SizeConfig.blockSizeHorizontal *
+                                                  5),
                                       height: SizeConfig.blockSizeVertical * 5,
                                       decoration: BoxDecoration(
                                           color: Colors.grey[200],
-                                          borderRadius: BorderRadius.only(bottomRight: Radius.circular(12),bottomLeft: Radius.circular(12))
-                                      ),
+                                          borderRadius: BorderRadius.only(
+                                              bottomRight: Radius.circular(12),
+                                              bottomLeft: Radius.circular(12))),
                                       child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
                                         children: [
                                           CircleAvatar(
-                                            radius: SizeConfig.blockSizeVertical * 2,
+                                            radius:
+                                                SizeConfig.blockSizeVertical *
+                                                    2,
                                           ),
                                           Container(
-                                            height: SizeConfig.blockSizeVertical * 4,
-                                            width: SizeConfig.blockSizeVertical * 4,
+                                            height:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
+                                            width:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
                                             decoration: BoxDecoration(
                                               // borderRadius: BorderRadius.circular(50),
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.pink,width: 3),
+                                              border: Border.all(
+                                                  color: Colors.pink, width: 3),
                                             ),
                                             child: Center(
                                               child: Text("1"),
                                             ),
                                           ),
                                           Container(
-                                            height: SizeConfig.blockSizeVertical * 4,
-                                            width: SizeConfig.blockSizeVertical * 4,
+                                            height:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
+                                            width:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
                                             decoration: BoxDecoration(
                                               // borderRadius: BorderRadius.circular(50),
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.pink,width: 3),
+                                              border: Border.all(
+                                                  color: Colors.pink, width: 3),
                                             ),
                                             child: Center(
                                               child: Text("1"),
                                             ),
                                           ),
                                           Container(
-                                            height: SizeConfig.blockSizeVertical * 4,
-                                            width: SizeConfig.blockSizeVertical * 4,
+                                            height:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
+                                            width:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
                                             decoration: BoxDecoration(
                                               // borderRadius: BorderRadius.circular(50),
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.pink,width: 3),
+                                              border: Border.all(
+                                                  color: Colors.pink, width: 3),
                                             ),
                                             child: Center(
                                               child: Text("1"),
                                             ),
                                           ),
                                           Container(
-                                            height: SizeConfig.blockSizeVertical * 4,
-                                            width: SizeConfig.blockSizeVertical * 4,
+                                            height:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
+                                            width:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
                                             decoration: BoxDecoration(
                                               // borderRadius: BorderRadius.circular(50),
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.pink,width: 3),
+                                              border: Border.all(
+                                                  color: Colors.pink, width: 3),
                                             ),
                                             child: Center(
                                               child: Text("1"),
                                             ),
                                           ),
                                           Container(
-                                            height: SizeConfig.blockSizeVertical * 4,
-                                            width: SizeConfig.blockSizeVertical * 4,
+                                            height:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
+                                            width:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
                                             decoration: BoxDecoration(
                                               // borderRadius: BorderRadius.circular(50),
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.pink,width: 3),
+                                              border: Border.all(
+                                                  color: Colors.pink, width: 3),
                                             ),
                                             child: Center(
                                               child: Text("1"),
                                             ),
                                           ),
                                           Container(
-                                            height: SizeConfig.blockSizeVertical * 4,
-                                            width: SizeConfig.blockSizeVertical * 4,
+                                            height:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
+                                            width:
+                                                SizeConfig.blockSizeVertical *
+                                                    4,
                                             decoration: BoxDecoration(
                                               // borderRadius: BorderRadius.circular(50),
                                               shape: BoxShape.circle,
-                                              border: Border.all(color: Colors.pink,width: 3),
+                                              border: Border.all(
+                                                  color: Colors.pink, width: 3),
                                             ),
                                             child: Center(
                                               child: Text("1"),
@@ -335,7 +435,10 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                             color: Colors.black,
                             width: SizeConfig.blockSizeHorizontal * 100,
                             height: SizeConfig.blockSizeVertical * 30,
-                            child: Image.asset("assets/images/$i",fit: BoxFit.fill,),
+                            child: Image.asset(
+                              "assets/images/$i",
+                              fit: BoxFit.fill,
+                            ),
                           );
                         },
                       );
@@ -348,7 +451,8 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       return Container(
                         width: 8.0,
                         height: 8.0,
-                        margin: EdgeInsets.symmetric(vertical: 10.0, horizontal: 2.0),
+                        margin: EdgeInsets.symmetric(
+                            vertical: 10.0, horizontal: 2.0),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: _current == index
@@ -361,26 +465,28 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                 ],
               ),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5,vertical: SizeConfig.blockSizeVertical * 2),
+                margin: EdgeInsets.symmetric(
+                    horizontal: SizeConfig.blockSizeHorizontal * 5,
+                    vertical: SizeConfig.blockSizeVertical * 2),
                 child: Form(
                   key: addVideomKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Talent Hunt Registration",
-                        style: TextStyle(
-                            color: Colors.black,
-                            fontSize: SizeConfig.blockSizeVertical * 3
-                        ),),
-                      Text("Please fill the form below",
-                        style: TextStyle(
-                            fontSize: SizeConfig.blockSizeVertical * 2
-                        ),),
+                      // Text("Talent Hunt Registration",
+                      //   style: TextStyle(
+                      //       color: Colors.black,
+                      //       fontSize: SizeConfig.blockSizeVertical * 3
+                      //   ),),
+                      // Text("Please fill the form below",
+                      //   style: TextStyle(
+                      //       fontSize: SizeConfig.blockSizeVertical * 2
+                      //   ),),
 
                       // CustomTextField()
                       CustomTextField(
                         hintLabelText: "Full Name",
-                        onSaved: (value){
+                        onSaved: (value) {
                           setState(() {
                             fullName = value;
                           });
@@ -388,7 +494,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       ),
                       CustomTextField(
                         hintLabelText: "Age",
-                        onSaved: (value){
+                        onSaved: (value) {
                           setState(() {
                             age = value;
                           });
@@ -405,16 +511,15 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       TextFormField(
                         style: theme.textTheme.bodyText1,
                         validator: (value) {
-                          if (!RegExp(
-                              r"^[6-9]\d{9}$")
-                              .hasMatch(value)) {
+                          if (!RegExp(r"^[6-9]\d{9}$").hasMatch(value)) {
                             return 'Please enter a valid email'.tr();
                           }
                           return null;
                         },
                         maxLength: 50,
                         decoration: InputStyle.textFieldStyle(
-                            labelTextStr: "Mobile Number", hintTextStr: "Mobile Number"),
+                            labelTextStr: "Mobile Number",
+                            hintTextStr: "Mobile Number"),
                         onSaved: (value) {
                           setState(() {
                             mobileNo = value;
@@ -430,36 +535,36 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       //   },
                       // ),
                       TextFormField(
-                    style: theme.textTheme.bodyText1,
-                    validator: (value) {
-                      if (!RegExp(
-                          r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-                          .hasMatch(value)) {
-                        return 'Please enter a valid email'.tr();
-                      }
-                      return null;
-                    },
+                        style: theme.textTheme.bodyText1,
+                        validator: (value) {
+                          if (!RegExp(
+                                  r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                              .hasMatch(value)) {
+                            return 'Please enter a valid email'.tr();
+                          }
+                          return null;
+                        },
                         maxLength: 50,
-                    decoration: InputStyle.textFieldStyle(
-                        labelTextStr: "Email Address", hintTextStr: "Email Address"),
-                    onSaved: (value) {
-                      setState(() {
-                        email = value;
-                      });
-                    },
-                  ),
+                        decoration: InputStyle.textFieldStyle(
+                            labelTextStr: "Email Address",
+                            hintTextStr: "Email Address"),
+                        onSaved: (value) {
+                          setState(() {
+                            email = value;
+                          });
+                        },
+                      ),
                       CustomTextField(
                         hintLabelText: "Aadhar Id",
-                        onSaved: (value){
+                        onSaved: (value) {
                           setState(() {
                             aadharId = value;
                           });
-
                         },
                       ),
                       CustomTextField(
                         hintLabelText: "T-Shirt Size",
-                        onSaved: (value){
+                        onSaved: (value) {
                           setState(() {
                             tShirtSize = value;
                           });
@@ -467,7 +572,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       ),
                       CustomTextField(
                         hintLabelText: "City Name",
-                        onSaved: (value){
+                        onSaved: (value) {
                           setState(() {
                             cityName = value;
                           });
@@ -475,87 +580,88 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       ),
                       CustomTextField(
                         hintLabelText: "Role Model in Cricket",
-                        onSaved: (value){
+                        onSaved: (value) {
                           setState(() {
                             roleModelInCricket = value;
                           });
                         },
                       ),
-                      Text("Choose your Skill Set",
-                      style: TextStyle(
-                        color: Colors.black
-                      ),),
+                      Text(
+                        "Choose your Skill Set",
+                        style: TextStyle(color: Colors.black),
+                      ),
                       _buildDropdownInput(_listOfSkills, skills),
-                      SizedBox(height: 20,),
-                      Text("Choose your Trial Type",
-                        style: TextStyle(
-                            color: Colors.black
-                        ),),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Text(
+                        "Choose your Trial Type",
+                        style: TextStyle(color: Colors.black),
+                      ),
                       _buildDropdownInput(_listOfCategory, type),
-                      SizedBox(height: 20,),
+                      SizedBox(
+                        height: 20,
+                      ),
                       Text(
                         'UPLOAD YOUR VIDEO',
                         style: theme.textTheme.bodyText1,
                       ).tr(),
                       Text(
                         'Make Sure your id proof should not be blur',
-                        style: theme.textTheme.headline3.copyWith(
-                            color: Color.fromRGBO(147, 159, 174, 1)),
+                        style: theme.textTheme.headline3
+                            .copyWith(color: Color.fromRGBO(147, 159, 174, 1)),
                       ).tr(),
                       Text(
                         'Do not upload any inappropriate video',
-                        style: theme.textTheme.headline3.copyWith(
-                            color: Colors.red),
+                        style: theme.textTheme.headline3
+                            .copyWith(color: Colors.red),
                       ).tr(),
                       SizedBox(height: 20.0),
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: _imagesForDisplay != null
                             ? Row(
-                          children: List.generate(
-                              _imagesForDisplay.length,
-                                  (index) => Stack(
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(
-                                        bottom: 20.0, right: 5.0),
-                                    width: 100.0,
-                                    height: 100.0,
-                                    child: ClipRRect(
-                                      borderRadius:
-                                      BorderRadius.circular(
-                                          5.0),
-                                      child: CachedNetworkImage(
-                                        imageUrl: _imagesForDisplay[
-                                        index],
-                                        useOldImageOnUrlChange:
-                                        false,
-                                        fit: BoxFit.cover,
-                                        placeholder: (context,
-                                            url) =>
-                                            CircularProgressIndicator(),
-                                        errorWidget:
-                                            (context, url, error) =>
-                                            Icon(Icons.error),
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    right: -4.0,
-                                    top: -9.0,
-                                    child: IconButton(
-                                      icon: Icon(
-                                        Icons.remove_circle,
-                                        color: Colors.white,
-                                      ),
-                                      onPressed: () {
-                                        _removeUploadedImage(index);
-                                      },
-                                    ),
-                                  )
-                                ],
-                              )),
-                        )
+                                children: List.generate(
+                                    _imagesForDisplay.length,
+                                    (index) => Stack(
+                                          children: [
+                                            Container(
+                                              margin: EdgeInsets.only(
+                                                  bottom: 20.0, right: 5.0),
+                                              width: 100.0,
+                                              height: 100.0,
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(5.0),
+                                                child: CachedNetworkImage(
+                                                  imageUrl:
+                                                      _imagesForDisplay[index],
+                                                  useOldImageOnUrlChange: false,
+                                                  fit: BoxFit.cover,
+                                                  placeholder: (context, url) =>
+                                                      CircularProgressIndicator(),
+                                                  errorWidget:
+                                                      (context, url, error) =>
+                                                          Icon(Icons.error),
+                                                ),
+                                              ),
+                                            ),
+                                            Positioned(
+                                              right: -4.0,
+                                              top: -9.0,
+                                              child: IconButton(
+                                                icon: Icon(
+                                                  Icons.remove_circle,
+                                                  color: Colors.white,
+                                                ),
+                                                onPressed: () {
+                                                  _removeUploadedImage(index);
+                                                },
+                                              ),
+                                            )
+                                          ],
+                                        )),
+                              )
                             : null,
                       ),
 
@@ -589,7 +695,8 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     );
   }
 
-  DropdownButtonFormField _buildDropdownInput(List<String> list,String mValue) {
+  DropdownButtonFormField _buildDropdownInput(
+      List<String> list, String mValue) {
     return DropdownButtonFormField<String>(
       isExpanded: true,
       hint: Text(
@@ -604,12 +711,12 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
       },
       items: list
           .map((data) => DropdownMenuItem(
-          value: data,
-          child: Text(
-            data ?? '',
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyText1,
-          )))
+              value: data,
+              child: Text(
+                data ?? '',
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodyText1,
+              )))
           .toList(),
       value: mValue,
       onChanged: (value) {
@@ -639,16 +746,15 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedVideo = await picker.getVideo(source: source);
-      if(pickedVideo != null){
+      if (pickedVideo != null) {
         setState(() => _loading = true);
-        String uploadedImage = await UploadS3().uploadFile(filePicked: pickedVideo);
+        String uploadedImage =
+            await UploadS3().uploadFile(filePicked: pickedVideo);
         setState(() {
           _imagesList.add(uploadedImage);
           _loading = false;
         });
       }
-
-
     } catch (e) {
       print(e);
     }
@@ -658,36 +764,36 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
     return LargeButton(
       onPressed: () async {
         if (addVideomKey.currentState.validate()) {
-
           FocusScope.of(context).unfocus();
           addVideomKey.currentState.save();
           setState(() {
             _loading = true;
           });
 
-         await  TalentHuntService.registerForTalentHunt(
-             TalentHuntModel.fromJson(
-              {
-                "name": fullName,
-                "age": age,
-                "phone": mobileNo,
-                "email": email,
-                "city": cityName,
-                "aadharid": aadharId,
-                "tshirtsize": tShirtSize,
-                "skills": skills,
-                "income": type,
-                "profile": {
-                  "data": "{}",
-                  "src": "blob:http://localhost:3000/f198a356-8e9d-44e8-99db-19ac77f26600"
-                },
-                "image": "https://wearetesting.s3-ap-south-1.amazonaws.com/1eff5bd7-8056-49d3-91f5-8b91ab988f6f.jpeg-1610872376002.jpeg",
-                "orderCreationId": "order_GQJEohcAuuoxOQ",
-                "order_id": "order_GQJEohcAuuoxOQ",
-                "razorpayPaymentId": "pay_GQJFATxBMblCSH",
-                "razorpaySignature": "dc475cd0580c59257bdd83f31148d87d4b1719555227e2fbd9808d918b5356a0"
-              }
-          ));
+          await TalentHuntService.registerForTalentHunt(
+              TalentHuntModel.fromJson({
+            "name": fullName,
+            "age": age,
+            "phone": mobileNo,
+            "email": email,
+            "city": cityName,
+            "aadharid": aadharId,
+            "tshirtsize": tShirtSize,
+            "skills": skills,
+            "income": type,
+            "profile": {
+              "data": "{}",
+              "src":
+                  "blob:http://localhost:3000/f198a356-8e9d-44e8-99db-19ac77f26600"
+            },
+            "image":
+                "https://wearetesting.s3-ap-south-1.amazonaws.com/1eff5bd7-8056-49d3-91f5-8b91ab988f6f.jpeg-1610872376002.jpeg",
+            "orderCreationId": "order_GQJEohcAuuoxOQ",
+            "order_id": "order_GQJEohcAuuoxOQ",
+            "razorpayPaymentId": "pay_GQJFATxBMblCSH",
+            "razorpaySignature":
+                "dc475cd0580c59257bdd83f31148d87d4b1719555227e2fbd9808d918b5356a0"
+          }));
           setState(() {
             _loading = false;
           });
@@ -704,18 +810,15 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                       onPressed: () {
                         Navigator.pop(context);
                         Navigator.pushAndRemoveUntil(context,
-                            MaterialPageRoute(
-                                builder: (BuildContext context) {
-                                  return CricViewMainScreen();
-                                })
-                            , (route) => false);
+                            MaterialPageRoute(builder: (BuildContext context) {
+                          return CricViewMainScreen();
+                        }), (route) => false);
                       },
                       child: Text("OK"),
                     )
                   ],
                 );
-              }
-          );
+              });
         } else {
           setState(() {
             _message = 'Please fill the required details';
@@ -725,5 +828,4 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
       text: 'SUBMIT'.tr(),
     );
   }
-
 }
