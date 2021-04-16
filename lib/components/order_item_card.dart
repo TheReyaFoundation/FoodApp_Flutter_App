@@ -83,7 +83,7 @@ class OrderItemCard extends StatelessWidget {
           ? Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: dish.images != null && dish.images.length > 0
+                    imagePath: dish!=null && dish.images != null && dish.images.length > 0
                         ? dish.images[0]
                         : null,
                     isVeg: dish.foodType == 'veg' ? true : false,
@@ -127,7 +127,7 @@ class OrderItemCard extends StatelessWidget {
                           child: Icon(Icons.adjust, size: 5.0),
                         ),
                         if(dish.priceWithCommission != null && gstAndCommission != null )Text(
-                          '${dish.currency ?? '...'} ${_calculatePrice(dish.priceWithCommission, gstAndCommission)}',
+                          '${dish.currency ?? '...'} ${dish.sellingPrice}', //_calculatePrice(dish.priceWithCommission, gstAndCommission
                           style: theme.textTheme.headline3
                               .copyWith(color: kLightColor),
                         ),

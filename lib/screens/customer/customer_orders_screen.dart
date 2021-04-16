@@ -95,7 +95,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
 
   getOrder() async{
    orderData = await consumerOrders();
-
+   orderData.sort((b, a) => a['createdOn'].toString().compareTo(b['createdOn'].toString()));
    if(this.mounted)setState(() {
 
     });

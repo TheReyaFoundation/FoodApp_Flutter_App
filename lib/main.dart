@@ -30,6 +30,7 @@ import 'package:cricview/coming_soon.dart';
 import 'package:cricview/screens/track_orders.dart';
 import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
 import 'package:cricview/providers/customer_orders_provider.dart';
+import 'package:cricview/providers/liveScoreProvider.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -72,6 +73,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CustomerOrdersProvider()),
         ChangeNotifierProvider(create: (_) => ChefDataProvider()),
         ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
+        ChangeNotifierProvider(create: (_) => LiveScoreProvider()),
       ],
       child: Consumer<ThemeColorProvider>(builder: (context, themeData, child) {
         return MaterialApp(

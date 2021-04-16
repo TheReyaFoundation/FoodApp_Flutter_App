@@ -238,10 +238,13 @@ class CartData extends ChangeNotifier {
       var cartItemList = cart.values.toList();
       for (var item in cartItemList) {
         DishModel dish = item['dish'];
-        double price = double.parse(dish.priceWithCommission ?? '0');
+        // print('This is price with commision ${dish.priceWithCommission}');
+        // print('This is price selling ${dish.sellingPrice}');
+        double price = double.parse(dish.sellingPrice ?? '0');
+        // double price = double.parse(dish.priceWithCommission ?? '0');
         int count = item['count'];
         double totalPrice = price * count;
-        print(totalPrice);
+        print('This is total price at line 244:');print(totalPrice);
         totalCartValue += totalPrice;
       }
       print(_deliveryCharge);
