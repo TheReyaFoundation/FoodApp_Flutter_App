@@ -33,7 +33,7 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
       CricViewHomeIndex(),
       Container(),
       TalentHuntIndex(),
-      // LiveGames(),
+      LiveGames(false),
       // Container(
       //   child: Center(child: Text("COMING SOON")),
       // ),
@@ -94,12 +94,12 @@ class _CricViewMainScreenState extends State<CricViewMainScreen> {
                 Icons.local_fire_department_outlined,
               ),
             ),
-            // BottomNavigationBarItem(
-            //   label: 'Live Games'.tr(),
-            //   icon: Icon(
-            //     Icons.games,
-            //   ),
-            // ),
+            BottomNavigationBarItem(
+              label: 'Live Games'.tr(),
+              icon: Icon(
+                Icons.games,
+              ),
+            ),
             // BottomNavigationBarItem(
             //   label: 'Academy'.tr(),
             //   icon: Icon(

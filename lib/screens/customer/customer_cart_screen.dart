@@ -921,7 +921,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                       ).tr(),
                                       SizedBox(width: 20.0),
                                       Text(
-                                        '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
+                                        '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(0)}',
                                         style: theme.textTheme
                                             .headline3,
                                       )

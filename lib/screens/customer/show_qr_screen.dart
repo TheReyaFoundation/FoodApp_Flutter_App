@@ -121,7 +121,7 @@ class ShowQRScreen extends StatelessWidget {
                           label: _getStatus(status),
                           color: _getColor(status),
                         ),
-                      )
+                      ),
                     ],
                   ),
                   SizedBox(height: 30.0),
@@ -136,17 +136,35 @@ class ShowQRScreen extends StatelessWidget {
                           List orders=[];
                           data.forEach((key, value) {
                             print(value);
-                            orders.add(value);
+                            // if(value is Map){
+                            //   value.forEach((k,v){
+                            //     print('we r correct');
+                            //     orders.add(v);
+                            //   });
+                            // }else{
+                              orders.add(value);
+                            // }
                           });
                           // List orders = data.values.toList();
                           print(136);print(orders);
                           List orderIds=[];
-                          orders.forEach((element) {
-                            orderIds.add(element.keys.toString().replaceAll('(','').replaceAll(')', ''));
-                          });
+                          // orders.forEach((element) {
+                          //   orderIds.add(element.keys.toString().replaceAll('(','').replaceAll(')', ''));
+                          // });
+                          // orderIds = orderIds.join(',').replaceAll(' ', '').split(',');
                           // List orderIds = orders[0].keys.toList();
                           print('137****///---');print(orders);
                           print('138****///---');print(orderIds);
+                          List orderKey=[];
+                          orders.forEach((element) {
+                            print('element');
+                            print(element);
+                            element.forEach((k,v){
+                              print(v);
+                              orderIds.add(k);
+                              orderKey.add(v);
+                            });
+                          });
                           return Column(
                             children: List.generate(orderIds.length, (index) {
                               print('149 index');print(index);
@@ -157,10 +175,10 @@ class ShowQRScreen extends StatelessWidget {
                                   if (snapshot.connectionState ==
                                       ConnectionState.done) {
                                     DishModel dish = snapshot.data;
-                                    var dishData = orders[index].values.toList();
+                                    var dishData = orderKey[index];//orders[index].values.toList();
                                     print('149****');print(dishData);
-                                    print(dishData[0]['price']);
-                                    print(dishData[0]['count']);
+                                    print(dishData['price']);
+                                    print(dishData['count']);
                                     return Container(
                                       // width: screenSize.width * 0.8,
                                       margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
@@ -170,9 +188,9 @@ class ShowQRScreen extends StatelessWidget {
                                             children: [
                                               OrderItemCard(
                                                 dish: dish,
-                                                price: dishData[0]['price']
+                                                price: dishData['price']
                                                     .toString(),
-                                                count: dishData[0]['count']
+                                                count: dishData['count']
                                                     .toString(),
                                                 status: status,
                                                 showStatus: false,
