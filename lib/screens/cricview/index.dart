@@ -2,7 +2,7 @@ import 'package:cricview/screens/cricview/CricviewHome/live_Games.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:cricview/screens/cricview/CricviewHome/cricview_home_index.dart';
-import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart ';
+import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/screens/select_role_screen/select_role_screen.dart';
 import 'package:cricview/utilities/size_config.dart';

@@ -8,12 +8,27 @@
 
 /* Begin PBXBuildFile section */
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		1842B8D3262575B800DC3E26 /* Default-Portrait-736h@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8C4262575B800DC3E26 /* Default-Portrait-736h@3x.png */; };
+		1842B8D4262575B800DC3E26 /* Default_iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8C5262575B800DC3E26 /* Default_iphone.png */; };
+		1842B8D5262575B800DC3E26 /* Default-Landscape@2x_ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8C6262575B800DC3E26 /* Default-Landscape@2x_ipad.png */; };
+		1842B8D6262575B800DC3E26 /* iTunesArtwork@1x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8C7262575B800DC3E26 /* iTunesArtwork@1x.png */; };
+		1842B8D7262575B800DC3E26 /* Default@2x_iphone.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8C8262575B800DC3E26 /* Default@2x_iphone.png */; };
+		1842B8D8262575B800DC3E26 /* Default-1125x2436.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8C9262575B800DC3E26 /* Default-1125x2436.png */; };
+		1842B8D9262575B800DC3E26 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8CA262575B800DC3E26 /* Default-568h@2x.png */; };
+		1842B8DA262575B800DC3E26 /* iTunesArtwork@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8CB262575B800DC3E26 /* iTunesArtwork@2x.png */; };
+		1842B8DB262575B800DC3E26 /* iTunesArtwork@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8CC262575B800DC3E26 /* iTunesArtwork@3x.png */; };
+		1842B8DC262575B800DC3E26 /* Default@2x_iphone-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8CD262575B800DC3E26 /* Default@2x_iphone-1.png */; };
+		1842B8DD262575B800DC3E26 /* Default-667h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8CE262575B800DC3E26 /* Default-667h@2x.png */; };
+		1842B8DE262575B800DC3E26 /* Default-568h@2x-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8CF262575B800DC3E26 /* Default-568h@2x-1.png */; };
+		1842B8DF262575B800DC3E26 /* Default-Portrait_ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8D0262575B800DC3E26 /* Default-Portrait_ipad.png */; };
+		1842B8E0262575B800DC3E26 /* Default-Portrait@2x_ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8D1262575B800DC3E26 /* Default-Portrait@2x_ipad.png */; };
+		1842B8E1262575B800DC3E26 /* Default-Landscape_ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 1842B8D2262575B800DC3E26 /* Default-Landscape_ipad.png */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
-		5E722F30BD16A82BB894A053 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D9A8AF6D87217A58B5FBFBA /* Pods_Runner.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		A69FF869F48AE776B5400603 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5929580AC3FF4B57A0F7FBD4 /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -32,22 +47,37 @@
 /* Begin PBXFileReference section */
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		1842B8C4262575B800DC3E26 /* Default-Portrait-736h@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait-736h@3x.png"; sourceTree = "<group>"; };
+		1842B8C5262575B800DC3E26 /* Default_iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default_iphone.png; sourceTree = "<group>"; };
+		1842B8C6262575B800DC3E26 /* Default-Landscape@2x_ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape@2x_ipad.png"; sourceTree = "<group>"; };
+		1842B8C7262575B800DC3E26 /* iTunesArtwork@1x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iTunesArtwork@1x.png"; sourceTree = "<group>"; };
+		1842B8C8262575B800DC3E26 /* Default@2x_iphone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x_iphone.png"; sourceTree = "<group>"; };
+		1842B8C9262575B800DC3E26 /* Default-1125x2436.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-1125x2436.png"; sourceTree = "<group>"; };
+		1842B8CA262575B800DC3E26 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		1842B8CB262575B800DC3E26 /* iTunesArtwork@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iTunesArtwork@2x.png"; sourceTree = "<group>"; };
+		1842B8CC262575B800DC3E26 /* iTunesArtwork@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iTunesArtwork@3x.png"; sourceTree = "<group>"; };
+		1842B8CD262575B800DC3E26 /* Default@2x_iphone-1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x_iphone-1.png"; sourceTree = "<group>"; };
+		1842B8CE262575B800DC3E26 /* Default-667h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-667h@2x.png"; sourceTree = "<group>"; };
+		1842B8CF262575B800DC3E26 /* Default-568h@2x-1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x-1.png"; sourceTree = "<group>"; };
+		1842B8D0262575B800DC3E26 /* Default-Portrait_ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait_ipad.png"; sourceTree = "<group>"; };
+		1842B8D1262575B800DC3E26 /* Default-Portrait@2x_ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait@2x_ipad.png"; sourceTree = "<group>"; };
+		1842B8D2262575B800DC3E26 /* Default-Landscape_ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Landscape_ipad.png"; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
-		3D9A8AF6D87217A58B5FBFBA /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		4CD1446E1D95BEE434A8C059 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		5929580AC3FF4B57A0F7FBD4 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
-		7D5DBE0C3939D006C2F7E3FE /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		9694471825247E2D00391088 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
 		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
-		97C146EE1CF9000F007C117D /* Food App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Food App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		97C146EE1CF9000F007C117D /* Cricview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cricview.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		97C146FB1CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		DC86856C8DEE5620106A3CD3 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		A4784C2AB447340291249B50 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		BB54513952243B04CFD11245 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		CCEC99FA4CF40886E416C093 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,29 +85,43 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5E722F30BD16A82BB894A053 /* Pods_Runner.framework in Frameworks */,
+				A69FF869F48AE776B5400603 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1842B8C3262575B800DC3E26 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1842B8C4262575B800DC3E26 /* Default-Portrait-736h@3x.png */,
+				1842B8C5262575B800DC3E26 /* Default_iphone.png */,
+				1842B8C6262575B800DC3E26 /* Default-Landscape@2x_ipad.png */,
+				1842B8C7262575B800DC3E26 /* iTunesArtwork@1x.png */,
+				1842B8C8262575B800DC3E26 /* Default@2x_iphone.png */,
+				1842B8C9262575B800DC3E26 /* Default-1125x2436.png */,
+				1842B8CA262575B800DC3E26 /* Default-568h@2x.png */,
+				1842B8CB262575B800DC3E26 /* iTunesArtwork@2x.png */,
+				1842B8CC262575B800DC3E26 /* iTunesArtwork@3x.png */,
+				1842B8CD262575B800DC3E26 /* Default@2x_iphone-1.png */,
+				1842B8CE262575B800DC3E26 /* Default-667h@2x.png */,
+				1842B8CF262575B800DC3E26 /* Default-568h@2x-1.png */,
+				1842B8D0262575B800DC3E26 /* Default-Portrait_ipad.png */,
+				1842B8D1262575B800DC3E26 /* Default-Portrait@2x_ipad.png */,
+				1842B8D2262575B800DC3E26 /* Default-Landscape_ipad.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		269F85FD2A158D1DF2B40CE1 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				DC86856C8DEE5620106A3CD3 /* Pods-Runner.debug.xcconfig */,
-				7D5DBE0C3939D006C2F7E3FE /* Pods-Runner.release.xcconfig */,
-				4CD1446E1D95BEE434A8C059 /* Pods-Runner.profile.xcconfig */,
+				BB54513952243B04CFD11245 /* Pods-Runner.debug.xcconfig */,
+				CCEC99FA4CF40886E416C093 /* Pods-Runner.release.xcconfig */,
+				A4784C2AB447340291249B50 /* Pods-Runner.profile.xcconfig */,
 			);
 			path = Pods;
-			sourceTree = "<group>";
-		};
-		44DCFC42D3886EF94FBA3975 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				3D9A8AF6D87217A58B5FBFBA /* Pods_Runner.framework */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		9740EEB11CF90186004384FC /* Flutter */ = {
@@ -98,14 +142,14 @@
 				97C146F01CF9000F007C117D /* Runner */,
 				97C146EF1CF9000F007C117D /* Products */,
 				269F85FD2A158D1DF2B40CE1 /* Pods */,
-				44DCFC42D3886EF94FBA3975 /* Frameworks */,
+				FE24362CF104B4ED02BC5DDD /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
 		97C146EF1CF9000F007C117D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				97C146EE1CF9000F007C117D /* Food App.app */,
+				97C146EE1CF9000F007C117D /* Cricview.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -113,6 +157,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				1842B8C3262575B800DC3E26 /* Resources */,
 				9694471825247E2D00391088 /* Runner.entitlements */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
@@ -126,6 +171,14 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
+		FE24362CF104B4ED02BC5DDD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				5929580AC3FF4B57A0F7FBD4 /* Pods_Runner.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -133,15 +186,15 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 97C147051CF9000F007C117D /* Build configuration list for PBXNativeTarget "Runner" */;
 			buildPhases = (
-				374D4AE4B4EF3E6AD1FC41F0 /* [CP] Check Pods Manifest.lock */,
+				65C523B11AC5FB023826F1AD /* [CP] Check Pods Manifest.lock */,
 				9740EEB61CF901F6004384FC /* Run Script */,
 				97C146EA1CF9000F007C117D /* Sources */,
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				9DEB27FCB1625E547B85E291 /* [CP] Embed Pods Frameworks */,
-				420992FDDA5213534861B1E4 /* [CP] Copy Pods Resources */,
+				50D5C1E911C816AB9869BC22 /* [CP] Embed Pods Frameworks */,
+				55E6B7A06AAD75C13888F915 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -149,7 +202,7 @@
 			);
 			name = Runner;
 			productName = Runner;
-			productReference = 97C146EE1CF9000F007C117D /* Food App.app */;
+			productReference = 97C146EE1CF9000F007C117D /* Cricview.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -190,9 +243,24 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1842B8D5262575B800DC3E26 /* Default-Landscape@2x_ipad.png in Resources */,
+				1842B8E0262575B800DC3E26 /* Default-Portrait@2x_ipad.png in Resources */,
+				1842B8DC262575B800DC3E26 /* Default@2x_iphone-1.png in Resources */,
+				1842B8D9262575B800DC3E26 /* Default-568h@2x.png in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
+				1842B8DD262575B800DC3E26 /* Default-667h@2x.png in Resources */,
+				1842B8D7262575B800DC3E26 /* Default@2x_iphone.png in Resources */,
+				1842B8D6262575B800DC3E26 /* iTunesArtwork@1x.png in Resources */,
+				1842B8D8262575B800DC3E26 /* Default-1125x2436.png in Resources */,
+				1842B8D3262575B800DC3E26 /* Default-Portrait-736h@3x.png in Resources */,
+				1842B8DA262575B800DC3E26 /* iTunesArtwork@2x.png in Resources */,
+				1842B8DB262575B800DC3E26 /* iTunesArtwork@3x.png in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
+				1842B8E1262575B800DC3E26 /* Default-Landscape_ipad.png in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
+				1842B8DE262575B800DC3E26 /* Default-568h@2x-1.png in Resources */,
+				1842B8D4262575B800DC3E26 /* Default_iphone.png in Resources */,
+				1842B8DF262575B800DC3E26 /* Default-Portrait_ipad.png in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -200,7 +268,55 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		374D4AE4B4EF3E6AD1FC41F0 /* [CP] Check Pods Manifest.lock */ = {
+		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Thin Binary";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+		};
+		50D5C1E911C816AB9869BC22 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		55E6B7A06AAD75C13888F915 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		65C523B11AC5FB023826F1AD /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -222,37 +338,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Thin Binary";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
-		};
-		420992FDDA5213534861B1E4 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		9740EEB61CF901F6004384FC /* Run Script */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -266,23 +351,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
-		};
-		9DEB27FCB1625E547B85E291 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -375,7 +443,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				CURRENT_PROJECT_VERSION = 15;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = VJG7WWJ894;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -391,9 +461,9 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Flutter",
 				);
-				MARKETING_VERSION = 1.0.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.itech.foodapp;
-				PRODUCT_NAME = "Food App";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nexgen.cricviewapp;
+				PRODUCT_NAME = Cricview;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -515,7 +585,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				CURRENT_PROJECT_VERSION = 15;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = VJG7WWJ894;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -531,9 +603,10 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Flutter",
 				);
-				MARKETING_VERSION = 1.0.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.itech.foodapp;
-				PRODUCT_NAME = "Food App";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nexgen.cricviewapp;
+				PRODUCT_NAME = Cricview;
+				PROVISIONING_PROFILE_SPECIFIER = distributionProfile;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -549,7 +622,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				CURRENT_PROJECT_VERSION = 15;
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = VJG7WWJ894;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -565,9 +640,10 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Flutter",
 				);
-				MARKETING_VERSION = 1.0.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.itech.foodapp;
-				PRODUCT_NAME = "Food App";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nexgen.cricviewapp;
+				PRODUCT_NAME = Cricview;
+				PROVISIONING_PROFILE_SPECIFIER = distributionProfile;
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
