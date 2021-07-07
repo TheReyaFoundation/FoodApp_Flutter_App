@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cricview/providers/gst_and_commission_provider.dart';
 import 'package:cricview/screens/chef/chef_main_screen.dart';
@@ -23,6 +22,7 @@ import 'package:cricview/screens/customer/customer_main_screen.dart';
 import 'package:cricview/screens/cricview/index.dart';
 import 'package:cricview/screens/cricview/CricviewHome/view_news_screen.dart';
 import 'package:cricview/screens/cricview/CricviewHome/all_news_screen.dart';
+import 'package:cricview/screens/cricview/CricviewHome/all_video_screen.dart';
 import 'package:cricview/screens/cricview/video_player_test.dart';
 import 'package:cricview/providers/cricview_home_provider.dart';
 import 'package:cricview/providers/customer_data_provider.dart';
@@ -31,8 +31,11 @@ import 'package:cricview/screens/track_orders.dart';
 import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
 import 'package:cricview/providers/customer_orders_provider.dart';
 import 'package:cricview/providers/liveScoreProvider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/observer.dart';
 
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -53,7 +56,8 @@ void main() async {
           Locale('gu', 'IN'),
           Locale('bn', 'IN'),
         ],
-        path: 'assets/translations', // <-- change patch to your
+        path: 'assets/translations',
+        // <-- change patch to your
         fallbackLocale: Locale('en', 'US'),
         saveLocale: true,
         child: MyApp()),
@@ -63,6 +67,8 @@ void main() async {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final FirebaseAnalytics analytics = FirebaseAnalytics();
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeColorProvider()),
@@ -147,9 +153,9 @@ class MyApp extends StatelessWidget {
                   padding: EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
                   textTheme: ButtonTextTheme.primary)),
-          initialRoute:SplashScreen.id,
+          initialRoute: SplashScreen.id,
           routes: {
-            "test" : (_) =>  App(),
+            "test": (_) => App(),
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
             SplashScreen.id: (context) => SplashScreen(),
             OnBoarding.id: (context) => OnBoarding(),
@@ -157,17 +163,20 @@ class MyApp extends StatelessWidget {
             ChefMainScreen.id: (context) => ChefMainScreen(),
             ChefOrdersList.id: (context) => ChefOrdersList(),
             OrderPickupScreen.id: (context) => OrderPickupScreen(),
-            CricViewMainScreen.id : (_) => CricViewMainScreen(),
-            ViewNewsScreen.id : (_) => ViewNewsScreen(),
+            CricViewMainScreen.id: (_) => CricViewMainScreen(),
+            ViewNewsScreen.id: (_) => ViewNewsScreen(),
             CustomerCartScreen.id: (_) => CustomerCartScreen(),
-            AllNewsScreen.id : (_) => AllNewsScreen(),
-            PackageDeliveryTrackingPage.id : (_) => PackageDeliveryTrackingPage(),
-            ComingSoon.id : (_) => ComingSoon(),
-            TalentHuntIndex.id : (_) => TalentHuntIndex(),
+            AllNewsScreen.id: (_) => AllNewsScreen(),
+            PackageDeliveryTrackingPage.id: (_) =>
+                PackageDeliveryTrackingPage(),
+            ComingSoon.id: (_) => ComingSoon(),
+            TalentHuntIndex.id: (_) => TalentHuntIndex(),
+            AllVideoScreen.id: (_) => AllVideoScreen(),
             // ChefAddMenuItemScreenUpdated.id : (_) => ChefAddMenuItemScreenUpdated(),
-
-
           },
+          navigatorObservers: [
+            FirebaseAnalyticsObserver(analytics: analytics),
+          ],
         );
       }),
     );

@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:cricview/utilities/model_progress_hud.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 import 'kitchen_search.dart';
 
@@ -74,9 +75,17 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
       });
     }
   }
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
+
+  @override
+  void initState() {
+    super.initState();
+    analytics.setCurrentScreen(screenName: "buyer_supplier_screen");
+  }
 
   @override
   Widget build(BuildContext context) {
+
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final JoinedChefsProvider joinedChefsProvider =

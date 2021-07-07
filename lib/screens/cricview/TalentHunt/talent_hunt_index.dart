@@ -15,6 +15,7 @@ import 'package:cricview/models/talent_hunt_model.dart';
 import 'package:cricview/screens/cricview/index.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cricview/utilities/input_decoration_style.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class TalentHuntIndex extends StatefulWidget {
   static final id = "/talent_hunt";
@@ -53,6 +54,14 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
   final addVideomKey = GlobalKey<FormState>();
   String _message = "";
   int _current = 0;
+
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
+
+  @override
+  void initState() {
+    analytics.setCurrentScreen(screenName: "talent_hunt_screen");
+    super.initState();
+  }
 
   //show bottom sheet for image upload option, gallery / Camera
   void _showUploadVideoOptions(ThemeData theme) {
@@ -117,6 +126,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
 
   @override
   Widget build(BuildContext context) {
+
     SizeConfig().init(context);
     final theme = Theme.of(context);
     return Scaffold(
@@ -512,7 +522,7 @@ class _TalentHuntIndexState extends State<TalentHuntIndex> {
                         style: theme.textTheme.bodyText1,
                         validator: (value) {
                           if (!RegExp(r"^[6-9]\d{9}$").hasMatch(value)) {
-                            return 'Please enter a valid email'.tr();
+                            return 'Please enter a valid Mobile Number'.tr();
                           }
                           return null;
                         },

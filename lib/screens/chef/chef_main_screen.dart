@@ -12,9 +12,10 @@ import '../select_role_screen/select_role_screen.dart';
 import 'package:cricview/screens/chef/my_kitchen_screen/chef_my_kitchen_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/screens/chef/orders_list_screen/chef_orders_list.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class ChefMainScreen extends StatefulWidget {
-  static String id = 'chef_main_screen';
+  static String id = 'seller_main_screen';
   @override
   _ChefMainScreenState createState() => _ChefMainScreenState();
 }
@@ -43,6 +44,9 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    FirebaseAnalytics().setUserProperty(
+        name: "buyer_or_seller", value: "seller");
+
     final theme = Theme.of(context);
     // return WillPopScope(
     //   onWillPop: () {

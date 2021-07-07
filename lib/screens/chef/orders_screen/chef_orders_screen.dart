@@ -15,6 +15,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cricview/screens/chef/orders_list_screen/chef_orders_list.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class ChefOrdersScreen extends StatefulWidget {
   @override
@@ -35,8 +36,9 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
 
   @override
   void initState() {
-    _fetchDishes();
     super.initState();
+    _fetchDishes();
+    analytics.setCurrentScreen(screenName: "seller_dashboard_screen");
   }
 
   //This will fetch all the dishes
@@ -80,9 +82,11 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
     _refreshController.dispose();
     super.dispose();
   }
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   @override
   Widget build(BuildContext context) {
+
     var chefData = context.watch<ChefDataProvider>().chefData;
     // this will store the device token in db if not saved for notification
     if (chefData != null) {

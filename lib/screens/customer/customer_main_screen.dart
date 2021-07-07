@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:cricview/providers/NearbyDishProvider.dart';
 import 'package:cricview/providers/customer_data_provider.dart';
-import 'package:cricview/providers/global_dish_provider.dart';
 import 'package:cricview/providers/joined_chefs_provider.dart';
 import 'package:cricview/screens/customer/customer_cart_screen.dart';
 import 'package:cricview/screens/customer/customer_fav_kitchen_screen.dart';
@@ -18,6 +17,8 @@ import '../select_role_screen/select_role_screen.dart';
 import 'customer_orders_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:cricview/providers/global_dish_provider.dart';
 
 class CustomerMainScreen extends StatefulWidget {
   static String id = 'customer_main_screen';
@@ -53,6 +54,9 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    FirebaseAnalytics()
+        .setUserProperty(name: "buyer_or_seller", value: "buyer");
+
     int cartItemCount = context.watch<CartData>().cartItemCount;
     // return WillPopScope(
     // onWillPop: () {
@@ -88,8 +92,8 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
         showSelectedLabels: true,
         items: [
           BottomNavigationBarItem(
-            label: 'Home'.tr(),
-            icon: Icon(Icons.home),
+            label: 'Store'.tr(),
+            icon: Icon(Icons.store),
           ),
           BottomNavigationBarItem(
             label: 'Suppliers'.tr(),

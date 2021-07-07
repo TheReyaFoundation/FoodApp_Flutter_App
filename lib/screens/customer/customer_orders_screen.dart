@@ -22,6 +22,9 @@ import 'dart:convert';
 import 'package:cricview/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:cricview/components/customer_image_slider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class CustomerOrdersScreen extends StatefulWidget {
   @override
@@ -29,10 +32,11 @@ class CustomerOrdersScreen extends StatefulWidget {
 }
 
 class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
-
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   final refreshController = RefreshController();
-  List<dynamic> orderData ;
+  List<dynamic> orderData;
+
   String _orderStatus(String status) {
     if (status == 'captured') {
       return 'Order Placed';
@@ -62,13 +66,15 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   }
 
   Future<List<dynamic>> consumerOrders() async {
-    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer?appId=cricview_ecom';  //https://api.fac1world.com/order/getOrderByUsertype/consumer?appId=cricview_ecom
+    String url = kApiBaseUrl +
+        '/order/getOrderByUsertype/consumer?appId=cricview_ecom'; //https://api.fac1world.com/order/getOrderByUsertype/consumer?appId=cricview_ecom
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     print('####################Customer Id: ${prefs.getString('customerId')}');
     Map putBody = {"userId": prefs.getString('customerId')};
 
-    http.Response response = await networkHelper.putData(url: url, putBody: putBody);
+    http.Response response =
+        await networkHelper.putData(url: url, putBody: putBody);
     print("*********124------${response.body}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
@@ -92,18 +98,17 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
     }
   }
 
-
-  getOrder() async{
-   orderData = await consumerOrders();
-   orderData.sort((b, a) => a['createdOn'].toString().compareTo(b['createdOn'].toString()));
-   if(this.mounted)setState(() {
-
-    });
- }
+  getOrder() async {
+    orderData = await consumerOrders();
+    orderData.sort((b, a) =>
+        a['createdOn'].toString().compareTo(b['createdOn'].toString()));
+    if (this.mounted) setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
+    analytics.setCurrentScreen(screenName: "buyer_order_history_screen");
     getOrder();
   }
 
@@ -121,136 +126,216 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
     print('*123**********************');
     // print(orderData[0]["productOfferingIds"]['9181fa84-c618-4157-a6e5-763f399e4889'].keys);
     // if(orderData)
-    return  Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Order History',
-        ).tr(),
-      ),
-        body : Consumer<CustomerOrdersProvider>(
+    return Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Order History',
+          ).tr(),
+        ),
+        body: Consumer<CustomerOrdersProvider>(
           builder: (context, cart, child) {
-          // cart.fetchOrders();
-          return  Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20.0, 20.0, 10.0, 0),
-                    child: Row(
-                      children: [
-                        Text(
-                          'Orders History',
-                          style: theme.textTheme.headline2,
-                        ).tr(),
-                      ],
-                    ),
+            // cart.fetchOrders();
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20.0, 20.0, 10.0, 0),
+                  child: Row(
+                    children: [
+                      Text(
+                        'Orders History',
+                        style: theme.textTheme.headline2,
+                      ).tr(),
+                    ],
                   ),
-                  Expanded(
-                    child: SmartRefresher(
-                      controller: refreshController,
-                      onRefresh: () {
-                        customerOrdersProvider.fetchOrders();
-                        refreshController.refreshCompleted();
-                      },
-                      child: orderData != null
-                          ? Container(
-                              child: orderData.length > 0
-                                  ? ListView.builder(
-                                      itemCount: orderData.length,
-                                      itemBuilder: (context, index) {
-                                        print(index);
-                                        final String productOfferingIds =
-                                            orderData[index]["providerId"];
-                                        final order =
-                                            orderData[index]["productOfferingIds"][0];
-                                        var value;
-                                        var imageUrl;
-                                        print('105');
-                                        // print(order.keys);
-                                        // var orderList = order.values;
-                                        // value=orderList[index];
-                                        order.forEach((k, v) {
-                                          if (k != 'imageUrl') {
-                                            value = k;
-                                          } else {
-                                            imageUrl = v;
-                                          }
-                                          print('110  $value');
-                                          print('110  $v');
-                                          // if(k=='imageUrl')
-                                        });
-                                        print('******************' +
-                                            productOfferingIds.toString());
-                                        print(
-                                            '-----------------Name :${orderData[index]}');
-                                        return Card(
-                                          child: Container(
-                                            margin: EdgeInsets.symmetric(
-                                                vertical:
-                                                    SizeConfig.blockSizeVertical * 2),
-                                            child: Column(
-                                              children: [
-                                                Container(
-                                                  height: hBlock * 14,
-                                                  width: wBlock * 95,
-                                                  child: Row(
-                                                    children: [
-                                                      Container(
-                                                        height: hBlock * 13,
-                                                        width: wBlock * 30,
-                                                        child: Padding(
-                                                          padding:
-                                                              const EdgeInsets.only(
-                                                            left: 8.0,
+                ),
+                Expanded(
+                  child: SmartRefresher(
+                    controller: refreshController,
+                    onRefresh: () {
+                      customerOrdersProvider.fetchOrders();
+                      refreshController.refreshCompleted();
+                    },
+                    child: orderData != null
+                        ? Container(
+                            child: orderData.length > 0
+                                ? ListView.builder(
+                                    itemCount: orderData.length,
+                                    itemBuilder: (context, index) {
+                                      print(index);
+                                      final String productOfferingIds =
+                                          orderData[index]["providerId"];
+                                      final order = orderData[index]
+                                          ["productOfferingIds"][0];
+                                      var value;
+                                      var imageUrl;
+                                      print('105');
+                                      // print(order.keys);
+                                      // var orderList = order.values;
+                                      // value=orderList[index];
+                                      order.forEach((k, v) {
+                                        if (k != 'imageUrl') {
+                                          value = k;
+                                        } else {
+                                          imageUrl = v;
+                                        }
+                                        print('110  $value');
+                                        print('110  $v');
+                                        // if(k=='imageUrl')
+                                      });
+                                      print('******************' +
+                                          productOfferingIds.toString());
+                                      print(
+                                          '-----------------Name :${orderData[index]}');
+                                      return Card(
+                                        child: Container(
+                                          margin: EdgeInsets.symmetric(
+                                              vertical:
+                                                  SizeConfig.blockSizeVertical *
+                                                      2),
+                                          child: Column(
+                                            children: [
+                                              Container(
+                                                height: hBlock * 14,
+                                                width: wBlock * 95,
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      height: hBlock * 13,
+                                                      width: wBlock * 30,
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(
+                                                          left: 8.0,
+                                                        ),
+                                                        // child: Image.network(
+                                                        //   '$imageUrl',
+                                                        //   fit: BoxFit.fill,
+                                                        // ),
+                                                        child:
+                                                            CachedNetworkImage(
+                                                          imageUrl: imageUrl,
+                                                          useOldImageOnUrlChange:
+                                                              false,
+                                                          fit: BoxFit.fitHeight,
+                                                          placeholder:
+                                                              (context, url) =>
+                                                                  Container(
+                                                            child: Center(
+                                                              child: SizedBox(
+                                                                width: 50,
+                                                                height: 50,
+                                                                child:
+                                                                    CircularProgressIndicator(),
+                                                              ),
+                                                            ),
                                                           ),
-                                                          child: Image.network(
-                                                            '$imageUrl',
-                                                            fit: BoxFit.fill,
-                                                          ),
+                                                          errorWidget: (context,
+                                                                  url, error) =>
+                                                              Icon(Icons.error),
                                                         ),
                                                       ),
-                                                      SizedBox(width: wBlock * 10),
-                                                      Expanded(
-                                                        child: Text(
-                                                          '${orderData[index]["productOfferingIds"][0][value]["dishName"]}',
-                                                          style: TextStyle(
-                                                              color: Colors.black,
-                                                              fontSize: hBlock * 3),
-                                                        ),
+                                                    ),
+                                                    SizedBox(
+                                                        width: wBlock * 10),
+                                                    Expanded(
+                                                      child: Text(
+                                                        '${orderData[index]["productOfferingIds"][0][value]["dishName"]}',
+                                                        style: TextStyle(
+                                                            color: Colors.black,
+                                                            fontSize:
+                                                                hBlock * 3),
                                                       ),
-                                                    ],
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    border:
-                                                        Border.all(color: Colors.grey),
-                                                    borderRadius:
-                                                        BorderRadius.circular(2),
+                                                    ),
+                                                  ],
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: Colors.grey),
+                                                  borderRadius:
+                                                      BorderRadius.circular(2),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: hBlock * 2,
+                                              ),
+                                              Container(
+                                                height: hBlock * 5,
+                                                width: wBlock * 95,
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              5.0),
+                                                      child: Text(
+                                                        'Track Package',
+                                                        style: TextStyle(
+                                                            color: Colors.black,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .w600),
+                                                      ),
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              5.0),
+                                                      child: Icon(Icons
+                                                          .arrow_forward_ios),
+                                                    ),
+                                                  ],
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  border: Border(
+                                                    top: BorderSide(
+                                                        color: Colors.grey),
+                                                    left: BorderSide(
+                                                        color: Colors.grey),
+                                                    right: BorderSide(
+                                                        color: Colors.grey),
                                                   ),
                                                 ),
-                                                SizedBox(
-                                                  height: hBlock * 2,
-                                                ),
-                                                Container(
+                                              ),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              Return()));
+                                                },
+                                                child: Container(
                                                   height: hBlock * 5,
                                                   width: wBlock * 95,
                                                   child: Row(
                                                     mainAxisAlignment:
-                                                        MainAxisAlignment.spaceBetween,
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
                                                     children: [
                                                       Padding(
                                                         padding:
-                                                            const EdgeInsets.all(5.0),
+                                                            const EdgeInsets
+                                                                .all(5.0),
                                                         child: Text(
-                                                          'Track Package',
+                                                          'Return or Replace items',
                                                           style: TextStyle(
-                                                              color: Colors.black,
+                                                              color:
+                                                                  Colors.black,
                                                               fontWeight:
-                                                                  FontWeight.w600),
+                                                                  FontWeight
+                                                                      .w600),
                                                         ),
                                                       ),
                                                       Padding(
                                                         padding:
-                                                            const EdgeInsets.all(5.0),
-                                                        child: Icon(
-                                                            Icons.arrow_forward_ios),
+                                                            const EdgeInsets
+                                                                .all(5.0),
+                                                        child: Icon(Icons
+                                                            .arrow_forward_ios),
                                                       ),
                                                     ],
                                                   ),
@@ -265,427 +350,409 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                                     ),
                                                   ),
                                                 ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                Return()));
-                                                  },
-                                                  child: Container(
-                                                    height: hBlock * 5,
-                                                    width: wBlock * 95,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(5.0),
-                                                          child: Text(
-                                                            'Return or Replace items',
-                                                            style: TextStyle(
-                                                                color: Colors.black,
-                                                                fontWeight:
-                                                                    FontWeight.w600),
-                                                          ),
+                                              ),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  print('256');
+                                                  print(orderData[index][
+                                                          "productOfferingIds"][0]
+                                                      .keys);
+                                                  print(orderData[index]
+                                                      ["productOfferingIds"]);
+                                                  Map<String,
+                                                      dynamic> data = orderData[
+                                                          index]
+                                                      ["productOfferingIds"][0];
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              AddReview(
+                                                                  data.values
+                                                                          .toList()[
+                                                                      0] as Map,
+                                                                  data.keys
+                                                                          .toList()[
+                                                                      0])));
+                                                },
+                                                child: Container(
+                                                  height: hBlock * 5,
+                                                  width: wBlock * 95,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(5.0),
+                                                        child: Text(
+                                                          'Write a Product Review',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  Colors.black,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600),
                                                         ),
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(5.0),
-                                                          child: Icon(
-                                                              Icons.arrow_forward_ios),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      border: Border(
-                                                        top: BorderSide(
-                                                            color: Colors.grey),
-                                                        left: BorderSide(
-                                                            color: Colors.grey),
-                                                        right: BorderSide(
-                                                            color: Colors.grey),
                                                       ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(5.0),
+                                                        child: Icon(Icons
+                                                            .arrow_forward_ios),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    border: Border(
+                                                      top: BorderSide(
+                                                          color: Colors.grey),
+                                                      left: BorderSide(
+                                                          color: Colors.grey),
+                                                      right: BorderSide(
+                                                          color: Colors.grey),
                                                     ),
                                                   ),
                                                 ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    print('256');
-                                                    print(orderData[index]["productOfferingIds"][0]);
-                                                    Map<String,dynamic> data = orderData[index]["productOfferingIds"][0];
-                                                    Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                AddReview(data)));
-                                                  },
-                                                  child: Container(
-                                                    height: hBlock * 5,
-                                                    width: wBlock * 95,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(5.0),
-                                                          child: Text(
-                                                            'Write a Product Review',
-                                                            style: TextStyle(
-                                                                color: Colors.black,
-                                                                fontWeight:
-                                                                    FontWeight.w600),
-                                                          ),
+                                              ),
+                                              GestureDetector(
+                                                onTap: () {
+                                                  print(
+                                                      '*************************---');
+                                                  print(order.keys);
+                                                  String orderId = '';
+                                                  for (String i in order.keys) {
+                                                    orderId = i;
+                                                  }
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              ShowQRScreen(
+                                                                  userOrderId: orderData[
+                                                                          index][
+                                                                      'userOrderId'],
+                                                                  // userOrderId:
+                                                                  //     productOfferingIds
+                                                                  //         .toString(),
+                                                                  orderId: orderData[
+                                                                          index]
+                                                                      [
+                                                                      'orderId'],
+                                                                  // orderId: orderId,
+                                                                  status: orderData[
+                                                                          index]
+                                                                      [
+                                                                      'status'])));
+                                                },
+                                                child: Container(
+                                                  height: hBlock * 5,
+                                                  width: wBlock * 95,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(5.0),
+                                                        child: Text(
+                                                          'View Order Details',
+                                                          style: TextStyle(
+                                                              color:
+                                                                  Colors.black,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600),
                                                         ),
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(5.0),
-                                                          child: Icon(
-                                                              Icons.arrow_forward_ios),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      border: Border(
-                                                        top: BorderSide(
-                                                            color: Colors.grey),
-                                                        left: BorderSide(
-                                                            color: Colors.grey),
-                                                        right: BorderSide(
-                                                            color: Colors.grey),
                                                       ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(5.0),
+                                                        child: Icon(Icons
+                                                            .arrow_forward_ios),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    border: Border(
+                                                      top: BorderSide(
+                                                          color: Colors.grey),
+                                                      left: BorderSide(
+                                                          color: Colors.grey),
+                                                      right: BorderSide(
+                                                          color: Colors.grey),
+                                                      bottom: BorderSide(
+                                                          color: Colors.grey),
                                                     ),
                                                   ),
                                                 ),
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    print(
-                                                        '*************************---');
-                                                    print(order.keys);
-                                                    String orderId = '';
-                                                    for (String i in order.keys) {
-                                                      orderId = i;
-                                                    }
-                                                    Navigator.push(
-                                                        context,
-                                                        MaterialPageRoute(
-                                                            builder: (context) =>
-                                                                ShowQRScreen(
-                                                                    userOrderId:  orderData[index]['userOrderId'],
-                                                                    // userOrderId:
-                                                                    //     productOfferingIds
-                                                                    //         .toString(),
-                                                                    orderId: orderData[index]['orderId'],
-                                                                    // orderId: orderId,
-                                                                    status: orderData[index]['status'])));
-                                                  },
-                                                  child: Container(
-                                                    height: hBlock * 5,
-                                                    width: wBlock * 95,
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(5.0),
-                                                          child: Text(
-                                                            'View Order Details',
-                                                            style: TextStyle(
-                                                                color: Colors.black,
-                                                                fontWeight:
-                                                                    FontWeight.w600),
-                                                          ),
-                                                        ),
-                                                        Padding(
-                                                          padding:
-                                                              const EdgeInsets.all(5.0),
-                                                          child: Icon(
-                                                              Icons.arrow_forward_ios),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      border: Border(
-                                                        top: BorderSide(
-                                                            color: Colors.grey),
-                                                        left: BorderSide(
-                                                            color: Colors.grey),
-                                                        right: BorderSide(
-                                                            color: Colors.grey),
-                                                        bottom: BorderSide(
-                                                            color: Colors.grey),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           ),
-                                        );
-                                        // return Column(
-                                        //   children: [
-                                        //     GestureDetector(
-                                        //       onTap: () {
-
-                                        //       },
-                                        //       child: Padding(
-                                        //         padding:
-                                        //             const EdgeInsets.all(12.0),
-                                        //         child: Container(
-                                        //           // height: screenSize.height / 3.6,
-                                        //           width: screenSize.width,
-                                        //           child: Column(
-                                        //             mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                        //             crossAxisAlignment: CrossAxisAlignment.start,
-                                        //             children: [
-                                        //               Container(
-                                        //                 child: Column(
-                                        //                   mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                        //                   crossAxisAlignment: CrossAxisAlignment.start,
-                                        //                   children: [
-                                        //                     // Text(
-                                        //                     //   camelize('Product '),
-                                        //                     //   style: theme
-                                        //                     //       .textTheme
-                                        //                     //       .headline1,
-                                        //                     // ),
-                                        //                     // Text(
-                                        //                     //   camelize('Seller Name'),
-                                        //                     //   style: theme
-                                        //                     //       .textTheme
-                                        //                     //       .headline3,
-                                        //                     // ),
-                                        //                     RichText(
-                                        //                       text: TextSpan(
-                                        //                         text: 'Order ID:\n',
-                                        //                         style: theme
-                                        //                             .textTheme
-                                        //                             .headline3
-                                        //                             .copyWith(
-                                        //                                 color:
-                                        //                                     kLightColor),
-                                        //                         children: <
-                                        //                             TextSpan>[
-                                        //                           TextSpan(
-                                        //                             // text: '${data[index].userOrderId}',
-                                        //                             text: "${data[index].message}",
-                                        //                             style: theme.textTheme.headline2,
-                                        //                           ),
-                                        //                         ],
-                                        //                       ),
-                                        //                     ),
-                                        //                     RichText(
-                                        //                       text: TextSpan(
-                                        //                         text:
-                                        //                             'Status\n',
-                                        //                         style: theme
-                                        //                             .textTheme
-                                        //                             .headline3
-                                        //                             .copyWith(
-                                        //                                 color:
-                                        //                                     kLightColor),
-                                        //                         children: <
-                                        //                             TextSpan>[
-                                        //                           // TextSpan(
-                                        //                           //   text: '${ _orderStatus(data[index].orderStatus)}',
-                                        //                           //   style: theme.textTheme.headline2.copyWith(color: _getStatusColor(data[index].orderStatus)),
-                                        //                           // ),
-                                        //                         ],
-                                        //                       ),
-                                        //                     ),
-                                        //                   ],
-                                        //                 ),
-                                        //               ),
-                                        //               // SizedBox(
-                                        //               //   height: SizeConfig.blockSizeVertical * 1,
-                                        //               // ),
-                                        //               // Row(
-                                        //               //   mainAxisAlignment:
-                                        //               //       MainAxisAlignment
-                                        //               //           .spaceBetween,
-                                        //               //   children: [
-                                        //               //     Text(
-                                        //               //       'Quantity',
-                                        //               //       style: TextStyle(
-                                        //               //         fontSize:
-                                        //               //             blockSize * 1.8,
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //     Text(
-                                        //               //       '07',
-                                        //               //       style: TextStyle(
-                                        //               //         fontSize:
-                                        //               //             blockSize * 1.8,
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //   ],
-                                        //               // ),
-                                        //               // Row(
-                                        //               //   mainAxisAlignment:
-                                        //               //       MainAxisAlignment
-                                        //               //           .spaceBetween,
-                                        //               //   children: [
-                                        //               //     Text(
-                                        //               //       'Status',
-                                        //               //       style: TextStyle(
-                                        //               //         fontSize:
-                                        //               //             blockSize * 1.8,
-                                        //               //         color:  _getStatusColor(
-                                        //               //             data[index]
-                                        //               //                 .orderStatus)
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //     Text(
-                                        //               //       '${ _orderStatus(
-                                        //               //           data[index]
-                                        //               //               .orderStatus)}',
-                                        //               //       style: TextStyle(
-                                        //               //         fontSize:
-                                        //               //             blockSize * 1.8,
-                                        //               //         color:  _getStatusColor(
-                                        //               //             data[index]
-                                        //               //                 .orderStatus)
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //   ],
-                                        //               // ),
-                                        //               // Row(
-                                        //               //   mainAxisAlignment:
-                                        //               //       MainAxisAlignment
-                                        //               //           .spaceBetween,
-                                        //               //   children: [
-                                        //               //     Text(
-                                        //               //       'Amount Paid',
-                                        //               //       style: TextStyle(
-                                        //               //         fontSize:
-                                        //               //             blockSize * 1.8,
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //     Text(
-                                        //               //       '200',
-                                        //               //       style: TextStyle(
-                                        //               //         fontSize:
-                                        //               //             blockSize * 1.8,
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //   ],
-                                        //               // ),
-                                        //               SizedBox(
-                                        //                 height: SizeConfig.blockSizeVertical * 3,
-                                        //               ),
-                                        //               // Row(
-                                        //               //   mainAxisAlignment:
-                                        //               //       MainAxisAlignment
-                                        //               //           .spaceAround,
-                                        //               //   children: [
-                                        //               //     FlatButton(
-                                        //               //       color: Colors.purple,
-                                        //               //       padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
-                                        //               //       onPressed: () {
-
-                                        //               //       },
-                                        //               //       child: Center(
-                                        //               //         child: Text(
-                                        //               //           'Add Review',
-                                        //               //           style:
-                                        //               //               TextStyle(
-                                        //               //             fontSize:
-                                        //               //                 blockSize *
-                                        //               //                     1.8,
-                                        //               //             color: Colors
-                                        //               //                 .white,
-                                        //               //           ),
-                                        //               //         ),
-                                        //               //       ),
-                                        //               //     ),
-                                        //               //     OutlineButton(
-                                        //               //       padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
-                                        //               //       onPressed: () {
-                                        //               //         Navigator.push(
-                                        //               //             context,
-                                        //               //             MaterialPageRoute(
-                                        //               //                 builder: (context) => Return()));
-                                        //               //       },
-                                        //               //       child: Center(
-                                        //               //         child: Text(
-                                        //               //           'Return Product',
-                                        //               //           style:
-                                        //               //               TextStyle(
-                                        //               //             fontSize:
-                                        //               //                 blockSize *
-                                        //               //                     1.8,
-                                        //               //             color: Colors
-                                        //               //                 .purple,
-                                        //               //           ),
-                                        //               //         ),
-                                        //               //       ),
-                                        //               //       disabledBorderColor: Colors.purple,
-                                        //               //       highlightedBorderColor: Colors.purple,
-                                        //               //     ),
-                                        //               //   ],
-                                        //               // ),
-                                        //             ],
-                                        //           ),
-                                        //         ),
-                                        //       ),
-                                        //     ),
-                                        //     Divider(),
-                                        //   ],
-                                        // );
-                                      },
-                                    )
-                                  : Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(top: 50.0),
-                                        child: Column(
-                                          children: [
-                                            Icon(
-                                              Icons.add_shopping_cart,
-                                              color: Colors.black12,
-                                              size: screenSize.width * 0.25,
-                                            ),
-                                            Text(
-                                              'No Items Yet',
-                                              style: theme.textTheme.headline3
-                                                  .copyWith(color: kLightColor),
-                                            ).tr()
-                                          ],
                                         ),
+                                      );
+                                      // return Column(
+                                      //   children: [
+                                      //     GestureDetector(
+                                      //       onTap: () {
+
+                                      //       },
+                                      //       child: Padding(
+                                      //         padding:
+                                      //             const EdgeInsets.all(12.0),
+                                      //         child: Container(
+                                      //           // height: screenSize.height / 3.6,
+                                      //           width: screenSize.width,
+                                      //           child: Column(
+                                      //             mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                      //             crossAxisAlignment: CrossAxisAlignment.start,
+                                      //             children: [
+                                      //               Container(
+                                      //                 child: Column(
+                                      //                   mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                      //                   crossAxisAlignment: CrossAxisAlignment.start,
+                                      //                   children: [
+                                      //                     // Text(
+                                      //                     //   camelize('Product '),
+                                      //                     //   style: theme
+                                      //                     //       .textTheme
+                                      //                     //       .headline1,
+                                      //                     // ),
+                                      //                     // Text(
+                                      //                     //   camelize('Seller Name'),
+                                      //                     //   style: theme
+                                      //                     //       .textTheme
+                                      //                     //       .headline3,
+                                      //                     // ),
+                                      //                     RichText(
+                                      //                       text: TextSpan(
+                                      //                         text: 'Order ID:\n',
+                                      //                         style: theme
+                                      //                             .textTheme
+                                      //                             .headline3
+                                      //                             .copyWith(
+                                      //                                 color:
+                                      //                                     kLightColor),
+                                      //                         children: <
+                                      //                             TextSpan>[
+                                      //                           TextSpan(
+                                      //                             // text: '${data[index].userOrderId}',
+                                      //                             text: "${data[index].message}",
+                                      //                             style: theme.textTheme.headline2,
+                                      //                           ),
+                                      //                         ],
+                                      //                       ),
+                                      //                     ),
+                                      //                     RichText(
+                                      //                       text: TextSpan(
+                                      //                         text:
+                                      //                             'Status\n',
+                                      //                         style: theme
+                                      //                             .textTheme
+                                      //                             .headline3
+                                      //                             .copyWith(
+                                      //                                 color:
+                                      //                                     kLightColor),
+                                      //                         children: <
+                                      //                             TextSpan>[
+                                      //                           // TextSpan(
+                                      //                           //   text: '${ _orderStatus(data[index].orderStatus)}',
+                                      //                           //   style: theme.textTheme.headline2.copyWith(color: _getStatusColor(data[index].orderStatus)),
+                                      //                           // ),
+                                      //                         ],
+                                      //                       ),
+                                      //                     ),
+                                      //                   ],
+                                      //                 ),
+                                      //               ),
+                                      //               // SizedBox(
+                                      //               //   height: SizeConfig.blockSizeVertical * 1,
+                                      //               // ),
+                                      //               // Row(
+                                      //               //   mainAxisAlignment:
+                                      //               //       MainAxisAlignment
+                                      //               //           .spaceBetween,
+                                      //               //   children: [
+                                      //               //     Text(
+                                      //               //       'Quantity',
+                                      //               //       style: TextStyle(
+                                      //               //         fontSize:
+                                      //               //             blockSize * 1.8,
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //     Text(
+                                      //               //       '07',
+                                      //               //       style: TextStyle(
+                                      //               //         fontSize:
+                                      //               //             blockSize * 1.8,
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //   ],
+                                      //               // ),
+                                      //               // Row(
+                                      //               //   mainAxisAlignment:
+                                      //               //       MainAxisAlignment
+                                      //               //           .spaceBetween,
+                                      //               //   children: [
+                                      //               //     Text(
+                                      //               //       'Status',
+                                      //               //       style: TextStyle(
+                                      //               //         fontSize:
+                                      //               //             blockSize * 1.8,
+                                      //               //         color:  _getStatusColor(
+                                      //               //             data[index]
+                                      //               //                 .orderStatus)
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //     Text(
+                                      //               //       '${ _orderStatus(
+                                      //               //           data[index]
+                                      //               //               .orderStatus)}',
+                                      //               //       style: TextStyle(
+                                      //               //         fontSize:
+                                      //               //             blockSize * 1.8,
+                                      //               //         color:  _getStatusColor(
+                                      //               //             data[index]
+                                      //               //                 .orderStatus)
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //   ],
+                                      //               // ),
+                                      //               // Row(
+                                      //               //   mainAxisAlignment:
+                                      //               //       MainAxisAlignment
+                                      //               //           .spaceBetween,
+                                      //               //   children: [
+                                      //               //     Text(
+                                      //               //       'Amount Paid',
+                                      //               //       style: TextStyle(
+                                      //               //         fontSize:
+                                      //               //             blockSize * 1.8,
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //     Text(
+                                      //               //       '200',
+                                      //               //       style: TextStyle(
+                                      //               //         fontSize:
+                                      //               //             blockSize * 1.8,
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //   ],
+                                      //               // ),
+                                      //               SizedBox(
+                                      //                 height: SizeConfig.blockSizeVertical * 3,
+                                      //               ),
+                                      //               // Row(
+                                      //               //   mainAxisAlignment:
+                                      //               //       MainAxisAlignment
+                                      //               //           .spaceAround,
+                                      //               //   children: [
+                                      //               //     FlatButton(
+                                      //               //       color: Colors.purple,
+                                      //               //       padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                      //               //       onPressed: () {
+
+                                      //               //       },
+                                      //               //       child: Center(
+                                      //               //         child: Text(
+                                      //               //           'Add Review',
+                                      //               //           style:
+                                      //               //               TextStyle(
+                                      //               //             fontSize:
+                                      //               //                 blockSize *
+                                      //               //                     1.8,
+                                      //               //             color: Colors
+                                      //               //                 .white,
+                                      //               //           ),
+                                      //               //         ),
+                                      //               //       ),
+                                      //               //     ),
+                                      //               //     OutlineButton(
+                                      //               //       padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                      //               //       onPressed: () {
+                                      //               //         Navigator.push(
+                                      //               //             context,
+                                      //               //             MaterialPageRoute(
+                                      //               //                 builder: (context) => Return()));
+                                      //               //       },
+                                      //               //       child: Center(
+                                      //               //         child: Text(
+                                      //               //           'Return Product',
+                                      //               //           style:
+                                      //               //               TextStyle(
+                                      //               //             fontSize:
+                                      //               //                 blockSize *
+                                      //               //                     1.8,
+                                      //               //             color: Colors
+                                      //               //                 .purple,
+                                      //               //           ),
+                                      //               //         ),
+                                      //               //       ),
+                                      //               //       disabledBorderColor: Colors.purple,
+                                      //               //       highlightedBorderColor: Colors.purple,
+                                      //               //     ),
+                                      //               //   ],
+                                      //               // ),
+                                      //             ],
+                                      //           ),
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //     Divider(),
+                                      //   ],
+                                      // );
+                                    },
+                                  )
+                                : Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 50.0),
+                                      child: Column(
+                                        children: [
+                                          Icon(
+                                            Icons.add_shopping_cart,
+                                            color: Colors.black12,
+                                            size: screenSize.width * 0.25,
+                                          ),
+                                          Text(
+                                            'No Items Yet',
+                                            style: theme.textTheme.headline3
+                                                .copyWith(color: kLightColor),
+                                          ).tr()
+                                        ],
                                       ),
                                     ),
-                            )
-                          : Center(child: loadingWidget()),
-                    ),
-                    // child: Consumer<CustomerOrdersProvider>(
-                    //   builder: (context, orderData, watch) {
-                    //     List<Map<String,dynamic>> data = orderData.orders;
-                    //
-                    //     // if (data != null && data.length > 0) {
-                    //     //   data.sort((a, b) {
-                    //     //     try {
-                    //     //       return DateTime.parse(b.createdOn)
-                    //     //           .compareTo(DateTime.parse(a.createdOn));
-                    //     //     } catch (e) {
-                    //     //       return b.createdAt.compareTo(a.createdAt);
-                    //     //     }
-                    //     //   });
-                    //     // }
-                    //     return ;
-                    //   },
-                    // ),
+                                  ),
+                          )
+                        : Center(child: loadingWidget()),
                   ),
-                ],
-              );
+                  // child: Consumer<CustomerOrdersProvider>(
+                  //   builder: (context, orderData, watch) {
+                  //     List<Map<String,dynamic>> data = orderData.orders;
+                  //
+                  //     // if (data != null && data.length > 0) {
+                  //     //   data.sort((a, b) {
+                  //     //     try {
+                  //     //       return DateTime.parse(b.createdOn)
+                  //     //           .compareTo(DateTime.parse(a.createdOn));
+                  //     //     } catch (e) {
+                  //     //       return b.createdAt.compareTo(a.createdAt);
+                  //     //     }
+                  //     //   });
+                  //     // }
+                  //     return ;
+                  //   },
+                  // ),
+                ),
+              ],
+            );
           },
-        )
-    );
+        ));
   }
 }
 

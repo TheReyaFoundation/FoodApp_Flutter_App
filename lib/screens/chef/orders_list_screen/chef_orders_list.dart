@@ -13,10 +13,16 @@ import 'dart:convert';
 import 'package:cricview/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
-class ChefOrdersList extends StatelessWidget {
+class ChefOrdersList extends StatefulWidget {
   static String id = 'chef_orders_list';
 
+  @override
+  _ChefOrdersListState createState() => _ChefOrdersListState();
+}
+
+class _ChefOrdersListState extends State<ChefOrdersList> {
   _launchPhoneCall(String phoneNumber) async {
     String url = 'tel:$phoneNumber';
     if (await canLaunch(url)) {
@@ -97,9 +103,17 @@ class ChefOrdersList extends StatelessWidget {
       return Colors.red;
     }
   }
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
+
+  @override
+  void initState() {
+    super.initState();
+    analytics.setCurrentScreen(screenName: "seller_orders_list_screen");
+  }
 
   @override
   Widget build(BuildContext context) {
+
     SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;

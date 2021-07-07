@@ -25,12 +25,12 @@ class OnBoardingSlides {
       imagePath: 'assets/images/onboarding/Onboarding4@3x.png',
       title: 'Talent Hunt',
       description:
-          "India's biggest Cricket Talent Hunt Register for it now to show your talent.",
+          "India's biggest Cricket Talent Hunt. Register for it now to show your talent.",
     ),
     IntroSlide(
       imagePath: 'assets/images/onboarding/Onboarding5@3x.png',
-      title: 'Academic',
-      description: "We connect & enroll you India and International academies with accredited ICC coach and a member of Cricket Coaches India, Australia, New Zeland",
+      title: 'Academies',
+      description: "We connect & enroll you in India and International academies with accredited ICC coach and a member of Cricket Coaches India, Australia, New Zealand",
     ),
   ];
 }

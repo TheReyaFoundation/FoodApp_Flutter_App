@@ -17,7 +17,7 @@ class Otp {
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/send_otp?appId=cricview_ecom';
     Map postBody = {
-      'phoneNumber': '$phoneNumber',
+      'phoneNumber': '${phoneNumber}',
       'autoReadHash': '$appSignature',
       "appId" : "cricview_ecom"
     };

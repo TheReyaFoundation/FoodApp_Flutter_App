@@ -21,3 +21,20 @@ class ChefUpdateTabs {
     ),
   ];
 }
+
+class CustomerUpdateTabs {
+  List<StepTab> tabs = [
+    StepTab(
+      stepNumber: '1',
+      stepTitle: 'BASIC DETAILS'.tr(),
+    ),
+    StepTab(
+      stepNumber: '2',
+      stepTitle: 'UPDATE BANK DETAILS'.tr(),
+    ),
+    StepTab(
+      stepNumber: '3',
+      stepTitle: 'UPDATE ADDRESS'.tr(),
+    ),
+  ];
+}

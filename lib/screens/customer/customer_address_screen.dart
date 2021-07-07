@@ -239,6 +239,7 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
       longi = position.longitude.toString();
     });
   }
+
   @override
   void dispose() {
     _stateInput.dispose();

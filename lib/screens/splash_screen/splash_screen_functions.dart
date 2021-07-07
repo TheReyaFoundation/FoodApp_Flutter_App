@@ -6,12 +6,12 @@ import 'package:cricview/screens/cricview/index.dart';
 void loadNextScreen(context) async {
   bool hasOnBoardingSeen = await _hasSeenOnBoarding();
   if (!hasOnBoardingSeen) {
-    Future.delayed(Duration(seconds: 3), () {
+    Future.delayed(Duration(seconds: 1), () {
       Navigator.pushNamedAndRemoveUntil(
           context, OnBoarding.id, (route) => false);
     });
   } else {
-    Future.delayed(Duration(seconds: 3), () {
+    Future.delayed(Duration(seconds: 1), () {
       Navigator.pushNamedAndRemoveUntil(
           context, CricViewMainScreen.id, (route) => false);
     });

@@ -924,7 +924,7 @@ class FieldingScore {
   int bowled;
   int lbw;
   int scoreCatch;
-  String pid;
+  String pid;  //var
 
   factory FieldingScore.fromJson(Map<String, dynamic> json) => FieldingScore(
     name: json["name"],

@@ -1,8 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
+
+// import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:cached_network_image/cached_network_image.dart';
+// import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:cricview/services/network_helper.dart';
 import 'package:cricview/services/provide_image.dart';
@@ -10,16 +11,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class LargeDishThumbnailBox extends StatefulWidget {
-  const LargeDishThumbnailBox({
-    Key key,
-    this.imagePath,
-    this.isVeg,
-    this.isNonVeg,
-  }) : super(key: key);
+  const LargeDishThumbnailBox(
+      {Key key, this.imagePath, this.isVeg, this.isNonVeg, this.height})
+      : super(key: key);
 
   final String imagePath;
   final bool isVeg;
   final bool isNonVeg;
+  final double height;
 
   @override
   _LargeDishThumbnailBoxState createState() => _LargeDishThumbnailBoxState();
@@ -28,10 +27,12 @@ class LargeDishThumbnailBox extends StatefulWidget {
 class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
   Uint8List _image;
   bool _disposed = false;
+  String url;
 
   @override
   void initState() {
     _getImageUrl();
+    // print('image path: ${widget.imagePath}');
     super.initState();
   }
 
@@ -59,7 +60,8 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
       NetworkHelper networkHelper = NetworkHelper();
       if (widget.imagePath != null) {
         ProvideImage provideImage = ProvideImage();
-        String url = await provideImage.getImageUrl(widget.imagePath);
+        url = await provideImage.getImageUrl(widget.imagePath);
+        // print('image: $url');
         http.Response response = await networkHelper.getData(url);
         if (response != null) {
           //save image in local
@@ -85,28 +87,38 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
 
   @override
   void dispose() {
-    super.dispose();
     _disposed = true;
+    // print('dispose of large dish thumbnail');
+    // _image==null;
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    // print('image null' + (_image == null).toString());
+    // if (_image == null) {
+    //   _getImageUrl();
+    // }
+    // print('LargeDishThumbnailBox called');
     final Size screenSize = MediaQuery.of(context).size;
     return Stack(
       children: [
         Container(
           width: screenSize.width * 0.35,
-          height: screenSize.width * 0.4,
+          height: screenSize.width * widget.height,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(5.0),
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(10), bottomLeft: Radius.circular(10)),
             child: _image != null
                 ? FadeInImage(
                     fit: BoxFit.cover,
-                    placeholder: AssetImage('assets/images/loading-dish-image-customer.png'),
+                    placeholder: AssetImage(
+                        'assets/images/loading-dish-image-customer.png'),
                     image: MemoryImage(_image),
                   )
-                : Image.asset('assets/images/loading-dish-image-customer.png',
-                    ),
+                : Image.asset(
+                    'assets/images/loading-dish-image-customer.png',
+                  ),
           ),
         ),
         //Set the veg or non veg icon accordingly if passed any of one true

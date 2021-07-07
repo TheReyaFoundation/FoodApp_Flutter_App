@@ -47,7 +47,7 @@ class NewsCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("${latestPost.title}",
+                    Text("${latestPost.title.replaceAll(RegExp(r'Â'),'')}", //.replaceAll(RegExp(r'[^\w\s]+'),'')}"Â
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),

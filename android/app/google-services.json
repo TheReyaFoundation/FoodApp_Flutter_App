@@ -1,41 +1,33 @@
 {
   "project_info": {
-    "project_number": "687028141590",
-    "project_id": "nexgen-cricview",
-    "storage_bucket": "nexgen-cricview.appspot.com"
+    "project_number": "280722417688",
+    "project_id": "cricview-web",
+    "storage_bucket": "cricview-web.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:687028141590:android:eedc72d2846f4877a3ff37",
+        "mobilesdk_app_id": "1:280722417688:android:b147e0256f23c937233b6d",
         "android_client_info": {
           "package_name": "com.nexgen.cricview"
         }
       },
       "oauth_client": [
         {
-          "client_id": "687028141590-cgnlc6531r20c9dld884cm564n87o4kf.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.nexgen.cricview",
-            "certificate_hash": "9e390b527f322639bd124a45325aedb08d191581"
-          }
-        },
-        {
-          "client_id": "687028141590-4l4qeiu2gh4h43aomh99kajau66as03c.apps.googleusercontent.com",
+          "client_id": "280722417688-7ke23d3af5hsjng416tgp8f9rk960ip2.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDjdXs3YzHMDyMrE_LSnaBaCHknXsBJ-Kk"
+          "current_key": "AIzaSyCwhAtDl9Wh3asvvoIABY-X0BRJgsuDHZA"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "687028141590-4l4qeiu2gh4h43aomh99kajau66as03c.apps.googleusercontent.com",
+              "client_id": "280722417688-7ke23d3af5hsjng416tgp8f9rk960ip2.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

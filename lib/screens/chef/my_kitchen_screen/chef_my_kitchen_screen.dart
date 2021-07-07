@@ -19,6 +19,7 @@ import 'package:provider/provider.dart';
 import 'package:cricview/providers/chef_data_provider.dart';
 
 import '../chef_edit_dish_item_screen.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class ChefMyKitchenScreen extends StatefulWidget {
   @override
@@ -37,6 +38,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   @override
   void initState() {
     super.initState();
+    analytics.setCurrentScreen(screenName: "seller_products_screen");
     _fetchDishes();
     // var chefData = context.watch<ChefDataProvider>().chefData;
   }
@@ -182,15 +184,16 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     _refreshController.dispose();
     _disposed = true;
   }
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   @override
   Widget build(BuildContext context) {
+
     final theme = Theme.of(context);
     var chefData = context.watch<ChefDataProvider>().chefData;
     SizeConfig().init(context);
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
         title: Text(
           'My Products',
         ).tr(),

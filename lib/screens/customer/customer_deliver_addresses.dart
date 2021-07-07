@@ -23,7 +23,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
       CustomerDataProvider customerProvider) async {
     String customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
-    print("*****${customerData}");
+    print("*****$customerData");
     PickedAddressData newAddress = await pickAddress(context, customerData);
     print('-------cust_add-28---------');
     if (newAddress.address != '') {

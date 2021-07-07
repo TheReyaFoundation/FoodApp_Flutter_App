@@ -1,12 +1,15 @@
 import 'dart:convert';
-import 'package:carousel_slider/carousel_slider.dart';
+
+// import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+// import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:cricview/components/customer_dish_item_card.dart';
 import 'package:cricview/components/dish_search_header.dart';
-import 'package:cricview/components/image_slider.dart';
+
+// import 'package:cricview/components/image_slider.dart';
 import 'package:cricview/providers/customer_data_provider.dart';
 import 'package:cricview/providers/global_dish_provider.dart';
 import 'package:cricview/services/notification_token.dart';
@@ -18,6 +21,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:cricview/utilities/model_progress_hud.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+
+// import 'package:flutter/services.dart';
+import 'package:cricview/models/dish_model.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   @override
@@ -29,29 +36,31 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
-  bool _showFilter = true;
-  bool _showKMSlider = false;
-  bool _isOnlyVeg = false;
+  // bool _showFilter = true;
+  // bool _showKMSlider = false;
+  // bool _isOnlyVeg = false;
   bool isRefresh = false;
-  bool _isDeliveryOnly = false;
 
-  void _toggleKMSlider() {
-    if (_showKMSlider == true) {
-      setState(() {
-        _showKMSlider = false;
-      });
-    } else {
-      setState(() {
-        _showKMSlider = true;
-      });
-    }
-  }
+  // bool _isDeliveryOnly = false;
+
+  // void _toggleKMSlider() {
+  //   if (_showKMSlider == true) {
+  //     setState(() {
+  //       _showKMSlider = false;
+  //     });
+  //   } else {
+  //     setState(() {
+  //       _showKMSlider = true;
+  //     });
+  //   }
+  // }
 
   void changeLocation() async {
     var isLocationSelected =
         await showSearch(context: context, delegate: LocationSearch());
     if (isLocationSelected != null) {
-      Map selectedLocation = jsonDecode(PreferenceUtils.getString('searchedLocation'));
+      Map selectedLocation =
+          jsonDecode(PreferenceUtils.getString('searchedLocation'));
       context.read<GlobalDishProvider>().fetchDishes(
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
@@ -71,8 +80,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     super.dispose();
   }
 
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<GlobalDishProvider>().refresh();
+    analytics.setCurrentScreen(screenName: "buyer_home_screen");
+  }
+
   @override
   Widget build(BuildContext context) {
+    // print("build refreshed");
     SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
@@ -84,7 +103,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Home',
+          'Store',
         ).tr(),
         actions: [
           GestureDetector(
@@ -123,6 +142,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 SizedBox(height: 10.0),
                 SearchHeader(
                   onSearch: (value) {
+                    // print('value $value');
+                    // imageCache.clear();
                     globalDishProvider.searchDish(value);
                   },
                 ),
@@ -139,7 +160,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         children: [
                           Padding(
                             padding: EdgeInsets.only(
-                                left: 20.0, top: 10.0, bottom: 20.0, right: 20.0),
+                                left: 20.0,
+                                top: 10.0,
+                                bottom: 20.0,
+                                right: 20.0),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -147,78 +171,78 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    if (_showFilter == true)
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'Distance: ',
-                                            style: theme.textTheme.headline3
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w400),
-                                          ).tr(),
-                                          SizedBox(width: 5.0),
-                                          InkWell(
-                                            onTap: _toggleKMSlider,
-                                            child: Row(
-                                              children: [
-                                                Text(
-                                                  '${globalDishProvider.radius} km',
-                                                  style: theme.textTheme.headline3
-                                                      .copyWith(
-                                                          fontWeight:
-                                                              FontWeight.w400),
-                                                ),
-                                                Icon(Icons.arrow_drop_down)
-                                              ],
-                                            ),
-                                          ),
-                                          //Delivery Filter
-                                          SizedBox(width: 8.0),
-                                          // FaIcon(
-                                          //   FontAwesomeIcons.biking,
-                                          //   color: kCustomerPrimaryColor,
-                                          //   size: screenSize.width * 0.035,
-                                          // ),
-                                          // SizedBox(width: 5.0),
-                                          // Switch(
-                                          //   value: _isDeliveryOnly,
-                                          //   onChanged: (value) {
-                                          //     setState(() {
-                                          //       _isDeliveryOnly = value;
-                                          //       if (value == true) {
-                                          //         isRefresh = true;
-                                          //       } else {
-                                          //         isRefresh = false;
-                                          //       }
-                                          //     });
-                                          //     context
-                                          //         .read<GlobalDishProvider>()
-                                          //         .filterDishes(
-                                          //             isDeliveryOnly:
-                                          //                 _isDeliveryOnly,
-                                          //             isVegOnly: _isOnlyVeg);
-                                          //     setState(() {});
-                                          //   },
-                                          // ),
-                                        ],
-                                      ),
-                                    if (_showKMSlider)
-                                      Container(
-                                        child: Slider(
-                                          value:
-                                              globalDishProvider.radius.toDouble(),
-                                          min: 1.0,
-                                          max: 30.0,
-                                          onChanged: (double value) {
-                                            globalDishProvider
-                                                .setRadius(value.round());
-                                          },
-                                          onChangeEnd: (value) {
-                                            globalDishProvider
-                                                .fetchDishesByRadius();
-                                          },
-                                        ),
-                                      )
+                                    // if (_showFilter == true)
+                                    //   Row(
+                                    //     children: [
+                                    //       Text(
+                                    //         'Distance: ',
+                                    //         style: theme.textTheme.headline3
+                                    //             .copyWith(
+                                    //                 fontWeight: FontWeight.w400),
+                                    //       ).tr(),
+                                    //       SizedBox(width: 5.0),
+                                    //       InkWell(
+                                    //         onTap: _toggleKMSlider,
+                                    //         child: Row(
+                                    //           children: [
+                                    //             Text(
+                                    //               '${globalDishProvider.radius} km',
+                                    //               style: theme.textTheme.headline3
+                                    //                   .copyWith(
+                                    //                       fontWeight:
+                                    //                           FontWeight.w400),
+                                    //             ),
+                                    //             Icon(Icons.arrow_drop_down)
+                                    //           ],
+                                    //         ),
+                                    //       ),
+                                    //       //Delivery Filter
+                                    //       SizedBox(width: 8.0),
+                                    //       // FaIcon(
+                                    //       //   FontAwesomeIcons.biking,
+                                    //       //   color: kCustomerPrimaryColor,
+                                    //       //   size: screenSize.width * 0.035,
+                                    //       // ),
+                                    //       // SizedBox(width: 5.0),
+                                    //       // Switch(
+                                    //       //   value: _isDeliveryOnly,
+                                    //       //   onChanged: (value) {
+                                    //       //     setState(() {
+                                    //       //       _isDeliveryOnly = value;
+                                    //       //       if (value == true) {
+                                    //       //         isRefresh = true;
+                                    //       //       } else {
+                                    //       //         isRefresh = false;
+                                    //       //       }
+                                    //       //     });
+                                    //       //     context
+                                    //       //         .read<GlobalDishProvider>()
+                                    //       //         .filterDishes(
+                                    //       //             isDeliveryOnly:
+                                    //       //                 _isDeliveryOnly,
+                                    //       //             isVegOnly: _isOnlyVeg);
+                                    //       //     setState(() {});
+                                    //       //   },
+                                    //       // ),
+                                    //     ],
+                                    //   ),
+                                    // if (_showKMSlider)
+                                    //   Container(
+                                    //     child: Slider(
+                                    //       value:
+                                    //           globalDishProvider.radius.toDouble(),
+                                    //       min: 1.0,
+                                    //       max: 30.0,
+                                    //       onChanged: (double value) {
+                                    //         globalDishProvider
+                                    //             .setRadius(value.round());
+                                    //       },
+                                    //       onChangeEnd: (value) {
+                                    //         globalDishProvider
+                                    //             .fetchDishesByRadius();
+                                    //       },
+                                    //     ),
+                                    //   )
                                   ],
                                 ),
                                 SizedBox(height: 10.0),
@@ -227,7 +251,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                     .isLargeRadius)
                                   Container(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         // Divider(),
                                         Text(
@@ -249,26 +274,30 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                                 0
                                             ? Column(
                                                 children: List.generate(
-                                                    globalDishProvider.filteredDish
+                                                    globalDishProvider
+                                                        .filteredDish
                                                         .length, (index) {
+                                                  DishModel dish =
+                                                      globalDishProvider
+                                                          .filteredDish[index];
                                                   return Column(
                                                     key: isRefresh
                                                         ? UniqueKey()
                                                         : null,
                                                     children: [
                                                       CustomerDishItemCard(
+                                                        Key(dish.productName),
                                                         isRefresh: isRefresh,
-                                                        dish: globalDishProvider
-                                                            .filteredDish[index],
+                                                        dish: dish,
                                                         userLocation:
                                                             globalDishProvider
                                                                 .userLatLong,
                                                       ),
                                                       Padding(
-                                                        padding:
-                                                            EdgeInsets.symmetric(
-                                                                vertical: 5.0),
-                                                        child: Divider(),
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                                vertical: 2.0),
+                                                        // child: Divider(),
                                                       ),
                                                     ],
                                                   );
@@ -276,30 +305,41 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                               )
                                             : Center(
                                                 child: Padding(
-                                                  padding: const EdgeInsets.only(
-                                                      top: 50.0),
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          top: 50.0),
                                                   child: Column(
                                                     children: [
                                                       Icon(
                                                         Icons.add_shopping_cart,
                                                         color: Colors.black12,
-                                                        size:
-                                                            screenSize.width * 0.2,
+                                                        size: screenSize.width *
+                                                            0.2,
                                                       ),
                                                       Text(
                                                         'No Items Found Near You',
                                                         style: theme
                                                             .textTheme.headline3
                                                             .copyWith(
-                                                                color: kLightColor),
+                                                                color:
+                                                                    kLightColor),
                                                       ).tr(),
                                                     ],
                                                   ),
                                                 ),
                                               ),
                                       )
-                                    : Center(
-                                        child: loadingWidget(),
+                                    : Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          // Spacer(),
+                                          SizedBox(
+                                            height:
+                                                SizeConfig.blockSizeVertical*18,
+                                          ),
+                                          loadingWidget(),
+                                          // Spacer(),
+                                        ],
                                       ),
                               ],
                             ),
