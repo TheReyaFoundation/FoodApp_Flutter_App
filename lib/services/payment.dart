@@ -5,7 +5,7 @@ import 'package:cricview/services/network_helper.dart';
 import 'package:cricview/utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
+// import 'package:provider/provider.dart';
 
 class Payment {
   Future<Map> generateOrderId(double gst, String currency, Map customerData,
@@ -41,7 +41,7 @@ class Payment {
     });
     DateTime today = DateTime.now();
     Map baseBody = {
-      "amount":int.parse(totalAmount)*100,
+      "amount":double.parse(totalAmount)*100,
           // _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) * 100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
@@ -97,7 +97,7 @@ class Payment {
     });
     DateTime today = DateTime.now();
     Map baseBody = {
-      "amount":int.parse(totalAmount)*100,
+      "amount":double.parse(totalAmount)*100,
           // _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) * 100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,

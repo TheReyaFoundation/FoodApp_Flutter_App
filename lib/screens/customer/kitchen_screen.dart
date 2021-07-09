@@ -203,7 +203,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                                     ? UniqueKey()
                                                     : null,
                                                 children: [
-                                                  CustomerDishItemCard(
+                                                  CustomerDishItemCard(Key('Kitchen'),
                                                     userLocation: userLatLong,
                                                     dish: _filteredDishList[index],
                                           ),

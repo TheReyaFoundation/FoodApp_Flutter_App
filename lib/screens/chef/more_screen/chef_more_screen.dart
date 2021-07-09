@@ -26,6 +26,7 @@ import '../../select_role_screen/select_role_screen.dart';
 import 'package:cricview/screens/chef/more_screen/components/confirm_address_dialogue.dart';
 import 'package:cricview/screens/customer/customer_address_screen.dart';
 import 'package:cricview/screens/login_screen.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class ChefMoreScreen extends StatefulWidget {
   @override
@@ -42,6 +43,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   @override
   void initState() {
     super.initState();
+    analytics.setCurrentScreen(screenName: "seller_more_screen");
     _getUserData();
   }
 
@@ -229,6 +231,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     _disposed = true;
     super.dispose();
   }
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   @override
   Widget build(BuildContext context) {

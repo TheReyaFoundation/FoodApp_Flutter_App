@@ -6,6 +6,7 @@ import 'package:cricview/utilities/model_progress_hud.dart';
 
 class CustomerImageSlider extends StatefulWidget {
   CustomerImageSlider({@required this.images});
+
   final List<String> images;
 
   @override
@@ -32,15 +33,18 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
       ProvideImage provideImage = ProvideImage();
       List<String> urls = await provideImage.getImageUrlList(widget.images);
       if (urls != null) {
-        setState(() {
-          _images = urls;
-          _loading = false;
-        });
+        if (this.mounted)
+          setState(() {
+            _images = urls;
+            print(urls);
+            _loading = false;
+          });
       }
     }
-    setState(() {
-      _loading = false;
-    });
+    if (this.mounted)
+      setState(() {
+        _loading = false;
+      });
   }
 
   @override
@@ -73,11 +77,12 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                           imageUrl: _images[index],
                           useOldImageOnUrlChange: false,
                           fit: BoxFit.fitHeight,
-                          placeholder: (context, url) =>
-                              Container(child: Center(child: SizedBox(
-                                width: 50,
-                                  height: 50,
-                                  child: CircularProgressIndicator()))),
+                          placeholder: (context, url) => Container(
+                              child: Center(
+                                  child: SizedBox(
+                                      width: 50,
+                                      height: 50,
+                                      child: CircularProgressIndicator()))),
                           errorWidget: (context, url, error) =>
                               Icon(Icons.error),
                         ),

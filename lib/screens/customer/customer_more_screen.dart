@@ -16,9 +16,13 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/screens/customer/customer_deliver_addresses.dart';
-import '../select_role_screen/select_role_screen.dart';
+// import '../select_role_screen/select_role_screen.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:cricview/screens/login_screen.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:cricview/screens/customer/customer_edit_profile_screen.dart';
+import 'package:cricview/models/user_model.dart';
+import   'dart:convert';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override
@@ -27,6 +31,7 @@ class CustomerMoreScreen extends StatefulWidget {
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   bool _loading = false;
+  User user;
 
   void _sendInvite(String referralCode) {
     Share.share(
@@ -125,36 +130,48 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
     );
   }
 
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
+
+  @override
+  void initState() {
+    super.initState();
+    analytics.setCurrentScreen(screenName: "buyer_more_screen");
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     Map _userData = context.watch<CustomerDataProvider>().customerData;
     return Scaffold(
+      appBar: AppBar(elevation: 0.0,),
       body: ModalProgressHUD(
         inAsyncCall: _userData != null ? false : true,
         child: SingleChildScrollView(
           child: Column(
             children: [
               Container(
-                padding: EdgeInsets.fromLTRB(20.0, 40.0, 20.0, 20.0),
+                padding: EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 20.0), //T=40
                 color: theme.primaryColor,
                 child: SafeArea(
                   child: Row(
                     children: [
-                      Container(
-                        width: 50,
-                        height: 50,
-                        child: CircleAvatar(
-                          backgroundColor: Colors.white,
-                          child: Text(
-                            (_userData != null &&
-                                    _userData.containsKey('fullName') == true)
-                                ? _userData['fullName'][0].toUpperCase()
-                                : '...',
-                            style: TextStyle(
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.bold,
-                                color: theme.primaryColor),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15.0),
+                        child: Container(
+                          width: 70,
+                          height: 70,
+                          child: CircleAvatar(
+                            backgroundColor: Colors.white,
+                            child: Text(
+                              (_userData != null &&
+                                      _userData.containsKey('fullName') == true)
+                                  ? _userData['fullName'][0].toUpperCase()
+                                  : '...',
+                              style: TextStyle(
+                                  fontSize: 20.0,
+                                  fontWeight: FontWeight.bold,
+                                  color: theme.primaryColor),
+                            ),
                           ),
                         ),
                       ),
@@ -181,6 +198,39 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                       style: theme.textTheme.headline3
                                           .copyWith(color: Colors.white),
                                     ),
+                                    InkWell(
+                                      onTap: () async {
+                                        user = User.fromJson(_userData);
+                                        bool updateUser = await Navigator.push(
+                                          (context),
+                                          CupertinoPageRoute(
+                                            builder: (context) {
+                                              return CustomerEditProfileScreen(
+                                                userData: user,
+                                              );
+                                            },
+                                          ),
+                                        );
+                                        if (updateUser == true) {
+                                          context.read<CustomerDataProvider>().getUserData();
+                                        }
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            'EDIT PROFILE'.tr(),
+                                            style: theme.textTheme.headline3
+                                                .copyWith(color: Colors.white),
+                                          ),
+                                          SizedBox(width: 5.0),
+                                          Icon(
+                                            Icons.arrow_forward_ios,
+                                            size: 12.0,
+                                            color: Colors.white,
+                                          )
+                                        ],
+                                      ),
+                                    )
                                   ],
                                 )
                               : SpinKitThreeBounce(

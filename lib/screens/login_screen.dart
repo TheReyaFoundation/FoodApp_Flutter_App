@@ -72,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
               builder: (context) => OTPScreen(
                   phoneNumber: phoneNumber,
                   role: radioItem),
-          ),
+          settings: RouteSettings(name: 'otp_screen')),
       ); //role:widget.role
     } else if (otpStatus == 'not_valid_phone') {
       setState(() {
@@ -101,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
       onSaved: (value) {
         print(value);
         setState(() {
-          phoneNumber = _selectedPhoneCode + value;
+          phoneNumber = _selectedPhoneCode + value.trim();
         });
       },
     );
@@ -113,6 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
       onPressed: () {
         if (_otpFormKey.currentState.validate()) {
           _otpFormKey.currentState.save();
+          // phoneNumber.trim();
           if (phoneNumber.length < 12 &&
               RegExp(r"^[6-9]\d{9}$").hasMatch(phoneNumber)) {
             CustomSnackBar.showSnackBar(
@@ -198,7 +199,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                         },
                                         initialSelection: 'IN',
                                         favorite: ['+91', 'IN'],
-                                        countryFilter: ['IN', 'CA', 'US'],
+                                        countryFilter: ['IN',
+                                          'AF', 'AU','BD','IRL','LK','NLD',
+                                          'NZ','PK','ZW','ZA'],
                                         showCountryOnly: false,
                                         showDropDownButton: true,
                                         enabled: true,

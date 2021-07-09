@@ -15,6 +15,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/screens/select_role_screen/select_role_screen.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
 import 'package:cricview/utilities/constants.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class OTPScreen extends StatefulWidget {
   OTPScreen({@required this.phoneNumber, @required this.role});
@@ -27,6 +28,8 @@ class OTPScreen extends StatefulWidget {
 }
 
 class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
+
   //error messages
   String _message = '';
   bool _isError;
@@ -97,19 +100,22 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
       if (widget.role.toLowerCase() == 'supplier') {
         //required params
         //otp & phoneNumber
+        analytics.logLogin(loginMethod: 'seller_login');
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(
                 builder: (context) => ChefJoinScreen(
                       phoneNumber: widget.phoneNumber,
                       otp: _otp,
-                    )));
+                    ),settings: RouteSettings(name: 'chef_join_screen')));
       }
       //if role is buyer, redirect to buyer register
       if (widget.role.toLowerCase() == 'buyer') {
+        analytics.logLogin(loginMethod: 'buyer_login');
+
         Navigator.pushReplacement(
             context,
-            MaterialPageRoute(
+            MaterialPageRoute(settings: RouteSettings(name: 'buyer_join_Screen'),
                 builder: (context) => CustomerJoinScreen(
                       phoneNumber: widget.phoneNumber,
                       otp: _otp,
@@ -137,9 +143,10 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
         //if user type is only consumer then migrate the user to provider_consumer
         if (response['User']['userType'] == 'consumer') {
           print('-----------------139---------');
+          analytics.logLogin(loginMethod: 'seller_login');
           Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(
+              MaterialPageRoute(settings: RouteSettings(name: 'seller_join_Screen'),
                   builder: (context) => ChefJoinScreen(
                       phoneNumber: widget.phoneNumber,
                       otp: _otp,
@@ -152,6 +159,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
           PreferenceUtils.setString('userId', userData.userId);
           PreferenceUtils.setString('userEmail', userData.email);
 
+          analytics.logSignUp(signUpMethod: 'supplier_signUp');
           Navigator.pushReplacementNamed(context, ChefMainScreen.id);
         }
       }
@@ -162,6 +170,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
         PreferenceUtils.setString('customerPhone', userData['phoneNumber']);
         PreferenceUtils.setString('customerId', userData['userId']);
         PreferenceUtils.setString('customerEmail', userData['email']);
+        analytics.logSignUp(signUpMethod: 'buyer_signUp');
 
         Navigator.pushReplacementNamed(context, CustomerMainScreen.id);
       }

@@ -11,7 +11,7 @@ class GlobalDishProvider extends ChangeNotifier {
   GlobalDishProvider() {
     fetchDishes();
   }
-  int _radius = 6;
+  int _radius = 15000;
   List<DishModel> _dishList = [];
   List<DishModel> _filteredDish;
   String _address;

@@ -155,7 +155,7 @@ class UserAccount {
       'accountNumber': bankDetails['accountNumber'],
       'ifsc_code': bankDetails['ifsc_code'],
       'addresses': [formattedAddress],
-      "appId" : "cricview_ecom"
+      "appId": "cricview_ecom"
       // "userStatus": "InActive"
     };
 
@@ -214,6 +214,8 @@ class UserAccount {
   Future updateAddress() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
+    if (userId == 'null' || userId == null)
+      userId = prefs.getString('customerId');
     String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress'));
@@ -224,7 +226,7 @@ class UserAccount {
       'street': addressDetails['street'],
       'pincode': addressDetails['pin'],
       'userState': addressDetails['userState'],
-      "appId" : "cricview_ecom"
+      "appId": "cricview_ecom"
     };
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
@@ -238,15 +240,20 @@ class UserAccount {
   Future updateBasic(Map basicData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
+    if (userId == 'null' || userId == null)
+      userId = prefs.getString('customerId');
     String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {
       'fullName': basicData['name'],
       'email': basicData['email'],
-      "appId" : "cricview_ecom"
+      "appId": "cricview_ecom"
     };
 
     var response = await networkHelper.putData(url: url, putBody: putBody);
+    print(response.body);
+    print(url);
+    print(putBody);
     if (response.statusCode == 200) {
       _resetSharedPrefsForUserUpdate();
       return true;
@@ -301,10 +308,7 @@ class UserAccount {
     String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
-    Map putBody = {
-      'addresses': addressList,
-      "appId" : "cricview_ecom"
-    };
+    Map putBody = {'addresses': addressList, "appId": "cricview_ecom"};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       return true;
@@ -318,7 +322,7 @@ class UserAccount {
     String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
-    Map putBody = {'deliveryAddresses': addressList,"appId" : "cricview_ecom"};
+    Map putBody = {'deliveryAddresses': addressList, "appId": "cricview_ecom"};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       return true;
@@ -332,7 +336,7 @@ class UserAccount {
     String url = kApiBaseUrl + '/user/$userId?appId=cricview_ecom';
     NetworkHelper networkHelper = NetworkHelper();
 
-    Map putBody = {'deviceTokens': tokenList,"appId" : "cricview_ecom"};
+    Map putBody = {'deviceTokens': tokenList, "appId": "cricview_ecom"};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
       return true;
@@ -360,7 +364,7 @@ class UserAccount {
       "consumerId": consumerId,
       "providerId": providerId,
       "phoneNumber": consumerPhone,
-      "appId" : "cricview_ecom"
+      "appId": "cricview_ecom"
     };
 
     NetworkHelper networkHelper = NetworkHelper();

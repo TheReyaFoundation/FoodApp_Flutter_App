@@ -201,6 +201,13 @@ class ShowQRScreen extends StatelessWidget {
                                                   color: kCustomerPrimaryColor,
                                                 ),
                                                 onPressed: () {
+                                                  print(orders);
+                                                  print(orders[0].keys);
+                                                  print(orders[0].keys.toList()[index]);
+                                                  print(orderId);
+                                                  print(orderKey);
+                                                  print(orderKey[index]);
+                                                  print(orders[0][orderIds[index]]);
                                                   _openMap(dish);
                                                 },
                                               )
@@ -219,7 +226,7 @@ class ShowQRScreen extends StatelessWidget {
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
-                                                          builder: (context) => AddReview(orders[index])));
+                                                          builder: (context) => AddReview(orderKey[index],orders[index].keys.toList()[index])));//orders[0][orderIds[index]]
                                                 },
                                                 child: Center(
                                                   child: Text(

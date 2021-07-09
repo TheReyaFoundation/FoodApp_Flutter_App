@@ -115,8 +115,8 @@ class User {
         document: json["document"] ?? '',
         type: json["type"] ?? '',
         street: json["street"] ?? '',
-        addresses: List<Address>.from(
-            json["addresses"].map((x) => Address.fromJson(x))),
+        addresses: json["addresses"] != null?List<Address>.from(
+            json["addresses"].map((x) => Address.fromJson(x))):null,//changed
         state: json["'state"] ?? '',
         joinedConsumerIds: json["joinedConsumerIds"] != null
             ? List<String>.from(json["joinedConsumerIds"].map((x) => x))

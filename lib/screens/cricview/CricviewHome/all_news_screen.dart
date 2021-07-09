@@ -14,10 +14,50 @@ class AllNewsScreen extends StatelessWidget {
 
     SizeConfig().init(context);
     return Scaffold(
+      // appBar: AppBar(
+      //   title: Container(
+      //       margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 4),
+      //       child: Row(
+      //         children: [
+      //           Image.asset("assets/icons/logo.png", height: 30,),
+      //           SizedBox(width: 10.0,),
+      //           Text('News'),
+      //         ],
+      //       )),
+      // ),
       appBar: AppBar(
+        backgroundColor: Colors.white,elevation: 0.0,
         title: Container(
-            margin: EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 4),
-            child: Image.asset("assets/icons/logo.png", height: 30,)),
+          margin:
+          EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 4),
+          child: Row(
+            children: [
+              Container(
+                margin: EdgeInsets.symmetric(
+                    vertical: SizeConfig.blockSizeVertical * 4),
+                child: Image.asset(
+                  "assets/images/logo.png",
+                  height: 33,
+                  width: 90,
+                ),
+              ),
+              SizedBox(
+                width: 10.0,
+              ),
+              Text(
+                'News',
+                style: TextStyle(color: Colors.black),
+              ),
+            ],
+          ),
+        ),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: Colors.black,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
       body: Container(
         margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),

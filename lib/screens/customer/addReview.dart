@@ -10,8 +10,10 @@ import 'package:toast/toast.dart';
 
 class AddReview extends StatefulWidget {
 
-  final Map<String,dynamic> item;
-  AddReview(this.item);
+  final Map<String, dynamic> item;
+  final String productId;
+
+  AddReview(this.item, this.productId);
 
   @override
   _AddReviewState createState() => _AddReviewState();
@@ -23,28 +25,42 @@ class _AddReviewState extends State<AddReview> {
   final descriptionController = TextEditingController();
   double rating = 1.0;
   var value;
+
   // var key;
 
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.of(context).size;
-    final double blockHeight = MediaQuery.of(context).size.height / 100;
+    print(widget.productId);
+    print(widget.item);
+
+    final Size screenSize = MediaQuery
+        .of(context)
+        .size;
+    final double blockHeight = MediaQuery
+        .of(context)
+        .size
+        .height / 100;
     // widget.item.values.forEach((v){
     //   value =v;
     // });
     // widget.item.keys.forEach((v){
     //   key =v;
     // });
-    widget.item.forEach((k, v) {
-      if (k != 'imageUrl') {
-        value = k;}
-      //   else {
-      //   imageUrl = v;
-      // }
-      print('110  $value');
-      print('110  $v');
-      // if(k=='imageUrl')
-    });
+
+    //below was commented
+    // widget.item.forEach((k, v) {
+    //   if (k != 'imageUrl') {
+    //     value = k;
+    //   }
+    //   //   else {
+    //   //   imageUrl = v;
+    //   // }
+    //   print('110  $value');
+    //   print('110  $v');
+    //   print('110 ${widget.productId}');
+    //   print(widget.item);
+    //   // if(k=='imageUrl')
+    // });
     return Scaffold(
       appBar: AppBar(
         title: Text(camelize('history')),
@@ -57,10 +73,10 @@ class _AddReviewState extends State<AddReview> {
             child: Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: widget.item["imageUrl"] != null
-                        ? widget.item["imageUrl"]
-                        : null,
-                    ),
+                  imagePath: widget.item["imageUrl"] != null
+                      ? widget.item["imageUrl"]
+                      : null,
+                ),
                 SizedBox(
                   width: blockHeight * 1.5,
                 ),
@@ -72,7 +88,7 @@ class _AddReviewState extends State<AddReview> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${widget.item[value]["dishName"]}',
+                          '${widget.item["dishName"]}',
                           style: TextStyle(
                             fontSize: blockHeight * 2.5,
                           ),
@@ -97,7 +113,7 @@ class _AddReviewState extends State<AddReview> {
                                       Icons.star_outline,
                                       color: Colors.amber,
                                     )),
-                                onRatingUpdate: (value){
+                                onRatingUpdate: (value) {
                                   setState(() {
                                     rating = value;
                                   });
@@ -203,37 +219,40 @@ class _AddReviewState extends State<AddReview> {
                 padding: const EdgeInsets.all(10.0),
                 child: Center(
                   child: GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       String userId = PreferenceUtils.getString('customerId');
-                      if(titleController.text.isNotEmpty && descriptionController.text.isNotEmpty){
+                      if (titleController.text.isNotEmpty &&
+                          descriptionController.text.isNotEmpty) {
                         ReviewRatingHandler.createReview({
-                          "userId" : "$userId",
-                          "productId": "$value",
+                          "userId": "$userId",
+                          "productId": "${widget.productId}",
                           "rating": "$rating",
                           "review": "${titleController.text}",
                           "description": "${descriptionController.text}"
                         });
                         Navigator.of(context).pop();
-                        Toast.show("Response has been recorded", context,duration: 3);
+                        Toast.show(
+                            "Response has been recorded", context, duration: 3);
                       }
-                      else{
-                        Toast.show("Please Fill all details", context,duration: 3);
+                      else {
+                        Toast.show(
+                            "Please Fill all details", context, duration: 3);
                       }
                     },
                     child: Container(
                       height: blockHeight * 7,
-                      width: screenSize.width/1.2,
+                      width: screenSize.width / 1.2,
                       child: Center(
                         child: Text(
                           'SUBMIT',
                           style: TextStyle(
                               color: Colors.white,
-                              fontSize: blockHeight*3
+                              fontSize: blockHeight * 3
                           ),
                         ),
                       ),
                       decoration: BoxDecoration(
-                        color: Color.fromRGBO(71, 17, 74,1),
+                        color: Color.fromRGBO(71, 17, 74, 1),
                         borderRadius: BorderRadius.circular(4.0),
                       ),
                     ),

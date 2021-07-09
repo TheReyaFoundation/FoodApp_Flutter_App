@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:cricview/screens/splash_screen/splash_screen_functions.dart';
-import 'package:upgrader/upgrader.dart';
+// import 'package:upgrader/upgrader.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';
@@ -26,12 +26,12 @@ class _SplashScreenState extends State<SplashScreen> {
             width: double.infinity,
             child: Image.asset("assets/images/splash_screen.png",fit: BoxFit.fill,),
           ),
-          Center(
-            child: SpinKitWanderingCubes(
-              color: Colors.orange,
-              size: 50.0,
-            ),
-          )
+          // Center(
+          //   child: SpinKitWanderingCubes(
+          //     color: Colors.orange,
+          //     size: 50.0,
+          //   ),
+          // ),
         ],
       ),
     );
