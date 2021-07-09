@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:cricview/components/small_chip.dart';
+
+// import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+// import 'package:cricview/components/small_chip.dart';
 
 // import 'package:foodapp_master/models/order_model.dart';
 import 'package:cricview/providers/customer_orders_provider.dart';
@@ -23,7 +24,8 @@ import 'package:cricview/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:cricview/components/customer_image_slider.dart';
+
+// import 'package:cricview/components/customer_image_slider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class CustomerOrdersScreen extends StatefulWidget {
@@ -109,7 +111,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   void initState() {
     super.initState();
     analytics.setCurrentScreen(screenName: "buyer_order_history_screen");
-    getOrder();
+    // getOrder();
   }
 
   @override
@@ -117,13 +119,13 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
     SizeConfig().init(context);
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final double blockSize = MediaQuery.of(context).size.height / 100;
+    // final double blockSize = MediaQuery.of(context).size.height / 100;
     double hBlock = MediaQuery.of(context).size.height / 100;
     double wBlock = MediaQuery.of(context).size.width / 100;
     final customerOrdersProvider = Provider.of<CustomerOrdersProvider>(context);
     // final orderData = customerOrdersProvider.orders;
 
-    print('*123**********************');
+    // print('*123**********************');
     // print(orderData[0]["productOfferingIds"]['9181fa84-c618-4157-a6e5-763f399e4889'].keys);
     // if(orderData)
     return Scaffold(
@@ -155,17 +157,20 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                       customerOrdersProvider.fetchOrders();
                       refreshController.refreshCompleted();
                     },
-                    child: orderData != null
+                    child: customerOrdersProvider.orders != null
                         ? Container(
-                            child: orderData.length > 0
+                            child: customerOrdersProvider.orders.length > 0
                                 ? ListView.builder(
-                                    itemCount: orderData.length,
+                                    itemCount:
+                                        customerOrdersProvider.orders.length,
                                     itemBuilder: (context, index) {
                                       print(index);
                                       final String productOfferingIds =
-                                          orderData[index]["providerId"];
-                                      final order = orderData[index]
-                                          ["productOfferingIds"][0];
+                                          customerOrdersProvider.orders[index]
+                                              ["providerId"];
+                                      final order =
+                                          customerOrdersProvider.orders[index]
+                                              ["productOfferingIds"][0];
                                       var value;
                                       var imageUrl;
                                       print('105');
@@ -185,7 +190,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                       print('******************' +
                                           productOfferingIds.toString());
                                       print(
-                                          '-----------------Name :${orderData[index]}');
+                                          '-----------------Name :${customerOrdersProvider.orders[index]}');
                                       return Card(
                                         child: Container(
                                           margin: EdgeInsets.symmetric(
@@ -240,7 +245,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                                         width: wBlock * 10),
                                                     Expanded(
                                                       child: Text(
-                                                        '${orderData[index]["productOfferingIds"][0][value]["dishName"]}',
+                                                        '${customerOrdersProvider.orders[index]["productOfferingIds"][0][value]["dishName"]}',
                                                         style: TextStyle(
                                                             color: Colors.black,
                                                             fontSize:
@@ -354,15 +359,18 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                               GestureDetector(
                                                 onTap: () {
                                                   print('256');
-                                                  print(orderData[index][
-                                                          "productOfferingIds"][0]
+                                                  print(customerOrdersProvider
+                                                      .orders[index]
+                                                          ["productOfferingIds"]
+                                                          [0]
                                                       .keys);
-                                                  print(orderData[index]
+                                                  print(customerOrdersProvider
+                                                          .orders[index]
                                                       ["productOfferingIds"]);
-                                                  Map<String,
-                                                      dynamic> data = orderData[
-                                                          index]
-                                                      ["productOfferingIds"][0];
+                                                  Map<String, dynamic> data =
+                                                      customerOrdersProvider
+                                                              .orders[index][
+                                                          "productOfferingIds"][0];
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
@@ -432,18 +440,20 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                                       MaterialPageRoute(
                                                           builder: (context) =>
                                                               ShowQRScreen(
-                                                                  userOrderId: orderData[
-                                                                          index][
+                                                                  userOrderId: customerOrdersProvider
+                                                                          .orders[index][
                                                                       'userOrderId'],
                                                                   // userOrderId:
                                                                   //     productOfferingIds
                                                                   //         .toString(),
-                                                                  orderId: orderData[
+                                                                  orderId: customerOrdersProvider
+                                                                              .orders[
                                                                           index]
                                                                       [
                                                                       'orderId'],
                                                                   // orderId: orderId,
-                                                                  status: orderData[
+                                                                  status: customerOrdersProvider
+                                                                              .orders[
                                                                           index]
                                                                       [
                                                                       'status'])));

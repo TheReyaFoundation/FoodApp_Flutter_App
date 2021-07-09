@@ -85,8 +85,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<GlobalDishProvider>().refresh();
     analytics.setCurrentScreen(screenName: "buyer_home_screen");
+
+    // context.read<GlobalDishProvider>().refresh();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (context.read<GlobalDishProvider>().filteredDish != null)
+        context.read<GlobalDishProvider>().searchDish('');
+    });
   }
 
   @override
@@ -335,7 +340,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                           // Spacer(),
                                           SizedBox(
                                             height:
-                                                SizeConfig.blockSizeVertical*18,
+                                                SizeConfig.blockSizeVertical *
+                                                    18,
                                           ),
                                           loadingWidget(),
                                           // Spacer(),
