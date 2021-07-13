@@ -111,6 +111,8 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   void initState() {
     super.initState();
     analytics.setCurrentScreen(screenName: "buyer_order_history_screen");
+    if (context.read<CustomerOrdersProvider>().orders != null)
+      context.read<CustomerOrdersProvider>().fetchOrders();
     // getOrder();
   }
 
@@ -136,7 +138,6 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
         ),
         body: Consumer<CustomerOrdersProvider>(
           builder: (context, cart, child) {
-            // cart.fetchOrders();
             return Column(
               children: [
                 Padding(
@@ -372,16 +373,17 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                                               .orders[index][
                                                           "productOfferingIds"][0];
                                                   Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              AddReview(
-                                                                  data.values
-                                                                          .toList()[
-                                                                      0] as Map,
-                                                                  data.keys
-                                                                          .toList()[
-                                                                      0])));
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          AddReview(
+                                                              data.values
+                                                                      .toList()[
+                                                                  0] as Map,
+                                                              data.keys
+                                                                  .toList()[0]),
+                                                    ),
+                                                  );
                                                 },
                                                 child: Container(
                                                   height: hBlock * 5,
@@ -435,28 +437,43 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                                   for (String i in order.keys) {
                                                     orderId = i;
                                                   }
+                                                  print("Line 439");
+
+                                                  print(customerOrdersProvider
+                                                          .orders[index]
+                                                      ['userOrderId']);
+                                                  print(customerOrdersProvider
+                                                          .orders[index]
+                                                      ['orderId']);
+                                                  print(customerOrdersProvider
+                                                      .orders[index]['status']);
                                                   Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              ShowQRScreen(
-                                                                  userOrderId: customerOrdersProvider
-                                                                          .orders[index][
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          ShowQRScreen(
+                                                              userOrderId:
+                                                                  customerOrdersProvider
+                                                                              .orders[
+                                                                          index]
+                                                                      [
                                                                       'userOrderId'],
-                                                                  // userOrderId:
-                                                                  //     productOfferingIds
-                                                                  //         .toString(),
-                                                                  orderId: customerOrdersProvider
+                                                              // userOrderId:
+                                                              //     productOfferingIds
+                                                              //         .toString(),
+                                                              orderId:
+                                                                  customerOrdersProvider
                                                                               .orders[
                                                                           index]
                                                                       [
                                                                       'orderId'],
-                                                                  // orderId: orderId,
-                                                                  status: customerOrdersProvider
-                                                                              .orders[
-                                                                          index]
-                                                                      [
-                                                                      'status'])));
+                                                              // orderId: orderId,
+                                                              status: customerOrdersProvider
+                                                                          .orders[
+                                                                      index]
+                                                                  ['status']),
+                                                    ),
+                                                  );
                                                 },
                                                 child: Container(
                                                   height: hBlock * 5,

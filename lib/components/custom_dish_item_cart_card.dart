@@ -443,8 +443,8 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
                                 height: SizeConfig.blockSizeHorizontal * 35,
                               ),
                             ),
-                            errorWidget: (context, url, error) =>
-                                Icon(Icons.error),
+                            // errorWidget: (context, url, error) =>
+                            //     Icon(Icons.error),
                           )
                         : Image.asset(
                             'assets/images/loading-dish-image-customer.png',

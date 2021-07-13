@@ -41,7 +41,7 @@ class ShowQRScreen extends StatelessWidget {
       return Colors.green;
     } else if (status == 'picked') {
       return Colors.grey;
-    } else if (status == 'COD') {
+    } else if (status == 'COD' || status == 'created') {
       return Colors.orange;
     } else if (status == 'partialPicked') {
       return Colors.green.shade300;
@@ -54,7 +54,7 @@ class ShowQRScreen extends StatelessWidget {
     print(status);
     if (status == 'captured') {
       return 'Order Placed';
-    } else if (status == 'COD') {
+    } else if (status == 'COD' || status == 'created') {
       return 'COD';
     } else if (status == 'picked') {
       return 'PICKED';
@@ -130,10 +130,12 @@ class ShowQRScreen extends StatelessWidget {
                       future: Order().getOrderDetailForConsumer(orderId),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
-                          print('133****///---');print(snapshot.data);
+                          print('133****///---');
+                          print(snapshot.data);
                           Map data = snapshot.data['products'];
-                          print(135);print(data.values.toList());
-                          List orders=[];
+                          print(135);
+                          print(data.values.toList());
+                          List orders = [];
                           data.forEach((key, value) {
                             print(value);
                             // if(value is Map){
@@ -142,24 +144,27 @@ class ShowQRScreen extends StatelessWidget {
                             //     orders.add(v);
                             //   });
                             // }else{
-                              orders.add(value);
+                            orders.add(value);
                             // }
                           });
                           // List orders = data.values.toList();
-                          print(136);print(orders);
-                          List orderIds=[];
+                          print(136);
+                          print(orders);
+                          List orderIds = [];
                           // orders.forEach((element) {
                           //   orderIds.add(element.keys.toString().replaceAll('(','').replaceAll(')', ''));
                           // });
                           // orderIds = orderIds.join(',').replaceAll(' ', '').split(',');
                           // List orderIds = orders[0].keys.toList();
-                          print('137****///---');print(orders);
-                          print('138****///---');print(orderIds);
-                          List orderKey=[];
+                          print('137****///---');
+                          print(orders);
+                          print('138****///---');
+                          print(orderIds);
+                          List orderKey = [];
                           orders.forEach((element) {
                             print('element');
                             print(element);
-                            element.forEach((k,v){
+                            element.forEach((k, v) {
                               print(v);
                               orderIds.add(k);
                               orderKey.add(v);
@@ -167,7 +172,8 @@ class ShowQRScreen extends StatelessWidget {
                           });
                           return Column(
                             children: List.generate(orderIds.length, (index) {
-                              print('149 index');print(index);
+                              print('149 index');
+                              print(index);
                               print(orderIds[index]);
                               return FutureBuilder(
                                 future: Dish().getDish(orderIds[index]),
@@ -175,13 +181,18 @@ class ShowQRScreen extends StatelessWidget {
                                   if (snapshot.connectionState ==
                                       ConnectionState.done) {
                                     DishModel dish = snapshot.data;
-                                    var dishData = orderKey[index];//orders[index].values.toList();
-                                    print('149****');print(dishData);
+                                    var dishData = orderKey[
+                                        index]; //orders[index].values.toList();
+                                    print('149****');
+                                    print(dishData);
                                     print(dishData['price']);
                                     print(dishData['count']);
                                     return Container(
                                       // width: screenSize.width * 0.8,
-                                      margin: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal * 5),
+                                      margin: EdgeInsets.symmetric(
+                                          horizontal:
+                                              SizeConfig.blockSizeHorizontal *
+                                                  5),
                                       child: Column(
                                         children: [
                                           Row(
@@ -203,68 +214,87 @@ class ShowQRScreen extends StatelessWidget {
                                                 onPressed: () {
                                                   print(orders);
                                                   print(orders[0].keys);
-                                                  print(orders[0].keys.toList()[index]);
+                                                  print(orders[0]
+                                                      .keys
+                                                      .toList()[index]);
                                                   print(orderId);
                                                   print(orderKey);
                                                   print(orderKey[index]);
-                                                  print(orders[0][orderIds[index]]);
+                                                  print(orders[0]
+                                                      [orderIds[index]]);
                                                   _openMap(dish);
                                                 },
                                               )
-
                                             ],
                                           ),
                                           Row(
                                             mainAxisAlignment:
-                                            MainAxisAlignment
-                                                .spaceAround,
+                                                MainAxisAlignment.spaceAround,
                                             children: [
                                               FlatButton(
                                                 color: Colors.purple,
-                                                padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: SizeConfig
+                                                            .blockSizeHorizontal *
+                                                        12,
+                                                    vertical: SizeConfig
+                                                            .blockSizeVertical *
+                                                        1.5),
                                                 onPressed: () {
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
-                                                          builder: (context) => AddReview(orderKey[index],orders[index].keys.toList()[index])));//orders[0][orderIds[index]]
+                                                          builder: (context) =>
+                                                              AddReview(
+                                                                  orderKey[
+                                                                      index],
+                                                                  orders[index]
+                                                                          .keys
+                                                                          .toList()[
+                                                                      index]))); //orders[0][orderIds[index]]
                                                 },
                                                 child: Center(
                                                   child: Text(
                                                     'Add Review',
-                                                    style:
-                                                    TextStyle(
-                                                      fontSize:
-                                                      SizeConfig.blockSizeVertical *
+                                                    style: TextStyle(
+                                                      fontSize: SizeConfig
+                                                              .blockSizeVertical *
                                                           1.8,
-                                                      color: Colors
-                                                          .white,
+                                                      color: Colors.white,
                                                     ),
                                                   ),
                                                 ),
                                               ),
                                               OutlineButton(
-                                                padding: EdgeInsets.symmetric(horizontal: SizeConfig.blockSizeHorizontal *12,vertical: SizeConfig.blockSizeVertical * 1.5),
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: SizeConfig
+                                                            .blockSizeHorizontal *
+                                                        12,
+                                                    vertical: SizeConfig
+                                                            .blockSizeVertical *
+                                                        1.5),
                                                 onPressed: () {
                                                   Navigator.push(
                                                       context,
                                                       MaterialPageRoute(
-                                                          builder: (context) => Return()));
+                                                          builder: (context) =>
+                                                              Return()));
                                                 },
                                                 child: Center(
                                                   child: Text(
                                                     'Return Product',
-                                                    style:
-                                                    TextStyle(
-                                                      fontSize:
-                                                      SizeConfig.blockSizeVertical *
+                                                    style: TextStyle(
+                                                      fontSize: SizeConfig
+                                                              .blockSizeVertical *
                                                           1.8,
-                                                      color: Colors
-                                                          .purple,
+                                                      color: Colors.purple,
                                                     ),
                                                   ),
                                                 ),
-                                                disabledBorderColor: Colors.purple,
-                                                highlightedBorderColor: Colors.purple,
+                                                disabledBorderColor:
+                                                    Colors.purple,
+                                                highlightedBorderColor:
+                                                    Colors.purple,
                                               ),
                                             ],
                                           ),
@@ -301,7 +331,8 @@ class ShowQRScreen extends StatelessWidget {
                               ),
                             ),
                             Divider(height: 1.0),
-                            _DeliveryProcesses(processes: _data(1).deliveryProcesses),
+                            _DeliveryProcesses(
+                                processes: _data(1).deliveryProcesses),
                             Divider(height: 1.0),
                             Padding(
                               padding: const EdgeInsets.all(20.0),
@@ -328,9 +359,6 @@ class ShowQRScreen extends StatelessWidget {
       ),
     );
   }
-
-
-
 }
 
 class _OrderTitle extends StatelessWidget {
@@ -364,13 +392,13 @@ class _OrderTitle extends StatelessWidget {
   }
 }
 
-
 class _DeliveryProcesses extends StatelessWidget {
   const _DeliveryProcesses({Key key, @required this.processes})
       : assert(processes != null),
         super(key: key);
 
   final List<_DeliveryProcess> processes;
+
   @override
   Widget build(BuildContext context) {
     return DefaultTextStyle(
@@ -394,12 +422,13 @@ class _DeliveryProcesses extends StatelessWidget {
           ),
           builder: TimelineTileBuilder.connected(
             connectionDirection: ConnectionDirection.before,
-            itemCount: processes.length-1,
+            itemCount: processes.length - 1,
             contentsBuilder: (_, index) {
               if (processes[index].isCompleted) return null;
 
               return Padding(
-                padding: EdgeInsets.all((MediaQuery.of(context).size.height/100)*1),
+                padding: EdgeInsets.all(
+                    (MediaQuery.of(context).size.height / 100) * 1),
                 child: Align(
                   alignment: Alignment.topLeft,
                   child: Container(
@@ -408,8 +437,8 @@ class _DeliveryProcesses extends StatelessWidget {
                       child: Text(
                         processes[index].name,
                         style: DefaultTextStyle.of(context).style.copyWith(
-                          fontSize: 18.0,
-                        ),
+                              fontSize: 18.0,
+                            ),
                       ),
                     ),
                   ),
@@ -448,7 +477,9 @@ class _DeliveryProcesses extends StatelessWidget {
             connectorBuilder: (_, index, ___) => SizedBox(
               height: 60,
               child: SolidLineConnector(
-                color: processes[index].isCompleted ? Theme.of(context).primaryColor : null,
+                color: processes[index].isCompleted
+                    ? Theme.of(context).primaryColor
+                    : null,
               ),
             ),
           ),
@@ -497,30 +528,29 @@ class _OnTimeBar extends StatelessWidget {
 }
 
 _OrderInfo _data(int id) => _OrderInfo(
-  id: id,
-  date: DateTime.now(),
-  driverInfo: _DriverInfo(
-    name: 'Philipe',
-    thumbnailUrl:
-    'https://i.pinimg.com/originals/08/45/81/084581e3155d339376bf1d0e17979dc6.jpg',
-  ),
-  deliveryProcesses: [
-    _DeliveryProcess(
-      'Ordered',
-    ),
-    _DeliveryProcess(
-      'In Transit',
-    ),
-    _DeliveryProcess(
-      'Out For Delivery',
-    ),
-
-    _DeliveryProcess(
-      'Completed',
-    ),
-    _DeliveryProcess.complete(),
-  ],
-);
+      id: id,
+      date: DateTime.now(),
+      driverInfo: _DriverInfo(
+        name: 'Philipe',
+        thumbnailUrl:
+            'https://i.pinimg.com/originals/08/45/81/084581e3155d339376bf1d0e17979dc6.jpg',
+      ),
+      deliveryProcesses: [
+        _DeliveryProcess(
+          'Ordered',
+        ),
+        _DeliveryProcess(
+          'In Transit',
+        ),
+        _DeliveryProcess(
+          'Out For Delivery',
+        ),
+        _DeliveryProcess(
+          'Completed',
+        ),
+        _DeliveryProcess.complete(),
+      ],
+    );
 
 class _OrderInfo {
   const _OrderInfo({
@@ -548,9 +578,9 @@ class _DriverInfo {
 
 class _DeliveryProcess {
   const _DeliveryProcess(
-      this.name, {
-        this.messages = const [],
-      });
+    this.name, {
+    this.messages = const [],
+  });
 
   const _DeliveryProcess.complete()
       : this.name = 'Done',
@@ -573,4 +603,3 @@ class _DeliveryMessage {
     return '$createdAt $message';
   }
 }
-
