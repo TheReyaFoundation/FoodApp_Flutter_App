@@ -10,7 +10,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 // import 'package:latlong/latlong.dart';
 import 'package:strings/strings.dart';
-import 'large_dish_thumbnail_box.dart';
+// import 'large_dish_thumbnail_box.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:cricview/utilities/size_config.dart';
 import 'dart:math';
@@ -21,7 +21,7 @@ import 'package:cricview/providers/cart_data.dart';
 import 'package:cricview/components/out_of_stock_text.dart';
 
 // import 'package:cached_network_image/cached_network_image.dart';
-// import 'package:cricview/services/provide_image.dart';
+import 'package:cricview/services/provide_image.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(Key key,
@@ -44,14 +44,14 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   bool _outOfStock = false;
   int itemRemaining = 0;
 
-  // String url = '';
+  String url = '';
 
   @override
   void initState() {
     super.initState();
     _checkOutOfStock(widget.dish);
     // _isRefresh = widget.isRefresh;
-    // getImage();
+    getImage();
     // print('widget.dish.images ${widget.dish.images}');
     // print("widget.dish.images[0] ${widget.dish.images[0]}");
   }
@@ -69,12 +69,12 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   //   return km.round();
   // }
 
-  // getImage() async {
-  //   ProvideImage provideImage = ProvideImage();
-  //   url = await provideImage.getImageUrl(widget.dish.images[0]);
-  //   print('image: $url');
-  //   if (this.mounted) setState(() {});
-  // }
+  getImage() async {
+    ProvideImage provideImage = ProvideImage();
+    url = await provideImage.getImageUrl(widget.dish.images[0]);
+    // print('image: $url');
+    if (this.mounted) setState(() {});
+  }
 
   newDishUI(context) {
     final percentageOff = 100 -
@@ -113,19 +113,48 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                   borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(10),
                       bottomLeft: Radius.circular(10)),
-                  color: Colors.black,
+                  // color: Colors.black,
                 ),
                 width: SizeConfig.blockSizeHorizontal * 28,
                 height: SizeConfig.blockSizeHorizontal * 28,
-                child: LargeDishThumbnailBox(
-                  key: Key('Large' + widget.dish.productName),
-                  imagePath: widget.dish.images != null &&
-                          widget.dish.images.length > 0
-                      ? widget.dish.images[0]
-                      : null,
-                  isVeg: widget.dish.foodType == 'veg' ? true : false,
-                  isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
-                  height: SizeConfig.blockSizeHorizontal * 25,
+                // child: LargeDishThumbnailBox(
+                //   key: Key('Large' + widget.dish.productName),
+                //   imagePath: widget.dish.images != null &&
+                //           widget.dish.images.length > 0
+                //       ? widget.dish.images[0]
+                //       : null,
+                //   isVeg: widget.dish.foodType == 'veg' ? true : false,
+                //   isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
+                //   height: SizeConfig.blockSizeHorizontal * 25,
+                // ),
+                child: Column(
+                  children: [
+                    (url != '')
+                        ? CachedNetworkImage(
+                            key: Key(widget.dish.productName + 's'),
+                            width: SizeConfig.blockSizeHorizontal * 28,
+                            height: SizeConfig.blockSizeHorizontal * 28,
+                            imageUrl: url,
+                            // useOldImageOnUrlChange: false,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) => Container(
+                              child: Image.asset(
+                                'assets/images/loading-dish-image-customer.png',
+                                fit: BoxFit.cover,
+                                width: SizeConfig.blockSizeHorizontal * 28,
+                                height: SizeConfig.blockSizeHorizontal * 28,
+                              ),
+                            ),
+                            // errorWidget: (context, url, error) =>
+                            //     Icon(Icons.error),
+                          )
+                        : Image.asset(
+                            'assets/images/loading-dish-image-customer.png',
+                            fit: BoxFit.cover,
+                            width: SizeConfig.blockSizeHorizontal * 28,
+                            height: SizeConfig.blockSizeHorizontal * 28,
+                          ),
+                  ],
                 ),
               ),
             ),
@@ -144,29 +173,31 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                       children: [
                         // Row(
                         //   children: [
-                            Text(
-                              camelize(widget.dish.productName) ?? '',
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: screenSize.width * 0.05,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black87),
-                            ),
-                            // Spacer(),
-                            // if (_outOfStock)
-                            //   OutOfStockText(),
-                            // if (!_outOfStock && itemRemaining <= 30)
-                            //   Container(
-                            //     child: Text(
-                            //       'Hurray! $itemRemaining left',
-                            //       style: TextStyle(
-                            //         fontSize: 15,
-                            //       ),
-                            //     ),
-                            //   ),
-                          // ],
+                        Text(
+                          camelize(widget.dish.productName) ?? '',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: screenSize.width * 0.05,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black87),
+                        ),
+                        // Spacer(),
+                        // if (_outOfStock)
+                        //   OutOfStockText(),
+                        // if (!_outOfStock && itemRemaining <= 30)
+                        //   Container(
+                        //     child: Text(
+                        //       'Hurray! $itemRemaining left',
+                        //       style: TextStyle(
+                        //         fontSize: 15,
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ],
                         // ),
-                        _outOfStock?SizedBox(height: 1.0):SizedBox(height: 3.0),
+                        _outOfStock
+                            ? SizedBox(height: 1.0)
+                            : SizedBox(height: 3.0),
                         Container(
                           // height: MediaQuery.of(context).size.height / 22,
                           // width: MediaQuery.of(context).size.width * 0.35,
@@ -190,7 +221,9 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                   )),
                               onRatingUpdate: null),
                         ),
-                        _outOfStock?SizedBox(height: 5.0):SizedBox(height: 7.0),
+                        _outOfStock
+                            ? SizedBox(height: 5.0)
+                            : SizedBox(height: 7.0),
                         Row(
                           children: [
                             Text(
@@ -234,8 +267,8 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                         if (_outOfStock)
                           // Container(
                           //   width: 140,
-                             OutOfStockText(),
-                          // ),
+                          OutOfStockText(),
+                        // ),
                         if (!_outOfStock && itemRemaining <= 30)
                           Container(
                             child: Text(
@@ -282,7 +315,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 
   @override
   void dispose() {
-    print("disposed customer dish");
+    // print("disposed customer dish");
     super.dispose();
   }
 
@@ -291,12 +324,12 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     // print('CustomerDishItemCard called');
     // print(widget.dish.productName);
     // final theme = Theme.of(context);
-    final percentageOff = 100 -
-        (double.parse(widget.dish.sellingPrice) /
-                double.parse(widget.dish.price)) *
-            100;
-    final randomRating = 3.5; //rng.nextDouble() *5;
-    final Size screenSize = MediaQuery.of(context).size;
+    // final percentageOff = 100 -
+    //     (double.parse(widget.dish.sellingPrice) /
+    //             double.parse(widget.dish.price)) *
+    //         100;
+    // final randomRating = 3.5; //rng.nextDouble() *5;
+    // final Size screenSize = MediaQuery.of(context).size;
     // return Material(
     //   color: Colors.white,
     //   borderRadius: BorderRadius.circular(20.0),

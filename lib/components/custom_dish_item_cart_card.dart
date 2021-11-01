@@ -19,8 +19,8 @@ import 'package:provider/provider.dart';
 import 'package:toast/toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 
-// import 'package:cached_network_image/cached_network_image.dart';
-// import 'package:cricview/services/provide_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cricview/services/provide_image.dart';
 
 class CustomerDishCartItemCard extends StatefulWidget {
   const CustomerDishCartItemCard(Key key,
@@ -43,7 +43,7 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
   var rng = Random();
   int itemRemaining = 2;
 
-  // String url = '';
+  String url = '';
 
   @override
   void initState() {
@@ -51,7 +51,7 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
     itemRemaining = widget.dish.servingCount - widget.dish.totalQuantitySold;
     print('total left $itemRemaining');
     // _isRefresh = widget.isRefresh;
-    // getImage();
+    getImage();
     // print('widget.dish.images ${widget.dish.images}');
     // print("widget.dish.images[0] ${widget.dish.images[0]}");
   }
@@ -69,12 +69,12 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
   //   return km.round();
   // }
 
-  // getImage() async {
-  //   ProvideImage provideImage = ProvideImage();
-  //   url = await provideImage.getImageUrl(widget.dish.images[0]);
-  //   print('image: $url');
-  //   if (this.mounted) setState(() {});
-  // }
+  getImage() async {
+    ProvideImage provideImage = ProvideImage();
+    url = await provideImage.getImageUrl(widget.dish.images[0]);
+    print('image: $url');
+    if (this.mounted) setState(() {});
+  }
 
   @override
   void dispose() {
@@ -396,7 +396,7 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
       },
       child: Container(
         margin:
-        EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 1),
+            EdgeInsets.symmetric(vertical: SizeConfig.blockSizeVertical * 1),
         height: SizeConfig.blockSizeHorizontal * 35,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10), color: Colors.grey[200]),
@@ -411,19 +411,48 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
                   borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(10),
                       bottomLeft: Radius.circular(10)),
-                  color: Colors.black,
+                  // color: Colors.black,
                 ),
                 width: SizeConfig.blockSizeHorizontal * 33,
                 height: SizeConfig.blockSizeHorizontal * 35,
-                child: LargeDishThumbnailBox(
-                  key: Key('Large' + widget.dish.productName),
-                  imagePath: widget.dish.images != null &&
-                      widget.dish.images.length > 0
-                      ? widget.dish.images[0]
-                      : null,
-                  isVeg: widget.dish.foodType == 'veg' ? true : false,
-                  isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
-                  height: SizeConfig.blockSizeHorizontal * 25,
+                // child: LargeDishThumbnailBox(
+                //   key: Key('Large' + widget.dish.productName),
+                //   imagePath: widget.dish.images != null &&
+                //       widget.dish.images.length > 0
+                //       ? widget.dish.images[0]
+                //       : null,
+                //   isVeg: widget.dish.foodType == 'veg' ? true : false,
+                //   isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
+                //   height: SizeConfig.blockSizeHorizontal * 25,
+                // ),
+                child: Column(
+                  children: [
+                    (url != '')
+                        ? CachedNetworkImage(
+                            key: Key(widget.dish.productName + 'hi'),
+                            width: SizeConfig.blockSizeHorizontal * 33,
+                            height: SizeConfig.blockSizeHorizontal * 35,
+                            imageUrl: url,
+                            useOldImageOnUrlChange: false,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) => Container(
+                              child: Image.asset(
+                                'assets/images/loading-dish-image-customer.png',
+                                fit: BoxFit.cover,
+                                width: SizeConfig.blockSizeHorizontal * 33,
+                                height: SizeConfig.blockSizeHorizontal * 35,
+                              ),
+                            ),
+                            // errorWidget: (context, url, error) =>
+                            //     Icon(Icons.error),
+                          )
+                        : Image.asset(
+                            'assets/images/loading-dish-image-customer.png',
+                            fit: BoxFit.cover,
+                            width: SizeConfig.blockSizeHorizontal * 33,
+                            height: SizeConfig.blockSizeHorizontal * 35,
+                          ),
+                  ],
                 ),
               ),
             ),
@@ -508,7 +537,7 @@ class _CustomerDishCartItemCardState extends State<CustomerDishCartItemCard> {
                             Text(
                               '${percentageOff.toDouble().floor()}% off',
                               style:
-                              TextStyle(fontSize: 13, color: Colors.green),
+                                  TextStyle(fontSize: 13, color: Colors.green),
                             ),
                           ],
                         ),

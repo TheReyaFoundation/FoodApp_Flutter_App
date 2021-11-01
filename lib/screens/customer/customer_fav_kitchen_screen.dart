@@ -12,8 +12,9 @@ import 'package:toast/toast.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
-import 'package:cricview/utilities/model_progress_hud.dart';
+// import 'package:cricview/utilities/model_progress_hud.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:cricview/utilities/size_config.dart';
 
 import 'kitchen_search.dart';
 
@@ -75,6 +76,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
       });
     }
   }
+
   final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   @override
@@ -85,13 +87,14 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     final JoinedChefsProvider joinedChefsProvider =
         context.watch<JoinedChefsProvider>();
     final List<Map> filteredChefs =
         context.watch<JoinedChefsProvider>().filteredChefs;
+    SizeConfig().init(context);
+
     return Scaffold(
       appBar: AppBar(
         title: Text('My Suppliers').tr(),
@@ -193,7 +196,19 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                             ),
                           ),
                   )
-                : loadingWidget(),
+                : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Spacer(),
+                SizedBox(
+                  height:
+                  SizeConfig.blockSizeVertical *
+                      10,
+                ),
+                loadingWidget(),
+                // Spacer(),
+              ],
+            ),
           ],
         ),
       ),

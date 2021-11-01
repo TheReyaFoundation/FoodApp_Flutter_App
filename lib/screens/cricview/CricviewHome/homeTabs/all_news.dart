@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:cricview/utilities/size_config.dart';
-import 'package:cricview/providers/theme_color_provider.dart';
-import 'package:cricview/screens/select_role_screen/select_role_functions.dart';
-import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
-import 'package:cricview/utilities/constants.dart';
+// import 'package:cricview/providers/theme_color_provider.dart';
+// import 'package:cricview/screens/select_role_screen/select_role_functions.dart';
+// import 'package:cricview/utilities/shared_pref/shared_pref_util.dart';
+// import 'package:cricview/utilities/constants.dart';
 import 'package:cricview/screens/cricview/CricviewHome/components/news_card.dart';
 import 'package:cricview/screens/cricview/CricviewHome/all_news_screen.dart';
-import 'package:url_launcher/url_launcher.dart';
+// import 'package:url_launcher/url_launcher.dart';
 import 'package:cricview/providers/cricview_home_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
-import 'package:cricview/screens/login_screen.dart';
+// import 'package:cricview/screens/cricview/TalentHunt/talent_hunt_index.dart';
+// import 'package:cricview/screens/login_screen.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:cricview/components/video_items.dart';
 import 'package:cricview/screens/cricview/CricviewHome/all_video_screen.dart';
@@ -68,7 +68,7 @@ class _AllNewsState extends State<AllNews> {
                       fontSize: SizeConfig.blockSizeVertical * 2),
                 ),
                 ...cricViewHomeProvider.getListOfAllNews
-                    .getRange(0, 8)
+                    .getRange(0, 3)
                     .map<Widget>((post) {
                   return NewsCard(latestPost: post);
                 }),

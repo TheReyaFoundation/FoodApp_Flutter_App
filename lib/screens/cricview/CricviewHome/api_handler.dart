@@ -22,8 +22,8 @@ class CricViewHomeApiHandler {
 
   static Future<Map<String, dynamic>> getListOfAllNewVideos() async {
     http.Response response = await networkHelper.getVideoData(
-        url: ApiEndpoints.getListOfAllVideosApi,
-        token: ApiEndpoints.getListOfAllVideosApiKey);
+        url: ApiEndpoints.getListOfAllVideosApi,);
+        // token: ApiEndpoints.getListOfAllVideosApiKey);
     if (response.statusCode == 200 || response.statusCode == 201) {
       Map<String, dynamic> jsonDecodedData = jsonDecode(response.body);
       print("*****12345*****");
