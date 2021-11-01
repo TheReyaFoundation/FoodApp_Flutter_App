@@ -129,6 +129,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     enablePullDown: true,
                     onRefresh: () {
                       context.read<GlobalDishProvider>().refresh();
+                      _isOnlyVeg = false;
+                      _isDeliveryOnly = false;
+                      setState(() {});
                       _refreshController.refreshCompleted();
                     },
                     child: SingleChildScrollView(
@@ -245,6 +248,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                       onChangeEnd: (value) {
                                         globalDishProvider
                                             .fetchDishesByRadius();
+                                        print(
+                                            'here $_isDeliveryOnly  $_isOnlyVeg');
+                                        _isOnlyVeg = false;
+                                        _isDeliveryOnly = false;
+                                        setState(() {});
                                       },
                                     ),
                                   )

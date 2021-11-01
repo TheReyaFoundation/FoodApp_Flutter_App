@@ -11,6 +11,7 @@ class GlobalDishProvider extends ChangeNotifier {
   GlobalDishProvider() {
     fetchDishes();
   }
+
   int _radius = 6;
   List<DishModel> _dishList = [];
   List<DishModel> _filteredDish;
@@ -20,10 +21,15 @@ class GlobalDishProvider extends ChangeNotifier {
   bool _isLargeRadius = false;
 
   get dishList => _dishList;
+
   get filteredDish => _filteredDish;
+
   get address => _address;
+
   get userLatLong => _userLatLong;
+
   get radius => _radius;
+
   get isLargeRadius => _isLargeRadius;
 
   void setRadius(value) async {
@@ -110,7 +116,7 @@ class GlobalDishProvider extends ChangeNotifier {
             _userLatLong.longitude.toString(), _address);
       }
     }
-
+    print("radius is $_radius");
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
 
@@ -119,6 +125,9 @@ class GlobalDishProvider extends ChangeNotifier {
         List<DishModel> globalDishes = dishes
             .where((DishModel element) => element.servingArea == 'global')
             .toList();
+        globalDishes.forEach((element) {
+          print(element.productName);
+        });
         _dishList = globalDishes;
         _filteredDish = globalDishes;
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
