@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:foodapp_master/models/ImageModel.dart';
-import 'package:foodapp_master/models/ImageLibraryModel';
+import 'package:foodapp_master/models/ImageLibraryModel.dart';
 import 'package:foodapp_master/services/image_library.dart';
 import 'package:foodapp_master/services/provide_image.dart';
 

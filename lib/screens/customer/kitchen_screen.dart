@@ -64,10 +64,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
         });
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
-        setState(() => _loading = false);
+        if (this.mounted) setState(() => _loading = false);
       }
     } else {
-      setState(() => _loading = false);
+      if (this.mounted) setState(() => _loading = false);
     }
     //get user lat long
     LocationData latLong = await _getUserLatLong();
@@ -196,18 +196,21 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                       var dishList = [];
                                       if (value == true) {
                                         dishList = _filteredDishList
-                                            .where((element) =>
-                                                element.foodType == 'veg')
-                                            .toList();
-                                        setState(() {
-                                          _veg = value;
-                                          _filteredDishList = dishList;
-                                        });
+                                                ?.where((element) =>
+                                                    element.foodType == 'veg')
+                                                ?.toList() ??
+                                            <DishModel>[];
+                                        if (this.mounted)
+                                          setState(() {
+                                            _veg = value;
+                                            _filteredDishList = dishList;
+                                          });
                                       } else {
-                                        setState(() {
-                                          _veg = value;
-                                          _filteredDishList = _dishList;
-                                        });
+                                        if (this.mounted)
+                                          setState(() {
+                                            _veg = value;
+                                            _filteredDishList = _dishList;
+                                          });
                                       }
                                     }),
                               ],
@@ -229,7 +232,8 @@ class _KitchenScreenState extends State<KitchenScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SizedBox(height: 20.0),
-                            _filteredDishList != null
+                            _filteredDishList != null &&
+                                    _filteredDishList.isNotEmpty
                                 ? Column(
                                     children: _filteredDishList.length > 0 &&
                                             userLatLong != null

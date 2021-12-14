@@ -13,6 +13,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:path/path.dart';
 
 // ignore: must_be_immutable
 class ChefJoinDocumentForm extends StatefulWidget {
@@ -43,8 +44,8 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload image
-        String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImageUrl = await UploadS3().uploadFile(
+            filePicked: croppedFile, productName: basename(croppedFile.path));
         setState(() {
           _profileImage = uploadedImageUrl;
           _loading = false;
@@ -68,8 +69,8 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload document
-        String uploadedImageUrl =
-            await UploadS3().uploadFile(filePicked: croppedFile);
+        String uploadedImageUrl = await UploadS3().uploadFile(
+            filePicked: croppedFile, productName: basename(croppedFile.path));
         setState(() {
           _document = uploadedImageUrl;
           _loading = false;
