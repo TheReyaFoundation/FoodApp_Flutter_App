@@ -25,8 +25,8 @@ class GstAndCommissionProvider extends ChangeNotifier {
     print(response.body);
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      _gst = double.parse(responseData['GSTPercentage']);
-      _commission = double.parse(responseData['CommissionPercentage']);
+      _gst = double.parse(responseData['GSTPercentage'].toString());
+      _commission = double.parse(responseData['CommissionPercentage'].toString());
       notifyListeners();
     }
   }

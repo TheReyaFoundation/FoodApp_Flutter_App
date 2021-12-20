@@ -21,11 +21,11 @@ dependencies:
   provider: 4.3.2+2
   flutter_datetime_picker: ^1.4.0
   location: #^3.0.0
+  # https://stackoverflow.com/questions/70166663/could-not-get-play-services-location-maven-metadata-xml-received-status-code
   # location:
   #   git:
-  #     url: git://github.com/dreambitio/flutterlocation.git
-  #     ref: release/3.2.4
-  #     path: location/
+  #     url: git://github.com/JapneetSingh-28/flutterlocation.git
+  #     path: packages/location/
   intl: ^0.16.1
   cached_network_image: ^2.3.1
   latlong: ^0.6.1

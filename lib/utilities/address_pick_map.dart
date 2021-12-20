@@ -20,7 +20,8 @@ Future<PickedAddressData> pickAddress(BuildContext context, Map user) async {
   newAddress = '';
   lat = 0;
   long = 0;
-  LocationResult result = await showLocationPicker(context, kGoogleApiKey);
+  LocationResult result =
+      await showLocationPicker(context, kGoogleApiKey, language: 'en');
   User userData = User.fromJson(user);
   if (result != null) {
     lat = result.latLng.latitude;

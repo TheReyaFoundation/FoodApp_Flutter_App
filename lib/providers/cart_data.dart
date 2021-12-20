@@ -225,9 +225,13 @@ class CartData extends ChangeNotifier {
     double deliveryCost = prefs.getDouble('deliveryCharge');
     totalSavedCartValue = totalValue;
     _deliveryCharge = deliveryCost;
-    Map savedDeliveryAddressData =
-        jsonDecode(prefs.getString('deliveryAddressData'));
-    _deliveryAddressData = savedDeliveryAddressData;
+    if (prefs.getString('deliveryAddressData')?.isNotEmpty ?? false) {
+      Map savedDeliveryAddressData =
+          jsonDecode(prefs.getString('deliveryAddressData'));
+      _deliveryAddressData = savedDeliveryAddressData;
+    } else {
+      print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
+    }
     notifyListeners();
   }
 

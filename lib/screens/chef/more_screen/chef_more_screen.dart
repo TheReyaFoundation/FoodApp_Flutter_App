@@ -353,7 +353,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                               onTap: () async {
                                 LocationResult result =
                                     await showLocationPicker(
-                                        context, kGoogleApiKey);
+                                        context, kGoogleApiKey,
+                                        language: 'en');
                                 if (result != null) {
                                   _showAddressConfirmDialog(context, result);
                                 }
