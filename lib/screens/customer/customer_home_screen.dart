@@ -211,7 +211,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                         color: kCustomerPrimaryColor,
                                         size: screenSize.width * 0.035,
                                       ),
-                                      SizedBox(width: 5.0),
+                                      SizedBox(width: 4.0),
                                       Switch(
                                         value: _isDeliveryOnly,
                                         onChanged: (value) {

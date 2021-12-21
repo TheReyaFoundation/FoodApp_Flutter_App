@@ -119,15 +119,18 @@ class Order {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {"userId": prefs.getString('customerId')};
+    print(putBody);
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+    print("consumerOrders-------------------${response.statusCode}");
+    print("consumerOrders-------------------${response.reasonPhrase}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      if (responseData['orders'].length > 0) {
-        // print('orderData: ${responseData['orders']}');
+      if (responseData['orders']['Items'].length > 0) {
+        print('orderData: ${responseData['orders']['Items']}');
         List<OrderModel> ordersList = [];
-        for (var order in responseData['orders']) {
+        for (var order in responseData['orders']['Items']) {
           OrderModel orderModel = OrderModel.fromJson(order);
           print(order);
           ordersList.add(orderModel);
