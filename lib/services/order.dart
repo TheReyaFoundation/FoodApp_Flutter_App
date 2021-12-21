@@ -114,6 +114,36 @@ class Order {
     }
   }
 
+  //for dev
+  /* Future<List<OrderModel>> consumerOrders() async {
+    String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    NetworkHelper networkHelper = NetworkHelper();
+    Map putBody = {"userId": prefs.getString('customerId')};
+    print(putBody);
+
+    http.Response response =
+    await networkHelper.putData(url: url, putBody: putBody);
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['orders'].length > 0) {
+        print('orderData: ${responseData['orders']}');
+        List<OrderModel> ordersList = [];
+        for (var order in responseData['orders']) {
+          OrderModel orderModel = OrderModel.fromJson(order);
+          print(order);
+          ordersList.add(orderModel);
+        }
+        return ordersList;
+      } else {
+        return null;
+      }
+    } else {
+      return null;
+    }
+  }*/
+
+  //for prod
   Future<List<OrderModel>> consumerOrders() async {
     String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -123,8 +153,6 @@ class Order {
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
-    print("consumerOrders-------------------${response.statusCode}");
-    print("consumerOrders-------------------${response.reasonPhrase}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       if (responseData['orders']['Items'].length > 0) {

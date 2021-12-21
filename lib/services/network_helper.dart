@@ -40,7 +40,7 @@ class NetworkHelper {
     }
   }
 
-  //for adding image of dish in chef section
+  //for adding image of dish in chef section for prod
   Future postDataForImageUpload({String url, Map postBody}) async {
     const kApiHeaders = {
       'X-api-key': 'TdBMyovpMz7tZlb9i7LVke8oFkCWXLGaxKRRdNke',

@@ -7,6 +7,18 @@ const kApiHeaders = {
   'X-api-key': 'FUNPXVdIK11wZ1APJpPsD9nk9eTNY9XhwBpY9289',
 };
 
+/* if change from prod to dev
+go to file order.dart and change function consumerOrders()
+in accordance with comments mentioned in order.dart file
+
+upload_s3.dart file uploadFile() function also needed to be changed according to comments mentioned
+
+postDataForImageUpload() function in network_helper.dart is added for prod purpose image upload only
+
+go to file provide_image.dart getImageUrl() function change according to dev or prod
+
+ */
+
 // // Dev base url
 // const kApiBaseUrl =
 //     'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release';
