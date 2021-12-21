@@ -38,6 +38,7 @@ class UploadS3 {
   //   }
   // }
 
+  //for adding image of dish in chef section
   Future<String> uploadFile(
       {@required filePicked, @required String productName}) async {
     var fileName = basename(filePicked.path);

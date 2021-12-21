@@ -8,7 +8,8 @@ class ProvideImage {
   // String url =
   //     'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/s3/getPresignedUrl';
 
-  String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
+  // String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
+  String url = 'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release/s3/getImagePresignedUrl/';
 
   // Future<String> getImageUrl(fileName) async {
   //   Map postBodyToGetFileUrl = {
@@ -27,8 +28,11 @@ class ProvideImage {
   //   }
   // }
 
+
+  //for adding image of dish in chef section
   Future<String> getImageUrl(keyData) async {
-    String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
+    // String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
+    String url = 'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release/s3/getImagePresignedUrl/';
     try {
       List keySplit = keyData.split('/');
       Map postBodyToGetFileUrl = {
@@ -38,7 +42,7 @@ class ProvideImage {
         "requestType": "get"
       };
       NetworkHelper networkHelper = NetworkHelper();
-      http.Response response = await networkHelper.postData(
+      http.Response response = await networkHelper.postDataForImageUpload(
           url: url, postBody: postBodyToGetFileUrl);
       if (response != null) {
         String fileUrl = jsonDecode(response.body)['url'];
