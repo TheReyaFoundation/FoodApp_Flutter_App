@@ -41,8 +41,10 @@ class UploadS3 {
   Future<String> uploadFile(
       {@required filePicked, @required String productName}) async {
     var fileName = basename(filePicked.path);
+    print("filjsnsjh nameeee ------- $fileName");
     Uint8List byteData = await filePicked.readAsBytes();
-    String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
+    // String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
+    String url = 'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release/s3/getImagePresignedUrl/';
 
     Map postBodyToGetPresignedUrl = {
       "providerId": PreferenceUtils.getString('userId'),
@@ -52,20 +54,29 @@ class UploadS3 {
     };
 
     NetworkHelper networkHelper = NetworkHelper();
-    http.Response response = await networkHelper.postData(
+    http.Response response = await networkHelper.postDataForImageUpload(
         url: url, postBody: postBodyToGetPresignedUrl);
     if (response != null) {
       String presignedUploadUrl = jsonDecode(response.body)['url'];
+      print("presignedUploadUrl-------------------$presignedUploadUrl");
       // try uploading
+      print("bytteeeData --------$byteData");
       http.Response uploadFile =
           await http.put(presignedUploadUrl, body: byteData);
+      print("UploadFile.statuscode--------${uploadFile.statusCode}");
+      print("UploadFile.statuscode--------${uploadFile.reasonPhrase}");
       if (uploadFile.statusCode == 200) {
+        print("UploadFile.statuscode inside 200--------${uploadFile.statusCode}");
+        print("fileeeenaaammemmeee---------$fileName");
         return fileName;
       } else {
+        print(null);
         return null;
       }
     } else {
+      print("2nd null");
       return null;
     }
   }
 }
+
