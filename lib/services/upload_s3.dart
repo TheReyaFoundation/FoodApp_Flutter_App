@@ -38,40 +38,6 @@ class UploadS3 {
   //   }
   // }
 
-  //for adding image of dish in chef section on dev
-  /*Future<String> uploadFile(
-      {@required filePicked, @required String productName}) async {
-    var fileName = basename(filePicked.path);
-    Uint8List byteData = await filePicked.readAsBytes();
-    String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
-
-    Map postBodyToGetPresignedUrl = {
-      "providerId": PreferenceUtils.getString('userId'),
-      "product_name": productName,
-      "fileKey": fileName,
-      "requestType": "put"
-    };
-
-    NetworkHelper networkHelper = NetworkHelper();
-    http.Response response = await networkHelper.postData(
-        url: url, postBody: postBodyToGetPresignedUrl);
-    if (response != null) {
-      String presignedUploadUrl = jsonDecode(response.body)['url'];
-      // try uploading
-      http.Response uploadFile =
-      await http.put(presignedUploadUrl, body: byteData);
-      if (uploadFile.statusCode == 200) {
-        return fileName;
-      } else {
-        print(null);
-        return null;
-      }
-    } else {
-      print("2nd null");
-      return null;
-    }
-  }*/
-
   //for adding image of dish in chef section on prod
   Future<String> uploadFile(
       {@required filePicked, @required String productName}) async {

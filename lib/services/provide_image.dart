@@ -28,33 +28,6 @@ class ProvideImage {
   //   }
   // }
 
-  //for adding image of dish in chef section on dev
-  /*Future<String> getImageUrl(keyData) async {
-    String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
-    try {
-      List keySplit = keyData.split('/');
-      Map postBodyToGetFileUrl = {
-        "providerId": keySplit.first,
-        "product_name": keySplit[1],
-        "fileKey": keySplit.last,
-        "requestType": "get"
-      };
-      NetworkHelper networkHelper = NetworkHelper();
-      http.Response response = await networkHelper.postData(
-          url: url, postBody: postBodyToGetFileUrl);
-      if (response != null) {
-        String fileUrl = jsonDecode(response.body)['url'];
-        return fileUrl;
-      } else {
-        return null;
-      }
-    } catch (e) {
-      print(e);
-      return null;
-    }
-  }*/
-
-
   //for adding image of dish in chef section on prod
   Future<String> getImageUrl(keyData) async {
     // String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
