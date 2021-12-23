@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 // Production base url
 // const kApiBaseUrl = 'https://k2il42a482.execute-api.us-east-1.amazonaws.com/prod';
-const kApiBaseUrl = 'https://api.fac1world.com';
-const kApiHeaders = {
-  'X-api-key': 'FUNPXVdIK11wZ1APJpPsD9nk9eTNY9XhwBpY9289',
-};
+// const kApiBaseUrl = 'https://api.fac1world.com';
+// const kApiHeaders = {
+//   'X-api-key': 'FUNPXVdIK11wZ1APJpPsD9nk9eTNY9XhwBpY9289',
+// };
 
 /* if change from prod to dev
 go to file order.dart and change function consumerOrders()
@@ -20,11 +20,11 @@ go to file provide_image.dart getImageUrl() function change according to dev or 
  */
 
 // // Dev base url
-// const kApiBaseUrl =
-//     'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release';
-// const kApiHeaders = {
-//   'X-api-key': 'TdBMyovpMz7tZlb9i7LVke8oFkCWXLGaxKRRdNke',
-// };
+const kApiBaseUrl =
+    'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release';
+const kApiHeaders = {
+  'X-api-key': 'TdBMyovpMz7tZlb9i7LVke8oFkCWXLGaxKRRdNke',
+};
 
 const kGoogleApiKey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
 const razorPayLiveKey = 'rzp_live_6sNP2CzTwYhLOG';
