@@ -196,8 +196,7 @@ class ChefOrdersList extends StatelessWidget {
                               Text('Items: ', style: theme.textTheme.bodyText1),
                               Column(children: [
                                 for (var dishId in orderData[index]
-                                        ['productOfferingIds']
-                                    .keys)
+                                        ['productOfferingIds'][0].keys)
                                   ItemDetails(
                                     orderData: orderData[index],
                                     dishId: dishId,

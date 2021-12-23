@@ -19,7 +19,7 @@ go to file provide_image.dart getImageUrl() function change according to dev or 
 
  */
 
-// // Dev base url
+// Dev base url
 // const kApiBaseUrl =
 //     'https://xhlnia59l5.execute-api.us-east-2.amazonaws.com/release';
 // const kApiHeaders = {

@@ -115,7 +115,7 @@ class Order {
   }
 
   //for dev
-  /* Future<List<OrderModel>> consumerOrders() async {
+  /*Future<List<OrderModel>> consumerOrders() async {
     String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
@@ -153,8 +153,10 @@ class Order {
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+    print("consumerorder.statuscode--------${response.statusCode}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
+      print("order list length-----------------${responseData['orders']['Items'].length}");
       if (responseData['orders']['Items'].length > 0) {
         print('orderData: ${responseData['orders']['Items']}');
         List<OrderModel> ordersList = [];

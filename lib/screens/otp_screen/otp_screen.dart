@@ -170,6 +170,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
     Otp otp = Otp(widget.phoneNumber, appSignature);
     await otp.sendOtp();
     setState(() {
+      _otp = "";
       _otpResent = true;
       _isError = false;
       _message = 'OTP was sent successfully';

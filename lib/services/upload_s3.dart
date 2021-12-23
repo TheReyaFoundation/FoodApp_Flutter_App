@@ -39,7 +39,7 @@ class UploadS3 {
   // }
 
   //for adding image of dish in chef section on dev
-/*  Future<String> uploadFile(
+  /*Future<String> uploadFile(
       {@required filePicked, @required String productName}) async {
     var fileName = basename(filePicked.path);
     Uint8List byteData = await filePicked.readAsBytes();
@@ -56,6 +56,7 @@ class UploadS3 {
     http.Response response = await networkHelper.postData(
         url: url, postBody: postBodyToGetPresignedUrl);
     if (response != null) {
+      String presignedUploadUrl = jsonDecode(response.body)['url'];
       // try uploading
       http.Response uploadFile =
       await http.put(presignedUploadUrl, body: byteData);

@@ -556,7 +556,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
           setState(() {
-            _orderCloseDate = date;
+            _orderCloseDate = DateTime(
+                date.year, date.month, date.day, date.hour, date.minute, 0);
           });
 
           DatePicker.showTime12hPicker(context,
@@ -564,8 +565,24 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
-              _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-              selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
+              DateTime selectedTime = DateTime(
+                  _orderCloseDate.year,
+                  _orderCloseDate.month,
+                  _orderCloseDate.day,
+                  time.hour,
+                  time.minute,
+                  0);
+              DateTime now = DateTime.now();
+              DateTime currentTime = DateTime(
+                  now.year, now.month, now.day, now.hour, now.minute, 0);
+              if (selectedTime.compareTo(currentTime) >= 0) {
+                _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+                selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
+              }else{
+                Toast.show(
+                    'Please select valid time', context,
+                    duration: Toast.LENGTH_LONG);
+              }
             });
           });
         }, currentTime: DateTime.now(), locale: LocaleType.en);

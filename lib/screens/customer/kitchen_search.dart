@@ -55,9 +55,9 @@ class KitchenSearch extends SearchDelegate {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(camelize(chefsList[index]['fullName']) ?? ''),
+              Text(chefsList[index]['fullName'] ?? ''),
               Text(
-                camelize(chefsList[index]['street']) ?? '',
+                chefsList[index]['street'] ?? '',
                 style: TextStyle(fontSize: 10.0),
               )
             ],
