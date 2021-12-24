@@ -27,19 +27,21 @@ class Order {
     print('userOrderId: $userOrderId');
     String url = kApiBaseUrl + '/order/userOrderId/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    print("-----------------URL GETORDERDETAILFORCHEF-----------$url");
 
     String chefId = prefs.getString('userId');
 
     NetworkHelper networkHelper = NetworkHelper();
 
     Map postBody = {'providerId': chefId};
+    print("-------------------POSTBODY---------------------------$postBody");
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
     print('Orders for Chef: ${response.body}');
-
     if (response != null) {
       var responseData = jsonDecode(response.body);
+      print("RESPONSE DATA ----${responseData['orders']}");
       if (responseData['orders'].length > 0) {
         return responseData['orders'][0];
       } else {
@@ -94,6 +96,7 @@ class Order {
   Future<bool> updateOrder(
       String userOrderId, Map products, String orderStatus) async {
     String url = kApiBaseUrl + '/order/updateOrder/$userOrderId';
+    print("--------------confirm pickup api $url");
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId');
     Map putBody = {
@@ -102,11 +105,14 @@ class Order {
       "providerId": userId,
       "products": products,
     };
+    print("------------------------------response of update order api ------${putBody}");
 
     NetworkHelper networkHelper = NetworkHelper();
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+    print("------------------------------response of update order api ------${response.statusCode}");
+    print("------------------------------response of update order api ------${response.reasonPhrase}");
     if (response.statusCode == 200) {
       return true;
     } else {
