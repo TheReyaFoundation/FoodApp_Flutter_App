@@ -25,7 +25,7 @@ class ItemDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    var orderItem = orderData['productOfferingIds'][0][dishId];
+    var orderItem = orderData['productOfferingIds'][dishId];
     var itemName = orderItem['dishName'];
     var itemStatus = orderItem['orderStatus'];
     var itemCount = orderItem['count'];
