@@ -40,9 +40,13 @@ class Order {
 
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      if (responseData['orders'].length > 0) {
-        return responseData['orders'][0];
-      } else {
+      if(responseData['orders'] != null){
+        if (responseData['orders'].length > 0) {
+          return responseData['orders'][0];
+        } else {
+          return null;
+        }
+      }else{
         return null;
       }
     } else {
