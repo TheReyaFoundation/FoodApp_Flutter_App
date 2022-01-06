@@ -100,6 +100,7 @@ class Dish {
 
   Future<List<DishModel>> dishList({@required String userId}) async {
     String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    print("user offerings===========url $url");
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {

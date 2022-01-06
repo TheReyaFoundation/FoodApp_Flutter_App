@@ -765,49 +765,49 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                           },
                                         ),
                                       ),
-                                      SizedBox(
-                                          height: screenSize.height * 0.02),
-                                      Container(
-                                        decoration: BoxDecoration(
-                                            border: Border.all(),
-                                            borderRadius:
-                                                BorderRadius.circular(5.0)),
-                                        child: Row(
-                                          children: [
-                                            Expanded(
-                                              flex: 2,
-                                              child: Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 10.0),
-                                                child: TextFormField(
-                                                  decoration: InputDecoration(
-                                                    hintText:
-                                                        'Enter Coupon Code'
-                                                            .tr(),
-                                                    border: InputBorder.none,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: Container(
-                                                color: Colors.blueGrey,
-                                                child: FlatButton(
-                                                  padding: EdgeInsets.all(15.0),
-                                                  child: Text(
-                                                    'APPLY',
-                                                    style: TextStyle(
-                                                        color: Colors.white),
-                                                  ).tr(),
-                                                  color: Colors.blueGrey,
-                                                  onPressed: () {},
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(height: 30.0),
+                                      // SizedBox(
+                                      //     height: screenSize.height * 0.02),
+                                      // Container(
+                                      //   decoration: BoxDecoration(
+                                      //       border: Border.all(),
+                                      //       borderRadius:
+                                      //           BorderRadius.circular(5.0)),
+                                      //   child: Row(
+                                      //     children: [
+                                      //       Expanded(
+                                      //         flex: 2,
+                                      //         child: Container(
+                                      //           padding: EdgeInsets.symmetric(
+                                      //               horizontal: 10.0),
+                                      //           child: TextFormField(
+                                      //             decoration: InputDecoration(
+                                      //               hintText:
+                                      //                   'Enter Coupon Code'
+                                      //                       .tr(),
+                                      //               border: InputBorder.none,
+                                      //             ),
+                                      //           ),
+                                      //         ),
+                                      //       ),
+                                      //       Expanded(
+                                      //         child: Container(
+                                      //           color: Colors.blueGrey,
+                                      //           child: FlatButton(
+                                      //             padding: EdgeInsets.all(15.0),
+                                      //             child: Text(
+                                      //               'APPLY',
+                                      //               style: TextStyle(
+                                      //                   color: Colors.white),
+                                      //             ).tr(),
+                                      //             color: Colors.blueGrey,
+                                      //             onPressed: () {},
+                                      //           ),
+                                      //         ),
+                                      //       )
+                                      //     ],
+                                      //   ),
+                                      // ),
+                                      // SizedBox(height: 30.0),
                                       if (expiredOrSoldDishes.length > 0)
                                         Container(
                                           padding: EdgeInsets.symmetric(
@@ -832,7 +832,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             ],
                                           ),
                                         ),
-                                      SizedBox(height: 30.0),
+                                      SizedBox(height: 10.0),
                                       _cartData.currency != null && gst != null
                                           ? Column(
                                               children: [
