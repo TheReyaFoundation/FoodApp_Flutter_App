@@ -23,6 +23,11 @@ class _ChefEditProfileScreenState extends State<ChefEditProfileScreen>
   @override
   void initState() {
     super.initState();
+    // print(widget.userData.address);
+    // print(widget.userData.street);
+    // print(widget.userData.pincode);
+    // print(widget.userData.state);
+    // print(widget.userData.country);
     _tabController =
         TabController(vsync: this, length: ChefUpdateTabs().tabs.length);
   }

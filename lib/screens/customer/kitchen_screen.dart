@@ -242,17 +242,20 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             if (_filteredDishList[index]
                                                     .servingArea ==
                                                 'local') {
+                                              print("dish publish status${_filteredDishList[index].publishStatus}\n");
                                               return Column(
                                                 key: isRefresh
                                                     ? UniqueKey()
                                                     : null,
                                                 children: [
-                                                  CustomerDishItemCard(
-                                                    userLocation: userLatLong,
-                                                    dish: _filteredDishList[
-                                                        index],
-                                                  ),
-                                                  CustomDivider(),
+                                                  if(_filteredDishList[index].publishStatus == "Published")...[
+                                                    CustomerDishItemCard(
+                                                      userLocation: userLatLong,
+                                                      dish: _filteredDishList[
+                                                      index],
+                                                    ),
+                                                    CustomDivider(),
+                                                  ],
                                                 ],
                                               );
                                             } else {

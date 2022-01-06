@@ -32,6 +32,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Razorpay _razorpay;
   bool _loading = false;
   List<String> deliveryNotAvailableForDishes = [];
+  bool notAvailableToAddress = false;
 
   @override
   void initState() {
@@ -303,18 +304,18 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   //warning dialogue
-  Future<void> _showWarningAlert() async {
+  Future<void> _showWarningAlert({@required String title, @required String bodyTitle}) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
           title:
-              Text('One or more items in the cart is no longer available').tr(),
+              Text(title).tr(),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text('Please search similar items from other chefs and try again or continue.')
+                Text(bodyTitle)
                     .tr(),
               ],
             ),
@@ -683,6 +684,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                           (index) {
                                             DishModel dish = DishModel.fromJson(
                                                 cart[index]['dish']);
+                                            notAvailableToAddress = deliveryNotAvailableForDishes
+                                                .contains(
+                                                dish.productOfferingId);
                                             return Column(
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
@@ -934,18 +938,23 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               if (_cartData.currency != null) {
                                                 if (expiredAndSoldList.length >
                                                     0) {
-                                                  _showWarningAlert();
+                                                  _showWarningAlert(title:"One or more items in the cart is no longer available",
+                                                      bodyTitle: "Please search similar items from other chefs and try again or continue.");
                                                 } else {
                                                   bool isValidate =
                                                       await validateCart(cart);
-                                                  if (isValidate) {
+                                                  if (isValidate && !notAvailableToAddress) {
                                                     _initiatePayment(
                                                         _cartData.currency,
                                                         customerData,
                                                         _cartData
                                                             .deliveryAddressData);
-                                                  } else {
-                                                    _showWarningAlert();
+                                                  } else if(notAvailableToAddress){
+                                                    _showWarningAlert(title: "Delivery Not Available at the address",
+                                                        bodyTitle: "Some of the items in your cart can't be delivered at your address");
+                                                  }else {
+                                                    _showWarningAlert(title:"One or more items in the cart is no longer available",
+                                                        bodyTitle: "Please search similar items from other chefs and try again or continue.");
                                                   }
                                                 }
                                               } else {
@@ -969,19 +978,24 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 if (expiredOrSoldItems(cart)
                                                         .length >
                                                     0) {
-                                                  _showWarningAlert();
+                                                  _showWarningAlert(title:"One or more items in the cart is no longer available",
+                                                      bodyTitle: "Please search similar items from other chefs and try again or continue.");
                                                 } else {
                                                   bool isValidate =
                                                       await validateCart(cart);
-                                                  if (isValidate) {
+                                                  if (isValidate && !notAvailableToAddress) {
                                                     _confirmCOD(
                                                         context,
                                                         _cartData,
                                                         customerData,
                                                         _cartData
                                                             .deliveryAddressData);
-                                                  } else {
-                                                    _showWarningAlert();
+                                                  } else if(notAvailableToAddress){
+                                                    _showWarningAlert(title: "Delivery Not Available at the address",
+                                                    bodyTitle: "Some of the items in your cart can't be delivered at your address");
+                                                  } else{
+                                                    _showWarningAlert(title:"One or more items in the cart is no longer available",
+                                                        bodyTitle: "Please search similar items from other chefs and try again or continue.");
                                                   }
                                                 }
                                               } else {

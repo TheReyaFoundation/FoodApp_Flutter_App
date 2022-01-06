@@ -8,6 +8,7 @@ import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
 import 'package:foodapp_master/services/dashboard.dart';
+import 'package:foodapp_master/services/user_data.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -16,6 +17,7 @@ class ChefLocalDashboardPage extends StatelessWidget {
   //this hardcoded start date as discussed
   String appStartDate = '2020-10-10';
   DateTime today = DateTime.now();
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -24,6 +26,12 @@ class ChefLocalDashboardPage extends StatelessWidget {
     if (userDataMap != null) {
       userData = User.fromJson(userDataMap);
     }
+    // print("userdata===============${userData.fullName}");
+    // print("userdata===============${userData.address}");
+    // print("userdata===============${userData.street}");
+    // print("userdata===============${userData.pincode}");
+    // print("userdata===============${userData.state}");
+    // print("userdata===============${userData.country}");
     return SingleChildScrollView(
       child: FutureBuilder(
         future: Dashboard().getTodayDashboardData(),
@@ -59,12 +67,17 @@ class ChefLocalDashboardPage extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => ChefEditProfileScreen(
-                                      userData: userData)));
+                        onPressed: () async {
+                          String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+                          var userDetails =
+                              await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+                          if (userDetails != null) {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => ChefEditProfileScreen(
+                                        userData: userDetails.user)));
+                          }
                         },
                         child: Text(
                           'Enable Bank Transfer',

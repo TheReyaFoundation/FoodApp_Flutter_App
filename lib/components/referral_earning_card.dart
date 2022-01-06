@@ -6,6 +6,7 @@ import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_scr
 import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
 import 'package:foodapp_master/services/referral.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:foodapp_master/services/user_data.dart';
 
 class ReferralEarningCard extends StatefulWidget {
   ReferralEarningCard({@required this.userType, @required this.userData});
@@ -165,12 +166,17 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => ChefEditProfileScreen(
-                                        userData: chefData)));
+                          onPressed: () async{
+                            String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+                            var userDetails =
+                                await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+                            if (userDetails != null) {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => ChefEditProfileScreen(
+                                          userData: userDetails.user)));
+                            }
                           },
                           child: Text(
                             'Enable Bank Transfer',
