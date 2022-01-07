@@ -28,6 +28,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   String orderStatus;
 
   List<String> _pickedDishes = [];
+  List<DishModel> _dishesListForConfirmPickup = [];
   Map _products;
 
   initState() {
@@ -156,7 +157,32 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
           Toast.show('Please select at least one dish to proceed', context,
               duration: Toast.LENGTH_LONG);
           return;
+        }else if(_dishesListForConfirmPickup.length>0){
+          for(DishModel dish in _dishesListForConfirmPickup){
+            DateTime now = DateTime.now();
+            print("$now");
+            String presentDateTime = DateFormat('hh:mma, d MMMM yyyy').format(now);
+            DateTime presentDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(presentDateTime);
+            DateTime dishSupplyStartDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyStartDateTime);
+            DateTime dishSupplyEndDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyCloseDateTime);
+            print("presentDateTime $presentDateTime");
+            print("presentDateTimeParsed $presentDateTimeParsed");
+            print("dishSupplyStartDateTimeParsed $dishSupplyStartDateTimeParsed");
+            print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
+            if(presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)){
+              print('Dish Supply has not been started yet');
+              Toast.show('Dish Supply has not been started yet', context,
+                  duration: Toast.LENGTH_LONG);
+              return;
+            }else if(presentDateTimeParsed.isAfter(dishSupplyEndDateTimeParsed)){
+              print('Dish Supply has ended');
+              Toast.show('Dish Supply has ended', context,
+                  duration: Toast.LENGTH_LONG);
+              return;
+            }
+          }
         }
+
         if (orderStatus == 'captured') {
           updateOrder(userOrderId);
         } else if (orderStatus == 'COD') {
@@ -218,14 +244,16 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             .contains(orderPickupList[index]['dish'].productOfferingId),
         onChanged: (value) {
           String dishId = orderPickupList[index]['dish'].productOfferingId;
-          if (value == true && !_pickedDishes.contains(dishId)) {
+          if (value == true && !_pickedDishes.contains(dishId) && !_dishesListForConfirmPickup.contains(orderPickupList[index]['dish'])) {
             setState(() {
               _pickedDishes.add(dishId);
+              _dishesListForConfirmPickup.add(orderPickupList[index]['dish']);
             });
           }
-          if (value == false && _pickedDishes.contains(dishId)) {
+          if (value == false && _pickedDishes.contains(dishId) && _dishesListForConfirmPickup.contains(orderPickupList[index]['dish'])) {
             setState(() {
               _pickedDishes.remove(dishId);
+              _dishesListForConfirmPickup.remove(orderPickupList[index]['dish']);
             });
           }
         },
