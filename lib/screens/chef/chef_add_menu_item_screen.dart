@@ -556,6 +556,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
           setState(() {
+            _supplyStartDateTimeInput.clear();
+            _supplyCloseDateTimeInput.clear();
             _orderCloseDate = DateTime(
                 date.year, date.month, date.day, date.hour, date.minute, 0);
           });

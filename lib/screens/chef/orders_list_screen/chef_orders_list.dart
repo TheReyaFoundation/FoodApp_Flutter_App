@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/services/dashboard.dart';
+import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:foodapp_master/components/small_chip.dart';
@@ -97,6 +99,28 @@ class ChefOrdersList extends StatelessWidget {
                       title: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // Row(
+                          //   children: [
+                          //     Text('Order ID: ', style: theme.textTheme.bodyText1),
+                          //     Text(
+                          //       '${orderData[index]['userOrderId']}',
+                          //       style: theme.textTheme.bodyText2,
+                          //     ),
+                          //     IconButton(
+                          //       icon: const Icon(Icons.content_copy),
+                          //       onPressed: (){
+                          //         Clipboard.setData(ClipboardData(text: "${orderData[index]['userOrderId']}")).then((_) {
+                          //           Toast.show('order id copied to clipboard!',
+                          //               context,
+                          //               duration: Toast.LENGTH_LONG);
+                          //         });
+                          //       },
+                          //       iconSize: 20.0,
+                          //       color: Colors.grey,
+                          //     ),
+                          //   ],
+                          // ),
+                          // SizedBox(height: 3.0),
                           Row(
                             children: [
                               Text('Date: ', style: theme.textTheme.bodyText1),
