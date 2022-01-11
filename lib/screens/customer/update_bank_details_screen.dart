@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/services/user_account.dart';
 import 'package:foodapp_master/utilities/banks.dart';
 import 'package:foodapp_master/utilities/constants.dart';
@@ -27,7 +28,21 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   String _IFSCCode;
   String _message;
 
+  initState() {
+    super.initState();
+    if (widget.userData['bankname'] != '') {
+      _bankName = kBankList.where((element) {
+        if (widget.userData['bankname'] != null) {
+          return element.contains(widget.userData['bankname']);
+        } else {
+          return null;
+        }
+      }).toList()[0];
+    }
+  }
+
   Widget _buildSelectBankInput(ThemeData theme) {
+    print("mapdata ${widget.userData}");
     return ButtonTheme(
       child: DropdownButton(
         hint: Text('Select Bank'),
@@ -61,11 +76,14 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
 
   Widget _buildAccountNumber(ThemeData theme) {
     return TextFormField(
-      obscureText: true,
+      initialValue: widget.userData['accountNumber'],
+      // obscureText: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
-          return 'Please enter account number';
+          return 'Please enter a bank account number';
+        } else if (value == widget.userData['accountNumber']) {
+          return 'Please enter a different account number';
         }
         return null;
       },
@@ -115,8 +133,11 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   Widget _buildIFSCCodeInput(ThemeData theme) {
     return TextFormField(
       style: theme.textTheme.bodyText1,
+      initialValue: widget.userData['ifsc_code'],
       validator: (value) {
         if (value.isEmpty) {
+          return 'Please enter an IFSC code';
+        } else if (value.length < 5) {
           return 'Please enter a valid IFSC code';
         }
         return null;

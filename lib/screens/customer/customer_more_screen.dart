@@ -2,13 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp_master/components/custom_card.dart';
 import 'package:foodapp_master/components/language_dropdown.dart';
 import 'package:foodapp_master/components/option_text_link.dart';
+import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
 import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
 import 'package:foodapp_master/screens/onboarding_help.dart';
+import 'package:foodapp_master/services/user_data.dart';
+import 'package:http/http.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:strings/strings.dart';
@@ -257,17 +261,22 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             ],
                           ),
                           OptionTextLink(
-                            onPressed: () {
-                              Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                      builder: (context) =>
-                                          UpdateBankDetailsScreen()));
+                            onPressed: () async {
+                              var userDetails =
+                                  await UserData().getCustomerData(phoneNumber: _userData['phoneNumber']);
+                              print("UserDetails");
+                              if (userDetails != null) {
+                                Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (context) =>
+                                            UpdateBankDetailsScreen(userData: userDetails['User'],)));
+                              }
                             },
                             text: 'Update Bank Details'.tr(),
                           ),
                           OptionTextLink(
-                            onPressed: () {
+                            onPressed: () async{
                               Navigator.push(
                                 context,
                                 CupertinoPageRoute(

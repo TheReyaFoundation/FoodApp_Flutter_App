@@ -506,6 +506,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           labelTextStr: 'Order Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
+        setState(() {
+          _supplyStartDateTimeInput.clear();
+          _supplyCloseDateTimeInput.clear();
+        });
         DateTime today = DateTime.now();
         DatePicker.showDatePicker(context,
             showTitleActions: true,
@@ -557,6 +561,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     return TextFormField(
       controller: _supplyStartDateTimeInput,
       readOnly: true,
+
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -569,6 +574,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           labelTextStr: 'Dish Supply Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
+        setState(() {
+          _supplyCloseDateTimeInput.clear();
+        });
         DateTime today = DateTime.now();
         DatePicker.showDatePicker(context,
             showTitleActions: true,

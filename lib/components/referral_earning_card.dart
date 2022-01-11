@@ -147,12 +147,17 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        UpdateBankDetailsScreen()));
+                          onPressed: () async{
+                            String getCurrentUserPhone = await UserData().getCurrentUserPhone();
+                            var userDetails =
+                                await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+                            if (userDetails != null) {
+                              Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (context) =>
+                                          UpdateBankDetailsScreen(userData: userDetails['User'],)));
+                            }
                           },
                           child: Text(
                             'Enable Bank Transfer',

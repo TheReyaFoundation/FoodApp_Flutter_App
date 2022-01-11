@@ -548,6 +548,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           labelTextStr: 'Order Close Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
+        setState(() {
+          _supplyStartDateTimeInput.clear();
+          _supplyCloseDateTimeInput.clear();
+        });
         DateTime today = DateTime.now();
         DatePicker.showDatePicker(context,
             showTitleActions: true,
@@ -556,8 +560,6 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
             onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
           setState(() {
-            _supplyStartDateTimeInput.clear();
-            _supplyCloseDateTimeInput.clear();
             _orderCloseDate = DateTime(
                 date.year, date.month, date.day, date.hour, date.minute, 0);
           });
@@ -614,6 +616,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
           labelTextStr: 'Dish Supply Start Date & Time'.tr(),
           suffixIcon: Icons.watch_later),
       onTap: () {
+        setState(() {
+          _supplyCloseDateTimeInput.clear();
+        });
         if (_orderCloseDate != null) {
           DateTime today = DateTime.now();
           DatePicker.showDatePicker(context,

@@ -30,7 +30,6 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
 
   initState() {
     super.initState();
-
     if (widget.userData.bankname != '') {
       _bankName = kBankList.where((element) {
         if (widget.userData.bankname != null) {
