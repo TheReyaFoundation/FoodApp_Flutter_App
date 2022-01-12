@@ -11,6 +11,7 @@ import 'package:foodapp_master/services/dashboard.dart';
 import 'package:foodapp_master/services/user_data.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ChefLocalDashboardPage extends StatelessWidget {
   DateFormat formatDate = DateFormat('yyyy-MM-dd');
@@ -80,7 +81,7 @@ class ChefLocalDashboardPage extends StatelessWidget {
                           }
                         },
                         child: Text(
-                          'Enable Bank Transfer',
+                          'Enable Bank Transfer'.tr(),
                           style: theme.textTheme.headline3
                               .copyWith(color: theme.primaryColor),
                         ),

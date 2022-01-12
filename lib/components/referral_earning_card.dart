@@ -163,7 +163,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                             'Enable Bank Transfer',
                             style: theme.textTheme.headline3
                                 .copyWith(color: theme.primaryColor),
-                          ),
+                          ).tr(),
                         ),
                       ),
                     //if user is chef redirect to chefEditProfile

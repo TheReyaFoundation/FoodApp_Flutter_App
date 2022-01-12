@@ -424,7 +424,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                           Text(
                             'Referral Code',
                             style: theme.textTheme.headline3,
-                          ),
+                          ).tr(),
                           InkWell(
                             onTap: () {
                               Share.share('${_userData.referralCode}');

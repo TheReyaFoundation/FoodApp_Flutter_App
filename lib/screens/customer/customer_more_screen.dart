@@ -225,7 +225,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               Text(
                                 'Referral Code',
                                 style: theme.textTheme.headline3,
-                              ),
+                              ).tr(),
                               // Spacer(),
                               InkWell(
                                 onTap: () {
