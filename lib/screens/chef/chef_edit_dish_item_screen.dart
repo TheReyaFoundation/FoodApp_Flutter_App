@@ -145,7 +145,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     if (_globalServeCount == null) {
       _globalServeCount = 0;
     }
-    return _localServeCount + _globalServeCount;
+    return _localServeCount + _globalServeCount + dish.servingCount;
   }
 
   //pick gallery image
