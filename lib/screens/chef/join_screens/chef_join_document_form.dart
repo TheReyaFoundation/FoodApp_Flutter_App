@@ -243,7 +243,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                             style: theme.textTheme.bodyText1,
                           ).tr(),
                           Text(
-                            'Make sure your id proof should not be blured',
+                            'Make sure your id proof should not be blurred',
                             style: theme.textTheme.headline3
                                 .copyWith(color: kLightColor),
                           ).tr(),
