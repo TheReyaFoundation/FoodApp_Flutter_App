@@ -256,6 +256,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                       children: [
                         DropdownButtonFormField(
                           hint: Text('Select Id Type'),
+                          value: _documentType,
                           onChanged: (value) {
                             setState(() {
                               _documentType = value;
