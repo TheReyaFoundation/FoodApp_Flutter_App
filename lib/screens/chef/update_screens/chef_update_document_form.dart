@@ -158,6 +158,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       });
       Toast.show('Documents updated successfully!'.tr(), context,
           backgroundColor: Colors.green, duration: Toast.LENGTH_LONG);
+      Navigator.pop(context, true);
     } else {
       setState(() {
         _loading = false;
@@ -246,7 +247,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                       style: theme.textTheme.bodyText1,
                     ).tr(),
                     Text(
-                      'Make sure your id proof should not be blured',
+                      'Make sure your id proof should not be blurred',
                       style: theme.textTheme.headline3
                           .copyWith(color: kLightColor),
                     ).tr(),
