@@ -190,6 +190,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
           if (updateBank == true) {
             Toast.show('Bank account was updated successfully!'.tr(), context,
                 backgroundColor: Colors.green, duration: Toast.LENGTH_LONG);
+            Navigator.pop(context, true);
           } else {
             setState(() {
               _message =
