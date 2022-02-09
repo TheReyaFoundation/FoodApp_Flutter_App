@@ -45,27 +45,29 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () => showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: Text('Are you sure?').tr(),
-          content: Text('Please confirm to go to previous screen').tr(),
-          actions: [
-            FlatButton(
-              child: Text('Yes').tr(),
-              onPressed: () => Navigator.pop(c, true),
-            ),
-            FlatButton(
-              child: Text('No').tr(),
-              onPressed: () => Navigator.pop(c, false),
-            ),
-          ],
-        ),
-      ),
+      // onWillPop: () => showDialog<bool>(
+      //   context: context,
+      //   builder: (c) => AlertDialog(
+      //     title: Text('Are you sure?').tr(),
+      //     content: Text('Please confirm to go to previous screen').tr(),
+      //     actions: [
+      //       FlatButton(
+      //         child: Text('Yes').tr(),
+      //         onPressed: () => Navigator.pop(c, true),
+      //       ),
+      //       FlatButton(
+      //         child: Text('No').tr(),
+      //         onPressed: () => Navigator.pop(c, false),
+      //       ),
+      //     ],
+      //   ),
+      // ),
+      onWillPop: () async => false,
       child: DefaultTabController(
         length: ChefJoinTabs().tabs.length,
         child: Scaffold(
           appBar: AppBar(
+            automaticallyImplyLeading: false,
             elevation: 0,
             centerTitle: true,
             title: Text(

@@ -54,6 +54,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       _loading = true;
     });
     var addressData = await LocationHelper().fetchAddressFromGeoCodeForJoin();
+    print("addressData $addressData");
     if (addressData != null) {
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'route') {
@@ -95,6 +96,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'administrative_area_level_1') {
           setState(() {
+            print("item['long_name'] ${item['long_name']}");
             _stateInput.text = item['long_name'];
           });
         }
@@ -172,7 +174,6 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
             return 'Please enter a valid pincode'.tr();
           }
         }
-
         return null;
       },
       decoration: InputStyle.textFieldStyle(
@@ -181,7 +182,14 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       ),
       onChanged: (value) {
         setState(() {
-          _pinCode = value;
+          print("value.length $value}");
+          if(value.length == 6) {
+            _fetchAddressWithPinCode();
+            _pinCode = value;
+          }else if(value.length == 0){
+            _stateInput.text = "";
+            _countryInput.text = "";
+          }
         });
       },
       onSaved: (value) {
@@ -196,9 +204,9 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     return TextFormField(
       controller: _stateInput,
       style: theme.textTheme.bodyText1,
-      onTap: () {
-        _fetchAddressWithPinCode();
-      },
+      // onTap: () {
+        // _fetchAddressWithPinCode();
+      // },
       validator: (value) {
         if (value.isEmpty) {
           return 'please enter your state name'.tr();
