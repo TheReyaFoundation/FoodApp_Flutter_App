@@ -63,32 +63,36 @@ class LocationHelper {
 
   Future fetchCountryFromGeoCode() async {
     gps.LocationData locationData = await getUserLatLong();
-    String latLong = '${locationData.latitude},${locationData.longitude}';
+    if(locationData != null){
+      String latLong = '${locationData.latitude},${locationData.longitude}';
 
-    String url =
-        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
-    NetworkHelper networkHelper = NetworkHelper();
-    http.Response response = await networkHelper.getData(url);
-    if (response.statusCode == 200) {
-      var responseData = jsonDecode(response.body);
-      if (responseData['status'] == 'OK') {
-        // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
-        Map country;
-        var addressData = responseData['results'][1]['address_components'];
-        for (var item in addressData) {
-          if (item['types'][0] == 'country') {
-            country = item;
+      String url =
+          'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+      NetworkHelper networkHelper = NetworkHelper();
+      http.Response response = await networkHelper.getData(url);
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+        if (responseData['status'] == 'OK') {
+          // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
+          Map country;
+          var addressData = responseData['results'][1]['address_components'];
+          for (var item in addressData) {
+            if (item['types'][0] == 'country') {
+              country = item;
+            }
           }
-        }
-        if (country != null) {
-          return country;
+          if (country != null) {
+            return country;
+          } else {
+            return null;
+          }
         } else {
           return null;
         }
       } else {
         return null;
       }
-    } else {
+    }else{
       return null;
     }
   }

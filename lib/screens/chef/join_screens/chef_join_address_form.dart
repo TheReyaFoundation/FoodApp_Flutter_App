@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
@@ -17,6 +18,7 @@ import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:toast/toast.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:location/location.dart' as gps;
 
 class ChefJoinAddressForm extends StatefulWidget {
   ChefJoinAddressForm(
@@ -33,6 +35,7 @@ class ChefJoinAddressForm extends StatefulWidget {
 }
 
 class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
+  gps.Location location = new gps.Location();
   final _addressFormKey = GlobalKey<FormState>();
   var _stateInput = TextEditingController();
   var _streetInput = TextEditingController();
@@ -264,7 +267,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           PreferenceUtils.setString(
               'userJoinAddressData', jsonEncode(userJoinAddressData));
 
-          register();
+          register(context);
         }
       },
       text: 'SUBMIT'.tr(),
@@ -334,7 +337,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     }
   }
 
-  void register() async {
+  void register(BuildContext context) async {
     Map userJoinDocumentsData = {
       'profileImage': null,
       'documentType': null,
@@ -357,10 +360,40 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       if (countryData != null) {
         _registerChef(countryData);
       } else {
-        Toast.show(
-            'Please provide location permission to get your current country',
-            context,
-            duration: Toast.LENGTH_LONG);
+        // Toast.show(
+        //     'Go to Settings and Please provide location permission to move forward',
+        //     context,
+        //     duration: Toast.LENGTH_LONG);
+        return showDialog<void>(
+            context: context,
+            barrierDismissible: false, //// user must tap button!
+            builder: (BuildContext context) {
+              return AlertDialog(
+                title: Text('Location Denied').tr(),
+                content: SingleChildScrollView(
+                  child: ListBody(
+                    children: <Widget>[
+                      Text('Go to Settings and Please provide location permission to move forward').tr(),
+                    ],
+                  ),
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text('No Thanks').tr(),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  TextButton(
+                    child: Text('Settings').tr(),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      AppSettings.openAppSettings();
+                    },
+                  ),
+                ],
+              );
+            });
       }
     }
   }

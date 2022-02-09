@@ -187,7 +187,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   Future<void> _logoutConfirmDialog(context) async {
     return showDialog<void>(
       context: context,
-      barrierDismissible: false, // user must tap button!
+      barrierDismissible: false, //// user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text('Are you sure?').tr(),
