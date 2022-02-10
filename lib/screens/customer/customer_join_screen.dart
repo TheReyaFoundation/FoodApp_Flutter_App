@@ -16,7 +16,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'customer_main_screen.dart';
 
-class CustomerJoinScreen extends StatefulWidget {
+class CustomerJoinScreen extends StatefulWidget{
   CustomerJoinScreen({
     @required this.phoneNumber,
     @required this.otp,
@@ -29,7 +29,7 @@ class CustomerJoinScreen extends StatefulWidget {
   _CustomerJoinScreenState createState() => _CustomerJoinScreenState();
 }
 
-class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
+class _CustomerJoinScreenState extends State<CustomerJoinScreen> with WidgetsBindingObserver {
   final _basicFormKey = GlobalKey<FormState>();
   bool isCompleted;
   bool _loading = false;
@@ -41,6 +41,28 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
   String _phone;
   String _email;
   String _referralCode;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if (state == AppLifecycleState.resumed) {
+      setState(() {
+        _loading = false;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   Widget buildNameInput(ThemeData theme) {
     return TextFormField(
@@ -172,52 +194,55 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          'Join As Customer'.tr(),
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          centerTitle: true,
+          title: Text(
+            'Join As Customer'.tr(),
+          ),
         ),
-      ),
-      body: ModalProgressHUD(
-        inAsyncCall: _loading,
-        child: SingleChildScrollView(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-            width: double.infinity,
-            child: Form(
-              key: _basicFormKey,
-              child: Column(
-                children: [
-                  // full name
-                  buildNameInput(theme),
-                  SizedBox(height: 25.0),
-                  buildPhoneInput(theme),
-                  SizedBox(height: 25.0),
-                  buildEmailInput(theme),
-                  SizedBox(height: 25.0),
-                  buildReferralInput(theme),
-                  SizedBox(height: 30.0),
-                  buildSubmitButton(context),
-                  SizedBox(height: 20.0),
-                  ShowMessage(message: _message, isError: true),
-                  SizedBox(height: 20.0),
-                  Column(
-                    children: [
-                      Text('By joining, you are agreeing to our').tr(),
-                      SizedBox(height: 5.0),
-                      GestureDetector(
-                        onTap: _launchTermsAndConditionsURL,
-                        child: Text(
-                          'Terms & Conditions'.tr(),
-                          style: TextStyle(color: kChefPrimaryColor),
-                        ).tr(),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 40.0),
-                ],
+        body: ModalProgressHUD(
+          inAsyncCall: _loading,
+          child: SingleChildScrollView(
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              width: double.infinity,
+              child: Form(
+                key: _basicFormKey,
+                child: Column(
+                  children: [
+                    // full name
+                    buildNameInput(theme),
+                    SizedBox(height: 25.0),
+                    buildPhoneInput(theme),
+                    SizedBox(height: 25.0),
+                    buildEmailInput(theme),
+                    SizedBox(height: 25.0),
+                    buildReferralInput(theme),
+                    SizedBox(height: 30.0),
+                    buildSubmitButton(context),
+                    SizedBox(height: 20.0),
+                    ShowMessage(message: _message, isError: true),
+                    SizedBox(height: 20.0),
+                    Column(
+                      children: [
+                        Text('By joining, you are agreeing to our').tr(),
+                        SizedBox(height: 5.0),
+                        GestureDetector(
+                          onTap: _launchTermsAndConditionsURL,
+                          child: Text(
+                            'Terms & Conditions'.tr(),
+                            style: TextStyle(color: kChefPrimaryColor),
+                          ).tr(),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 40.0),
+                  ],
+                ),
               ),
             ),
           ),

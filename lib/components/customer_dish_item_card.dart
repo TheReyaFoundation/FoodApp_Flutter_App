@@ -19,7 +19,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
-      {@required this.dish, @required this.userLocation, this.isRefresh});
+      {@required this.dish, @required this.userLocation, this.isRefresh,});
 
   final DishModel dish;
   final LocationData userLocation;
@@ -147,6 +147,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                         : null,
                     isVeg: widget.dish.foodType == 'veg' ? true : false,
                     isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
+                    key: UniqueKey(),
                   ),
                   SizedBox(width: 14.0),
                   Container(

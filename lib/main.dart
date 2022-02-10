@@ -32,10 +32,7 @@ void main() async {
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   runApp(
-    MaterialApp(
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      home: EasyLocalization(
+      EasyLocalization(
           supportedLocales: [
             Locale('en', 'US'),
             Locale('hi', 'IN'),
@@ -50,7 +47,6 @@ void main() async {
           fallbackLocale: Locale('en', 'US'),
           saveLocale: true,
           child: MyApp()),
-    ),
   );
 }
 
@@ -65,6 +61,7 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
       ],
       child: Consumer<ThemeColorProvider>(builder: (context, themeData, child) {
         return MaterialApp(
+          navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
