@@ -17,9 +17,12 @@ import 'package:foodapp_master/providers/theme_color_provider.dart';
 import 'package:foodapp_master/screens/onboarding.dart';
 import 'package:foodapp_master/utilities/constants.dart';
 import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
+
+final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,25 +32,29 @@ void main() async {
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   runApp(
-    EasyLocalization(
-        supportedLocales: [
-          Locale('en', 'US'),
-          Locale('hi', 'IN'),
-          Locale('kn', 'IN'),
-          Locale('te', 'IN'),
-          Locale('ml', 'IN'),
-          Locale('ta', 'IN'),
-          Locale('gu', 'IN'),
-          Locale('bn', 'IN'),
-        ],
-        path: 'assets/translations', // <-- change patch to your
-        fallbackLocale: Locale('en', 'US'),
-        saveLocale: true,
-        child: MyApp()),
+    MaterialApp(
+      navigatorKey: navigatorKey,
+      debugShowCheckedModeBanner: false,
+      home: EasyLocalization(
+          supportedLocales: [
+            Locale('en', 'US'),
+            Locale('hi', 'IN'),
+            Locale('kn', 'IN'),
+            Locale('te', 'IN'),
+            Locale('ml', 'IN'),
+            Locale('ta', 'IN'),
+            Locale('gu', 'IN'),
+            Locale('bn', 'IN'),
+          ],
+          path: 'assets/translations', // <-- change patch to your
+          fallbackLocale: Locale('en', 'US'),
+          saveLocale: true,
+          child: MyApp()),
+    ),
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatelessWidget with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -142,4 +149,29 @@ class MyApp extends StatelessWidget {
       }),
     );
   }
+}
+
+void showLocationPermissionDeniedDialog() {
+  showDialog(
+      context: navigatorKey.currentContext,
+      builder: (context) => AlertDialog(
+        title: Text('Location Denied').tr(),
+        content: SingleChildScrollView(
+          child: ListBody(
+            children: <Widget>[
+              Text('Go to Settings and Please provide location permission to move forward').tr(),
+            ],
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            child: Text('Settings').tr(),
+            onPressed: () {
+              Navigator.of(context).pop();
+              openAppSettings();
+            },
+          ),
+        ],
+      )
+  );
 }

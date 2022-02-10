@@ -39,6 +39,8 @@
 	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>We need access to your location to track orders and delivery.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This application needs to access your microphone</string>
 	<key>NSPhotoLibraryUsageDescription</key>

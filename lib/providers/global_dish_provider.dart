@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:foodapp_master/main.dart';
 import 'package:foodapp_master/models/dish_model.dart';
 import 'package:foodapp_master/services/dish.dart';
 import 'package:foodapp_master/services/locationHelper.dart';
@@ -108,12 +110,14 @@ class GlobalDishProvider extends ChangeNotifier {
       } else {
         _userLatLong = await _getCurrentLatLong();
         _address = await _getCustomerAddress(_userLatLong);
-        userLocation = {
-          'Lat': _userLatLong.latitude,
-          'Long': _userLatLong.longitude,
-        };
-        _saveCurrentAddress(_userLatLong.latitude.toString(),
-            _userLatLong.longitude.toString(), _address);
+        if(_userLatLong!=null || _address!=null){
+          userLocation = {
+            'Lat': _userLatLong.latitude,
+            'Long': _userLatLong.longitude,
+          };
+          _saveCurrentAddress(_userLatLong.latitude.toString(),
+              _userLatLong.longitude.toString(), _address);
+        }
       }
     }
     print("radius is $_radius");
@@ -174,12 +178,14 @@ class GlobalDishProvider extends ChangeNotifier {
       } else {
         _userLatLong = await _getCurrentLatLong();
         _address = await _getCustomerAddress(_userLatLong);
-        userLocation = {
-          'Lat': _userLatLong.latitude,
-          'Long': _userLatLong.longitude,
-        };
-        _saveCurrentAddress(_userLatLong.latitude.toString(),
-            _userLatLong.longitude.toString(), _address);
+        if(_userLatLong!=null || _address!=null){
+          userLocation = {
+            'Lat': _userLatLong.latitude,
+            'Long': _userLatLong.longitude,
+          };
+          _saveCurrentAddress(_userLatLong.latitude.toString(),
+              _userLatLong.longitude.toString(), _address);
+        }
       }
     }
 

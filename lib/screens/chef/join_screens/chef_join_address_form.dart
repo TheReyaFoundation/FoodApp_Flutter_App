@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'package:app_settings/app_settings.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/main.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/country_data_provider.dart';
@@ -364,36 +364,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         //     'Go to Settings and Please provide location permission to move forward',
         //     context,
         //     duration: Toast.LENGTH_LONG);
-        return showDialog<void>(
-            context: context,
-            barrierDismissible: false, //// user must tap button!
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('Location Denied').tr(),
-                content: SingleChildScrollView(
-                  child: ListBody(
-                    children: <Widget>[
-                      Text('Go to Settings and Please provide location permission to move forward').tr(),
-                    ],
-                  ),
-                ),
-                actions: <Widget>[
-                  TextButton(
-                    child: Text('No Thanks').tr(),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  TextButton(
-                    child: Text('Settings').tr(),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      AppSettings.openAppSettings();
-                    },
-                  ),
-                ],
-              );
-            });
+        return showLocationPermissionDeniedDialog();
       }
     }
   }

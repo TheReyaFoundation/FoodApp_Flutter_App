@@ -15,13 +15,15 @@ import 'location_search.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:foodapp_master/main.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   @override
   _CustomerHomeScreenState createState() => _CustomerHomeScreenState();
 }
 
-class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBindingObserver {
   var notificationToken = NotificationToken();
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
@@ -31,6 +33,48 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   bool _isOnlyVeg = false;
   bool isRefresh = false;
   bool _isDeliveryOnly = false;
+  final Permission _permission = Permission.location;
+  bool _checkingPermission = false;
+  bool _locationDenied = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if (state == AppLifecycleState.resumed && !_checkingPermission) {
+      _checkingPermission = true;
+      _checkPermission(_permission);
+    }else if(state == AppLifecycleState.paused){
+      _checkingPermission = false;
+    }
+  }
+
+  Future<void> _checkPermission(Permission permission) async {
+    final status = await permission.request();
+    if (status == PermissionStatus.granted) {
+      print('Permission granted');
+      setState(() {
+        _locationDenied = false;
+        context.read<GlobalDishProvider>().refresh();
+        _isOnlyVeg = false;
+        _isDeliveryOnly = false;
+      });
+    } else if (status == PermissionStatus.denied) {
+      print('Permission denied. Show a dialog and again ask for the permission');
+      await Permission.location.request();
+    } else if (status == PermissionStatus.permanentlyDenied) {
+      print('Take the user to the settings page.');
+      setState(() {
+        _locationDenied = true;
+      });
+      showLocationPermissionDeniedDialog();
+    }
+  }
 
   void _toggleKMSlider() {
     if (_showKMSlider == true) {
@@ -66,6 +110,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   @override
   void dispose() {
     _refreshController.dispose();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -128,6 +173,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     controller: _refreshController,
                     enablePullDown: true,
                     onRefresh: () {
+                      _locationDenied = false;
                       context.read<GlobalDishProvider>().refresh();
                       _isOnlyVeg = false;
                       _isDeliveryOnly = false;
@@ -311,7 +357,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                               );
                                             }),
                                           )
-                                        : Center(
+                                        : _locationDenied ? Center(child: Text("Location Denied Please go to settings and allow location Permissions and refresh screen to continue")) : Center(
                                             child: Padding(
                                               padding: const EdgeInsets.only(
                                                   top: 50.0),

@@ -1,6 +1,8 @@
+
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
+import 'package:foodapp_master/main.dart';
 import 'package:foodapp_master/models/country_data_model.dart';
 import 'package:foodapp_master/providers/country_data_provider.dart';
 
@@ -112,7 +114,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
     );
   }
 
-  Widget buildSubmitButton() {
+  Widget buildSubmitButton(BuildContext context) {
     return LargeButton(
       onPressed: () async {
         if (_basicFormKey.currentState.validate()) {
@@ -146,10 +148,11 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
               });
             }
           } else {
-            Toast.show(
-                'Please provide location permission to get your current country',
-                context,
-                duration: Toast.LENGTH_LONG);
+            // Toast.show(
+            //     'Please provide location permission to get your current country',
+            //     context,
+            //     duration: Toast.LENGTH_LONG);
+            return showLocationPermissionDeniedDialog();
           }
         }
       },
@@ -196,7 +199,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> {
                   SizedBox(height: 25.0),
                   buildReferralInput(theme),
                   SizedBox(height: 30.0),
-                  buildSubmitButton(),
+                  buildSubmitButton(context),
                   SizedBox(height: 20.0),
                   ShowMessage(message: _message, isError: true),
                   SizedBox(height: 20.0),
