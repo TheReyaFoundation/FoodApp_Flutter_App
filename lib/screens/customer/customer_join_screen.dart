@@ -1,4 +1,5 @@
 
+import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/components/show_message.dart';
@@ -104,10 +105,10 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> with WidgetsBin
   Widget buildEmailInput(ThemeData theme) {
     return TextFormField(
       style: theme.textTheme.bodyText1,
+      keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (!RegExp(
-                r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-            .hasMatch(value)) {
+        if (value.isEmpty ||
+            !EmailValidator.validate(value)) {
           return 'Please enter a valid email'.tr();
         }
         return null;

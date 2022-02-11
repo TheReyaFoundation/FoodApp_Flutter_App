@@ -76,7 +76,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     } else {
       setState(() {
         _loading = false;
-        _message = 'Something went wrong, please try again';
+        _message = 'Wrong Order ID, Please enter correct ID';
       });
     }
   }
@@ -109,7 +109,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     } else {
       setState(() {
         _loading = false;
-        _message = 'Something went wrong, please try again';
+        _message = 'Wrong Order ID, Please enter correct ID';
       });
     }
   }

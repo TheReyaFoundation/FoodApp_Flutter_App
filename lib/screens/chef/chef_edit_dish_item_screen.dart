@@ -54,6 +54,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
 
+
   @override
   void initState() {
     super.initState();
@@ -71,6 +72,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     _isGlobalSelected = dish.servingArea == 'global' ? true : false;
     _isHomeDelivery = dish.isHomeDelivery == 'false' ? 'false' : 'true';
     _getUserData();
+    servingCount = dish.servingCount;
   }
 
   final _updateDishFormKey = GlobalKey<FormState>();
@@ -110,6 +112,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime selectedOrderCloseTime;
   DateTime selectedSupplyStartTime;
+  int servingCount;
 
   void _getUserData() async {
     setState(() => _loading = true);
@@ -145,7 +148,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     if (_globalServeCount == null) {
       _globalServeCount = 0;
     }
-    return _localServeCount + _globalServeCount + dish.servingCount;
+    return _localServeCount + _globalServeCount;
   }
 
   //pick gallery image
@@ -385,6 +388,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
+          servingCount = 0;
           _isLocalSelected = true;
           _localServeCount = int.tryParse(value);
         });
@@ -424,6 +428,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
         setState(() {
+          servingCount = 0;
           _isGlobalSelected = true;
           _globalServeCount = int.tryParse(value);
         });
@@ -1046,7 +1051,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     ),
                     SizedBox(height: 30.0),
                     Text(
-                      'Total Serving Count: ${_calculateTotal()}',
+                      'Total Serving Count: ${ servingCount + _calculateTotal()}',
                       style: theme.textTheme.bodyText1,
                     ),
                     SizedBox(height: 20.0),

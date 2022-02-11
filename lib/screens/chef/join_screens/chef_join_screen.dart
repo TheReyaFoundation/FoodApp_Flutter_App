@@ -74,9 +74,9 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
               'Join As Chef',
             ).tr(),
             bottom: TabBar(
-              onTap: (index) {
-                _tabController.index = _tabController.previousIndex;
-              },
+              // onTap: (index) {
+              //   _tabController.index = _tabController.previousIndex;
+              // },
               controller: _tabController,
               isScrollable: true,
               tabs: List<StepTab>.generate(ChefJoinTabs().tabs.length, (index) {

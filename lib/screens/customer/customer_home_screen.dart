@@ -33,48 +33,70 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
   bool _isOnlyVeg = false;
   bool isRefresh = false;
   bool _isDeliveryOnly = false;
-  final Permission _permission = Permission.location;
-  bool _checkingPermission = false;
-  bool _locationDenied = false;
+  // final Permission _permission = Permission.location;
+  // bool _checkingPermission = false;
+  // bool _locationDenied = false;
+  // bool _callLocationFunction = false;
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance.addObserver(this);
+  //   WidgetsBinding.instance.addTimingsCallback((timings) async {
+  //     await Permission.location.status.asStream().listen((event) {
+  //       print("event=================$event");
+  //     });
+  //   });
+  //   Permission _permission = Permission.location;
+  //   _checkPermission(_permission);
+  // }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    super.didChangeAppLifecycleState(state);
-    if (state == AppLifecycleState.resumed && !_checkingPermission) {
-      _checkingPermission = true;
-      _checkPermission(_permission);
-    }else if(state == AppLifecycleState.paused){
-      _checkingPermission = false;
-    }
-  }
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   super.didChangeAppLifecycleState(state);
+  //   if (state == AppLifecycleState.resumed) {
+  //     // _locationDenied = false;
+  //     // _callLocationFunction = true;
+  //     // Permission _permission = Permission.location;
+  //     // _checkPermission(_permission);
+  //     context.read<GlobalDishProvider>().refresh();
+  //     _isOnlyVeg = false;
+  //     _isDeliveryOnly = false;
+  //   }
+  // }
 
-  Future<void> _checkPermission(Permission permission) async {
-    final status = await permission.request();
-    if (status == PermissionStatus.granted) {
-      print('Permission granted');
-      setState(() {
-        _locationDenied = false;
-        context.read<GlobalDishProvider>().refresh();
-        _isOnlyVeg = false;
-        _isDeliveryOnly = false;
-      });
-    } else if (status == PermissionStatus.denied) {
-      print('Permission denied. Show a dialog and again ask for the permission');
-      await Permission.location.request();
-    } else if (status == PermissionStatus.permanentlyDenied) {
-      print('Take the user to the settings page.');
-      setState(() {
-        _locationDenied = true;
-      });
-      showLocationPermissionDeniedDialog();
-    }
-  }
+  // Future<void> _checkPermission(Permission permission) async {
+  //   try{
+  //     final status = await permission.status;
+  //     print("permission status $status");
+  //     if(status == PermissionStatus.granted){
+  //       _locationDenied = false;
+  //       setState(() {});
+  //     }else{
+  //       _locationDenied = true;
+  //       setState(() {});
+  //     }
+      // if (status == PermissionStatus.granted) {
+      //   print('Permission granted');
+      //   setState(() {
+      //     _locationDenied = false;
+      //     context.read<GlobalDishProvider>().refresh();
+      //     _isOnlyVeg = false;
+      //     _isDeliveryOnly = false;
+      //   });
+      // } else if (status == PermissionStatus.denied) {
+      //   print('Permission denied. Show a dialog and again ask for the permission');
+      //   await Permission.location.request();
+      // } else if (status == PermissionStatus.permanentlyDenied) {
+      //   print('Take the user to the settings page.');
+      //   setState(() {
+      //     _locationDenied = true;
+      //   });
+      // }
+  //   }catch(e){
+  //     print("exception occurred in location home");
+  //   }
+  // }
 
   void _toggleKMSlider() {
     if (_showKMSlider == true) {
@@ -110,7 +132,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
   @override
   void dispose() {
     _refreshController.dispose();
-    WidgetsBinding.instance.removeObserver(this);
+    // WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -123,6 +145,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
       notificationToken.initialize(context, customerData);
     }
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
+    // if(globalDishProvider.dishList.isEmpty && !_callLocationFunction){
+    //   Permission _permission = Permission.location;
+    //   print("calling check permission");
+    //   _checkPermission(_permission);
+    // }
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -173,7 +200,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                     controller: _refreshController,
                     enablePullDown: true,
                     onRefresh: () {
-                      _locationDenied = false;
+                      // _locationDenied = false;
+                      // Permission _permission = Permission.location;
+                      // _checkPermission(_permission);
+                      // _callLocationFunction = true;
                       context.read<GlobalDishProvider>().refresh();
                       _isOnlyVeg = false;
                       _isDeliveryOnly = false;
@@ -356,8 +386,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                                 ],
                                               );
                                             }),
-                                          )
-                                        : _locationDenied ? Center(child: Text("Location Denied Please go to settings and allow location Permissions and refresh screen to continue")) : Center(
+                                          ) :
+                                    Center(
                                             child: Padding(
                                               padding: const EdgeInsets.only(
                                                   top: 50.0),

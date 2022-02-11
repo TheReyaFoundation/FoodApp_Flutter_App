@@ -1,3 +1,4 @@
+import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:foodapp_master/components/large_button.dart';
 import 'package:foodapp_master/models/user_model.dart';
@@ -71,10 +72,10 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
     return TextFormField(
       initialValue: widget.userData.email,
       style: theme.textTheme.bodyText1,
+      keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (!RegExp(
-                r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-            .hasMatch(value)) {
+        if (value.isEmpty ||
+            !EmailValidator.validate(value)) {
           return 'Please enter a valid email';
         }
         return null;
