@@ -53,11 +53,11 @@ class _ImageSliderState extends State<ImageSlider> {
                       itemBuilder: (context, int index) {
                         return GestureDetector(
                           onTap: (){
-                            _launchWebsite();
-                            // Navigator.push(
-                            //     context,
-                            //     MaterialPageRoute(
-                            //         builder: (context) => WebViewScreen(pageTitle: "FAC Kitchen",url: "https://fackitchen.com/",)));
+                            // _launchWebsite();
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => WebViewScreen(pageTitle: "FAC Kitchen",url: "https://fackitchen.com/",)));
                           },
                           child: Container(
                             child: Image.asset(
