@@ -41,14 +41,16 @@ class _WebViewScreenState extends State<WebViewScreen> {
                   // LaunchApp.openApp(androidPackageName: 'com.android.vending',);
                   try {
                     print("==============try");
-                    launch("market://details?id=" + "com.fac1world.foodapp");
+                    // launch("market://details?id=" + "com.fac1world.foodapp");
+                    launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
                   } on PlatformException catch(e) {
                     print("==============onplatformException");
                     launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
-                  } finally {
-                    print("==================finally");
-                    launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
                   }
+                  // finally {
+                  //   print("==================finally");
+                  //   launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
+                  // }
                   return NavigationDecision.prevent;
                 }
               }
