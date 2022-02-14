@@ -9,6 +9,7 @@ import 'package:foodapp_master/components/option_text_link.dart';
 import 'package:foodapp_master/models/user_model.dart';
 import 'package:foodapp_master/providers/customer_data_provider.dart';
 import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
+import 'package:foodapp_master/screens/customer/customer_update_basic_form.dart';
 import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
 import 'package:foodapp_master/screens/onboarding_help.dart';
 import 'package:foodapp_master/services/user_data.dart';
@@ -30,6 +31,7 @@ class CustomerMoreScreen extends StatefulWidget {
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   bool _loading = false;
+  User user;
 
   void _sendInvite(String referralCode) {
     Share.share(
@@ -185,7 +187,44 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               : SpinKitThreeBounce(
                                   color: Colors.white,
                                   size: 30.0,
+                                ),
+                          SizedBox(height: 5.0),
+                          InkWell(
+                            onTap: () async {
+                              user = User.fromJson(_userData);
+                              bool updateUser = await Navigator.push(
+                                (context),
+                                MaterialPageRoute(
+                                  builder: (context) {
+                                    return CustomerUpdateBasicForm(
+                                      userData: user,
+                                    );
+                                  },
+                                ),
+                              );
+                              if (updateUser == true) {
+                                context.read<CustomerDataProvider>().getUserData();
+                              }
+                            },
+                            child: Row(
+                              children: [
+                                Text(
+                                  'EDIT PROFILE'.tr(),
+                                  style: theme.textTheme.headline3
+                                      .copyWith(color: Colors.white),
+                                ),
+                                SizedBox(width: 5.0),
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 5.0),
+                                  child: Icon(
+                                    Icons.arrow_forward_ios,
+                                    size: 12.0,
+                                    color: Colors.white,
+                                  ),
                                 )
+                              ],
+                            ),
+                          ),
                         ],
                       )
                     ],
