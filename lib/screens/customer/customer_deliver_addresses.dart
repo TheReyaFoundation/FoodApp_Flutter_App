@@ -27,24 +27,57 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
     if (newAddress.address != '') {
       if (customerData['deliveryAddresses'] != null &&
           customerData['deliveryAddresses'] != []) {
+        //2nd time add address case
         List<Map> oldDeliveryAddressList = [];
-        for (Map address in customerData['deliveryAddresses']) {
-          address['isDefault'] = 'false';
-          oldDeliveryAddressList.add(address);
+        List<String> oldDeliveryAddressListOfStrings = [];
+        for(Map address in customerData['deliveryAddresses']){
+          var str = address['address'].toString().replaceAll(" ","");
+          str = str.toString().replaceAll(",", "");
+          str = str.toUpperCase();
+          oldDeliveryAddressListOfStrings.add(str);
         }
+        print("oldDeliveryAddressListOfStrings $oldDeliveryAddressListOfStrings");
+        var address = newAddress.address.replaceAll(" ","");
+        address = address.replaceAll(",", "");
+        address = address.toUpperCase();
+        print("address without comma and spaces $address");
 
-        Map newPickedAddress = {
-          'address': newAddress.address,
-          'isDefault': 'true',
-          'geoCode': {
-            'lat': newAddress.lat,
-            'long': newAddress.long,
-          },
-          'createdOn': DateTime.now().toIso8601String()
-        };
-        addressList.add(newPickedAddress);
-        addressList = addressList + oldDeliveryAddressList;
-      } else {
+        if(!oldDeliveryAddressListOfStrings.contains(address)){
+          for (Map address in customerData['deliveryAddresses']) {
+            address['isDefault'] = 'false';
+            oldDeliveryAddressList.add(address);
+          }
+
+          Map newPickedAddress = {
+            'address': newAddress.address,
+            'isDefault': 'true',
+            'geoCode': {
+              'lat': newAddress.lat,
+              'long': newAddress.long,
+            },
+            'createdOn': DateTime.now().toIso8601String()
+          };
+          addressList.add(newPickedAddress);
+          addressList = addressList + oldDeliveryAddressList;
+          setState(() {
+            _loading = true;
+          });
+          bool addAddress = await UserAccount()
+              .addDeliveryAddress(addressList: addressList, userId: customerId);
+          setState(() {
+            _loading = false;
+          });
+          if (addAddress) {
+            Toast.show('Address was added successfully', context,
+                duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+            customerProvider.getUserData();
+          }
+        }else{
+          Toast.show('Duplicate Address', context,
+              duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+          customerProvider.getUserData();
+        }
+      } else {//first time address add case
         addressList = [
           {
             'address': newAddress.address,
@@ -56,22 +89,22 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
             'createdOn': DateTime.now().toIso8601String()
           }
         ];
+        setState(() {
+          _loading = true;
+        });
+        bool addAddress = await UserAccount()
+            .addDeliveryAddress(addressList: addressList, userId: customerId);
+        setState(() {
+          _loading = false;
+        });
+        if (addAddress) {
+          Toast.show('Address was added successfully', context,
+              duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+          customerProvider.getUserData();
+        }
       }
-      setState(() {
-        _loading = true;
-      });
-      bool addAddress = await UserAccount()
-          .addDeliveryAddress(addressList: addressList, userId: customerId);
-      setState(() {
-        _loading = false;
-      });
-      if (addAddress) {
-        Toast.show('Address was added successfully', context,
-            duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
-        customerProvider.getUserData();
-      }
-    }
-  }
+    } //if newAddress.address != '' end bracket
+  }//function end bracket
 
   void _deleteAddress(CustomerDataProvider customerProvider, int index) async {
     String customerId = PreferenceUtils.getString('customerId');

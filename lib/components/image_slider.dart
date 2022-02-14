@@ -13,7 +13,7 @@ class ImageSlider extends StatefulWidget {
 class _ImageSliderState extends State<ImageSlider> {
   List<String> _images = [
     'assets/images/home_banner_1.jpg',
-    'assets/images/home_banner_2.jpg',
+    // 'assets/images/home_banner_2.jpg',
   ];
 
   PageController _sliderController = PageController();
