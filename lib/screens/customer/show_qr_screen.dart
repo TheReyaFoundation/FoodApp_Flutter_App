@@ -73,7 +73,15 @@ class ShowQRScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(height: 30.0),
-                  Text(
+                  (status == "COD") ? Text(
+                    'Show this code while\n taking up your order'
+                        .toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 15.0,
+                        fontFamily: 'Calibre',
+                        fontWeight: FontWeight.w500),
+                  ).tr() :Text(
                     'Show this code while\n picking up your order'
                         .toUpperCase(),
                     textAlign: TextAlign.center,
@@ -154,7 +162,7 @@ class ShowQRScreen extends StatelessWidget {
                                                 status: status,
                                                 showStatus: false,
                                               ),
-                                              IconButton(
+                                              (status == "COD") ? Container() : IconButton(
                                                 icon: FaIcon(
                                                   FontAwesomeIcons.directions,
                                                   color: kCustomerPrimaryColor,
