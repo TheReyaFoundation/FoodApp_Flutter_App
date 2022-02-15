@@ -30,12 +30,66 @@ class _KitchenScreenState extends State<KitchenScreen> {
   String _profileImageUrl;
   LocationData userLatLong;
   bool isRefresh = false;
+  OverlayEntry _popupDialog;
+
   @override
   void initState() {
     _getChefData();
     _fetchDishes();
     super.initState();
   }
+
+  OverlayEntry _createPopupDialog(String url,String username) {
+    return OverlayEntry(
+      builder: (context) => AnimatedDialog(
+        child: _createPopupContent(url,username),
+      ),
+    );
+  }
+
+  Widget _createPopupContent(String url,String username) => Container(
+    padding: EdgeInsets.symmetric(horizontal: 16.0),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(16.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _createPhotoTitle(username),
+          CachedNetworkImage(imageUrl: url, fit: BoxFit.fitWidth,),
+          // _createActionBar(),
+        ],
+      ),
+    ),
+  );
+
+  Widget _createPhotoTitle(String username) => Container(
+    padding: EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+    width: double.infinity,
+    color: Colors.grey,
+    child: Text('$username', style: TextStyle(color: Colors.white)),
+  );
+
+  Widget _createActionBar() => Container(
+    padding: EdgeInsets.symmetric(vertical: 5.0),
+    color: Theme.of(context).primaryColor,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Icon(
+          Icons.favorite_border,
+          color: Colors.white,
+        ),
+        Icon(
+          Icons.chat_bubble_outline,
+          color: Colors.white,
+        ),
+        Icon(
+          Icons.send,
+          color: Colors.white,
+        ),
+      ],
+    ),
+  );
 
   void _getChefData() async {
     setState(() => _loading = true);
@@ -131,14 +185,22 @@ class _KitchenScreenState extends State<KitchenScreen> {
               expandedHeight: pHeight * 0.35,
               flexibleSpace: FlexibleSpaceBar(
                 background: _profileImageUrl != null
-                    ? CachedNetworkImage(
-                        imageUrl: _profileImageUrl,
-                        fit: BoxFit.cover,
-                        useOldImageOnUrlChange: false,
-                        placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
-                      )
+                    ? GestureDetector(
+                  onLongPress: () {
+                    _popupDialog = _createPopupDialog(_profileImageUrl,camelize(_chefData['fullName']));
+                    Overlay.of(context).insert(_popupDialog);
+                  },
+                  // remove the OverlayEntry from Overlay, so it would be hidden
+                  onLongPressEnd: (details) => _popupDialog?.remove(),
+                      child: CachedNetworkImage(
+                          imageUrl: _profileImageUrl,
+                          fit: BoxFit.cover,
+                          useOldImageOnUrlChange: false,
+                          placeholder: (context, url) =>
+                              CircularProgressIndicator(),
+                          errorWidget: (context, url, error) => Icon(Icons.error),
+                        ),
+                    )
                     : Image.asset(
                         'assets/images/no-image.png',
                         fit: BoxFit.cover,
@@ -347,6 +409,51 @@ class CustomDivider extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.0),
       child: Divider(),
+    );
+  }
+}
+
+// This a widget to implement the image scale animation, and background grey out effect.
+class AnimatedDialog extends StatefulWidget {
+  const AnimatedDialog({Key key, this.child}) : super(key: key);
+
+  final Widget child;
+
+  @override
+  State<StatefulWidget> createState() => AnimatedDialogState();
+}
+
+class AnimatedDialogState extends State<AnimatedDialog> with SingleTickerProviderStateMixin {
+  AnimationController controller;
+  Animation<double> opacityAnimation;
+  Animation<double> scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
+    scaleAnimation = CurvedAnimation(parent: controller, curve: Curves.easeOutExpo);
+    opacityAnimation =
+        Tween<double>(begin: 0.0, end: 0.6).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutExpo));
+
+    controller.addListener(() => setState(() {}));
+    controller.forward();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.black.withOpacity(opacityAnimation.value),
+      child: Center(
+        child: FadeTransition(
+          opacity: scaleAnimation,
+          child: ScaleTransition(
+            scale: scaleAnimation,
+            child: widget.child,
+          ),
+        ),
+      ),
     );
   }
 }
