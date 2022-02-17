@@ -30,6 +30,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   List<String> _pickedDishes = [];
   List<DishModel> _dishesListForConfirmPickup = [];
   Map _products;
+  Map _tempProducts;
 
   initState() {
     super.initState();
@@ -83,18 +84,22 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
 
   //update order status picked/notPicked
   void updateOrder(orderId) async {
+    // _tempProducts = {};
     setState(() {
       _loading = true;
     });
     for (String dishId in _products.keys) {
+      print("_products $_products");
       if (_pickedDishes.contains(dishId)) {
         _products[dishId]["orderStatus"] = "picked";
+        // _tempProducts[dishId] = _products[dishId];
       } else {
         if (_products[dishId]["orderStatus"] != 'picked') {
           _products[dishId]["orderStatus"] = "notPicked";
         }
       }
     }
+    // print("temp products $_tempProducts");
     bool orderPicked =
         await Order().updateOrder(orderId, _products, orderStatus);
     if (orderPicked == true) {
@@ -109,7 +114,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     } else {
       setState(() {
         _loading = false;
-        _message = 'Wrong Order ID, Please enter correct ID';
+        _message = 'Something went wrong';
       });
     }
   }
