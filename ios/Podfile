@@ -43,7 +43,19 @@ post_install do |installer|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '9.0'
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
               '$(inherited)',
-              'PERMISSION_LOCATION=0'
+              'PERMISSION_LOCATION=1',
+               # dart: PermissionGroup.calendar
+              'PERMISSION_EVENTS=0',
+
+              # dart: PermissionGroup.mediaLibrary
+              'PERMISSION_MEDIA_LIBRARY=0',
+
+              # dart: PermissionGroup.contacts
+              'PERMISSION_CONTACTS=0',
+
+              # dart: PermissionGroup.sensors
+              'PERMISSION_SENSORS=0',
+
       ]
     end
   end
