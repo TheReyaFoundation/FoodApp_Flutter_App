@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/components/menu_item_details.dart';
-import 'package:strings/strings.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:strings/strings.dart';
+
+import '../../../models/dish_model.dart';
+import 'components/menu_item_details.dart';
 
 class ChefGlobalOrdersPage extends StatelessWidget {
   final List<DishModel> dishList;

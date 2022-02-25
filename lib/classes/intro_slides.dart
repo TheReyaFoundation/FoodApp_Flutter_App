@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
 
 class IntroSlide extends StatelessWidget {
   IntroSlide({this.title, this.imagePath, this.description});

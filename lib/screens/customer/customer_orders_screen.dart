@@ -1,14 +1,15 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/order_model.dart';
-import 'package:foodapp_master/providers/customer_orders_provider.dart';
-import 'package:foodapp_master/screens/customer/show_qr_screen.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+import '../../components/small_chip.dart';
+import '../../models/order_model.dart';
+import '../../providers/customer_orders_provider.dart';
+import '../../utilities/constants.dart';
+import 'show_qr_screen.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
   final refreshController = RefreshController();

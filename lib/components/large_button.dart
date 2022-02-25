@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 
 class LargeButton extends StatelessWidget {
   LargeButton({

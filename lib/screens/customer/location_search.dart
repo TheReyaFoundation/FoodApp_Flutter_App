@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../services/locationHelper.dart';
 
 class LocationSearch extends SearchDelegate {
   String location = '';

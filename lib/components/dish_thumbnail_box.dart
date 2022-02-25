@@ -2,10 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../services/network_helper.dart';
+import '../services/provide_image.dart';
 
 class DishThumbnailBox extends StatefulWidget {
   const DishThumbnailBox({

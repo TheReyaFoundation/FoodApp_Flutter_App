@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+
+import '../utilities/constants.dart';
 
 class LoginScreenHeader extends StatelessWidget {
   LoginScreenHeader({@required this.joinAs});

@@ -1,12 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/referred_user_card.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
-import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
-import 'package:foodapp_master/services/referral.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/services/user_data.dart';
+
+import '../models/user_model.dart';
+import '../screens/chef/update_screens/chef_edit_profile_screen.dart';
+import '../screens/customer/update_bank_details_screen.dart';
+import '../services/referral.dart';
+import '../services/user_data.dart';
+import 'referred_user_card.dart';
 
 class ReferralEarningCard extends StatefulWidget {
   ReferralEarningCard({@required this.userType, @required this.userData});

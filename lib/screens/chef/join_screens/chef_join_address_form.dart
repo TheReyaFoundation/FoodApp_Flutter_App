@@ -1,24 +1,24 @@
 import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/main.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/providers/country_data_provider.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:google_map_location_picker/google_map_location_picker.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:toast/toast.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:location/location.dart' as gps;
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:toast/toast.dart';
+
+import '../../../components/large_button.dart';
+import '../../../components/show_message.dart';
+import '../../../main.dart';
+import '../../../models/country_data_model.dart';
+import '../../../models/user_model.dart';
+import '../../../providers/country_data_provider.dart';
+import '../../../services/locationHelper.dart';
+import '../../../services/user_account.dart';
+import '../../../services/user_data.dart';
+import '../../../utilities/input_decoration_style.dart';
+import '../../../utilities/shared_pref/shared_pref_util.dart';
+import '../chef_main_screen.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
   ChefJoinAddressForm(

@@ -1,21 +1,22 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/image_slider.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/chef_global_orders_page.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/chef_local_orders_page.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/components/toggle_order_page.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+import '../../../components/image_slider.dart';
+import '../../../models/dish_model.dart';
+import '../../../providers/chef_data_provider.dart';
+import '../../../services/dish.dart';
+import '../../../services/notification_token.dart';
 import '../../../utilities/shared_pref/shared_pref_util.dart';
 import '../order_pickup_screen.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/screens/chef/orders_list_screen/chef_orders_list.dart';
-import 'package:provider/provider.dart';
+import '../orders_list_screen/chef_orders_list.dart';
+import 'chef_global_orders_page.dart';
+import 'chef_local_orders_page.dart';
+import 'components/toggle_order_page.dart';
 
 class ChefOrdersScreen extends StatefulWidget {
   @override

@@ -1,9 +1,11 @@
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/models/ImageLibraryModel.dart';
-import 'package:http/http.dart' as http;
-import 'network_helper.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../models/ImageLibraryModel.dart';
+import '../utilities/constants.dart';
+import '../utilities/shared_pref/shared_pref_util.dart';
+import 'network_helper.dart';
 
 class ImageLibrary {
   static Future<ImageLibraryModel> fetchImages({String searchString}) async {

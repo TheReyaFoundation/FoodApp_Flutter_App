@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/chef_earning_referral_earning_toggle.dart';
-import 'package:foodapp_master/components/referral_earning_card.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../components/referral_earning_card.dart';
+import '../../../providers/chef_data_provider.dart';
 import 'chef_local_dashboard_page.dart';
+import 'components/chef_earning_referral_earning_toggle.dart';
 
 class ChefDashboardPage extends StatelessWidget {
   @override

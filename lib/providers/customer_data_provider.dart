@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/services/user_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../services/user_data.dart';
 
 class CustomerDataProvider extends ChangeNotifier {
   CustomerDataProvider() {

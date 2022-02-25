@@ -1,28 +1,27 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/custom_card.dart';
-import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/components/option_text_link.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/screens/customer/customer_referral_earning_screen.dart';
-import 'package:foodapp_master/screens/customer/customer_update_basic_form.dart';
-import 'package:foodapp_master/screens/customer/update_bank_details_screen.dart';
-import 'package:foodapp_master/screens/onboarding_help.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:http/http.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:provider/provider.dart';
 import 'package:share/share.dart';
 import 'package:strings/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:provider/provider.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/screens/customer/customer_deliver_addresses.dart';
+
+import '../../components/custom_card.dart';
+import '../../components/language_dropdown.dart';
+import '../../components/option_text_link.dart';
+import '../../models/user_model.dart';
+import '../../providers/customer_data_provider.dart';
+import '../../services/user_data.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import '../onboarding_help.dart';
 import '../select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'customer_deliver_addresses.dart';
+import 'customer_referral_earning_screen.dart';
+import 'customer_update_basic_form.dart';
+import 'update_bank_details_screen.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
   @override

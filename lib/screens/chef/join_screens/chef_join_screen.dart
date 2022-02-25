@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/classes/steps_tab.dart';
-import 'package:foodapp_master/components/circle_tab_indicator.dart';
-import 'package:foodapp_master/screens/chef/join_screens/chef_join_basic_form.dart';
-import 'package:foodapp_master/screens/chef/join_screens/chef_join_tabs.dart';
-import 'package:foodapp_master/screens/chef/join_screens/chef_join_address_form.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+
+import '../../../classes/steps_tab.dart';
+import '../../../components/circle_tab_indicator.dart';
+import 'chef_join_address_form.dart';
+import 'chef_join_basic_form.dart';
+import 'chef_join_tabs.dart';
 
 class ChefJoinScreen extends StatefulWidget {
   ChefJoinScreen(

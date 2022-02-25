@@ -1,5 +1,6 @@
-import 'package:foodapp_master/classes/steps_tab.dart';
 import 'package:easy_localization/easy_localization.dart';
+
+import '../../../classes/steps_tab.dart';
 
 class ChefJoinTabs {
   List<StepTab> tabs = [

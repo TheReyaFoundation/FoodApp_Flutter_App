@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
-import 'package:foodapp_master/models/order_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/order_model.dart';
+import '../utilities/constants.dart';
+import 'network_helper.dart';
 
 class Order {
   Future<Map> getOrderDetailForConsumer(String orderId) async {

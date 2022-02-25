@@ -1,23 +1,23 @@
-import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/providers/cart_data.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:provider/provider.dart';
-import 'screens/chef/orders_list_screen/chef_orders_list.dart';
-import 'screens/chef/order_pickup_screen.dart';
-import 'screens/select_role_screen/select_role_screen.dart';
-import 'screens/splash_screen/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:foodapp_master/services/local_notification.dart';
-import 'package:foodapp_master/providers/theme_color_provider.dart';
-import 'package:foodapp_master/screens/onboarding.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/screens/customer/customer_main_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:provider/provider.dart';
+
+import 'providers/cart_data.dart';
+import 'providers/gst_and_commission_provider.dart';
+import 'providers/theme_color_provider.dart';
+import 'screens/chef/chef_main_screen.dart';
+import 'screens/chef/order_pickup_screen.dart';
+import 'screens/chef/orders_list_screen/chef_orders_list.dart';
+import 'screens/customer/customer_main_screen.dart';
+import 'screens/onboarding.dart';
+import 'screens/select_role_screen/select_role_screen.dart';
+import 'screens/splash_screen/splash_screen.dart';
+import 'services/local_notification.dart';
+import 'utilities/constants.dart';
+import 'utilities/shared_pref/shared_pref_util.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();

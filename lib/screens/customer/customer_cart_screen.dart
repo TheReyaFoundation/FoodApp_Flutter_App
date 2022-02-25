@@ -1,27 +1,29 @@
 import 'dart:async';
+
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/customer_dish_item_card.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/global_dish_provider.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/screens/customer/customer_orders_screen.dart';
-import 'package:foodapp_master/services/payment.dart';
-import 'package:foodapp_master/providers/cart_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:latlong/latlong.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:toast/toast.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/utilities/address_pick_map.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:latlong/latlong.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+
+import '../../components/customer_dish_item_card.dart';
+import '../../components/large_button.dart';
+import '../../models/dish_model.dart';
+import '../../providers/cart_data.dart';
+import '../../providers/customer_data_provider.dart';
+import '../../providers/global_dish_provider.dart';
+import '../../providers/gst_and_commission_provider.dart';
+import '../../services/dish.dart';
+import '../../services/payment.dart';
+import '../../services/user_account.dart';
+import '../../utilities/address_pick_map.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import 'customer_orders_screen.dart';
 
 class CustomerCartScreen extends StatefulWidget {
   @override

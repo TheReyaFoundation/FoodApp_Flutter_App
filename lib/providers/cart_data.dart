@@ -1,7 +1,9 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/models/dish_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/dish_model.dart';
 
 class CartData extends ChangeNotifier {
 //saves items for short time

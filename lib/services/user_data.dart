@@ -1,10 +1,11 @@
 import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/user_model.dart';
+import '../utilities/constants.dart';
 import 'network_helper.dart';
 
 class UserData {

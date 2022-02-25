@@ -1,21 +1,21 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/components/veg_non_veg_icon.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:location/location.dart';
 import 'package:latlong/latlong.dart';
+import 'package:location/location.dart';
 import 'package:strings/strings.dart';
 
+import '../models/dish_model.dart';
+import '../screens/customer/customer_dish_detail_screen.dart';
+import '../services/user_data.dart';
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
 import 'order_time_left_text.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'small_chip.dart';
+import 'veg_non_veg_icon.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(

@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/components/menu_item_details.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:strings/strings.dart';
+import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:strings/strings.dart';
+
+import '../../../models/dish_model.dart';
+import 'components/menu_item_details.dart';
 
 class ChefLocalOrdersPage extends StatelessWidget {
   ChefLocalOrdersPage({@required this.dishList, this.onPullDown});

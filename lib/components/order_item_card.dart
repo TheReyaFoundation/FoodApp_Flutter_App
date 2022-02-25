@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 
+import '../models/country_data_model.dart';
+import '../models/dish_model.dart';
+import '../providers/gst_and_commission_provider.dart';
+import '../utilities/constants.dart';
 import 'dish_thumbnail_box.dart';
+import 'small_chip.dart';
 
 class OrderItemCard extends StatelessWidget {
   const OrderItemCard({

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/referral_earning_card.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../components/referral_earning_card.dart';
+import '../../providers/customer_data_provider.dart';
 
 class CustomerReferralEarningScreen extends StatefulWidget {
   CustomerReferralEarningScreen({@required this.customerData});

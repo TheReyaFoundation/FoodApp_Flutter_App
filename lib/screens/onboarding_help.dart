@@ -1,8 +1,9 @@
 import 'package:flutter/animation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/intro_slides.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
+import '../utilities/intro_slides.dart';
 
 class OnBoardingHelp extends StatefulWidget {
   OnBoardingHelp({this.role});

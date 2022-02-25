@@ -1,8 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
-import 'package:easy_localization/easy_localization.dart';
+
+import '../utilities/constants.dart';
 
 class SearchHeader extends StatefulWidget {
   SearchHeader(
@@ -91,7 +92,7 @@ class _SearchHeaderState extends State<SearchHeader> {
 
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.of(context).size;
+    // final Size screenSize = MediaQuery.of(context).size;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {

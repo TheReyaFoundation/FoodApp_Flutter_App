@@ -1,20 +1,18 @@
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/main.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/providers/country_data_provider.dart';
-
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../components/large_button.dart';
+import '../../components/show_message.dart';
+import '../../main.dart';
+import '../../models/country_data_model.dart';
+import '../../providers/country_data_provider.dart';
+import '../../services/user_account.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/input_decoration_style.dart';
 import 'customer_main_screen.dart';
 
 class CustomerJoinScreen extends StatefulWidget{

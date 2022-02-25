@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 
 class OptionTextLink extends StatelessWidget {
   OptionTextLink({@required this.text, @required this.onPressed});

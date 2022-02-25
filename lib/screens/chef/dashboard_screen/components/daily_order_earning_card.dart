@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/total_earning_card.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'dashboard_card.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../utilities/constants.dart';
+import 'dashboard_card.dart';
+import 'total_earning_card.dart';
 
 class DailyOrderEarningCard extends StatelessWidget {
   DailyOrderEarningCard({@required this.orders, @required this.earning});

@@ -1,14 +1,15 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/order_item_card.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/order.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/components/small_chip.dart';
+
+import '../../components/order_item_card.dart';
+import '../../components/small_chip.dart';
+import '../../models/dish_model.dart';
+import '../../services/dish.dart';
+import '../../services/order.dart';
+import '../../utilities/constants.dart';
 
 class ShowQRScreen extends StatelessWidget {
   final String userOrderId;

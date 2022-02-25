@@ -1,17 +1,18 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/all_order_earning_card.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/daily_order_earning_card.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/components/monthly_earning_card.dart';
-import 'package:foodapp_master/models/dashboard_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
-import 'package:foodapp_master/services/dashboard.dart';
-import 'package:foodapp_master/services/user_data.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../../../models/dashboard_model.dart';
+import '../../../models/user_model.dart';
+import '../../../providers/chef_data_provider.dart';
+import '../../../services/dashboard.dart';
+import '../../../services/user_data.dart';
+import '../update_screens/chef_edit_profile_screen.dart';
+import 'components/all_order_earning_card.dart';
+import 'components/daily_order_earning_card.dart';
+import 'components/monthly_earning_card.dart';
 
 class ChefLocalDashboardPage extends StatelessWidget {
   DateFormat formatDate = DateFormat('yyyy-MM-dd');

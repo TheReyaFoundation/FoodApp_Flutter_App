@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/screens/splash_screen/splash_screen_functions.dart';
 import 'package:upgrader/upgrader.dart';
+
+import 'splash_screen_functions.dart';
 
 class SplashScreen extends StatefulWidget {
   static String id = 'splash_screen';

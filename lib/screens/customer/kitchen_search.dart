@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:strings/strings.dart';
 
 class KitchenSearch extends SearchDelegate {
   KitchenSearch({this.chefs, this.userData});

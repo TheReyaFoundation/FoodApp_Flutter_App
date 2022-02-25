@@ -1,12 +1,9 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/geo_code_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart' as gps;
-import 'package:permission_handler/permission_handler.dart';
-import 'package:toast/toast.dart';
-import 'package:foodapp_master/main.dart';
+
+import 'network_helper.dart';
 
 // AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4
 class LocationHelper {

@@ -1,14 +1,15 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:provider/provider.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/utilities/address_pick_map.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:toast/toast.dart';
+import 'package:flutter/material.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import 'package:provider/provider.dart';
+import 'package:toast/toast.dart';
+
+import '../../components/small_chip.dart';
+import '../../providers/customer_data_provider.dart';
+import '../../services/user_account.dart';
+import '../../utilities/address_pick_map.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerDeliveryAddresses extends StatefulWidget {
   @override

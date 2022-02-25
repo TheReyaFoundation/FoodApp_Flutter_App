@@ -1,16 +1,18 @@
 import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/providers/chef_data_provider.dart';
-import 'package:foodapp_master/screens/chef/dashboard_screen/chef_dashboard_page.dart';
-import 'package:foodapp_master/screens/chef/more_screen/chef_more_screen.dart';
-import 'package:foodapp_master/components/my_flutter_app_icons.dart';
-import 'package:foodapp_master/screens/chef/orders_screen/chef_orders_screen.dart';
 import 'package:provider/provider.dart';
+
+import '../../components/my_flutter_app_icons.dart';
+import '../../providers/chef_data_provider.dart';
 import '../../utilities/shared_pref/shared_pref_util.dart';
 import '../select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/chef/my_kitchen_screen/chef_my_kitchen_screen.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'dashboard_screen/chef_dashboard_page.dart';
+import 'more_screen/chef_more_screen.dart';
+import 'my_kitchen_screen/chef_my_kitchen_screen.dart';
+import 'orders_screen/chef_orders_screen.dart';
 
 class ChefMainScreen extends StatefulWidget {
   static String id = 'chef_main_screen';

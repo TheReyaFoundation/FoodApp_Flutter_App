@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/classes/intro_slides.dart';
+
+import '../classes/intro_slides.dart';
 
 class OnBoardingSlides {
   List<Widget> slides = [

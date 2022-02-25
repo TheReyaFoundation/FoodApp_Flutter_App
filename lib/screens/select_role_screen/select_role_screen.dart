@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_functions.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'components/select_role_button.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:foodapp_master/providers/theme_color_provider.dart';
-import 'package:foodapp_master/screens/select_role_screen/components/custom_divider.dart';
+
+import '../../components/language_dropdown.dart';
+import '../../providers/theme_color_provider.dart';
+import 'components/custom_divider.dart';
+import 'components/select_role_button.dart';
+import 'select_role_functions.dart';
 
 class SelectRoleScreen extends StatelessWidget {
   static String id = 'select_role_screen';

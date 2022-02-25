@@ -1,15 +1,16 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/order_item_card.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/order.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:toast/toast.dart';
 import 'package:barcode_scan/barcode_scan.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:toast/toast.dart';
+
+import '../../components/large_button.dart';
+import '../../components/order_item_card.dart';
+import '../../components/show_message.dart';
+import '../../models/dish_model.dart';
+import '../../services/dish.dart';
+import '../../services/order.dart';
 
 class OrderPickupScreen extends StatefulWidget {
   static String id = 'order_pickup_screen';

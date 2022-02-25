@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/user_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/user_model.dart';
+import '../services/user_data.dart';
 
 class UserProvider extends ChangeNotifier {
   bool _loading = false;

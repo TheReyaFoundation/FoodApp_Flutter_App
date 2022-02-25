@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/name_avatar.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:strings/strings.dart';
+
+import '../utilities/constants.dart';
+import 'name_avatar.dart';
 
 class InvitedMemberCard extends StatelessWidget {
   InvitedMemberCard({@required this.name});

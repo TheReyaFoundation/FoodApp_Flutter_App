@@ -1,9 +1,10 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
+
+import '../utilities/constants.dart';
 
 class NetworkHelper {
   Future getData(url) async {

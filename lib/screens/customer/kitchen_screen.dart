@@ -1,16 +1,17 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/customer_dish_item_card.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/services/user_data.dart';
 import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:strings/strings.dart';
+
+import '../../components/customer_dish_item_card.dart';
+import '../../models/dish_model.dart';
+import '../../services/dish.dart';
+import '../../services/locationHelper.dart';
+import '../../services/provide_image.dart';
+import '../../services/user_data.dart';
 
 class KitchenScreen extends StatefulWidget {
   KitchenScreen({@required this.chefId, @required this.chefPhone});

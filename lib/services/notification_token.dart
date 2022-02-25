@@ -1,8 +1,9 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/dish_supply_alarm.dart';
+
+import 'dish_supply_alarm.dart';
+import 'user_account.dart';
 
 class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {

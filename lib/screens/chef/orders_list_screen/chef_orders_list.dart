@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/services.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/services/dashboard.dart';
-import 'package:toast/toast.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter/material.dart';
 import 'package:map_launcher/map_launcher.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/screens/chef/orders_list_screen/components/item_details.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../../components/small_chip.dart';
+import '../../../services/dashboard.dart';
+import '../../../utilities/constants.dart';
+import 'components/item_details.dart';
 
 class ChefOrdersList extends StatelessWidget {
   static String id = 'chef_orders_list';

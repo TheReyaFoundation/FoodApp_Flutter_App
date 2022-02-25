@@ -1,11 +1,12 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/dashboard_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/dashboard_model.dart';
+import '../utilities/constants.dart';
+import 'network_helper.dart';
 
 class Dashboard {
   Future<DashboardModel> getTodayDashboardData() async {

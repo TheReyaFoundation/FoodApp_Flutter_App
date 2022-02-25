@@ -1,5 +1,5 @@
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
+import '../models/country_data_model.dart';
+import '../services/locationHelper.dart';
 
 class CountryDataProvider {
   Future<CountryDataModel> getCountryData() async {

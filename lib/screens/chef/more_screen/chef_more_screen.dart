@@ -1,29 +1,30 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/custom_card.dart';
-import 'package:foodapp_master/components/language_dropdown.dart';
-import 'package:foodapp_master/components/option_text_link.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_invited_members_page.dart';
-import 'package:foodapp_master/screens/chef/update_screens/chef_edit_profile_screen.dart';
-import 'package:foodapp_master/screens/onboarding_help.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:share/share.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:google_map_location_picker/google_map_location_picker.dart';
 import 'package:strings/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../../../components/custom_card.dart';
+import '../../../components/language_dropdown.dart';
+import '../../../components/option_text_link.dart';
+import '../../../components/small_chip.dart';
+import '../../../models/user_model.dart';
+import '../../../services/provide_image.dart';
+import '../../../services/user_account.dart';
+import '../../../services/user_data.dart';
+import '../../../utilities/constants.dart';
+import '../../onboarding_help.dart';
 import '../../select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/screens/chef/more_screen/components/confirm_address_dialogue.dart';
+import '../chef_invited_members_page.dart';
+import '../update_screens/chef_edit_profile_screen.dart';
+import 'components/confirm_address_dialogue.dart';
 
 class ChefMoreScreen extends StatefulWidget {
   @override

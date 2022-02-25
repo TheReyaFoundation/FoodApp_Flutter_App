@@ -1,18 +1,18 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/services/otp.dart';
-import 'package:foodapp_master/screens/otp_screen/otp_screen.dart';
-import 'package:foodapp_master/components/login_screen_header.dart';
-import 'package:foodapp_master/utilities/country_phone_codes.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
 import 'package:sms_autofill/sms_autofill.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/classes/custom_snack_bar.dart';
+
+import '../classes/custom_snack_bar.dart';
+import '../components/large_button.dart';
+import '../components/login_screen_header.dart';
+import '../components/show_message.dart';
+import '../services/otp.dart';
+import '../utilities/shared_pref/shared_pref_util.dart';
+import 'otp_screen/otp_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   LoginScreen({@required this.role});

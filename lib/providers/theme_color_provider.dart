@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
 
 class ThemeColorProvider extends ChangeNotifier {
   Color _primaryColor = kCustomerPrimaryColor;

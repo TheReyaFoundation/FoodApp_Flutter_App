@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
 
 class DishRatingIconText extends StatelessWidget {
   const DishRatingIconText({

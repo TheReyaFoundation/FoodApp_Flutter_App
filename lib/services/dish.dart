@@ -1,13 +1,14 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:foodapp_master/services/dish_supply_alarm.dart';
+
+import '../models/dish_model.dart';
+import '../utilities/constants.dart';
+import 'dish_supply_alarm.dart';
+import 'network_helper.dart';
 
 class Dish {
   Future<DishModel> addDish({postBody}) async {

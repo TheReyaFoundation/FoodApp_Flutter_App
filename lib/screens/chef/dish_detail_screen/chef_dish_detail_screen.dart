@@ -1,13 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/veg_non_veg_icon.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/screens/chef/chef_edit_dish_item_screen.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/screens/chef/dish_detail_screen/components/image_slider.dart';
-import 'package:foodapp_master/screens/chef/dish_detail_screen/components/icon_text_data_card.dart';
 import 'package:strings/strings.dart';
+
+import '../../../components/large_button.dart';
+import '../../../components/veg_non_veg_icon.dart';
+import '../../../models/dish_model.dart';
+import '../../../services/dish.dart';
+import '../chef_edit_dish_item_screen.dart';
+import 'components/icon_text_data_card.dart';
+import 'components/image_slider.dart';
 
 // ignore: must_be_immutable
 class ChefDishDetailScreen extends StatefulWidget {

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/onboarding.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import '../onboarding.dart';
+import '../select_role_screen/select_role_screen.dart';
 
 void loadNextScreen(context) async {
   bool hasOnBoardingSeen = await _hasSeenOnBoarding();

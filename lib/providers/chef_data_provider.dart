@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
+import '../services/user_data.dart';
+import '../utilities/shared_pref/shared_pref_util.dart';
 
 class ChefDataProvider extends ChangeNotifier {
   ChefDataProvider() {

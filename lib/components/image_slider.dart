@@ -1,9 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/screens/web_view.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../screens/web_view.dart';
+import '../utilities/constants.dart';
 
 class ImageSlider extends StatefulWidget {
   @override
@@ -32,7 +32,7 @@ class _ImageSliderState extends State<ImageSlider> {
 
   @override
   Widget build(BuildContext context) {
-    final pWidth = MediaQuery.of(context).size.width;
+    // final pWidth = MediaQuery.of(context).size.width;
     final Size screenSize = MediaQuery.of(context).size;
     if (!_hidden) {
       return Container(

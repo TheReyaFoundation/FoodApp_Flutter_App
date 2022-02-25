@@ -1,14 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/user_account.dart';
-import 'package:foodapp_master/utilities/banks.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/input_decoration_style.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:toast/toast.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../../components/large_button.dart';
+import '../../components/show_message.dart';
+import '../../services/user_account.dart';
+import '../../utilities/banks.dart';
+import '../../utilities/input_decoration_style.dart';
 
 class UpdateBankDetailsScreen extends StatefulWidget {
   UpdateBankDetailsScreen({this.userData});

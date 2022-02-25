@@ -1,20 +1,21 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/screens/chef/chef_main_screen.dart';
-import 'package:foodapp_master/services/auth.dart';
-import 'package:foodapp_master/services/otp.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:sms_autofill/sms_autofill.dart';
-import 'package:foodapp_master/screens/chef/join_screens/chef_join_screen.dart';
+
+import '../../components/large_button.dart';
+import '../../components/show_message.dart';
+import '../../models/user_model.dart';
+import '../../services/auth.dart';
+import '../../services/otp.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import '../chef/chef_main_screen.dart';
+import '../chef/join_screens/chef_join_screen.dart';
 import '../customer/customer_join_screen.dart';
 import '../customer/customer_main_screen.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import '../select_role_screen/select_role_screen.dart';
 
 class OTPScreen extends StatefulWidget {
   OTPScreen({@required this.phoneNumber, @required this.role});

@@ -1,22 +1,22 @@
 import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/customer_dish_item_card.dart';
-import 'package:foodapp_master/components/dish_search_header.dart';
-import 'package:foodapp_master/components/image_slider.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/providers/global_dish_provider.dart';
-import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
-import 'location_search.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:foodapp_master/utilities/shared_pref/shared_pref_util.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:foodapp_master/main.dart';
+
+import '../../components/customer_dish_item_card.dart';
+import '../../components/dish_search_header.dart';
+import '../../components/image_slider.dart';
+import '../../providers/customer_data_provider.dart';
+import '../../providers/global_dish_provider.dart';
+import '../../services/notification_token.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import 'location_search.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   @override

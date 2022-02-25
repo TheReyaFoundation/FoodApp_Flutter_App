@@ -1,9 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/cart_data.dart';
 import 'package:provider/provider.dart';
 import 'package:toast/toast.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../models/dish_model.dart';
+import '../providers/cart_data.dart';
 
 class OrderCountButton extends StatefulWidget {
   OrderCountButton({@required this.dish});

@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/main.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:location/location.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/dish_model.dart';
+import '../services/dish.dart';
+import '../services/locationHelper.dart';
 
 class GlobalDishProvider extends ChangeNotifier {
   GlobalDishProvider() {

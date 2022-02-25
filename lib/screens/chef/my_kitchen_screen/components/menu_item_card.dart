@@ -1,15 +1,11 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/order_time_left_text.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:intl/intl.dart';
 import 'package:strings/strings.dart';
 
 import '../../../../components/dish_thumbnail_box.dart';
+import '../../../../components/order_time_left_text.dart';
+import '../../../../components/small_chip.dart';
+import '../../../../models/dish_model.dart';
 
 class MenuItemCard extends StatelessWidget {
   MenuItemCard({

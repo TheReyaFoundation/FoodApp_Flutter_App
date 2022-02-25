@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 
 class NameAvatar extends StatelessWidget {
   const NameAvatar({Key key, @required this.name, @required this.color})
