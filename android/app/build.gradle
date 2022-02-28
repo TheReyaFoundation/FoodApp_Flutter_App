@@ -87,6 +87,13 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:26.1.0')
     implementation 'com.google.firebase:firebase-analytics'
     implementation 'com.google.firebase:firebase-messaging'
-//    implementation 'com.google.android.gms:play-services-location:18.0.0'
+    constraints {
+        implementation('com.google.android.gms:play-services-location') {
+            version {
+            strictly "16.0.0"
+            }
+            because 'location: 3.2.4 does not specify version & google.bintray.com answers 502 Bad Gateway'
+    }
+  }//    implementation 'com.google.android.gms:play-services-location:18.0.0'
 }
 
