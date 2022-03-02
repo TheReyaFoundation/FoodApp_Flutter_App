@@ -11,7 +11,7 @@ class Otp {
   final String appSignature;
 
   Future<String> sendOtp() async {
-    print(phoneNumber);
+    // print(phoneNumber);
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/send_otp';
     Map postBody = {

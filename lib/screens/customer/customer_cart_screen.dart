@@ -121,7 +121,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         _razorpay.open(options);
       }
     } catch (e) {
-      print(e);
+      // print(e);
     }
   }
 

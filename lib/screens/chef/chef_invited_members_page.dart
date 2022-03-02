@@ -32,7 +32,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                 if (snapshot.data != null) {
                   if (snapshot.data.length > 0) {
                     var filteredMembers = snapshot.data;
-                    print(filteredMembers);
+                    // print(filteredMembers);
                     return Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Column(

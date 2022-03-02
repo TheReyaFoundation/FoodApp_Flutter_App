@@ -232,7 +232,7 @@ class CartData extends ChangeNotifier {
           jsonDecode(prefs.getString('deliveryAddressData'));
       _deliveryAddressData = savedDeliveryAddressData;
     } else {
-      print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
+      // print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
     }
     notifyListeners();
   }

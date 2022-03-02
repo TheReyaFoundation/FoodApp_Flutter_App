@@ -183,7 +183,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         _getImageUrl();
       }
     } catch (e) {
-      print(e);
+      // print(e);
     }
   }
 
@@ -209,7 +209,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         _getImageUrl();
       }
     } catch (e) {
-      print(e);
+      // print(e);
     }
   }
 
@@ -1013,7 +1013,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   });
                 } else {
                   setState(() => _loading = false);
-                  print('Something went wrong');
+                  // print('Something went wrong');
                 }
               }
               if (_isGlobalSelected) {
@@ -1028,10 +1028,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   });
                 } else {
                   setState(() => _loading = false);
-                  print('Something went wrong');
+                  // print('Something went wrong');
                 }
               }
-              print(addedDishes);
+              // print(addedDishes);
               Navigator.pop(context, addedDishes);
             }
           }

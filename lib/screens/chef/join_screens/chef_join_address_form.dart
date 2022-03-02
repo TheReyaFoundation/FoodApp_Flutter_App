@@ -57,7 +57,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       _loading = true;
     });
     var addressData = await LocationHelper().fetchAddressFromGeoCodeForJoin();
-    print("addressData $addressData");
+    // print("addressData $addressData");
     if (addressData != null) {
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'route') {
@@ -94,12 +94,12 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   // this will fetch address with pin code and fill the form
   void _fetchAddressWithPinCode() async {
     var addressData = await LocationHelper().fetchAddressWithPin(_pinCode);
-    print(addressData);
+    // print(addressData);
     if (addressData != null) {
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'administrative_area_level_1') {
           setState(() {
-            print("item['long_name'] ${item['long_name']}");
+            // print("item['long_name'] ${item['long_name']}");
             _stateInput.text = item['long_name'];
           });
         }
@@ -185,7 +185,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       ),
       onChanged: (value) {
         setState(() {
-          print("value.length $value}");
+          // print("value.length $value}");
           if(value.length == 6) {
             _fetchAddressWithPinCode();
             _pinCode = value;
@@ -333,7 +333,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';
       });
-      print('Something went wrong, please try again');
+      // print('Something went wrong, please try again');
     }
   }
 

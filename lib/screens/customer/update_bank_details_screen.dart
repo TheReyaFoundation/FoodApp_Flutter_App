@@ -41,7 +41,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   }
 
   Widget _buildSelectBankInput(ThemeData theme) {
-    print("mapdata ${widget.userData}");
+    // print("mapdata ${widget.userData}");
     return ButtonTheme(
       child: DropdownButton(
         hint: Text('Select Bank'),
@@ -56,7 +56,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         onChanged: (value) {
           setState(() {
             _bankName = value;
-            print(_bankName);
+            // print(_bankName);
           });
         },
         items: List.generate(

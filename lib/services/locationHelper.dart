@@ -10,7 +10,7 @@ class LocationHelper {
   final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
 
   Future<Map> getLatLong({String address}) async {
-    print(address);
+    // print(address);
     Map emptyLatLong = {
       'Lat': '',
       'Long': '',
@@ -39,7 +39,7 @@ class LocationHelper {
   Future<String> fetchAddressFromGeoCode({gps.LocationData locationData}) async {
     if(locationData!=null) {
       String latLong = '${locationData.latitude},${locationData.longitude}';
-      print(latLong);
+      // print(latLong);
 
       String url =
           'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
@@ -151,7 +151,7 @@ class LocationHelper {
 
     _permissionGranted = await location.hasPermission();
     if (_permissionGranted == gps.PermissionStatus.denied || _permissionGranted == gps.PermissionStatus.deniedForever) {
-      print("_permisiion granted value $_permissionGranted");
+      // print("_permisiion granted value $_permissionGranted");
       _permissionGranted = await location.requestPermission();
       if (_permissionGranted != gps.PermissionStatus.granted) {
         return null;
@@ -185,7 +185,7 @@ class LocationHelper {
   }
 
   Future<Map> getSearchedLocation(String address) async {
-    print('searching: $address');
+    // print('searching: $address');
     String url =
         'https://maps.googleapis.com/maps/api/geocode/json?address=$address&key=$_googleApikey';
     NetworkHelper networkHelper = NetworkHelper();

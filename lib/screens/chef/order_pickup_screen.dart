@@ -90,7 +90,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       _loading = true;
     });
     for (String dishId in _products.keys) {
-      print("_products $_products");
+      // print("_products $_products");
       if (_pickedDishes.contains(dishId)) {
         _products[dishId]["orderStatus"] = "picked";
         // _tempProducts[dishId] = _products[dishId];
@@ -166,22 +166,22 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         }else if(_dishesListForConfirmPickup.length>0){
           for(DishModel dish in _dishesListForConfirmPickup){
             DateTime now = DateTime.now();
-            print("$now");
+            // print("$now");
             String presentDateTime = DateFormat('hh:mma, d MMMM yyyy').format(now);
             DateTime presentDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(presentDateTime);
             DateTime dishSupplyStartDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyStartDateTime);
             DateTime dishSupplyEndDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyCloseDateTime);
-            print("presentDateTime $presentDateTime");
-            print("presentDateTimeParsed $presentDateTimeParsed");
-            print("dishSupplyStartDateTimeParsed $dishSupplyStartDateTimeParsed");
-            print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
+            // print("presentDateTime $presentDateTime");
+            // print("presentDateTimeParsed $presentDateTimeParsed");
+            // print("dishSupplyStartDateTimeParsed $dishSupplyStartDateTimeParsed");
+            // print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
             if(presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)){
-              print('Dish Supply has not been started yet');
+              // print('Dish Supply has not been started yet');
               Toast.show('Dish Supply has not been started yet', context,
                   duration: Toast.LENGTH_LONG);
               return;
             }else if(presentDateTimeParsed.isAfter(dishSupplyEndDateTimeParsed)){
-              print('Dish Supply has ended');
+              // print('Dish Supply has ended');
               Toast.show('Dish Supply has ended', context,
                   duration: Toast.LENGTH_LONG);
               return;

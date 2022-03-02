@@ -59,9 +59,9 @@ class UserAccount {
       'addresses': [formattedAddress],
       'banks': [],
     };
-    print(jsonEncode(postBody));
+    // print(jsonEncode(postBody));
     var response = await networkHelper.postData(url: url, postBody: postBody);
-    print(response.statusCode);
+    // print(response.statusCode);
     if (response.statusCode == 200) {
       return true;
     } else {
@@ -84,11 +84,11 @@ class UserAccount {
       'referredBy': userData['referredBy'],
       'banks': [],
     };
-    print('preRegisterConsumer: ${jsonEncode(postBody)}');
+    // print('preRegisterConsumer: ${jsonEncode(postBody)}');
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
-    print(response.statusCode);
+    // print(response.statusCode);
     if (response.statusCode == 200) {
       var userDetails = await UserData()
           .getCustomerData(phoneNumber: userData['phoneNumber']);
@@ -118,7 +118,7 @@ class UserAccount {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData'));
-    print(basicDetails);
+    // print(basicDetails);
     Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData'));
     Map bankDetails = jsonDecode(prefs.getString('userJoinBankData'));
     Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData'));
@@ -162,12 +162,12 @@ class UserAccount {
     var response = await networkHelper.putData(
         url: convertCustomerUrl, putBody: putBodyForConversion);
     if (response.statusCode == 200) {
-      print('user converted');
+      // print('user converted');
       var updateUserDataResponse = await networkHelper.putData(
           url: updateUserDataUrl, putBody: putBodyForDataUpdate);
-      print(updateUserDataResponse.body);
+      // print(updateUserDataResponse.body);
       if (updateUserDataResponse.statusCode == 200) {
-        print('user Data Updated');
+        // print('user Data Updated');
         _resetSharedPrefsForUserUpdate();
         return true;
       } else {

@@ -16,10 +16,10 @@ class NetworkHelper {
     } on TimeoutException catch (e) {
       return null;
     } on SocketException catch (e) {
-      print('Socket Error: $e');
+      // print('Socket Error: $e');
       return null;
     } on Error catch (e) {
-      print('General Error: $e');
+      // print('General Error: $e');
       return null;
     }
   }
