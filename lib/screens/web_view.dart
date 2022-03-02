@@ -34,17 +34,17 @@ class _WebViewScreenState extends State<WebViewScreen> {
             navigationDelegate: (NavigationRequest request)
             {
               if(Platform.isAndroid){
-                print("request $request");
+                // print("request $request");
                 if (request.url.startsWith("intent://play.app.goo.gl/?link"))
                 {
-                  print("navigate to playstore but restrict internal navigation");
+                  // print("navigate to playstore but restrict internal navigation");
                   // LaunchApp.openApp(androidPackageName: 'com.android.vending',);
                   try {
-                    print("==============try");
+                    // print("==============try");
                     // launch("market://details?id=" + "com.fac1world.foodapp");
                     launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
                   } on PlatformException catch(e) {
-                    print("==============onplatformException");
+                    // print("==============onplatformException");
                     launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
                   }
                   // finally {

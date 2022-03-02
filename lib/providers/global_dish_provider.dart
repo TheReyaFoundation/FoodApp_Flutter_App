@@ -120,7 +120,7 @@ class GlobalDishProvider extends ChangeNotifier {
         }
       }
     }
-    print("radius is $_radius");
+    // print("radius is $_radius");
     List<DishModel> dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
 
@@ -129,9 +129,9 @@ class GlobalDishProvider extends ChangeNotifier {
         List<DishModel> globalDishes = dishes
             .where((DishModel element) => element.servingArea == 'global')
             .toList();
-        globalDishes.forEach((element) {
-          print(element.productName);
-        });
+        // globalDishes.forEach((element) {
+        //   print(element.productName);
+        // });
         _dishList = globalDishes;
         _filteredDish = globalDishes;
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -160,7 +160,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
     Map userLocation;
     if (lat != null && long != null) {
-      print('latlong provided: $lat, $long');
+      // print('latlong provided: $lat, $long');
       Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
       _address = selectedLocation['Address'];
       userLocation = {

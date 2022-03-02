@@ -15,7 +15,7 @@ class CustomerDataProvider extends ChangeNotifier {
   void getUserData() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String getCurrentUserPhone = prefs.getString('customerPhone');
-    print('CustomerPhone: $getCurrentUserPhone');
+    // print('CustomerPhone: $getCurrentUserPhone');
     var userDetails =
         await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
     if (userDetails != null) {

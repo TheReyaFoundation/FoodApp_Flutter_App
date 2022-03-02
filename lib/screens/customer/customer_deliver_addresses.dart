@@ -37,11 +37,11 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
           str = str.toUpperCase();
           oldDeliveryAddressListOfStrings.add(str);
         }
-        print("oldDeliveryAddressListOfStrings $oldDeliveryAddressListOfStrings");
+        // print("oldDeliveryAddressListOfStrings $oldDeliveryAddressListOfStrings");
         var address = newAddress.address.replaceAll(" ","");
         address = address.replaceAll(",", "");
         address = address.toUpperCase();
-        print("address without comma and spaces $address");
+        // print("address without comma and spaces $address");
 
         if(!oldDeliveryAddressListOfStrings.contains(address)){
           for (Map address in customerData['deliveryAddresses']) {
@@ -119,7 +119,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
     try {
       oldDeliveryAddressList.removeAt(index);
     } catch (e) {
-      print(e);
+      // print(e);
     }
 
     setState(() {

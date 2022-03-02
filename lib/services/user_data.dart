@@ -18,7 +18,7 @@ class UserData {
   Future<UserModel> getChefData({@required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/users/$phoneNumber';
-    print("getchefData url $url");
+    // print("getchefData url $url");
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -35,7 +35,7 @@ class UserData {
   Future getCustomerData({@required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/users/$phoneNumber';
-    print("getcustomerData url $url");
+    // print("getcustomerData url $url");
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);

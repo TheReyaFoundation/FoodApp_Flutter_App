@@ -55,7 +55,7 @@ class _SearchHeaderState extends State<SearchHeader> {
           });
         });
       } else {
-        print("The user has denied the use of speech recognition.");
+        // print("The user has denied the use of speech recognition.");
       }
     } else {
       // some time later...

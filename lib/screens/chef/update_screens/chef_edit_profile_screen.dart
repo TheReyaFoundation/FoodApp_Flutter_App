@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
+
 import '../../../classes/steps_tab.dart';
 import '../../../components/circle_tab_indicator.dart';
 import '../../../models/user_model.dart';
-import 'chef_update_basic_form.dart';
-import 'chef_update_tabs.dart';
-import '../../../utilities/constants.dart';
 import 'chef_update_address_form.dart';
 import 'chef_update_bank_form.dart';
+import 'chef_update_basic_form.dart';
 import 'chef_update_document_form.dart';
+import 'chef_update_tabs.dart';
 
 class ChefEditProfileScreen extends StatefulWidget {
   ChefEditProfileScreen({@required this.userData});

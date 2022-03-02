@@ -83,7 +83,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
             currentDishSupplyStartTime.difference(supplyStartTime);
         Duration oppositeDifference =
             currentDishSupplyStartTime.difference(supplyStartTime);
-        print('time delay: ${difference.inMinutes.abs()}');
+        // print('time delay: ${difference.inMinutes.abs()}');
         if (difference.inMinutes.abs() < 20) {
           if (cartDish['dish'].userId == dish.userId) {
             return true;

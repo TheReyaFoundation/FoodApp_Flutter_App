@@ -54,7 +54,7 @@ class OrderItemCard extends StatelessWidget {
   }
 
   String _getStatus(String status) {
-    print(status);
+    // print(status);
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'COD') {

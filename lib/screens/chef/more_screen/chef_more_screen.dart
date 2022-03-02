@@ -65,7 +65,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   void _getImageUrl() async {
     if (_userData != null) {
       if (_userData.profileImage != '') {
-        print(_userData.profileImage);
+        // print(_userData.profileImage);
         ProvideImage provideImage = ProvideImage();
         String url = await provideImage.getImageUrl(_userData.profileImage);
         if (!_disposed) {

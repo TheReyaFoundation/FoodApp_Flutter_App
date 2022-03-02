@@ -324,8 +324,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                       onChangeEnd: (value) {
                                         globalDishProvider
                                             .fetchDishesByRadius();
-                                        print(
-                                            'here $_isDeliveryOnly  $_isOnlyVeg');
+                                        // print(
+                                        //     'here $_isDeliveryOnly  $_isOnlyVeg');
                                         _isOnlyVeg = false;
                                         _isDeliveryOnly = false;
                                         setState(() {});

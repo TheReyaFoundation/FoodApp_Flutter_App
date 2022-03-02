@@ -24,12 +24,12 @@ class Referral {
       "startDate": startDate,
       "endDate": lastDate
     };
-    print('putBody: $putBody');
+    // print('putBody: $putBody');
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
     if (response != null) {
-      print("Print referral response: ${response.body}");
+      // print("Print referral response: ${response.body}");
       return jsonDecode(response.body);
     } else {
       return null;
