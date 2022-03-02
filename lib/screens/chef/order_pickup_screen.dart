@@ -47,6 +47,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   //fetch orders linked with the user order id
   void getOrders(String userOrderId) async {
     setState(() {
+      _pickedDishes = [];
+      _dishesListForConfirmPickup = [];
       _loading = true;
       _message = '';
     });
