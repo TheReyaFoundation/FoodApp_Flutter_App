@@ -15,7 +15,7 @@ class CartData extends ChangeNotifier {
   String _currency;
   int _cartItemCount = 0;
   bool _isHomDelivery = false;
-  double _deliveryCharge = 0;
+  double _deliveryCharge = 0.0;
   Map _deliveryAddressData;
   List<String> unDeliverableDishes = [];
 
@@ -244,7 +244,7 @@ class CartData extends ChangeNotifier {
       var cartItemList = cart.values.toList();
       for (var item in cartItemList) {
         DishModel dish = item['dish'];
-        double price = double.parse(dish.priceWithCommission ?? '0');
+        double price = double.parse(dish?.priceWithCommission ?? '0.0');
         int count = item['count'];
         double totalPrice = price * count;
         totalCartValue += totalPrice;
