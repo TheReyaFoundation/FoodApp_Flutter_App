@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +14,7 @@ import '../../utilities/constants.dart';
 import '../../utilities/input_decoration_style.dart';
 import 'customer_main_screen.dart';
 
-class CustomerJoinScreen extends StatefulWidget{
+class CustomerJoinScreen extends StatefulWidget {
   CustomerJoinScreen({
     @required this.phoneNumber,
     @required this.otp,
@@ -28,7 +27,8 @@ class CustomerJoinScreen extends StatefulWidget{
   _CustomerJoinScreenState createState() => _CustomerJoinScreenState();
 }
 
-class _CustomerJoinScreenState extends State<CustomerJoinScreen> with WidgetsBindingObserver {
+class _CustomerJoinScreenState extends State<CustomerJoinScreen>
+    with WidgetsBindingObserver {
   final _basicFormKey = GlobalKey<FormState>();
   bool isCompleted;
   bool _loading = false;
@@ -105,8 +105,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> with WidgetsBin
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (value.isEmpty ||
-            !EmailValidator.validate(value)) {
+        if (value.isEmpty || !EmailValidator.validate(value)) {
           return 'Please enter a valid email'.tr();
         }
         return null;
@@ -150,12 +149,14 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen> with WidgetsBin
             'otpValue': widget.otp,
             'type': _type,
           };
-
+          // print(userJoinData);
           CountryDataModel countryData =
               await CountryDataProvider().getCountryData();
+          // print(countryData);
           if (countryData != null) {
             bool register =
                 await UserAccount().registerCustomer(userJoinData, countryData);
+            // print(register);
             if (register == true) {
               setState(() => _loading = false);
               Navigator.push(

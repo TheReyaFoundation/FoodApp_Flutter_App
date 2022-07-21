@@ -84,11 +84,13 @@ class UserAccount {
       'referredBy': userData['referredBy'],
       'banks': [],
     };
+    // print(url);
     // print('preRegisterConsumer: ${jsonEncode(postBody)}');
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
     // print(response.statusCode);
+    // print(response.body);
     if (response.statusCode == 200) {
       var userDetails = await UserData()
           .getCustomerData(phoneNumber: userData['phoneNumber']);

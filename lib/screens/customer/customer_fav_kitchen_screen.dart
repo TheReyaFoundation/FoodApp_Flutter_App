@@ -30,6 +30,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
       _loading = true;
     });
     var chefList = await AllChef().getChefs();
+
     setState(() {
       _loading = false;
     });
@@ -37,6 +38,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
     var chefId = await showSearch(
         context: context,
         delegate: KitchenSearch(chefs: chefList, userData: _userData));
+
     if (chefId != null) {
       _joinChef(chefId);
     }
@@ -50,6 +52,8 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
     if (joinProvider) {
       setState(() => _loading = false);
       context.read<JoinedChefsProvider>().getJoinedProviders();
+   
+
       return true;
     } else {
       setState(() => _loading = false);

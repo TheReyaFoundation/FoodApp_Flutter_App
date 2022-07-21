@@ -42,12 +42,15 @@ class KitchenSearch extends SearchDelegate {
   @override
   Widget buildSuggestions(BuildContext context) {
     List chefsList = chefs
-        .where((element) =>
+        ?.where((element) =>
             element['fullName'] != null &&
             element['fullName'].toLowerCase().contains(query.toLowerCase()))
-        .toList();
+        ?.toList();
+
+    // print(chefsList);
+
     return ListView.builder(
-      itemCount: chefsList.length,
+      itemCount: chefsList?.length ?? 0,
       itemBuilder: (context, index) {
         return ListTile(
           leading: Icon(Icons.restaurant_menu),

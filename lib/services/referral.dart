@@ -11,6 +11,8 @@ class Referral {
     String url = kApiBaseUrl + '/commission';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    // print(url);
+    // print("....11111.......");
 
     String userId;
     if (userType == 'customer') {
@@ -28,6 +30,10 @@ class Referral {
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+    // print(putBody);
+    // print("....11111.......");
+    // print(response.body);
+    // print("....11111.55555......");
     if (response != null) {
       // print("Print referral response: ${response.body}");
       return jsonDecode(response.body);

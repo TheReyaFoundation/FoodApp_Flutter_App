@@ -40,13 +40,13 @@ class Order {
 
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      if(responseData['orders'] != null){
+      if (responseData['orders'] != null) {
         if (responseData['orders'].length > 0) {
           return responseData['orders'][0];
         } else {
           return null;
         }
-      }else{
+      } else {
         return null;
       }
     } else {
@@ -124,6 +124,7 @@ class Order {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {"userId": prefs.getString('customerId')};
+    // print(url);
     // print(putBody);
 
     http.Response response =
@@ -131,7 +132,9 @@ class Order {
     // print("consumerorder.statuscode--------${response.statusCode}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      // print("order list length-----------------${responseData['orders']['Items'].length}");
+      // print(responseData);
+      // print(
+      //     "order list length-----------------${responseData['orders']['Items']}");
       if (responseData['orders']['Items'].length > 0) {
         // print('orderData: ${responseData['orders']['Items']}');
         List<OrderModel> ordersList = [];

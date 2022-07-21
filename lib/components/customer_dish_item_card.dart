@@ -31,11 +31,12 @@ class CustomerDishItemCard extends StatefulWidget {
 
 class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   String currency;
-  bool _isRefresh = false;
+  // bool _isRefresh = false;
+  
 
   initState() {
     super.initState();
-    _isRefresh = widget.isRefresh;
+    // _isRefresh = widget.isRefresh;
   }
 
   //calculate distance between dish and customer

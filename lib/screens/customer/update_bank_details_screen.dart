@@ -29,7 +29,9 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
 
   initState() {
     super.initState();
-    if (widget.userData['bankname'] != '') {
+    // print(widget.userData['bankname']);
+    if (widget.userData['bankname'] != '' &&
+        widget.userData['bankname'] != null) {
       _bankName = kBankList.where((element) {
         if (widget.userData['bankname'] != null) {
           return element.contains(widget.userData['bankname']);

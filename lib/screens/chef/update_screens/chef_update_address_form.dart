@@ -173,6 +173,8 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       _loading = false;
     });
     if (chefUpdate == true) {
+      Toast.show('Address Updated Successfully'.tr(), context,
+          duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
       Navigator.pop(context, true);
     } else {
       Toast.show(

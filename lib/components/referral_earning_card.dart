@@ -148,16 +148,19 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () async{
-                            String getCurrentUserPhone = await UserData().getCurrentUserPhone();
-                            var userDetails =
-                                await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+                          onPressed: () async {
+                            String getCurrentUserPhone =
+                                await UserData().getCurrentUserPhone();
+                            var userDetails = await UserData().getCustomerData(
+                                phoneNumber: getCurrentUserPhone);
                             if (userDetails != null) {
                               Navigator.push(
                                   context,
                                   CupertinoPageRoute(
                                       builder: (context) =>
-                                          UpdateBankDetailsScreen(userData: userDetails['User'],)));
+                                          UpdateBankDetailsScreen(
+                                            userData: userDetails['User'],
+                                          )));
                             }
                           },
                           child: Text(
@@ -172,16 +175,18 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () async{
-                            String getCurrentUserPhone = await UserData().getCurrentUserPhone();
-                            var userDetails =
-                                await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+                          onPressed: () async {
+                            String getCurrentUserPhone =
+                                await UserData().getCurrentUserPhone();
+                            var userDetails = await UserData()
+                                .getChefData(phoneNumber: getCurrentUserPhone);
                             if (userDetails != null) {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => ChefEditProfileScreen(
-                                          userData: userDetails.user)));
+                                      builder: (context) =>
+                                          ChefEditProfileScreen(
+                                              userData: userDetails.user)));
                             }
                           },
                           child: Text(
@@ -335,7 +340,8 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       style: theme.textTheme.headline2,
                     ).tr(),
                     SizedBox(height: 20.0),
-                    if (data['earnings']['allReferrals']?.length??0 > 0)
+
+                    if ((data['earnings']['allReferrals']?.length ?? 0) > 0)
                       Column(
                         children: List.generate(
                           data['earnings']['allReferrals'].length,

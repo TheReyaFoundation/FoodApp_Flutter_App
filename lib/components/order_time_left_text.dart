@@ -44,7 +44,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
     var timeRemaining = supplyEndTime.difference(timeNow).toString().split(':');
     String rHour = timeRemaining[0];
     String rMinute = timeRemaining[1];
-    String formattedTimeLeft = '${rHour}:${rMinute}';
+    String formattedTimeLeft = '$rHour:$rMinute';
     return formattedTimeLeft;
   }
 

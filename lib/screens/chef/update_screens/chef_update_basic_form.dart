@@ -75,8 +75,7 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (value.isEmpty ||
-            !EmailValidator.validate(value)) {
+        if (value.isEmpty || !EmailValidator.validate(value)) {
           return 'Please enter a valid email';
         }
         return null;
@@ -118,6 +117,9 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
       _loading = false;
     });
     if (chefUpdate == true) {
+      Toast.show('Details Updated Successfully'.tr(), context,
+          duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+
       Navigator.pop(context, true);
     } else {
       Toast.show(

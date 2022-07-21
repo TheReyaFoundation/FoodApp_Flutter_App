@@ -59,6 +59,7 @@ class Payment {
         await networkHelper.postData(url: url, postBody: baseBody);
     if (response != null) {
       var responseData = jsonDecode(response.body);
+
       return responseData;
     } else {
       return null;
@@ -111,11 +112,14 @@ class Payment {
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
-
+      // print(url);
+    // print(baseBody);
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
     if (response != null) {
       var responseData = jsonDecode(response.body);
+      // print(responseData);
+
       return responseData;
     } else {
       return null;
