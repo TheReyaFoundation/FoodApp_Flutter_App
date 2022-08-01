@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/services/user_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../services/user_data.dart';
 
 class JoinedChefsProvider extends ChangeNotifier {
   JoinedChefsProvider() {
@@ -8,16 +9,16 @@ class JoinedChefsProvider extends ChangeNotifier {
   }
 
   List<Map> _chefs = [];
-  List<Map> _filteredChefs;
+  late List<Map> _filteredChefs;
 
   get chefs => _chefs;
   get filteredChefs => _filteredChefs;
 
   void getJoinedProviders() async {
-    _filteredChefs = null;
+    _filteredChefs.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String getCurrentUserPhone = prefs.getString('customerPhone');
+    String getCurrentUserPhone = prefs.getString('customerPhone')??'';
     var userDetails =
         await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
     if (userDetails != null) {
@@ -26,7 +27,7 @@ class JoinedChefsProvider extends ChangeNotifier {
         _chefs = [];
         _filteredChefs = [];
         for (var providerId in joinedProviderIds) {
-          Map userData = await UserData().getChefWithId(providerId);
+          Map? userData = await UserData().getChefWithId(providerId);
           if (userData != null) {
             _chefs.add(userData['User']);
             _filteredChefs.add(userData['User']);
@@ -34,7 +35,7 @@ class JoinedChefsProvider extends ChangeNotifier {
         }
         notifyListeners();
       } else {
-        _filteredChefs = null;
+        _filteredChefs.clear();
         notifyListeners();
       }
     }

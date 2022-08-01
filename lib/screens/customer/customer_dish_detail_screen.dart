@@ -1,22 +1,22 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/components/customer_image_slider.dart';
-import 'package:foodapp_master/components/customer_pickup_time_card.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/order_time_left_text.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/utilities/cart_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:provider/provider.dart';
-import 'package:strings/strings.dart';
+import 'package:stringr/stringr.dart';
 import 'package:toast/toast.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../../components/customer_image_slider.dart';
+import '../../components/customer_pickup_time_card.dart';
+import '../../components/large_button.dart';
+import '../../components/order_time_left_text.dart';
+import '../../models/dish_model.dart';
+import '../../providers/cart_data.dart';
+import '../../utilities/constants.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
-  CustomerDishDetailScreen({@required this.dish});
+  CustomerDishDetailScreen({required this.dish});
 
   final DishModel dish;
 
@@ -43,10 +43,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
 
   void _addToCart(DishModel dish) {
     int itemRemaining = dish.servingCount - dish.totalQuantitySold;
-    print('item remaining: $itemRemaining');
-    print('total quantity: ${dish.servingCount}');
     int _count = _getAddedItemCount(dish);
-    print(_count);
     if (_count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
@@ -106,6 +103,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final pHeight = MediaQuery.of(context).size.height;
     final pWidth = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -139,11 +137,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                             width: pWidth * 0.50,
                             child: Text(
                               camelize(widget.dish.productName) ?? '',
-                              style: TextStyle(
-                                fontFamily: 'Calibre',
-                                fontWeight: FontWeight.w500,
-                                fontSize: pWidth * 0.053,
-                              ),
+                              style: theme.textTheme.bodyText1,
                             ),
                           ),
                           OrderTimeLeftText(
@@ -155,11 +149,12 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                             children: [
                               Text(
                                 'Order Before:',
-                                style: kPrimaryLabelStyle,
+                                style: theme.textTheme.headline3,
                               ),
                               Text(
                                 '${widget.dish.orderCloseDateTime}',
-                                style: kSecondaryLabelStyle,
+                                style: theme.textTheme.headline3
+                                    .copyWith(color: kLightColor),
                               )
                             ],
                           )
@@ -172,8 +167,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           SizedBox(height: 10.0),
                           Text(
                             '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
-                            style:
-                                TextStyle(fontSize: 17, fontFamily: 'Calibre'),
+                            style: theme.textTheme.bodyText1,
                           ),
                         ],
                       )
@@ -187,11 +181,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                     children: [
                       Text(
                         'Pickup Location:',
-                        style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontSize: 14.0,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: theme.textTheme.headline3,
                       ).tr(),
                       Row(
                         children: [
@@ -200,7 +190,6 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                             child: Text(
                               widget.dish.supplyLocation,
                               style: TextStyle(
-                                fontFamily: 'Calibre',
                                 fontSize: 14.0,
                               ),
                             ),
@@ -227,9 +216,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                     child: Text(
                       '''${widget.dish.description}''',
                       style: TextStyle(
-                          fontFamily: 'Calibre',
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16.0),
+                          fontWeight: FontWeight.w500, fontSize: 16.0),
                     ),
                   ),
                 ),

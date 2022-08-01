@@ -1,18 +1,21 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../utilities/constants.dart';
+import 'network_helper.dart';
 
 class AllChef {
   Future getChefs() async {
     String url =
         kApiBaseUrl + '/getUsersByTypeAndStatus/provider_consumer/Active';
+    // print(url);
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
+    // print(response.body);
+    // print('***********');
     if (response != null) {
       var responseData = jsonDecode(response.body);
       return responseData['users'];
@@ -23,8 +26,8 @@ class AllChef {
 
   Future addChefAsFav(String providerId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
-    String phoneNumber = prefs.getString('customerPhone');
+    String customerId = prefs.getString('customerId')??'';
+    String phoneNumber = prefs.getString('customerPhone')??'';
 
     String url =
         'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/joinProvider/$customerId';

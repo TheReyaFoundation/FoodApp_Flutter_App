@@ -11,8 +11,8 @@ String consumerOrdersToJson(CustomerOrders data) => json.encode(data.toJson());
 
 class CustomerOrders {
   CustomerOrders({
-    this.message,
-    this.orders,
+    required this.message,
+    required this.orders,
   });
 
   String message;
@@ -31,16 +31,16 @@ class CustomerOrders {
 
 class Order {
   Order({
-    this.currency,
-    this.orderStatus,
-    this.products,
-    this.userId,
-    this.orderId,
-    this.status,
-    this.createdAt,
-    this.amount,
-    this.razorpayOrderId,
-    this.userOrderId,
+    required this.currency,
+    required this.orderStatus,
+    required this.products,
+    required this.userId,
+    required this.orderId,
+    required this.status,
+    required this.createdAt,
+    required this.amount,
+    required this.razorpayOrderId,
+    required this.userOrderId,
   });
 
   String currency;
@@ -65,7 +65,7 @@ class Order {
         userId: json["userId"] ?? '',
         orderId: json["orderId"] ?? '',
         status: json["status"] ?? '',
-        createdAt: DateTime.parse(json["createdAt"]) ?? '',
+        createdAt: DateTime.parse(json["createdAt"]),
         amount: json["amount"] ?? '',
         razorpayOrderId: json["razorpayOrderId"] ?? '',
         userOrderId: json["userOrderId"] ?? '',
@@ -91,8 +91,8 @@ class Order {
 
 class Product {
   Product({
-    this.count,
-    this.price,
+    required  this.count,
+    required  this.price,
   });
 
   int count;

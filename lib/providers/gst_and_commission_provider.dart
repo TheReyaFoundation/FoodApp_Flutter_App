@@ -1,16 +1,17 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
+
+import '../services/network_helper.dart';
+import '../utilities/constants.dart';
 
 class GstAndCommissionProvider extends ChangeNotifier {
   GstAndCommissionProvider() {
     getData();
   }
-  int _gst;
-  int _commission;
+  late double _gst;
+  late double _commission;
 
   get gst => _gst;
   get commission => _commission;
@@ -22,10 +23,11 @@ class GstAndCommissionProvider extends ChangeNotifier {
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+    // print(response.body);
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      _gst = responseData['GSTPercentage'];
-      _commission = responseData['CommissionPercentage'];
+      _gst = double.parse(responseData['GSTPercentage'].toString());
+      _commission = double.parse(responseData['CommissionPercentage'].toString());
       notifyListeners();
     }
   }

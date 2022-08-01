@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:flutter/material.dart';
 
 class LanguageDropdown extends StatefulWidget {
   LanguageDropdown({this.textColor, this.dropdownColor});
@@ -25,7 +24,7 @@ class _LanguageDropdownState extends State<LanguageDropdown> {
   ];
 
   void changeLanguage(BuildContext context, String value) {
-    print(value);
+    // print(value);
     if (value == 'English') {
       context.locale = Locale('en', 'US');
     } else if (value == "हिंदी") {

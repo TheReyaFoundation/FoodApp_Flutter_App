@@ -1,11 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/services/provide_image.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 
+import '../services/provide_image.dart';
+import '../utilities/constants.dart';
+
 class CustomerImageSlider extends StatefulWidget {
-  CustomerImageSlider({@required this.images});
+  CustomerImageSlider({required this.images});
   final List<String> images;
 
   @override
@@ -100,7 +101,7 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                         height: 10.0,
                         decoration: BoxDecoration(
                           color: _currentPage == index
-                              ? kPrimaryColor
+                              ? kChefPrimaryColor
                               : Colors.white,
                           shape: BoxShape.circle,
                         ),

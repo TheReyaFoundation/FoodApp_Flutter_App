@@ -1,19 +1,19 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/large_button.dart';
-import 'package:foodapp_master/components/order_item_card.dart';
-import 'package:foodapp_master/components/show_message.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/order.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:toast/toast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:barcode_scan/barcode_scan.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:toast/toast.dart';
+
+import '../../components/large_button.dart';
+import '../../components/order_item_card.dart';
+import '../../components/show_message.dart';
+import '../../models/dish_model.dart';
+import '../../services/dish.dart';
+import '../../services/order.dart';
 
 class OrderPickupScreen extends StatefulWidget {
+  static String id = 'order_pickup_screen';
   @override
   _OrderPickupScreenState createState() => _OrderPickupScreenState();
 }
@@ -29,7 +29,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   String orderStatus;
 
   List<String> _pickedDishes = [];
+  List<DishModel> _dishesListForConfirmPickup = [];
   Map _products;
+  Map _tempProducts;
 
   initState() {
     super.initState();
@@ -42,8 +44,11 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     }
   }
 
+  //fetch orders linked with the user order id
   void getOrders(String userOrderId) async {
     setState(() {
+      _pickedDishes = [];
+      _dishesListForConfirmPickup = [];
       _loading = true;
       _message = '';
     });
@@ -75,24 +80,29 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     } else {
       setState(() {
         _loading = false;
-        _message = 'Something went wrong, please try again';
+        _message = 'Wrong Order ID, Please enter correct ID';
       });
     }
   }
 
+  //update order status picked/notPicked
   void updateOrder(orderId) async {
+    // _tempProducts = {};
     setState(() {
       _loading = true;
     });
     for (String dishId in _products.keys) {
+      // print("_products $_products");
       if (_pickedDishes.contains(dishId)) {
         _products[dishId]["orderStatus"] = "picked";
+        // _tempProducts[dishId] = _products[dishId];
       } else {
         if (_products[dishId]["orderStatus"] != 'picked') {
           _products[dishId]["orderStatus"] = "notPicked";
         }
       }
     }
+    // print("temp products $_tempProducts");
     bool orderPicked =
         await Order().updateOrder(orderId, _products, orderStatus);
     if (orderPicked == true) {
@@ -107,11 +117,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     } else {
       setState(() {
         _loading = false;
-        _message = 'Something went wrong, please try again';
+        _message = 'Something went wrong';
       });
     }
   }
 
+  //search button widget
   Widget _buildOrderSearchButton() {
     return LargeButton(
       onPressed: () {
@@ -128,6 +139,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     );
   }
 
+  //QR button widget
   Widget _buildScanBtn() {
     return LargeButton(
       onPressed: () async {
@@ -144,18 +156,45 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     );
   }
 
+  //after dish fetched search button replaced with confirm button
   Widget _buildOrderConfirmPickupButton() {
     return LargeButton(
       onPressed: () {
+        //if not items selected for pickup then show Dialog
         if (_pickedDishes.length < 1) {
           Toast.show('Please select at least one dish to proceed', context,
               duration: Toast.LENGTH_LONG);
           return;
+        }else if(_dishesListForConfirmPickup.length>0){
+          for(DishModel dish in _dishesListForConfirmPickup){
+            DateTime now = DateTime.now();
+            // print("$now");
+            String presentDateTime = DateFormat('hh:mma, d MMMM yyyy').format(now);
+            DateTime presentDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(presentDateTime);
+            DateTime dishSupplyStartDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyStartDateTime);
+            DateTime dishSupplyEndDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyCloseDateTime);
+            // print("presentDateTime $presentDateTime");
+            // print("presentDateTimeParsed $presentDateTimeParsed");
+            // print("dishSupplyStartDateTimeParsed $dishSupplyStartDateTimeParsed");
+            // print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
+            if(presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)){
+              // print('Dish Supply has not been started yet');
+              Toast.show('Dish Supply has not been started yet', context,
+                  duration: Toast.LENGTH_LONG);
+              return;
+            }else if(presentDateTimeParsed.isAfter(dishSupplyEndDateTimeParsed)){
+              // print('Dish Supply has ended');
+              Toast.show('Dish Supply has ended', context,
+                  duration: Toast.LENGTH_LONG);
+              return;
+            }
+          }
         }
+
         if (orderStatus == 'captured') {
           updateOrder(userOrderId);
         } else if (orderStatus == 'COD') {
-          _showMyDialog();
+          _showCODConfirmDialog();
         } else if (orderStatus == 'picked') {
           Toast.show(
               'This order is already picked by the customer'.tr(), context,
@@ -170,7 +209,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     );
   }
 
-  Future<void> _showMyDialog() async {
+  // this is shown if the order is COD
+  Future<void> _showCODConfirmDialog() async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -204,6 +244,33 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     );
   }
 
+  Widget buildCheckbox(int index) {
+    if (orderPickupList[index]['orderStatus'] == null ||
+        orderPickupList[index]['orderStatus'] == 'notPicked') {
+      return Checkbox(
+        value: _pickedDishes
+            .contains(orderPickupList[index]['dish'].productOfferingId),
+        onChanged: (value) {
+          String dishId = orderPickupList[index]['dish'].productOfferingId;
+          if (value == true && !_pickedDishes.contains(dishId) && !_dishesListForConfirmPickup.contains(orderPickupList[index]['dish'])) {
+            setState(() {
+              _pickedDishes.add(dishId);
+              _dishesListForConfirmPickup.add(orderPickupList[index]['dish']);
+            });
+          }
+          if (value == false && _pickedDishes.contains(dishId) && _dishesListForConfirmPickup.contains(orderPickupList[index]['dish'])) {
+            setState(() {
+              _pickedDishes.remove(dishId);
+              _dishesListForConfirmPickup.remove(orderPickupList[index]['dish']);
+            });
+          }
+        },
+      );
+    } else {
+      return SizedBox();
+    }
+  }
+
   @override
   void dispose() {
     orderIdField.dispose();
@@ -212,15 +279,13 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
         title: Text(
           'Confirm Pickup',
-          style: kWhiteText,
         ).tr(),
-        backgroundColor: kPrimaryColor,
-        iconTheme: IconThemeData(color: Colors.white),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -252,13 +317,13 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
               SizedBox(height: 20.0),
               Text(
                 'CONFIRM PICKUP',
-                style: kHeadTextStyle,
+                style: theme.textTheme.headline2,
               ).tr(),
               Container(
                 padding: EdgeInsets.all(20.0),
                 child: TextField(
                   controller: orderIdField,
-                  style: kInputTextStyle,
+                  style: theme.textTheme.bodyText1,
                   decoration: InputDecoration(
                       contentPadding: EdgeInsets.symmetric(
                           vertical: 20.0, horizontal: 10.0),
@@ -301,36 +366,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                                         ),
                                         Spacer(),
                                         SizedBox(),
-                                        if (orderPickupList[index]
-                                                    ['orderStatus'] ==
-                                                null ||
-                                            orderPickupList[index]
-                                                    ['orderStatus'] ==
-                                                'notPicked')
-                                          Checkbox(
-                                            value: _pickedDishes.contains(
-                                                orderPickupList[index]['dish']
-                                                    .productOfferingId),
-                                            onChanged: (value) {
-                                              String dishId =
-                                                  orderPickupList[index]['dish']
-                                                      .productOfferingId;
-                                              if (value == true &&
-                                                  !_pickedDishes
-                                                      .contains(dishId)) {
-                                                setState(() {
-                                                  _pickedDishes.add(dishId);
-                                                });
-                                              }
-                                              if (value == false &&
-                                                  _pickedDishes
-                                                      .contains(dishId)) {
-                                                setState(() {
-                                                  _pickedDishes.remove(dishId);
-                                                });
-                                              }
-                                            },
-                                          ),
+                                        buildCheckbox(index),
                                       ],
                                     ),
                                     Divider()
@@ -341,7 +377,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                       )
                     : SizedBox(),
               ),
-              SizedBox(height: 40.0),
+              SizedBox(height: screenSize.height * 0.05),
               orderPickupList == null
                   ? _buildOrderSearchButton()
                   : _buildOrderConfirmPickupButton(),
@@ -353,31 +389,15 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
               SizedBox(height: 15.0),
               Text(
                 'OR',
-                style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16.0),
+                style: theme.textTheme.bodyText1,
               ).tr(),
               SizedBox(height: 10.0),
               _buildScanBtn(),
-              SizedBox(height: 50.0)
+              SizedBox(height: screenSize.height * 0.08)
             ],
           ),
         ),
       ),
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: () async {
-      //     var result = await BarcodeScanner.scan(options: ScanOptions());
-      //     if (result.rawContent != '') {
-      //       setState(() {
-      //         userOrderId = result.rawContent;
-      //         getOrders(userOrderId);
-      //       });
-      //     }
-      //   },
-      //   child: FaIcon(FontAwesomeIcons.qrcode),
-      //   backgroundColor: kPrimaryColor,
-      // ),
     );
   }
 }

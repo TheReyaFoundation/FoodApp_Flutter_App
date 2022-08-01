@@ -1,16 +1,17 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:foodapp_master/services/dish_supply_alarm.dart';
+
+import '../models/dish_model.dart';
+import '../utilities/constants.dart';
+import 'dish_supply_alarm.dart';
+import 'network_helper.dart';
 
 class Dish {
-  Future<DishModel> addDish({postBody}) async {
+  Future<DishModel?> addDish({postBody}) async {
     String url = kApiBaseUrl + '/addOffering';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =
@@ -22,7 +23,7 @@ class Dish {
           phoneNumber: dishData["phoneNumber"] ?? '',
           servingArea: dishData["servingArea"] ?? '',
           pickupLocation:
-              PickupLocation.fromJson(dishData["pickupLocation"]) ?? '',
+              PickupLocation.fromJson(dishData["pickupLocation"]??''),
           productStatus: dishData["productStatus"] ?? '',
           supplyLocation: dishData["supplyLocation"] ?? '',
           unitType: dishData["unitType"] ?? '',
@@ -39,7 +40,7 @@ class Dish {
           productOfferingId: dishData["productOfferingId"] ?? '',
           servingCount: dishData["servingCount"] ?? '',
           productName: dishData["productName"] ?? '',
-          createdAt: DateTime.parse(dishData["createdAt"]) ?? '',
+          createdAt: DateTime.parse(dishData["createdAt"]),
           publishStatus: dishData["publishStatus"] ?? '',
           orderCloseDateTime: dishData["orderCloseDateTime"] ?? '',
           currency: dishData["currency"] ?? '',
@@ -57,7 +58,7 @@ class Dish {
     }
   }
 
-  Future<DishModel> getDish(dishId) async {
+  Future<DishModel?> getDish(dishId) async {
     String dishUrl = kApiBaseUrl + '/getOffering/$dishId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(dishUrl);
@@ -68,7 +69,7 @@ class Dish {
               DishModel.fromJson(jsonDecode(response.body)['offering']);
           return responseData;
         } catch (e) {
-          print(e);
+          // print(e);
         }
       } else {
         return null;
@@ -98,14 +99,15 @@ class Dish {
     }
   }
 
-  Future<List<DishModel>> dishList({@required String userId}) async {
+  Future<List<DishModel>?> dishList({required String userId}) async {
     String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    // print("user offerings===========url $url");
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
-      for (Map dish in responseData) {
+      for (Map<String, dynamic> dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
             if (!_isClosed(dish['orderCloseDateTime'])) {
@@ -115,15 +117,15 @@ class Dish {
           }
         }
       }
-      print('listDish: $listDish');
+      // print('listDish: $listDish');
       return listDish;
     } else {
       return null;
     }
   }
 
-  Future<List<DishModel>> dishListForChefOrders(
-      {@required String userId}) async {
+  Future<List<DishModel>?> dishListForChefOrders(
+      {required String userId}) async {
     String url = kApiBaseUrl + '/getUserOfferings/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
@@ -133,7 +135,7 @@ class Dish {
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
-      for (Map dish in responseData) {
+      for (Map<String, dynamic>  dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           DishModel listItem = DishModel.fromJson(dish);
           DateTime supplyEndDateTime =
@@ -146,17 +148,17 @@ class Dish {
           }
         }
       }
-      print('listDish: $listDish');
+      // print('listDish: $listDish');
       return listDish;
     } else {
       return null;
     }
   }
 
-  Future<List<DishModel>> nearByDishList({
-    @required Map userLocation,
-    @required int radius,
-    @required String customerId,
+  Future<List<DishModel>?> nearByDishList({
+    required Map userLocation,
+    required int radius,
+    required String customerId,
   }) async {
     String url = kApiBaseUrl + '/checkIfWithInRange';
     Map postBody = {
@@ -220,7 +222,7 @@ class Dish {
     }
   }
 
-  Future<bool> delete(DishModel dish) async {
+  Future<bool?> delete(DishModel dish) async {
     Map postBody = {
       "productOfferingId": dish.productOfferingId,
       "userId": dish.userId,
@@ -243,12 +245,12 @@ class Dish {
         return false;
       }
     } catch (e) {
-      print(e);
+      // print(e);
       return null;
     }
   }
 
-  Future<DishModel> update({postBody, dishId}) async {
+  Future<DishModel?> update({postBody, dishId}) async {
     String url = kApiBaseUrl + '/updateOffering/$dishId';
 
     NetworkHelper networkHelper = NetworkHelper();
@@ -297,7 +299,7 @@ class Dish {
         return null;
       }
     } catch (e) {
-      print(e);
+      // print(e);
       return null;
     }
   }
@@ -305,7 +307,7 @@ class Dish {
   Future dishTemplates() async {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     String url = kApiBaseUrl + '/offering/getProviderOfferingTemplates/$userId';
 
     http.Response response = await networkHelper.getData(url);
@@ -322,7 +324,7 @@ class Dish {
     }
   }
 
-  Future togglePublish({DishModel dish}) async {
+  Future togglePublish({required DishModel dish}) async {
     String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
 
     NetworkHelper networkHelper = NetworkHelper();

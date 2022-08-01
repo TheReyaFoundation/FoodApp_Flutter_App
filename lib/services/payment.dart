@@ -1,19 +1,19 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/dish_model.dart';
+import '../utilities/constants.dart';
+import 'network_helper.dart';
 
 class Payment {
-  Future<Map> generateOrderId(int gst, String currency, Map customerData,
+  Future<Map?> generateOrderId(double gst, String currency, Map customerData,
       Map deliveryAddressData) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map cart = jsonDecode(prefs.getString('cart'));
+    Map cart = jsonDecode(prefs.getString('cart')??'');
 
     Map orderBody = {};
     cart.forEach((key, value) {
@@ -42,7 +42,7 @@ class Payment {
     DateTime today = DateTime.now();
     Map baseBody = {
       "amount":
-          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
+          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue')??0.0, gst) *
               100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
@@ -53,24 +53,25 @@ class Payment {
       "products": orderBody,
       "createdOn": today.toString(),
     };
-    print(baseBody);
+    // print(baseBody);
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
     if (response != null) {
       var responseData = jsonDecode(response.body);
+
       return responseData;
     } else {
       return null;
     }
   }
 
-  Future<Map> generateCODOrder(int gst, String currency, Map customerData,
+  Future<Map?> generateCODOrder(double gst, String currency, Map customerData,
       Map deliveryAddressData) async {
     String url = kApiBaseUrl + '/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map cart = jsonDecode(prefs.getString('cart'));
+    Map cart = jsonDecode(prefs.getString('cart')??'');
 
     Map orderBody = {};
     cart.forEach((key, value) {
@@ -99,7 +100,7 @@ class Payment {
     DateTime today = DateTime.now();
     Map baseBody = {
       "amount":
-          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue'), gst) *
+          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue')??0.0, gst) *
               100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
@@ -111,26 +112,29 @@ class Payment {
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
-
+      // print(url);
+    // print(baseBody);
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
     if (response != null) {
       var responseData = jsonDecode(response.body);
+      // print(responseData);
+
       return responseData;
     } else {
       return null;
     }
   }
 
-  double _calculateTotalPriceWithTax(double amount, int gst) {
+  double _calculateTotalPriceWithTax(double amount, double gst) {
     double total = (((amount * gst) / 100) + amount);
     return total;
   }
 
-  Future<Map> confirmPayment(
-      {String paymentId, String orderId, String signature}) async {
+  Future<Map?> confirmPayment(
+      {required String paymentId, required String orderId, required String signature}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map cart = jsonDecode(prefs.getString('cart'));
+    Map cart = jsonDecode(prefs.getString('cart')??'');
 
     Map orderBody = {};
     cart.forEach((key, value) {

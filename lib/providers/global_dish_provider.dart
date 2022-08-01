@@ -1,29 +1,37 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/services/dish.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
 import 'package:location/location.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/dish_model.dart';
+import '../services/dish.dart';
+import '../services/locationHelper.dart';
 
 class GlobalDishProvider extends ChangeNotifier {
   GlobalDishProvider() {
     fetchDishes();
   }
+
   int _radius = 6;
   List<DishModel> _dishList = [];
-  List<DishModel> _filteredDish;
-  String _address;
-  LocationData _userLatLong;
+  late List<DishModel> _filteredDish;
+  late String _address;
+  late LocationData _userLatLong;
 
   bool _isLargeRadius = false;
 
   get dishList => _dishList;
+
   get filteredDish => _filteredDish;
+
   get address => _address;
+
   get userLatLong => _userLatLong;
+
   get radius => _radius;
+
   get isLargeRadius => _isLargeRadius;
 
   void setRadius(value) async {
@@ -38,7 +46,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   void fetchDishesByRadius() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String searchedLocation = prefs.getString('searchedLocation');
+    String searchedLocation = prefs.getString('searchedLocation')??'';
     if (searchedLocation != null) {
       Map selectedLocation = jsonDecode(searchedLocation);
       if (_address == selectedLocation['Address']) {
@@ -56,7 +64,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   void refresh() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String searchedLocation = prefs.getString('searchedLocation');
+    String searchedLocation = prefs.getString('searchedLocation')??'';
     if (searchedLocation != null) {
       Map selectedLocation = jsonDecode(searchedLocation);
       if (_address == selectedLocation['Address']) {
@@ -72,16 +80,16 @@ class GlobalDishProvider extends ChangeNotifier {
     }
   }
 
-  void fetchDishes({double lat, double long}) async {
+  void fetchDishes({double? lat, double? long}) async {
     _isLargeRadius = false;
-    _filteredDish = null;
+    _filteredDish.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
+    String customerId = prefs.getString('customerId')??'';
 
-    Map userLocation;
+    late Map userLocation;
     if (lat != null && long != null) {
-      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
       _address = selectedLocation['Address'];
       userLocation = {
         'Lat': lat,
@@ -89,7 +97,7 @@ class GlobalDishProvider extends ChangeNotifier {
       };
     } else {
       if (prefs.getString('searchedLocation') != null) {
-        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
         _address = selectedLocation['Address'];
         userLocation = {
           'Lat': double.parse(selectedLocation['Lat']),
@@ -100,18 +108,20 @@ class GlobalDishProvider extends ChangeNotifier {
           'longitude': double.parse(selectedLocation['Long'])
         });
       } else {
-        _userLatLong = await _getCurrentLatLong();
-        _address = await _getCustomerAddress(_userLatLong);
-        userLocation = {
-          'Lat': _userLatLong.latitude,
-          'Long': _userLatLong.longitude,
-        };
-        _saveCurrentAddress(_userLatLong.latitude.toString(),
-            _userLatLong.longitude.toString(), _address);
+        _userLatLong = (await _getCurrentLatLong())!;
+        _address = (await _getCustomerAddress(_userLatLong))!;
+        if(_userLatLong!=null || _address!=null){
+          userLocation = {
+            'Lat': _userLatLong.latitude,
+            'Long': _userLatLong.longitude,
+          };
+          _saveCurrentAddress(_userLatLong.latitude.toString(),
+              _userLatLong.longitude.toString(), _address);
+        }
       }
     }
-
-    List<DishModel> dishes = await Dish().nearByDishList(
+    // print("radius is $_radius");
+    List<DishModel>? dishes = await Dish().nearByDishList(
         customerId: customerId, radius: _radius, userLocation: userLocation);
 
     if (dishes != null) {
@@ -119,6 +129,9 @@ class GlobalDishProvider extends ChangeNotifier {
         List<DishModel> globalDishes = dishes
             .where((DishModel element) => element.servingArea == 'global')
             .toList();
+        // globalDishes.forEach((element) {
+        //   print(element.productName);
+        // });
         _dishList = globalDishes;
         _filteredDish = globalDishes;
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -138,17 +151,17 @@ class GlobalDishProvider extends ChangeNotifier {
   }
 
 //temporary
-  void fetchAllDishesIfEmpty({double lat, double long}) async {
+  void fetchAllDishesIfEmpty({double? lat, double? long}) async {
     _isLargeRadius = true;
-    _filteredDish = null;
+    _filteredDish.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId');
+    String customerId = prefs.getString('customerId')??'';
 
-    Map userLocation;
+    late Map userLocation;
     if (lat != null && long != null) {
-      print('latlong provided: $lat, $long');
-      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+      // print('latlong provided: $lat, $long');
+      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
       _address = selectedLocation['Address'];
       userLocation = {
         'Lat': lat,
@@ -156,25 +169,27 @@ class GlobalDishProvider extends ChangeNotifier {
       };
     } else {
       if (prefs.getString('searchedLocation') != null) {
-        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation'));
+        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
         _address = selectedLocation['Address'];
         userLocation = {
           'Lat': double.parse(selectedLocation['Lat']),
           'Long': double.parse(selectedLocation['Long']),
         };
       } else {
-        _userLatLong = await _getCurrentLatLong();
-        _address = await _getCustomerAddress(_userLatLong);
-        userLocation = {
-          'Lat': _userLatLong.latitude,
-          'Long': _userLatLong.longitude,
-        };
-        _saveCurrentAddress(_userLatLong.latitude.toString(),
-            _userLatLong.longitude.toString(), _address);
+        _userLatLong = (await _getCurrentLatLong())!;
+        _address = (await _getCustomerAddress(_userLatLong))!;
+        if(_userLatLong!=null || _address!=null){
+          userLocation = {
+            'Lat': _userLatLong.latitude,
+            'Long': _userLatLong.longitude,
+          };
+          _saveCurrentAddress(_userLatLong.latitude.toString(),
+              _userLatLong.longitude.toString(), _address);
+        }
       }
     }
 
-    List<DishModel> dishes = await Dish().nearByDishList(
+    List<DishModel>? dishes = await Dish().nearByDishList(
         customerId: customerId, radius: 20, userLocation: userLocation);
 
     if (dishes != null) {
@@ -270,8 +285,8 @@ class GlobalDishProvider extends ChangeNotifier {
     }
   }
 
-  Future<LocationData> _getCurrentLatLong() async {
-    LocationData latLong = await LocationHelper().getUserLatLong();
+  Future<LocationData?> _getCurrentLatLong() async {
+    LocationData? latLong = await LocationHelper().getUserLatLong();
     if (latLong != null) {
       return latLong;
     } else {
@@ -280,10 +295,10 @@ class GlobalDishProvider extends ChangeNotifier {
   }
 
   //get the user current address
-  Future<String> _getCustomerAddress(latLong) async {
+  Future<String?> _getCustomerAddress(latLong) async {
     LocationHelper locationHelper = LocationHelper();
     if (latLong != null) {
-      String address =
+      String? address =
           await locationHelper.fetchAddressFromGeoCode(locationData: latLong);
       if (address != null) {
         return address;

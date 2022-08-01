@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
 
 class ButtonListTile extends StatelessWidget {
-  ButtonListTile({this.onPressed, @required this.icon, @required this.text});
+  ButtonListTile({this.onPressed, required this.icon, required this.text});
 
-  final Function onPressed;
+  final Function? onPressed;
   final IconData icon;
   final String text;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return ListTile(
-      onTap: onPressed,
+      onTap: () => onPressed,
       leading: Container(
         padding: EdgeInsets.all(3.0),
         decoration: BoxDecoration(
@@ -20,12 +22,12 @@ class ButtonListTile extends StatelessWidget {
         ),
         child: Icon(
           icon,
-          color: kPrimaryColor,
+          color: kChefPrimaryColor,
         ),
       ),
       title: Text(
         text ?? '',
-        style: kPrimaryLabelStyle,
+        style: theme.textTheme.bodyText1,
       ),
     );
   }

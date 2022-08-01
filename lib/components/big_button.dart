@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
 
 class BigButton extends StatelessWidget {
   const BigButton(
-      {Key key, @required this.pWidth, @required this.text, this.onPress})
+      {Key? key, required this.pWidth, required this.text, this.onPress})
       : super(key: key);
 
   final double pWidth;
   final String text;
-  final Function onPress;
+  final Function? onPress;
 
   @override
   Widget build(BuildContext context) {
@@ -17,13 +18,13 @@ class BigButton extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: pWidth * 0.18),
       child: FlatButton(
         color: kButtonColor,
-        onPressed: onPress,
+        onPressed: () => onPress,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 18.0),
           child: Text(
             text,
-            style: TextStyle(
+            style: const TextStyle(
               color: Colors.white,
             ),
           ),

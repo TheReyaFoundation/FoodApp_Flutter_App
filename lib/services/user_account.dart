@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import '../models/country_data_model.dart';
+import '../models/user_model.dart';
+import 'locationHelper.dart';
+import 'network_helper.dart';
+import 'user_data.dart';
+import '../utilities/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -17,10 +17,10 @@ class UserAccount {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData'));
-    Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData'));
-    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData'));
-    Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData'));
+    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData')??'');
+    Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData')??'');
+    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData')??'');
+    Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData')??'');
 
     String chefAddress =
         '${addressDetails['address']}, ${addressDetails['street']},${addressDetails['pincode']},${addressDetails['country']}';
@@ -59,9 +59,9 @@ class UserAccount {
       'addresses': [formattedAddress],
       'banks': [],
     };
-    print(postBody);
+    // print(jsonEncode(postBody));
     var response = await networkHelper.postData(url: url, postBody: postBody);
-    print(response.statusCode);
+    // print(response.statusCode);
     if (response.statusCode == 200) {
       return true;
     } else {
@@ -84,11 +84,13 @@ class UserAccount {
       'referredBy': userData['referredBy'],
       'banks': [],
     };
-    print('preRegisterResponse: $postBody');
+    // print(url);
+    // print('preRegisterConsumer: ${jsonEncode(postBody)}');
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
-    print(response.statusCode);
+    // print(response.statusCode);
+    // print(response.body);
     if (response.statusCode == 200) {
       var userDetails = await UserData()
           .getCustomerData(phoneNumber: userData['phoneNumber']);
@@ -117,11 +119,11 @@ class UserAccount {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData'));
-    print(basicDetails);
-    Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData'));
-    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData'));
-    Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData'));
+    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData')??'');
+    // print(basicDetails);
+    Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData')??'');
+    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData')??'');
+    Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData')??'');
 
     String chefAddress =
         '${addressDetails['address']}, ${addressDetails['street']},${addressDetails['pincode']},${addressDetails['country']}';
@@ -162,12 +164,12 @@ class UserAccount {
     var response = await networkHelper.putData(
         url: convertCustomerUrl, putBody: putBodyForConversion);
     if (response.statusCode == 200) {
-      print('user converted');
+      // print('user converted');
       var updateUserDataResponse = await networkHelper.putData(
           url: updateUserDataUrl, putBody: putBodyForDataUpdate);
-      print(updateUserDataResponse.body);
+      // print(updateUserDataResponse.body);
       if (updateUserDataResponse.statusCode == 200) {
-        print('user Data Updated');
+        // print('user Data Updated');
         _resetSharedPrefsForUserUpdate();
         return true;
       } else {
@@ -212,10 +214,10 @@ class UserAccount {
 
   Future updateAddress() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
-    Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress'));
+    Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress')??'');
 
     Map putBody = {
       'address': addressDetails['address'],
@@ -235,7 +237,7 @@ class UserAccount {
 
   Future updateBasic(Map basicData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {
@@ -254,7 +256,7 @@ class UserAccount {
 
   Future updateBankDetails(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -267,7 +269,7 @@ class UserAccount {
 
   Future updateDocuments(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -280,7 +282,7 @@ class UserAccount {
 
   Future updateCustomerBank(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('customerId');
+    String userId = prefs.getString('customerId')??'';
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -294,7 +296,7 @@ class UserAccount {
   }
 
   Future<bool> addPickUpAddress(
-      {@required String userId, @required List<Address> addressList}) async {
+      {required String userId, required List<Address> addressList}) async {
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -308,7 +310,7 @@ class UserAccount {
   }
 
   Future<bool> addDeliveryAddress(
-      {@required String userId, @required List<Map> addressList}) async {
+      {required String userId, required List<Map> addressList}) async {
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -322,7 +324,7 @@ class UserAccount {
   }
 
   Future<bool> addDeviceToken(
-      {@required String userId, @required List<dynamic> tokenList}) async {
+      {required String userId, required List<dynamic> tokenList}) async {
     String url = kApiBaseUrl + '/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -345,8 +347,8 @@ class UserAccount {
 
   Future<bool> joinProvider(String providerId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String consumerId = prefs.getString('customerId');
-    String consumerPhone = prefs.getString('customerPhone');
+    String consumerId = prefs.getString('customerId')??'';
+    String consumerPhone = prefs.getString('customerPhone')??'';
 
     String url = kApiBaseUrl + '/joinProvider/$consumerId';
 

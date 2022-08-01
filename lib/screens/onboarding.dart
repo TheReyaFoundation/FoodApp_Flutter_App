@@ -1,17 +1,17 @@
 import 'package:flutter/animation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
-import 'package:foodapp_master/utilities/chef_intro_slides.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-
-import 'package:foodapp_master/screens/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../utilities/constants.dart';
+import '../utilities/intro_slides.dart';
+import 'select_role_screen/select_role_screen.dart';
+
 class OnBoarding extends StatefulWidget {
-  OnBoarding({this.role});
-  final String role;
+  static String id = 'on_boarding_screen';
+  final String? role;
+
+  const OnBoarding({Key? key, this.role}) : super(key: key);
   @override
   _OnBoardingState createState() => _OnBoardingState();
 }
@@ -34,6 +34,7 @@ class _OnBoardingState extends State<OnBoarding> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -60,6 +61,7 @@ class _OnBoardingState extends State<OnBoarding> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  //Skip button
                   Visibility(
                     maintainSize: true,
                     maintainAnimation: true,
@@ -72,9 +74,13 @@ class _OnBoardingState extends State<OnBoarding> {
                             duration: Duration(milliseconds: 300),
                             curve: Curves.easeInOutQuint);
                       },
-                      child: Text('Skip'),
+                      child: Text(
+                        'Skip',
+                        style: theme.textTheme.button,
+                      ),
                     ),
                   ),
+                  // Circular indicator
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(OnBoardingSlides().slides.length,
@@ -87,13 +93,14 @@ class _OnBoardingState extends State<OnBoarding> {
                         width: (index == _currentPage) ? 25.0 : 12,
                         decoration: BoxDecoration(
                           color: (index == _currentPage)
-                              ? kPrimaryColor
+                              ? kChefPrimaryColor
                               : Colors.redAccent.shade100,
                           borderRadius: BorderRadius.circular(10.0),
                         ),
                       );
                     }),
                   ),
+                  //Next button
                   if (_currentPage != _lastSlideIndex)
                     FlatButton(
                       onPressed: () {
@@ -103,63 +110,27 @@ class _OnBoardingState extends State<OnBoarding> {
                       },
                       child: Text(
                         'Next',
-                        style: TextStyle(color: kPrimaryColor),
+                        style: theme.textTheme.button!
+                            .copyWith(color: kChefPrimaryColor),
                       ),
                     ),
+                  //Get started button
                   if (_currentPage == _lastSlideIndex)
                     FlatButton(
                       onPressed: () {
                         _setHasSeenCustomerIntroFlag();
-                        Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => SelectRoleScreen(),
-                            ),
-                            (route) => false);
+                        Navigator.pushNamedAndRemoveUntil(
+                            context, SelectRoleScreen.id, (route) => false);
                       },
                       child: Text(
                         'Get Started',
-                        style: TextStyle(color: kPrimaryColor),
+                        style: theme.textTheme.button!
+                            .copyWith(color: kChefPrimaryColor),
                       ),
                     ),
                 ],
               ),
             ),
-
-            //Button
-            // FlatButton(
-            //   onPressed: () {
-            //     if (_currentPage == _lastSlideIndex) {
-            //       // _setHasSeenCustomerIntroFlag();
-            //       Navigator.pushAndRemoveUntil(
-            //           context,
-            //           MaterialPageRoute(
-            //             builder: (context) => SelectRoleScreen(),
-            //           ),
-            //           (route) => false);
-            //     } else {
-            //       _controller.nextPage(
-            //           duration: Duration(milliseconds: 300),
-            //           curve: Curves.easeInOutQuint);
-            //     }
-            //   },
-            //   textColor: Colors.white,
-            //   color: kPrimaryColor,
-            //   shape: RoundedRectangleBorder(
-            //     borderRadius: BorderRadius.circular(8.0),
-            //   ),
-            //   child: AnimatedContainer(
-            //     alignment: Alignment.center,
-            //     padding: EdgeInsets.symmetric(vertical: 15.0),
-            //     height: 50.0,
-            //     width: (_currentPage == _lastSlideIndex) ? 200.0 : 130.0,
-            //     duration: Duration(milliseconds: 300),
-            //     curve: Curves.easeIn,
-            //     child: (_currentPage == _lastSlideIndex)
-            //         ? Text('GET STARTED')
-            //         : FaIcon(FontAwesomeIcons.arrowAltCircleRight),
-            //   ),
-            // ),
             SizedBox(height: 10.0),
           ],
         ),

@@ -1,6 +1,5 @@
-import 'package:flutter/services.dart';
-
 import 'package:eventify/eventify.dart';
+import 'package:flutter/services.dart';
 
 class Razorpay {
   // Response codes from platform
@@ -24,7 +23,7 @@ class Razorpay {
   static const MethodChannel _channel = const MethodChannel('razorpay_flutter');
 
   // EventEmitter instance used for communication
-  EventEmitter _eventEmitter;
+  late EventEmitter _eventEmitter;
 
   Razorpay() {
     _eventEmitter = new EventEmitter();
@@ -46,8 +45,8 @@ class Razorpay {
     }
 
     var response = await _channel.invokeMethod('open', options);
-    print(
-        "print the response of payment success-full-----------\n ${response}");
+    // print(
+    //     "print the response of payment success-full-----------\n ${response}");
     _handleResult(response);
   }
 

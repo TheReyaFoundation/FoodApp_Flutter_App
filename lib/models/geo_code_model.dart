@@ -11,9 +11,9 @@ String geoCodeModelToJson(GeoCodeModel data) => json.encode(data.toJson());
 
 class GeoCodeModel {
   GeoCodeModel({
-    this.plusCode,
-    this.results,
-    this.status,
+    required this.plusCode,
+    required this.results,
+    required this.status,
   });
 
   PlusCode plusCode;
@@ -36,8 +36,8 @@ class GeoCodeModel {
 
 class PlusCode {
   PlusCode({
-    this.compoundCode,
-    this.globalCode,
+    required this.compoundCode,
+    required this.globalCode,
   });
 
   String compoundCode;
@@ -56,11 +56,11 @@ class PlusCode {
 
 class Result {
   Result({
-    this.addressComponents,
-    this.formattedAddress,
-    this.geometry,
-    this.placeId,
-    this.types,
+    required this.addressComponents,
+    required this.formattedAddress,
+    required this.geometry,
+    required this.placeId,
+    required this.types,
   });
 
   List<AddressComponent> addressComponents;
@@ -91,9 +91,9 @@ class Result {
 
 class AddressComponent {
   AddressComponent({
-    this.longName,
-    this.shortName,
-    this.types,
+    required this.longName,
+    required this.shortName,
+    required this.types,
   });
 
   String longName;
@@ -116,10 +116,10 @@ class AddressComponent {
 
 class Geometry {
   Geometry({
-    this.bounds,
-    this.location,
-    this.locationType,
-    this.viewport,
+    required this.bounds,
+    required this.location,
+    required this.locationType,
+    required this.viewport,
   });
 
   Bounds bounds;
@@ -144,8 +144,8 @@ class Geometry {
 
 class Bounds {
   Bounds({
-    this.northeast,
-    this.southwest,
+    required this.northeast,
+    required this.southwest,
   });
 
   Location northeast;
@@ -164,8 +164,8 @@ class Bounds {
 
 class Location {
   Location({
-    this.lat,
-    this.lng,
+    required this.lat,
+    required this.lng,
   });
 
   double lat;

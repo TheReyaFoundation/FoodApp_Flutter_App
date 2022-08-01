@@ -20,10 +20,13 @@ class SmallChip extends StatelessWidget {
           BoxDecoration(color: color, borderRadius: BorderRadius.circular(3.0)),
       child: Align(
         alignment: Alignment.center,
-        child: Text(
-          label ?? '',
-          style:
-              TextStyle(fontSize: screenSize.width * 0.02, color: Colors.white),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 2.0),
+          child: Text(
+            label ?? '',
+            style: TextStyle(
+                fontSize: screenSize.width * 0.02, color: Colors.white),
+          ),
         ),
       ),
     );

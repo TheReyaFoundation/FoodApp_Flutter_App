@@ -1,12 +1,12 @@
-import 'package:foodapp_master/services/locationHelper.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
+import '../models/country_data_model.dart';
+import '../services/locationHelper.dart';
 
 class CountryDataProvider {
-  Future<CountryDataModel> getCountryData() async {
+  Future<CountryDataModel?> getCountryData() async {
     var countryData = await LocationHelper().fetchCountryFromGeoCode();
     if (countryData != null) {
       String countryCode = countryData['short_name'];
-      print(countryData['long_name']);
+      // print(countryData['long_name']);
       if (countryCode == 'IN') {
         CountryDataModel countryData = CountryDataModel(
             currency: 'INR', countryCode: 'IN', countryName: 'India');

@@ -1,9 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/utilities/cart_data.dart';
 import 'package:provider/provider.dart';
 import 'package:toast/toast.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../models/dish_model.dart';
+import '../providers/cart_data.dart';
 
 class OrderCountButton extends StatefulWidget {
   OrderCountButton({@required this.dish});
@@ -13,6 +14,7 @@ class OrderCountButton extends StatefulWidget {
 }
 
 class _OrderCountButtonState extends State<OrderCountButton> {
+  //get all the items count
   int _getAddedItemCount(DishModel dish) {
     Map cart = context.read<CartData>().cart;
     if (cart != null && cart.length > 0) {
@@ -28,6 +30,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     }
   }
 
+  //add to cart
   void _addToCart(DishModel dish) {
     int itemRemaining = dish.servingCount - dish.totalQuantitySold;
     int _count = _getAddedItemCount(dish);
@@ -57,19 +60,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     }
   }
 
-  // void _addToCart(DishModel dish) {
-  //   int itemRemaining = dish.servingCount - dish.totalQuantitySold;
-  //   if (itemRemaining > 0 && _count < itemRemaining) {
-  //     context.read<CartData>().addToCart(dish: dish);
-  //     Toast.show('Item added to cart'.tr(), context,
-  //         duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
-  //     _count++;
-  //   } else {
-  //     Toast.show('Out of stock'.tr(), context, duration: Toast.LENGTH_LONG);
-  //   }
-  // }
-
   //dish supply time has to be same or near 10 min in order to add multiple dishes
+  //this might be implemented later
   bool _canAddDish(DishModel dish) {
     Map cart = context.read<CartData>().cart;
     var format = DateFormat("h:mma, dd MMMM yyyy");
@@ -89,9 +81,9 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         }
         Duration difference =
             currentDishSupplyStartTime.difference(supplyStartTime);
-        Duration oppositeDifference =
-            currentDishSupplyStartTime.difference(supplyStartTime);
-        print('time delay: ${difference.inMinutes.abs()}');
+        // Duration oppositeDifference =
+        //     currentDishSupplyStartTime.difference(supplyStartTime);
+        // print('time delay: ${difference.inMinutes.abs()}');
         if (difference.inMinutes.abs() < 20) {
           if (cartDish['dish'].userId == dish.userId) {
             return true;
@@ -164,6 +156,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
           color: Colors.white,
@@ -185,17 +178,17 @@ class _OrderCountButtonState extends State<OrderCountButton> {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
+            padding:
+                EdgeInsets.only(left: 10.0, right: 10.0, top: 4.0, bottom: 1.0),
             decoration: BoxDecoration(
                 border: Border.symmetric(vertical: BorderSide(width: 0.5))),
             child: Consumer<CartData>(
               builder: (context, cartData, child) {
                 Map cart = cartData.savedCart;
-                // Map cart = context.watch<CartData>().savedCart;
                 if (cart.containsKey(widget.dish.productOfferingId)) {
                   return Text(
                     '${cart[widget.dish.productOfferingId]['count']}',
-                    style: TextStyle(fontWeight: FontWeight.w500),
+                    style: theme.textTheme.headline3,
                   );
                 } else {
                   return Text('0');

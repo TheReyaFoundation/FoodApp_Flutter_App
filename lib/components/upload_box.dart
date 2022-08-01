@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+
+import '../utilities/constants.dart';
 
 class UploadBox extends StatelessWidget {
   UploadBox({@required this.height});
@@ -20,7 +21,7 @@ class UploadBox extends StatelessWidget {
         children: [
           Icon(
             Icons.cloud_upload,
-            color: kPrimaryColor,
+            color: kChefPrimaryColor,
             size: 35.0,
           ),
           SizedBox(width: 10.0),

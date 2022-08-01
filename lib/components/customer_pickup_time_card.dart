@@ -1,13 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:intl/intl.dart';
-import 'package:easy_localization/easy_localization.dart';
+
+import '../models/dish_model.dart';
+import '../utilities/constants.dart';
 
 class CustomerPickupTimeCard extends StatelessWidget {
-  const CustomerPickupTimeCard({@required this.dish});
+  const CustomerPickupTimeCard({required this.dish});
 
   final DishModel dish;
 
@@ -30,8 +30,8 @@ class CustomerPickupTimeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Container(
-      padding: EdgeInsets.only(top: 10.0, bottom: 5.0, right: 20.0, left: 20.0),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.only(top: 10.0, bottom: 5.0, right: 20.0, left: 20.0),
+      decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: kBoxShadow,
       ),
@@ -45,15 +45,15 @@ class CustomerPickupTimeCard extends StatelessWidget {
                 fontWeight: FontWeight.w500,
                 color: kCustomerPrimaryColor),
           ).tr(),
-          Spacer(),
-          Padding(
+          const Spacer(),
+          const Padding(
             padding: EdgeInsets.only(bottom: 5.0),
             child: Icon(
               Icons.watch_later,
               color: kCustomerPrimaryColor,
             ),
           ),
-          SizedBox(width: 10.0),
+          const SizedBox(width: 10.0),
           Text(
             _formattedPickUpTime(),
             style: TextStyle(

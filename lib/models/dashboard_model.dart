@@ -11,11 +11,11 @@ String dashboardModelToJson(DashboardModel data) => json.encode(data.toJson());
 
 class DashboardModel {
   DashboardModel({
-    this.message,
-    this.providerOrderLists,
-    this.totalEarningOfProvider,
-    this.totalCountOfProductOfferingSoldByfProvider,
-    this.totalProviderOrdersCount,
+    required this.message,
+    required this.providerOrderLists,
+    required this.totalEarningOfProvider,
+    required this.totalCountOfProductOfferingSoldByfProvider,
+    required this.totalProviderOrdersCount,
   });
 
   String message;
@@ -46,9 +46,9 @@ class DashboardModel {
 
 class ProviderOrderLists {
   ProviderOrderLists({
-    this.items,
-    this.count,
-    this.scannedCount,
+    required this.items,
+    required this.count,
+    required this.scannedCount,
   });
 
   List<dynamic> items;

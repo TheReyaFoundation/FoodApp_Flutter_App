@@ -7,24 +7,28 @@ class InputStyle {
     String labelTextStr = "",
     String hintTextStr = "",
     String prefixText = "",
-    IconData suffixIcon,
-    Function onIconTap,
+    IconData? suffixIcon,
+    Function? onIconTap,
   }) {
     return InputDecoration(
       labelText: labelTextStr,
       hintText: hintTextStr,
-      hintStyle: kInputTextStyle,
+      hintStyle: const TextStyle(
+        fontSize: 18.0,
+        fontWeight: FontWeight.w600,
+        color: const Color.fromRGBO(147, 159, 174, 1),
+      ),
       suffixIcon: suffixIcon != null
           ? IconButton(
-              onPressed: onIconTap,
+              onPressed: () => onIconTap,
               icon: Icon(
                 suffixIcon,
-                color: kPrimaryColor,
+                color: kChefPrimaryColor,
               ),
             )
           : null,
       prefixText: prefixText,
-      focusedBorder: UnderlineInputBorder(
+      focusedBorder: const UnderlineInputBorder(
         borderSide: BorderSide(color: Colors.blue, width: 2.0),
       ),
     );

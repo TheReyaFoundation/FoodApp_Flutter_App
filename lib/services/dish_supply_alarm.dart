@@ -1,21 +1,21 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:intl/intl.dart';
-import 'package:foodapp_master/models/dish_model.dart';
 
-void scheduleAlarm(DishModel dish) async {
+import '../models/dish_model.dart';
+
+scheduleAlarm(DishModel dish) async {
   var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-  String supplyStartTime = dish.dishSupplyStartDateTime;
+  String supplyStartTime = dish.dishSupplyStartDateTime!;
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime startTime = format.parse(supplyStartTime);
   // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
   var dateTime = tz.TZDateTime.parse(tz.local, startTime.toString());
-  var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'alarm_notif', 'alarm_notif', 'Channel for alarm notification',
+  var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
+      'alarm_notif', 'alarm_notif', channelDescription: 'Channel for alarm notification',
       sound: RawResourceAndroidNotificationSound('moto_v3'),
       importance: Importance.high);
-  var iosPlatformChannelSpecifics = IOSNotificationDetails(
+  var iosPlatformChannelSpecifics = const IOSNotificationDetails(
       sound: 'moto_v3',
       presentAlert: true,
       presentBadge: true,
@@ -31,16 +31,16 @@ void scheduleAlarm(DishModel dish) async {
       platformChannelSpecifics,
       androidAllowWhileIdle: true,
       uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime);
+      UILocalNotificationDateInterpretation.absoluteTime);
 }
 
-void showNotification(var message) async {
+showNotification(var message) async {
   var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
-  var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'alarm_notif', 'alarm_notif', 'Channel for alarm notification',
+  var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
+      'alarm_notif', 'alarm_notif', channelDescription: 'Channel for alarm notification',
       importance: Importance.high);
-  var iosPlatformChannelSpecifics = IOSNotificationDetails(
+  var iosPlatformChannelSpecifics = const IOSNotificationDetails(
       presentAlert: true, presentBadge: true, presentSound: true);
   var platformChannelSpecifics = NotificationDetails(
       android: androidPlatformChannelSpecifics,

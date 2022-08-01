@@ -1,26 +1,28 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/providers/global_dish_provider.dart';
-import 'package:foodapp_master/providers/joined_chefs_provider.dart';
-import 'package:foodapp_master/screens/customer/customer_cart_screen.dart';
-import 'package:foodapp_master/screens/customer/customer_fav_kitchen_screen.dart';
-import 'package:foodapp_master/screens/customer/customer_home_screen.dart';
-import 'package:foodapp_master/screens/customer/customer_more_screen.dart';
-import 'package:foodapp_master/screens/select_role_screen.dart';
-import 'package:foodapp_master/services/notification_token.dart';
-import 'package:foodapp_master/state_management/NearbyDishProvider.dart';
-import 'package:foodapp_master/utilities/cart_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
-import 'package:foodapp_master/utilities/user_location_data.dart';
-import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'customer_orders_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../providers/NearbyDishProvider.dart';
+import '../../providers/cart_data.dart';
+import '../../providers/customer_data_provider.dart';
+import '../../providers/global_dish_provider.dart';
+import '../../providers/joined_chefs_provider.dart';
+import '../../providers/user_location_data.dart';
+import '../../services/notification_token.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import '../select_role_screen/select_role_screen.dart';
+import 'customer_cart_screen.dart';
+import 'customer_fav_kitchen_screen.dart';
+import 'customer_home_screen.dart';
+import 'customer_more_screen.dart';
+import 'customer_orders_screen.dart';
 
 class CustomerMainScreen extends StatefulWidget {
+  static String id = 'customer_main_screen';
   @override
   _CustomerMainScreenState createState() => _CustomerMainScreenState();
 }
@@ -37,8 +39,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
   }
 
   void resetDishImages() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString('dishImages', jsonEncode({}));
+    PreferenceUtils.setString('dishImages', jsonEncode({}));
   }
 
   List<Widget> _buildScreens() {
@@ -68,15 +69,11 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
       child: Scaffold(
         body: MultiProvider(
           providers: [
-            // FutureProvider<List<DishModel>>(
-            //   create: (_) => NearbyDishProvider().loadNearbyDishes(),
-            // ),
             ChangeNotifierProvider(
               create: (_) => NearbyDishProvider(),
             ),
             ChangeNotifierProvider(create: (_) => CustomerDataProvider()),
             ChangeNotifierProvider(create: (_) => UserLocationData()),
-            // ChangeNotifierProvider(create: (_) => CartData()),
             ChangeNotifierProvider(create: (_) => GlobalDishProvider()),
             ChangeNotifierProvider(create: (_) => JoinedChefsProvider()),
           ],

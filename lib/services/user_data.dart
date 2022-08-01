@@ -1,22 +1,24 @@
 import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
-import 'package:foodapp_master/models/user_model.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/user_model.dart';
+import '../utilities/constants.dart';
 import 'network_helper.dart';
 
 class UserData {
   Future<String> getCurrentUserPhone() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    var userPhone = prefs.getString('userPhone');
+    var userPhone = prefs.getString('userPhone')??'';
     return userPhone;
   }
 
-  Future<UserModel> getChefData({@required String phoneNumber}) async {
+  Future<UserModel?> getChefData({required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/users/$phoneNumber';
+    // print("getchefData url $url");
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -30,9 +32,10 @@ class UserData {
     }
   }
 
-  Future getCustomerData({@required String phoneNumber}) async {
+  Future getCustomerData({required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
     String url = kApiBaseUrl + '/users/$phoneNumber';
+    // print("getcustomerData url $url");
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
       var userData = jsonDecode(response.body);
@@ -49,7 +52,7 @@ class UserData {
   Future getJoinedUsers() async {
     String url = kApiBaseUrl + '/commission';
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {'reqType': 'getMembers', "userId": userId};
     http.Response response =
@@ -62,7 +65,7 @@ class UserData {
     }
   }
 
-  Future<Map> getChefWithId(String providerId) async {
+  Future<Map?> getChefWithId(String providerId) async {
     String url = kApiBaseUrl + '/user/$providerId';
     NetworkHelper networkHelper = NetworkHelper();
 

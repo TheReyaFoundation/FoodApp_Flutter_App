@@ -2,62 +2,60 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/components/veg_non_veg_icon.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/providers/user_data_provider_with_phone.dart';
-import 'package:foodapp_master/screens/customer/customer_dish_detail_screen.dart';
-import 'package:foodapp_master/services/user_data.dart';
-import 'package:foodapp_master/utilities/constants.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
-import 'package:latlong/latlong.dart';
-import 'package:strings/strings.dart';
-
+import 'package:stringr/stringr.dart';
+import 'package:latlong2/latlong.dart';
+import '../models/dish_model.dart';
+import '../screens/customer/customer_dish_detail_screen.dart';
+import '../services/user_data.dart';
 import 'large_dish_thumbnail_box.dart';
 import 'order_count_button.dart';
 import 'order_time_left_text.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'small_chip.dart';
+import 'veg_non_veg_icon.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
   const CustomerDishItemCard(
-      {@required this.dish, @required this.userLocation, this.isRefresh});
+      {required this.dish, required this.userLocation, this.isRefresh,});
 
   final DishModel dish;
   final LocationData userLocation;
-  final bool isRefresh;
+  final bool? isRefresh;
 
   @override
   _CustomerDishItemCardState createState() => _CustomerDishItemCardState();
 }
 
 class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
-  String currency;
-  bool _isRefresh = false;
+  late String currency;
+  // bool _isRefresh = false;
+  
 
   initState() {
     super.initState();
-    _isRefresh = widget.isRefresh;
+    // _isRefresh = widget.isRefresh;
   }
 
+  //calculate distance between dish and customer
   int _calculateDistance() {
     final Distance distance = new Distance();
-    double userLat = widget.userLocation.latitude;
-    double userLong = widget.userLocation.longitude;
+    double? userLat = widget.userLocation.latitude;
+    double? userLong = widget.userLocation.longitude;
     double dishLat = double.parse(widget.dish.pickupLocation.lat);
     double dishLong = double.parse(widget.dish.pickupLocation.long);
 
     final double km = distance.as(LengthUnit.Kilometer,
-        new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
+        new LatLng(userLat!, userLong!), new LatLng(dishLat, dishLong));
     return km.round();
   }
 
+  //chef is dish is closed
   bool _isClosed() {
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(widget.dish.orderCloseDateTime);
+    DateTime endTime = format.parse(widget.dish.orderCloseDateTime??'');
     if (timeNow.isBefore(endTime)) {
       return false;
     } else {
@@ -65,6 +63,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     }
   }
 
+  //check if dish is sold out
   bool _isSold() {
     int totalQty = widget.dish.servingCount;
     int orderSold = widget.dish.totalQuantitySold;
@@ -77,6 +76,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,23 +106,22 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                   ),
                 ),
               ),
-              SizedBox(width: 5.0),
+              const SizedBox(width: 5.0),
               Container(
                 width: screenSize.width * 0.80,
                 child: Text(
-                  camelize(widget.dish.productName) ?? '',
+                  widget.dish.productName.camelCase() ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Calibre',
-                    fontSize: screenSize.width * 0.038,
-                    fontWeight: FontWeight.w500,
-                  ),
+                      fontSize: screenSize.width * 0.037,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black87),
                 ),
               ),
             ],
           ),
         ),
-        SizedBox(height: 2.0),
+        const SizedBox(height: 2.0),
         Row(
           children: [
             GestureDetector(
@@ -142,14 +141,13 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
               child: Row(
                 children: [
                   LargeDishThumbnailBox(
-                    imagePath: widget.dish.images != null &&
-                            widget.dish.images.length > 0
-                        ? widget.dish.images[0]
-                        : null,
+                    imagePath: (widget.dish.images != null && widget.dish.images.length > 0) ?
+                    widget.dish.images[0] : '',
                     isVeg: widget.dish.foodType == 'veg' ? true : false,
                     isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
+                    key: UniqueKey(),
                   ),
-                  SizedBox(width: 14.0),
+                  const SizedBox(width: 14.0),
                   Container(
                     width: screenSize.width * 0.38,
                     child: Column(
@@ -163,38 +161,37 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                                 phoneNumber: widget.dish.phoneNumber,
                               ),
                             ),
-                            SizedBox(width: 10.0),
+                            const SizedBox(width: 10.0),
                             Text(
                               '${_calculateDistance()} KM',
                               style: TextStyle(
-                                color: Color.fromRGBO(147, 159, 174, 1),
-                                fontFamily: 'Calibre',
+                                color: const Color.fromRGBO(147, 159, 174, 1),
                                 fontSize: screenSize.width * 0.035,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            SizedBox(width: 10.0),
+                            const SizedBox(width: 10.0),
                             if (widget.dish.isHomeDelivery != null &&
                                 widget.dish.isHomeDelivery == 'true')
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 7.0),
                                 child: FaIcon(
                                   FontAwesomeIcons.biking,
-                                  color: kCustomerPrimaryColor,
+                                  color: theme.primaryColor,
                                   size: screenSize.width * 0.03,
                                 ),
                               )
                           ],
                         ),
-                        Text(
+                        const Text(
                           'ORDER BEFORE:',
-                          style: TextStyle(fontSize: 6),
+                          style: const TextStyle(fontSize: 6),
                         ),
                         Text(
                           '${widget.dish.orderCloseDateTime}',
                           style: TextStyle(fontSize: screenSize.width * 0.024),
                         ),
-                        SizedBox(height: 5.0),
+                        const SizedBox(height: 5.0),
                         OrderTimeLeftText(dish: widget.dish)
                       ],
                     ),
@@ -202,7 +199,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 ],
               ),
             ),
-            Spacer(),
+            const Spacer(),
             Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -216,22 +213,22 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                     children: <TextSpan>[
                       TextSpan(
                         text: '\n ${widget.dish.dishPriceType}',
-                        style: TextStyle(fontSize: 10.0),
+                        style: const TextStyle(fontSize: 10.0),
                       )
                     ],
                   ),
                 ),
-                SizedBox(height: 5.0),
+                const SizedBox(height: 5.0),
                 if (_isSold() == false && _isClosed() == false)
                   OrderCountButton(dish: widget.dish),
                 if (_isSold() == true)
-                  Text(
+                  const Text(
                     'Sold Out',
-                    style: TextStyle(fontSize: 10.0, color: Colors.grey),
+                    style: const TextStyle(fontSize: 10.0, color: Colors.grey),
                   )
               ],
             ),
-            SizedBox(width: 1),
+            const SizedBox(width: 1),
           ],
         ),
       ],
@@ -240,7 +237,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 }
 
 class CustomerNameFromDish extends StatefulWidget {
-  CustomerNameFromDish({@required this.phoneNumber});
+  CustomerNameFromDish({required this.phoneNumber});
 
   final String phoneNumber;
 
@@ -275,16 +272,17 @@ class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return StreamBuilder(
       stream: customerNameController.stream,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return SmallChip(
-              label: camelize(snapshot.data['fullName']),
-              color: kCustomerPrimaryColor);
+              label: (snapshot.data as Map)['fullName'].toString().camelCase(),
+              color: theme.primaryColor);
         } else {
           return SpinKitThreeBounce(
-            color: Colors.blue,
+            color: theme.primaryColor,
             size: 10.0,
           );
         }

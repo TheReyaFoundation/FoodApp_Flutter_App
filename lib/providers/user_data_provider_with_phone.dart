@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:foodapp_master/services/user_data.dart';
+
+import '../services/user_data.dart';
 
 class UserDataProviderWithPhone extends ChangeNotifier {
-  Map _userData;
+  Map? _userData;
 
   get userData => _userData;
 

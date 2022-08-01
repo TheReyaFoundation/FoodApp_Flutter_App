@@ -10,27 +10,27 @@ String dishModelToJson(DishModel data) => json.encode(data.toJson());
 
 class DishModel {
   DishModel({
-    this.phoneNumber,
-    this.servingArea,
-    this.pickupLocation,
-    this.productStatus,
-    this.supplyLocation,
-    this.unitType,
-    this.dishPriceType,
+    required this.phoneNumber,
+    required this.servingArea,
+    required this.pickupLocation,
+    required this.productStatus,
+    required this.supplyLocation,
+    required this.unitType,
+    required this.dishPriceType,
     this.orderCloseDateTime,
-    this.dishSupplyCloseDateTime,
-    this.userId,
-    this.dishWeight,
-    this.images,
-    this.foodType,
-    this.description,
-    this.price,
+    required this.dishSupplyCloseDateTime,
+    required this.userId,
+    required this.dishWeight,
+    required this.images,
+    required this.foodType,
+    required this.description,
+    required this.price,
     this.priceWithCommission,
-    this.dishSupplyStartDateTime,
-    this.productOfferingId,
-    this.servingCount,
-    this.productName,
-    this.createdAt,
+    required this.dishSupplyStartDateTime,
+    required this.productOfferingId,
+    required this.servingCount,
+    required this.productName,
+    required this.createdAt,
     this.pickUpLocationId,
     this.publishStatus,
     this.totalQuantitySold,
@@ -48,7 +48,7 @@ class DishModel {
   String supplyLocation;
   String unitType;
   String dishPriceType;
-  String orderCloseDateTime;
+  String? orderCloseDateTime;
   String dishSupplyCloseDateTime;
   String userId;
   String dishWeight;
@@ -57,19 +57,19 @@ class DishModel {
   String description;
   String price;
   var totalQuantitySold;
-  String priceWithCommission;
+  String? priceWithCommission;
   String dishSupplyStartDateTime;
   String productOfferingId;
   int servingCount;
   String productName;
   DateTime createdAt;
-  String pickUpLocationId;
-  String publishStatus;
-  int pickedQuantity;
-  String currency;
-  String deliveryCharge;
-  String deliveryDistance;
-  String isHomeDelivery;
+  String? pickUpLocationId;
+  String? publishStatus;
+  int? pickedQuantity;
+  String? currency;
+  String? deliveryCharge;
+  String? deliveryDistance;
+  String? isHomeDelivery;
 
   factory DishModel.fromJson(Map<String, dynamic> json) => DishModel(
         phoneNumber: json["phoneNumber"] ?? '',
@@ -91,7 +91,7 @@ class DishModel {
         productOfferingId: json["productOfferingId"] ?? '',
         servingCount: json["servingCount"] ?? '',
         productName: json["productName"] ?? '',
-        createdAt: DateTime.parse(json["createdAt"]) ?? '',
+        createdAt: DateTime.parse(json["createdAt"]),
         pickUpLocationId: json["pickUpLocationId"] ?? '',
         publishStatus: json["publishStatus"] ?? '',
         orderCloseDateTime: json["orderCloseDateTime"] ?? '',
@@ -138,8 +138,8 @@ class DishModel {
 
 class PickupLocation {
   PickupLocation({
-    this.long,
-    this.lat,
+    required this.long,
+    required this.lat,
   });
 
   String long;

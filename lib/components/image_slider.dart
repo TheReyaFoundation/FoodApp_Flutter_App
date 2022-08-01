@@ -1,7 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../screens/web_view.dart';
+import '../utilities/constants.dart';
 
 class ImageSlider extends StatefulWidget {
   @override
@@ -11,7 +13,7 @@ class ImageSlider extends StatefulWidget {
 class _ImageSliderState extends State<ImageSlider> {
   List<String> _images = [
     'assets/images/home_banner_1.jpg',
-    'assets/images/home_banner_2.jpg',
+    // 'assets/images/home_banner_2.jpg',
   ];
 
   PageController _sliderController = PageController();
@@ -30,7 +32,7 @@ class _ImageSliderState extends State<ImageSlider> {
 
   @override
   Widget build(BuildContext context) {
-    final pWidth = MediaQuery.of(context).size.width;
+    // final pWidth = MediaQuery.of(context).size.width;
     final Size screenSize = MediaQuery.of(context).size;
     if (!_hidden) {
       return Container(
@@ -50,7 +52,13 @@ class _ImageSliderState extends State<ImageSlider> {
                       itemCount: _images.length,
                       itemBuilder: (context, int index) {
                         return GestureDetector(
-                          onTap: _launchWebsite,
+                          onTap: (){
+                            // _launchWebsite();
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const WebViewScreen(pageTitle: "FAC Kitchen",url: "https://fackitchen.com/",)));
+                          },
                           child: Container(
                             child: Image.asset(
                               _images[index],
@@ -75,12 +83,12 @@ class _ImageSliderState extends State<ImageSlider> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: List.generate(_images.length, (index) {
                         return Container(
-                          margin: EdgeInsets.all(2.0),
+                          margin: const EdgeInsets.all(2.0),
                           width: 10.0,
                           height: 10.0,
                           decoration: BoxDecoration(
                             color: _currentPage == index
-                                ? kPrimaryColor
+                                ? kChefPrimaryColor
                                 : Colors.white,
                             shape: BoxShape.circle,
                           ),
@@ -97,7 +105,7 @@ class _ImageSliderState extends State<ImageSlider> {
                     _hidden = true;
                   });
                 },
-                icon: Icon(
+                icon: const Icon(
                   Icons.close,
                   color: Colors.white,
                 ),
@@ -107,7 +115,7 @@ class _ImageSliderState extends State<ImageSlider> {
         ),
       );
     } else {
-      return SizedBox();
+      return const SizedBox();
     }
   }
 }

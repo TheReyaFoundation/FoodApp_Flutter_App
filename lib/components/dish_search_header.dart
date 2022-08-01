@@ -1,29 +1,31 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
-import 'package:easy_localization/easy_localization.dart';
 
-class DishSearchHeader extends StatefulWidget {
-  DishSearchHeader(
+import '../utilities/constants.dart';
+
+class SearchHeader extends StatefulWidget {
+  const SearchHeader(
       {this.text,
-      @required this.onSearch,
+      required this.onSearch,
       this.onTap,
       this.onVoiceSearch,
       this.icon});
-  final String text;
+  final String? text;
   final Function(String value) onSearch;
-  final Function onTap;
-  final Function onVoiceSearch;
-  final IconData icon;
+  final Function? onTap;
+  final Function? onVoiceSearch;
+  final IconData? icon;
 
   @override
-  _DishSearchHeaderState createState() => _DishSearchHeaderState();
+  _SearchHeaderState createState() => _SearchHeaderState();
 }
 
-class _DishSearchHeaderState extends State<DishSearchHeader> {
+class _SearchHeaderState extends State<SearchHeader> {
   var searchInput = TextEditingController();
-  stt.SpeechToText speech;
+  late stt.SpeechToText speech;
+
   initState() {
     super.initState();
     speech = stt.SpeechToText();
@@ -54,7 +56,7 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
           });
         });
       } else {
-        print("The user has denied the use of speech recognition.");
+        // print("The user has denied the use of speech recognition.");
       }
     } else {
       // some time later...
@@ -68,15 +70,14 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
   TextField _buildSearchInput() {
     return TextField(
       controller: searchInput,
-      style: kInputTextStyle,
       decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 15.0),
+          contentPadding: const EdgeInsets.symmetric(vertical: 15.0),
           hintText: 'Search'.tr(),
           prefixIcon: GestureDetector(
-            onTap: widget.onVoiceSearch,
-            child: Icon(
+            onTap: () => widget.onVoiceSearch,
+            child: const Icon(
               Icons.search,
-              color: kBlackIconColor,
+              color: Colors.black54,
             ),
           ),
           border: InputBorder.none),
@@ -92,7 +93,7 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
 
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.of(context).size;
+    // final Size screenSize = MediaQuery.of(context).size;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
@@ -104,26 +105,26 @@ class _DishSearchHeaderState extends State<DishSearchHeader> {
       },
       child: Card(
         elevation: 6.0,
-        margin: EdgeInsets.symmetric(horizontal: 20.0),
+        margin: const EdgeInsets.symmetric(horizontal: 20.0),
         child: Row(
           children: [
             Expanded(
               flex: 2,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.0),
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
                 child: _buildSearchInput(),
               ),
             ),
             Container(
-              margin: EdgeInsets.only(right: 10.0),
+              margin: const EdgeInsets.only(right: 10.0),
               child: IconButton(
                 onPressed: _listen,
                 icon: _isListening == false
-                    ? Icon(
+                    ? const Icon(
                         Icons.keyboard_voice,
-                        color: kBlackIconColor,
+                        color: kCustomerPrimaryColor,
                       )
-                    : SpinKitDoubleBounce(
+                    : const SpinKitDoubleBounce(
                         color: kCustomerPrimaryColor,
                         size: 40.0,
                       ),

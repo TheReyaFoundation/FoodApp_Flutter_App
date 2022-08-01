@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:foodapp_master/components/small_chip.dart';
-import 'package:foodapp_master/models/country_data_model.dart';
-import 'package:foodapp_master/models/dish_model.dart';
-import 'package:foodapp_master/providers/customer_data_provider.dart';
-import 'package:foodapp_master/providers/gst_and_commission_provider.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:strings/strings.dart';
 
+import '../models/country_data_model.dart';
+import '../models/dish_model.dart';
+import '../providers/gst_and_commission_provider.dart';
+import '../utilities/constants.dart';
 import 'dish_thumbnail_box.dart';
+import 'small_chip.dart';
 
 class OrderItemCard extends StatelessWidget {
   const OrderItemCard({
@@ -55,7 +54,7 @@ class OrderItemCard extends StatelessWidget {
   }
 
   String _getStatus(String status) {
-    print(status);
+    // print(status);
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'COD') {
@@ -71,6 +70,7 @@ class OrderItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final gstAndCommission = Provider.of<GstAndCommissionProvider>(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.0),
@@ -91,7 +91,7 @@ class OrderItemCard extends StatelessWidget {
                       child: Text(
                         camelize(dish.productName),
                         overflow: TextOverflow.ellipsis,
-                        style: kOrderItemTitleStyle,
+                        style: theme.textTheme.headline3,
                       ),
                     ),
                     Text(
@@ -108,7 +108,8 @@ class OrderItemCard extends StatelessWidget {
                       children: [
                         Text(
                           'Qty: $count',
-                          style: kOrderItemSubtextStyle,
+                          style: theme.textTheme.headline3
+                              .copyWith(color: kLightColor),
                         ),
                         Padding(
                           padding: EdgeInsets.only(
@@ -117,7 +118,8 @@ class OrderItemCard extends StatelessWidget {
                         ),
                         Text(
                           '${dish.currency ?? '...'} ${_calculatePrice(dish.priceWithCommission ?? '0', gstAndCommission)}',
-                          style: kOrderItemSubtextStyle,
+                          style: theme.textTheme.headline3
+                              .copyWith(color: kLightColor),
                         ),
                         Padding(
                           padding: EdgeInsets.only(

@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/ConsumerOrdersModel.dart';
-import 'package:foodapp_master/models/order_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
-import 'package:foodapp_master/utilities/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/order_model.dart';
+import '../utilities/constants.dart';
+import 'network_helper.dart';
+
 class Order {
-  Future<Map> getOrderDetailForConsumer(String orderId) async {
+  Future<Map?> getOrderDetailForConsumer(String orderId) async {
     String url = kApiBaseUrl + '/order/$orderId';
 
     NetworkHelper networkHelper = NetworkHelper();
@@ -23,12 +23,12 @@ class Order {
     }
   }
 
-  Future<Map> getOrderDetailForChef(String userOrderId) async {
-    print('userOrderId: $userOrderId');
+  Future<Map?> getOrderDetailForChef(String userOrderId) async {
+    // print('userOrderId: $userOrderId');
     String url = kApiBaseUrl + '/order/userOrderId/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    String chefId = prefs.getString('userId');
+    String chefId = prefs.getString('userId')??'';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -36,12 +36,16 @@ class Order {
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
-    print('Orders for Chef: ${response.body}');
+    // print('Orders for Chef: ${response.body}');
 
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      if (responseData['orders'].length > 0) {
-        return responseData['orders'][0];
+      if (responseData['orders'] != null) {
+        if (responseData['orders'].length > 0) {
+          return responseData['orders'][0];
+        } else {
+          return null;
+        }
       } else {
         return null;
       }
@@ -95,7 +99,7 @@ class Order {
       String userOrderId, Map products, String orderStatus) async {
     String url = kApiBaseUrl + '/order/updateOrder/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('userId')??'';
     Map putBody = {
       "userOrderId": userOrderId,
       "orderStatus": orderStatus,
@@ -114,22 +118,29 @@ class Order {
     }
   }
 
-  Future<List<OrderModel>> consumerOrders() async {
+  //for prod
+  Future<List<OrderModel>?> consumerOrders() async {
     String url = kApiBaseUrl + '/order/getOrderByUsertype/consumer';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {"userId": prefs.getString('customerId')};
+    // print(url);
+    // print(putBody);
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+    // print("consumerorder.statuscode--------${response.statusCode}");
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
-      if (responseData['orders'].length > 0) {
-        // print('orderData: ${responseData['orders']}');
+      // print(responseData);
+      // print(
+      //     "order list length-----------------${responseData['orders']['Items']}");
+      if (responseData['orders']['Items'].length > 0) {
+        // print('orderData: ${responseData['orders']['Items']}');
         List<OrderModel> ordersList = [];
-        for (var order in responseData['orders']) {
+        for (var order in responseData['orders']['Items']) {
           OrderModel orderModel = OrderModel.fromJson(order);
-          print(order);
+          // print(order);
           ordersList.add(orderModel);
         }
         return ordersList;

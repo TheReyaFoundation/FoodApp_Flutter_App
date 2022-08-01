@@ -1,17 +1,16 @@
 import 'dart:convert';
 
-import 'package:foodapp_master/models/geo_code_model.dart';
-import 'package:foodapp_master/services/network_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart' as gps;
-import 'package:toast/toast.dart';
+
+import 'network_helper.dart';
 
 // AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4
 class LocationHelper {
   final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
 
-  Future<Map> getLatLong({String address}) async {
-    print(address);
+  Future<Map> getLatLong({required String address}) async {
+    // print(address);
     Map emptyLatLong = {
       'Lat': '',
       'Long': '',
@@ -37,58 +36,65 @@ class LocationHelper {
     }
   }
 
-  Future<String> fetchAddressFromGeoCode(
-      {gps.LocationData locationData}) async {
-    String latLong = '${locationData.latitude},${locationData.longitude}';
-    print(latLong);
+  Future<String?> fetchAddressFromGeoCode({required gps.LocationData locationData}) async {
+    if(locationData!=null) {
+      String latLong = '${locationData.latitude},${locationData.longitude}';
+      // print(latLong);
 
-    String url =
-        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
-    NetworkHelper networkHelper = NetworkHelper();
-    http.Response response = await networkHelper.getData(url);
-    if (response.statusCode == 200) {
-      var responseData = jsonDecode(response.body);
-      if (responseData['status'] == 'OK') {
-        // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
-        var address =
-            responseData['results'][1]['address_components'][0]['short_name'];
-        return address;
-      } else {
-        return null;
-      }
-    } else {
-      return null;
-    }
-  }
-
-  Future fetchCountryFromGeoCode() async {
-    gps.LocationData locationData = await getUserLatLong();
-    String latLong = '${locationData.latitude},${locationData.longitude}';
-
-    String url =
-        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
-    NetworkHelper networkHelper = NetworkHelper();
-    http.Response response = await networkHelper.getData(url);
-    if (response.statusCode == 200) {
-      var responseData = jsonDecode(response.body);
-      if (responseData['status'] == 'OK') {
-        // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
-        Map country;
-        var addressData = responseData['results'][1]['address_components'];
-        for (var item in addressData) {
-          if (item['types'][0] == 'country') {
-            country = item;
-          }
-        }
-        if (country != null) {
-          return country;
+      String url =
+          'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+      NetworkHelper networkHelper = NetworkHelper();
+      http.Response response = await networkHelper.getData(url);
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+        if (responseData['status'] == 'OK') {
+          // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
+          var address =
+          responseData['results'][1]['address_components'][0]['short_name'];
+          return address;
         } else {
           return null;
         }
       } else {
         return null;
       }
-    } else {
+    }else{
+      return null;
+    }
+  }
+
+  Future fetchCountryFromGeoCode() async {
+    gps.LocationData? locationData = await getUserLatLong();
+    if(locationData!=null) {
+      String latLong = '${locationData.latitude},${locationData.longitude}';
+
+      String url =
+          'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+      NetworkHelper networkHelper = NetworkHelper();
+      http.Response response = await networkHelper.getData(url);
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+        if (responseData['status'] == 'OK') {
+          // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
+          late Map country;
+          var addressData = responseData['results'][1]['address_components'];
+          for (var item in addressData) {
+            if (item['types'][0] == 'country') {
+              country = item;
+            }
+          }
+          if (country != null) {
+            return country;
+          } else {
+            return null;
+          }
+        } else {
+          return null;
+        }
+      } else {
+        return null;
+      }
+    }else{
       return null;
     }
   }
@@ -130,12 +136,10 @@ class LocationHelper {
   //     return null;
   //   }
   // }
-  Future<gps.LocationData> getUserLatLong() async {
+  Future<gps.LocationData?> getUserLatLong() async {
     gps.Location location = new gps.Location();
-
     bool _serviceEnabled;
     gps.PermissionStatus _permissionGranted;
-    gps.LocationData _locationData;
 
     _serviceEnabled = await location.serviceEnabled();
     if (!_serviceEnabled) {
@@ -146,13 +150,32 @@ class LocationHelper {
     }
 
     _permissionGranted = await location.hasPermission();
-    if (_permissionGranted == gps.PermissionStatus.denied) {
+    if (_permissionGranted == gps.PermissionStatus.denied || _permissionGranted == gps.PermissionStatus.deniedForever) {
+      // print("_permisiion granted value $_permissionGranted");
       _permissionGranted = await location.requestPermission();
       if (_permissionGranted != gps.PermissionStatus.granted) {
         return null;
       }
     }
 
+    // var status = await Permission.location.status;
+    // if(status.isDenied){
+    //   print("============================================================isDenied");
+    //   await Permission.location.request();
+    // }else if(status.isPermanentlyDenied){
+    //   print("=========================================================isPermanentlyDenied");
+    //   // showLocationPermissionDeniedDialog();
+    // }else if(status.isUndetermined){
+    //   print("===================================================================isUndetermined");
+    //   await Permission.location.request();
+    // }else if(status.isRestricted){
+    //   print("===============================================================================isRestricted");
+    //   await Permission.location.request();
+    // }else{
+    //   return null;
+    // }
+
+    gps.LocationData _locationData;
     _locationData = await location.getLocation();
     if (_locationData != null) {
       return _locationData;
@@ -161,8 +184,8 @@ class LocationHelper {
     }
   }
 
-  Future<Map> getSearchedLocation(String address) async {
-    print('searching: $address');
+  Future<Map?> getSearchedLocation(String address) async {
+    // print('searching: $address');
     String url =
         'https://maps.googleapis.com/maps/api/geocode/json?address=$address&key=$_googleApikey';
     NetworkHelper networkHelper = NetworkHelper();
@@ -224,21 +247,25 @@ class LocationHelper {
   }
 
   Future fetchAddressFromGeoCodeForJoin() async {
-    gps.LocationData locationData = await getUserLatLong();
-    String latLong = '${locationData.latitude},${locationData.longitude}';
+    gps.LocationData? locationData = await getUserLatLong();
+    if (locationData != null) {
+      String latLong = '${locationData.latitude},${locationData.longitude}';
 
-    String url =
-        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
-    NetworkHelper networkHelper = NetworkHelper();
-    http.Response response = await networkHelper.getData(url);
-    if (response.statusCode == 200) {
-      var responseData = jsonDecode(response.body);
-      if (responseData['status'] != 'ZERO_RESULTS') {
-        return responseData['results'];
+      String url =
+          'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+      NetworkHelper networkHelper = NetworkHelper();
+      http.Response response = await networkHelper.getData(url);
+      if (response.statusCode == 200) {
+        var responseData = jsonDecode(response.body);
+        if (responseData['status'] != 'ZERO_RESULTS') {
+          return responseData['results'];
+        } else {
+          return null;
+        }
       } else {
         return null;
       }
-    } else {
+    }else{
       return null;
     }
   }

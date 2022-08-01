@@ -10,7 +10,7 @@ String userModelToJson(UserModel data) => json.encode(data.toJson());
 
 class UserModel {
   UserModel({
-    this.user,
+    required this.user,
   });
 
   User user;
@@ -26,36 +26,36 @@ class UserModel {
 
 class User {
   User({
-    this.phoneNumber,
-    this.userType,
-    this.pincode,
-    this.documentType,
-    this.otpValue,
-    this.ifscCode,
-    this.bankname,
-    this.createdAt,
-    this.address,
-    this.referralCode,
-    this.fullName,
-    this.email,
-    this.country,
-    this.accountNumber,
-    this.profileImage,
-    this.videos,
-    this.requestType,
-    this.userId,
-    this.appId,
-    this.userStatus,
-    this.document,
-    this.type,
-    this.street,
-    this.addresses,
-    this.state,
-    this.joinedConsumerIds,
-    this.joinedProviderIds,
-    this.currency,
-    this.banks,
-    this.userState,
+    required this.phoneNumber,
+    required this.userType,
+    required this.pincode,
+    required this.documentType,
+    required this.otpValue,
+    required this.ifscCode,
+    required this.bankname,
+    required this.createdAt,
+    required this.address,
+    required this.referralCode,
+    required this.fullName,
+    required this.email,
+    required this.country,
+    required this.accountNumber,
+    required this.profileImage,
+    required this.videos,
+    required this.requestType,
+    required this.userId,
+    required this.appId,
+    required this.userStatus,
+    required this.document,
+    required this.type,
+    required this.street,
+    required this.addresses,
+    required this.state,
+    required this.joinedConsumerIds,
+    required this.joinedProviderIds,
+    required this.currency,
+    required this.banks,
+    required this.userState,
   });
 
   String phoneNumber;
@@ -97,7 +97,7 @@ class User {
         otpValue: json["otpValue"] ?? '',
         ifscCode: json["ifsc_code"] ?? '',
         bankname: json["bankname"] ?? '',
-        createdAt: DateTime.parse(json["createdAt"]) ?? '',
+        createdAt: DateTime.parse(json["createdAt"]),
         address: json["address"] ?? '',
         referralCode: json["referralCode"] ?? '',
         fullName: json["fullName"] ?? '',
@@ -164,9 +164,9 @@ class User {
 
 class Address {
   Address({
-    this.addressId,
-    this.address,
-    this.pickupLocation,
+    required this.addressId,
+    required this.address,
+    required this.pickupLocation,
   });
 
   String addressId;
@@ -188,8 +188,8 @@ class Address {
 
 class PickupLocation {
   PickupLocation({
-    this.long,
-    this.lat,
+    required this.long,
+    required this.lat,
   });
 
   String long;

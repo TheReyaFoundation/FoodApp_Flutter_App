@@ -3,5 +3,5 @@ class CountryDataModel {
   final String countryCode;
   final String countryName;
 
-  CountryDataModel({this.currency, this.countryCode, this.countryName});
+  CountryDataModel({required this.currency, required this.countryCode, required this.countryName});
 }

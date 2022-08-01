@@ -11,17 +11,17 @@ String orderModelToJson(OrderModel data) => json.encode(data.toJson());
 
 class OrderModel {
   OrderModel({
-    this.currency,
-    this.orderStatus,
-    this.products,
-    this.userId,
-    this.orderId,
-    this.status,
-    this.createdAt,
-    this.createdOn,
-    this.amount,
-    this.userOrderId,
-    this.razorpayOrderId,
+    required this.currency,
+    required this.orderStatus,
+    required this.products,
+    required this.userId,
+    required this.orderId,
+    required this.status,
+    required this.createdAt,
+    required this.createdOn,
+    required this.amount,
+    required this.userOrderId,
+    required this.razorpayOrderId,
   });
 
   String currency;
