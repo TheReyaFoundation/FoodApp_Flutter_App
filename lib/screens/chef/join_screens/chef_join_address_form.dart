@@ -22,13 +22,13 @@ import '../chef_main_screen.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
   ChefJoinAddressForm(
-      {@required this.tabController,
-      @required this.phoneNumber,
+      {required this.tabController,
+      required this.phoneNumber,
       this.isCustomer});
 
   final TabController tabController;
   final String phoneNumber;
-  final bool isCustomer;
+  final bool? isCustomer;
 
   @override
   _ChefJoinAddressFormState createState() => _ChefJoinAddressFormState();
@@ -42,11 +42,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   var _pinInput = TextEditingController();
   var _countryInput = TextEditingController();
   bool isCompleted = false;
-  String _address;
-  String _country;
-  String _street;
-  String _pinCode;
-  String _state;
+  String _address = '';
+  String _country = '';
+  String _street = '';
+  String _pinCode =  '';
+  String _state= '';
 
   bool _loading = false;
   String _message = '';
@@ -83,8 +83,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       }
     } else {
       Toast.show(
-          "Unable to fetch address details, please enter manually", context,
-          duration: Toast.LENGTH_LONG);
+          "Unable to fetch address details, please enter manually",
+          duration: Toast.lengthLong);
     }
     setState(() {
       _loading = false;
@@ -116,7 +116,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'please enter your address'.tr();
         }
         return null;
@@ -135,7 +135,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       },
       onSaved: (value) {
         setState(() {
-          _address = value;
+          _address = value!;
         });
       },
     );
@@ -146,7 +146,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _streetInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'please enter your street name'.tr();
         }
         return null;
@@ -157,7 +157,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       ),
       onSaved: (value) {
         setState(() {
-          _street = value;
+          _street = value!;
         });
       },
     );
@@ -169,7 +169,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       maxLength: 6,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'please enter your pincode'.tr();
         }
         if (value.isNotEmpty) {
@@ -197,7 +197,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       },
       onSaved: (value) {
         setState(() {
-          _pinCode = value;
+          _pinCode = value!;
         });
       },
     );
@@ -211,7 +211,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         // _fetchAddressWithPinCode();
       // },
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'please enter your state name'.tr();
         }
         return null;
@@ -222,7 +222,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       ),
       onSaved: (value) {
         setState(() {
-          _state = value;
+          _state = value!;
         });
       },
     );
@@ -233,7 +233,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _countryInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'please enter your country name'.tr();
         }
         return null;
@@ -244,7 +244,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       ),
       onSaved: (value) {
         setState(() {
-          _country = value;
+          _country = value!;
         });
       },
     );
@@ -253,8 +253,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   Widget submitButton() {
     return LargeButton(
       onPressed: () async {
-        if (_addressFormKey.currentState.validate()) {
-          _addressFormKey.currentState.save();
+        if (_addressFormKey.currentState!.validate()) {
+          _addressFormKey.currentState!.save();
           isCompleted = true;
           Map userJoinAddressData = {
             'address': _address,
@@ -285,9 +285,9 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     });
     if (chefRegister == true) {
       //get user data
-      UserModel userData =
+      UserModel? userData =
           await UserData().getChefData(phoneNumber: '${widget.phoneNumber}');
-      PreferenceUtils.setString('userPhone', userData.user.phoneNumber);
+      PreferenceUtils.setString('userPhone', userData!.user.phoneNumber);
       PreferenceUtils.setString('userId', userData.user.userId);
       PreferenceUtils.setString('userEmail', userData.user.email);
 
@@ -355,7 +355,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     if (widget.isCustomer == true) {
       _convertToChef();
     } else {
-      CountryDataModel countryData =
+      CountryDataModel? countryData =
           await CountryDataProvider().getCountryData();
       if (countryData != null) {
         _registerChef(countryData);
@@ -394,20 +394,20 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
               child: SingleChildScrollView(
                 child: Container(
                   padding:
-                      EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                      const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
                   width: double.infinity,
                   child: Form(
                     key: _addressFormKey,
                     child: Column(
                       children: [
                         buildAddressInput(theme),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                         buildStreetInput(theme),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                         buildPinCodeInput(theme),
-                        SizedBox(height: 10.0),
+                        const SizedBox(height: 10.0),
                         buildStateInput(theme),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                         buildCountryInput(theme),
                         // SizedBox(height: 30.0),
                         // if (_address != '')
@@ -427,14 +427,14 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
                 ),
               ),
             ),
-            SizedBox(height: 5.0),
+            const SizedBox(height: 5.0),
             Container(child: submitButton()),
-            SizedBox(height: 20.0),
+            const SizedBox(height: 20.0),
             ShowMessage(
               message: _message,
               isError: true,
             ),
-            SizedBox(height: 10.0),
+            const SizedBox(height: 10.0),
           ],
         ),
       ),

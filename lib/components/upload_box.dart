@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class UploadBox extends StatelessWidget {
-  UploadBox({@required this.height});
+  UploadBox({required this.height});
 
   final double height;
 
@@ -18,7 +18,7 @@ class UploadBox extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+        children: const [
           Icon(
             Icons.cloud_upload,
             color: kChefPrimaryColor,

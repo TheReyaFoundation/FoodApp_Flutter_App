@@ -10,22 +10,22 @@ import '../services/provide_image.dart';
 
 class LargeDishThumbnailBox extends StatefulWidget {
   const LargeDishThumbnailBox({
-    Key key,
+    Key? key,
     this.imagePath,
     this.isVeg,
     this.isNonVeg,
   }) : super(key: key);
 
-  final String imagePath;
-  final bool isVeg;
-  final bool isNonVeg;
+  final String? imagePath;
+  final bool? isVeg;
+  final bool? isNonVeg;
 
   @override
   _LargeDishThumbnailBoxState createState() => _LargeDishThumbnailBoxState();
 }
 
 class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
-  Uint8List _image;
+  late Uint8List _image;
   bool _disposed = false;
 
   @override
@@ -36,19 +36,19 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
 
   void _getImageUrl() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String dishImages = prefs.getString('dishImages');
+    String dishImages = prefs.getString('dishImages')??'';
 
     if (dishImages == null) {
       prefs.setString('dishImages', jsonEncode({}));
     }
-    Map savedDishImages = jsonDecode(prefs.getString('dishImages'));
+    Map savedDishImages = jsonDecode(prefs.getString('dishImages')??'');
     if (!savedDishImages.containsKey(widget.imagePath)) {
       NetworkHelper networkHelper = NetworkHelper();
       if (widget.imagePath != null) {
         ProvideImage provideImage = ProvideImage();
-        String url = await provideImage.getImageUrl(widget.imagePath);
+        String? url = await provideImage.getImageUrl(widget.imagePath);
         http.Response response = await networkHelper.getData(url);
-        if (response != null) {
+        if (response.statusCode == 200) {
           //save image in local
           savedDishImages[widget.imagePath] = base64Encode(response.bodyBytes);
           prefs.setString('dishImages', jsonEncode(savedDishImages));
@@ -60,7 +60,7 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
         }
       }
     } else {
-      String dishImages = prefs.getString('dishImages');
+      String dishImages = prefs.getString('dishImages')??'';
       Map savedDishImages = jsonDecode(dishImages);
       if (!_disposed) {
         setState(() {

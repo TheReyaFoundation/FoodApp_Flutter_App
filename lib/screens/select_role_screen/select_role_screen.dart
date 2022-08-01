@@ -38,7 +38,7 @@ class SelectRoleScreen extends StatelessWidget {
                   Positioned(
                     right: 20.0,
                     top: 30.0,
-                    child: LanguageDropdown(),
+                    child: LanguageDropdown(dropdownColor: null,),
                   ),
                   Column(
                     children: <Widget>[

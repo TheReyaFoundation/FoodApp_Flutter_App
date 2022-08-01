@@ -52,7 +52,7 @@ dependencies:
   fl_country_code_picker: ^0.0.2+1
   permission_handler: ^10.0.0
   email_validator: ^2.1.16
-
+  google_maps_flutter: ^2.1.10
 
 
 dev_dependencies:

@@ -14,7 +14,7 @@ const KTextStyle = TextStyle(
 
 class OrderTimeLeftText extends StatefulWidget {
   OrderTimeLeftText({
-    @required this.dish,
+    required this.dish,
   });
 
   final DishModel dish;
@@ -25,7 +25,7 @@ class OrderTimeLeftText extends StatefulWidget {
 
 class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
   String timeLeft = '00:00';
-  Timer _timer;
+  late Timer _timer;
   initState() {
     super.initState();
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
@@ -40,7 +40,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
 
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
-    var supplyEndTime = format.parse(timeLeft);
+    var supplyEndTime = format.parse(timeLeft!);
     var timeRemaining = supplyEndTime.difference(timeNow).toString().split(':');
     String rHour = timeRemaining[0];
     String rMinute = timeRemaining[1];
@@ -99,7 +99,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
           )
         : Text(
             'closed',
-            style: theme.textTheme.headline3.copyWith(color: Colors.red),
+            style: theme.textTheme.headline3!.copyWith(color: Colors.red),
           );
   }
 }

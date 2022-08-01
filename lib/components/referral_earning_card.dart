@@ -10,9 +10,9 @@ import '../services/user_data.dart';
 import 'referred_user_card.dart';
 
 class ReferralEarningCard extends StatefulWidget {
-  ReferralEarningCard({@required this.userType, @required this.userData});
+  ReferralEarningCard({required this.userType, required this.userData});
   final String userType;
-  final Map userData;
+  final Map<String, dynamic> userData;
   @override
   _ReferralEarningCardState createState() => _ReferralEarningCardState();
 }
@@ -21,14 +21,14 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
   DateFormat formatDate = DateFormat('yyyy-MM-dd');
   //start date of the app
   String _appStartDate = '2020-10-10';
-  DateTime _startDate = DateTime.now().subtract(Duration(days: 30));
+  DateTime _startDate = DateTime.now().subtract(const Duration(days: 30));
   DateTime _lastDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final userData = widget.userData;
-    User chefData;
+    final Map<String, dynamic> userData = widget.userData;
+    late User chefData;
     if (widget.userType == 'chef' && userData != null) {
       chefData = User.fromJson(userData);
     }
@@ -40,7 +40,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           var data = snapshot.data;
-          if (snapshot.data['message'] == "No referral Earning") {
+          if ((snapshot.data as Map)['message'] == "No referral Earning") {
             data = {
               "earnings": {
                 "totalReferralEarning": 0,
@@ -52,7 +52,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
           if (data != null) {
             return SingleChildScrollView(
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -64,7 +64,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           var allReferralEarningData = snapshot.data;
-                          if (snapshot.data['message'] ==
+                          if ((snapshot.data as Map)['message'] ==
                               "No referral Earning") {
                             allReferralEarningData = {
                               "earnings": {
@@ -90,14 +90,14 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                           children: [
                                             Text(
                                               'TOTAL REFERRAL \nEARNINGS',
-                                              style: theme.textTheme.bodyText1
+                                              style: theme.textTheme.bodyText1!
                                                   .copyWith(
                                                       color:
                                                           theme.primaryColor),
                                             ).tr(),
-                                            SizedBox(height: 10.0),
+                                            const SizedBox(height: 10.0),
                                             Text(
-                                              '${userData != null ? userData['currency'] : '...'} ${allReferralEarningData['earnings']['totalReferralEarning']}',
+                                              '${userData != null ? userData['currency'] : '...'} ${(allReferralEarningData as Map)['earnings']['totalReferralEarning']}',
                                               style: theme.textTheme.bodyText2,
                                             ),
                                           ],
@@ -116,12 +116,12 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                           children: [
                                             Text(
                                               'TOTAL REFERRAL \nPAID',
-                                              style: theme.textTheme.bodyText1
+                                              style: theme.textTheme.bodyText1!
                                                   .copyWith(
                                                       color:
                                                           theme.primaryColor),
                                             ).tr(),
-                                            SizedBox(height: 10.0),
+                                            const SizedBox(height: 10.0),
                                             Text(
                                               '${userData != null ? userData['currency'] : '...'} ${allReferralEarningData['earnings']['totalReferralPaid']}',
                                               style: theme.textTheme.bodyText2,
@@ -135,14 +135,14 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                               ),
                             );
                           } else {
-                            return Center(child: CircularProgressIndicator());
+                            return const Center(child: const CircularProgressIndicator());
                           }
                         } else {
-                          return Center(child: CircularProgressIndicator());
+                          return const Center(child: const CircularProgressIndicator());
                         }
                       },
                     ),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                     //if user is not chef redirect to UpdateBankDetailsScreen
                     if (widget.userType != 'chef')
                       Align(
@@ -165,7 +165,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                           },
                           child: Text(
                             'Enable Bank Transfer',
-                            style: theme.textTheme.headline3
+                            style: theme.textTheme.headline3!
                                 .copyWith(color: theme.primaryColor),
                           ).tr(),
                         ),
@@ -191,12 +191,12 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                           },
                           child: Text(
                             'Enable Bank Transfer',
-                            style: theme.textTheme.headline3
+                            style: theme.textTheme.headline3!
                                 .copyWith(color: theme.primaryColor),
                           ),
                         ),
                       ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -204,11 +204,11 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                           'Select Time Duration',
                           style: theme.textTheme.bodyText1,
                         ).tr(),
-                        Divider(),
+                        const Divider(),
                         Row(
                           children: [
-                            Text('From'),
-                            Spacer(),
+                            const Text('From'),
+                            const Spacer(),
                             InkWell(
                               onTap: () {
                                 showDatePicker(
@@ -231,10 +231,10 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                     Icons.date_range,
                                     color: theme.primaryColor,
                                   ),
-                                  SizedBox(width: 5.0),
+                                  const SizedBox(width: 5.0),
                                   Text(
                                     formatDate.format(_startDate) ?? '',
-                                    style: theme.textTheme.bodyText1.copyWith(
+                                    style: theme.textTheme.bodyText1!.copyWith(
                                         color: theme.primaryColor,
                                         fontWeight: FontWeight.w400),
                                   ),
@@ -243,11 +243,11 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                             ),
                           ],
                         ),
-                        Divider(),
+                        const Divider(),
                         Row(
                           children: [
-                            Text('To'),
-                            Spacer(),
+                            const Text('To'),
+                            const Spacer(),
                             InkWell(
                               onTap: () {
                                 showDatePicker(
@@ -269,10 +269,10 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                     Icons.date_range,
                                     color: theme.primaryColor,
                                   ),
-                                  SizedBox(width: 5.0),
+                                  const SizedBox(width: 5.0),
                                   Text(
                                     formatDate.format(_lastDate) ?? '',
-                                    style: theme.textTheme.bodyText1.copyWith(
+                                    style: theme.textTheme.bodyText1!.copyWith(
                                         color: theme.primaryColor,
                                         fontWeight: FontWeight.w400),
                                   ),
@@ -283,7 +283,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                         )
                       ],
                     ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Row(
                       children: [
                         Expanded(
@@ -296,12 +296,12 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                 children: [
                                   Text(
                                     'EARNINGS',
-                                    style: theme.textTheme.headline2
+                                    style: theme.textTheme.headline2!
                                         .copyWith(color: theme.primaryColor),
                                   ).tr(),
-                                  SizedBox(height: 10.0),
+                                  const SizedBox(height: 10.0),
                                   Text(
-                                    '${userData != null ? userData['currency'] : '...'} ${data['earnings']['totalReferralEarning']}',
+                                    '${userData != null ? userData['currency'] : '...'} ${(data as Map)['earnings']['totalReferralEarning']}',
                                     style: theme.textTheme.bodyText2,
                                   ),
                                 ],
@@ -319,10 +319,10 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                 children: [
                                   Text(
                                     'PAID',
-                                    style: theme.textTheme.headline2
+                                    style: theme.textTheme.headline2!
                                         .copyWith(color: theme.primaryColor),
                                   ).tr(),
-                                  SizedBox(height: 10.0),
+                                  const SizedBox(height: 10.0),
                                   Text(
                                     '${userData != null ? userData['currency'] : '...'} ${data['earnings']['totalReferralPaid']}',
                                     style: theme.textTheme.bodyText2,
@@ -334,12 +334,12 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                         )
                       ],
                     ),
-                    SizedBox(height: 30.0),
+                    const SizedBox(height: 30.0),
                     Text(
                       'All Referrals',
                       style: theme.textTheme.headline2,
                     ).tr(),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
 
                     if ((data['earnings']['allReferrals']?.length ?? 0) > 0)
                       Column(
@@ -349,13 +349,13 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                             children: [
                               ReferredUserCard(
                                 userId:
-                                    '${data['earnings']['allReferrals'][index]['userId']}',
+                                    '${(data as Map)['earnings']['allReferrals'][index]['userId']}',
                                 name:
-                                    '${data['earnings']['allReferrals'][index]['fullName']}',
+                                    '${(data as Map)['earnings']['allReferrals'][index]['fullName']}',
                                 amount: '',
                                 userType: widget.userType,
                               ),
-                              Divider(),
+                              const Divider(),
                             ],
                           ),
                         ),
@@ -365,10 +365,10 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
               ),
             );
           } else {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
         } else {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
       },
     );

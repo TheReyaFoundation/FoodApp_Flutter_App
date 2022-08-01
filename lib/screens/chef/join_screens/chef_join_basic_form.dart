@@ -11,16 +11,16 @@ import '../../../utilities/shared_pref/shared_pref_util.dart';
 
 class ChefJoinBasicForm extends StatefulWidget {
   ChefJoinBasicForm({
-    @required this.tabController,
-    @required this.phoneNumber,
-    @required this.otp,
+    required this.tabController,
+    required this.phoneNumber,
+    required this.otp,
     this.isCustomer,
   });
 
   final TabController tabController;
   final String phoneNumber;
   final String otp;
-  final bool isCustomer;
+  final bool? isCustomer;
 
   @override
   _ChefJoinBasicFormState createState() => _ChefJoinBasicFormState();
@@ -28,21 +28,21 @@ class ChefJoinBasicForm extends StatefulWidget {
 
 class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
   final _basicFormKey = GlobalKey<FormState>();
-  bool isCompleted;
+  late bool isCompleted;
 
   String _appId = 'food';
   String _requestType = 'verify';
   String _type = 'provider_consumer';
-  String _name;
-  String _phone;
-  String _email;
-  String _referralCode;
+  String _name = '';
+  String _phone = '';
+  String _email = '';
+  String _referralCode = '';
 
   Widget buildNameInput(ThemeData theme) {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter your name'.tr();
         }
         return null;
@@ -51,7 +51,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
           labelTextStr: "Full Name".tr(), hintTextStr: "Full Name"),
       onSaved: (value) {
         setState(() {
-          _name = value;
+          _name = value!;
         });
       },
     );
@@ -69,7 +69,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       keyboardType: TextInputType.phone,
       onSaved: (value) {
         setState(() {
-          _phone = value;
+          _phone = value!;
         });
       },
     );
@@ -80,7 +80,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (value.isEmpty ||
+        if (value!.isEmpty ||
             !EmailValidator.validate(value)) {
           return 'Please enter a valid email'.tr();
         }
@@ -90,7 +90,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
           labelTextStr: "Email".tr(), hintTextStr: "Email"),
       onSaved: (value) {
         setState(() {
-          _email = value;
+          _email = value!;
         });
       },
     );
@@ -103,7 +103,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
           labelTextStr: "Referral Code".tr(), hintTextStr: "Referral Code"),
       onSaved: (value) {
         setState(() {
-          _referralCode = value;
+          _referralCode = value!;
         });
       },
     );
@@ -112,8 +112,8 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
   Widget buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
-        if (_basicFormKey.currentState.validate()) {
-          _basicFormKey.currentState.save();
+        if (_basicFormKey.currentState!.validate()) {
+          _basicFormKey.currentState!.save();
 
           Map userJoinBasicData = {
             'appId': _appId,
@@ -170,7 +170,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
                     SizedBox(height: 25.0),
                     buildEmailInput(theme),
                     SizedBox(height: 25.0),
-                    if (!widget.isCustomer) buildReferralInput(theme),
+                    if (!widget.isCustomer!) buildReferralInput(theme),
 
                     SizedBox(height: 20.0),
                     Column(

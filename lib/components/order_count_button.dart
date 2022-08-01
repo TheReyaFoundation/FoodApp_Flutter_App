@@ -7,7 +7,7 @@ import '../models/dish_model.dart';
 import '../providers/cart_data.dart';
 
 class OrderCountButton extends StatefulWidget {
-  OrderCountButton({@required this.dish});
+  OrderCountButton({required this.dish});
   final DishModel dish;
   @override
   _OrderCountButtonState createState() => _OrderCountButtonState();
@@ -32,31 +32,30 @@ class _OrderCountButtonState extends State<OrderCountButton> {
 
   //add to cart
   void _addToCart(DishModel dish) {
-    int itemRemaining = dish.servingCount - dish.totalQuantitySold;
-    int _count = _getAddedItemCount(dish);
-    if (_count + 1 <= itemRemaining) {
+    int itemRemaining = (dish.servingCount) - (dish.totalQuantitySold as int);
+    int count = _getAddedItemCount(dish);
+    if (count + 1 <= itemRemaining) {
       if (true) {
         context
             .read<CartData>()
-            .setCurrency(currency: dish.currency, isListen: true);
+            .setCurrency(currency: dish.currency??'₹', isListen: true);
         String addedCurrency = context.read<CartData>().currency;
         if (dish.currency == addedCurrency) {
           context.read<CartData>().addToCart(dish: dish);
-          Toast.show('Item added to cart'.tr(), context,
-              duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+          Toast.show('Item added to cart'.tr(),
+              duration: Toast.lengthLong, backgroundColor: Colors.green);
         } else {
-          Toast.show('Can\'t add multiple currencies to the cart'.tr(), context,
-              duration: Toast.LENGTH_LONG);
+          Toast.show('Can\'t add multiple currencies to the cart'.tr(),
+              duration: Toast.lengthLong);
         }
       } else {
         Toast.show(
             'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
                 .tr(),
-            context,
-            duration: Toast.LENGTH_LONG);
+            duration: Toast.lengthLong);
       }
     } else {
-      Toast.show('Out of stock'.tr(), context, duration: Toast.LENGTH_LONG);
+      Toast.show('Out of stock'.tr(),duration: Toast.lengthLong);
     }
   }
 
@@ -107,8 +106,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         _removeDish(screenContext, dish);
       } else {
         context.read<CartData>().removeFromCart(dish: dish);
-        Toast.show('Item removed from cart'.tr(), screenContext,
-            duration: Toast.LENGTH_LONG, backgroundColor: Colors.orange);
+        Toast.show('Item removed from cart'.tr(),
+            duration: Toast.lengthLong, backgroundColor: Colors.orange);
       }
     }
   }
@@ -121,28 +120,28 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         return ChangeNotifierProvider(
           create: (screenContext) => CartData(),
           child: AlertDialog(
-            title: Text('Are you sure?').tr(),
+            title: const Text('Are you sure?').tr(),
             content: SingleChildScrollView(
               child: ListBody(
                 children: <Widget>[
-                  Text('If confirmed this dish will be removed from the cart.')
+                  const Text('If confirmed this dish will be removed from the cart.')
                       .tr(),
                 ],
               ),
             ),
             actions: <Widget>[
               TextButton(
-                child: Text('Cancel'),
+                child: const Text('Cancel'),
                 onPressed: () {
                   Navigator.of(screenContext).pop();
                 },
               ),
               TextButton(
-                child: Text('Confirm'),
+                child: const Text('Confirm'),
                 onPressed: () {
                   context.read<CartData>().removeFromCart(dish: dish);
-                  Toast.show('Item removed from cart'.tr(), screenContext,
-                      duration: Toast.LENGTH_LONG,
+                  Toast.show('Item removed from cart'.tr(),
+                      duration: Toast.lengthLong,
                       backgroundColor: Colors.orange);
                   Navigator.of(screenContext).pop();
                 },
@@ -169,8 +168,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
               _removeFromCart(context, widget.dish);
             },
             child: Container(
-              padding: EdgeInsets.all(4.0),
-              child: Icon(
+              padding: const EdgeInsets.all(4.0),
+              child: const Icon(
                 Icons.remove,
                 size: 16.0,
                 color: Colors.red,
@@ -179,8 +178,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
           ),
           Container(
             padding:
-                EdgeInsets.only(left: 10.0, right: 10.0, top: 4.0, bottom: 1.0),
-            decoration: BoxDecoration(
+                const EdgeInsets.only(left: 10.0, right: 10.0, top: 4.0, bottom: 1.0),
+            decoration: const BoxDecoration(
                 border: Border.symmetric(vertical: BorderSide(width: 0.5))),
             child: Consumer<CartData>(
               builder: (context, cartData, child) {
@@ -191,7 +190,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
                     style: theme.textTheme.headline3,
                   );
                 } else {
-                  return Text('0');
+                  return const Text('0');
                 }
               },
             ),
@@ -201,8 +200,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
               _addToCart(widget.dish);
             },
             child: Container(
-              padding: EdgeInsets.all(4.0),
-              child: Icon(
+              padding: const EdgeInsets.all(4.0),
+              child: const Icon(
                 Icons.add,
                 size: 16.0,
                 color: Colors.green,

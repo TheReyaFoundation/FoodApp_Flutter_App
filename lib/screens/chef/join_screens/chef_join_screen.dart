@@ -9,11 +9,11 @@ import 'chef_join_tabs.dart';
 
 class ChefJoinScreen extends StatefulWidget {
   ChefJoinScreen(
-      {@required this.phoneNumber, @required this.otp, this.isCustomer});
+      {required this.phoneNumber, required this.otp, this.isCustomer});
 
   final String phoneNumber;
   final String otp;
-  final bool isCustomer;
+  final bool? isCustomer;
 
   @override
   _ChefJoinScreenState createState() => _ChefJoinScreenState();
@@ -21,7 +21,7 @@ class ChefJoinScreen extends StatefulWidget {
 
 class _ChefJoinScreenState extends State<ChefJoinScreen>
     with SingleTickerProviderStateMixin {
-  TabController _tabController;
+  late TabController _tabController;
   bool isCustomer = false;
 
   @override
@@ -32,10 +32,10 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
         TabController(vsync: this, length: ChefJoinTabs().tabs.length);
   }
 
-  bool firstStep;
-  bool secondStep;
-  bool thirdStep;
-  bool forthStep;
+  late bool firstStep;
+  late bool secondStep;
+  late bool thirdStep;
+  late bool forthStep;
 
   @override
   void dispose() {

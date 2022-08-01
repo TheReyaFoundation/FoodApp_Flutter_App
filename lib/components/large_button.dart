@@ -2,26 +2,26 @@ import 'package:flutter/material.dart';
 
 class LargeButton extends StatelessWidget {
   LargeButton({
-    @required this.text,
+    required this.text,
     this.icon,
     this.color,
     this.onPressed,
   });
 
   final String text;
-  final Icon icon;
-  final Color color;
-  final Function onPressed;
+  final Icon? icon;
+  final Color? color;
+  final Function? onPressed;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final pWidth = MediaQuery.of(context).size.width;
-    return Container(
+    return SizedBox(
       height: 55.0,
       width: pWidth * 0.6,
       child: FlatButton(
-        onPressed: onPressed,
+        onPressed: () => onPressed,
         color: color ?? theme.primaryColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
         child: Row(

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class CustomCard extends StatelessWidget {
-  CustomCard({required this.width, required this.height, required this.child, this.color});
+  CustomCard({this.width, this.height, required this.child, this.color});
 
   final Color? color;
-  final double height;
-  final double width;
+  final double? height;
+  final double? width;
   final Widget child;
 
   @override

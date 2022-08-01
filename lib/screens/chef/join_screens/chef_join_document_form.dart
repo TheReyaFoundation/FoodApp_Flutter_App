@@ -19,10 +19,10 @@ import '../../../utilities/crop_image.dart';
 
 // ignore: must_be_immutable
 class ChefJoinDocumentForm extends StatefulWidget {
-  ChefJoinDocumentForm({@required this.tabController});
+  ChefJoinDocumentForm({required this.tabController});
 
   final TabController tabController;
-  bool isCompleted;
+  bool? isCompleted;
 
   @override
   _ChefJoinDocumentFormState createState() => _ChefJoinDocumentFormState();
@@ -30,32 +30,36 @@ class ChefJoinDocumentForm extends StatefulWidget {
 
 class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
   bool _loading = false;
-  String _message;
-  String _profileImage;
-  String _imageToDisplay;
-  String _document;
-  String _documentImageToDisplay;
+  String _message = '';
+  String _profileImage = '';
+  String _imageToDisplay = '';
+  String _document = '';
+  String _documentImageToDisplay = '';
   List<String> _videos = [];
-  String _documentType;
+  String _documentType = '';
 
   Future<void> _pickProfileImage() async {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      File croppedFile = await CropImage().crop(pickedImage);
+      File? croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload image
-        String uploadedImageUrl = await UploadS3().uploadFile(
+        String? uploadedImageUrl = await UploadS3().uploadFile(
             filePicked: croppedFile, productName: basename(croppedFile.path));
         setState(() {
-          _profileImage = uploadedImageUrl;
+          if (uploadedImageUrl != null) {
+            _profileImage = uploadedImageUrl;
+          }
           _loading = false;
         });
-        String profileImageUrl =
+        String? profileImageUrl =
             await ProvideImage().getImageUrl(_profileImage);
         setState(() {
-          _imageToDisplay = profileImageUrl;
+          if (profileImageUrl != null) {
+            _imageToDisplay = profileImageUrl;
+          }
         });
       }
     } catch (e) {
@@ -67,19 +71,22 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      File croppedFile = await CropImage().crop(pickedImage);
+      File? croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload document
-        String uploadedImageUrl = await UploadS3().uploadFile(
+        String? uploadedImageUrl = await UploadS3().uploadFile(
             filePicked: croppedFile, productName: basename(croppedFile.path));
         setState(() {
-          _document = uploadedImageUrl;
+          if (uploadedImageUrl != null) {
+            _document = uploadedImageUrl;
+          }
           _loading = false;
         });
-        String documentImageUrl = await ProvideImage().getImageUrl(_document);
+          String? documentImageUrl =
+              await ProvideImage().getImageUrl(_document);
         setState(() {
-          _documentImageToDisplay = documentImageUrl;
+          if (documentImageUrl != null ) _documentImageToDisplay = documentImageUrl;
         });
       }
     } catch (e) {
@@ -91,7 +98,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedVideo = await picker.getVideo(
-          source: ImageSource.gallery, maxDuration: Duration(minutes: 2));
+          source: ImageSource.gallery, maxDuration: const Duration(minutes: 2));
       if (pickedVideo != null) {
         setState(() {
           _videos.add(pickedVideo.path);
@@ -129,8 +136,8 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
   //   }
   // }
   void _saveDocuments() async {
-    if (_documentType != null) {
-      if (_document != null) {
+    if (_documentType != '') {
+      if (_document != '') {
         saveAndNext();
       } else {
         setState(() {
@@ -171,7 +178,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
           Expanded(
             child: SingleChildScrollView(
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
                 width: pWidth,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -197,16 +204,16 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                       borderRadius: BorderRadius.circular(100)),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(100),
-                                    child: _imageToDisplay != null
+                                    child: _imageToDisplay != ''
                                         ? CachedNetworkImage(
                                             imageUrl: _imageToDisplay,
                                             fit: BoxFit.cover,
                                             useOldImageOnUrlChange: false,
                                             placeholder: (context, url) =>
-                                                CircularProgressIndicator(),
+                                                const CircularProgressIndicator(),
                                             errorWidget:
                                                 (context, url, error) =>
-                                                    Icon(Icons.error),
+                                                    const Icon(Icons.error),
                                           )
                                         : Container(),
                                   ),
@@ -215,7 +222,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                   alignment: Alignment.center,
                                   child: IconButton(
                                     onPressed: _pickProfileImage,
-                                    icon: Icon(
+                                    icon: const Icon(
                                       Icons.add,
                                       color: kChefPrimaryColor,
                                     ),
@@ -224,7 +231,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                               ],
                             ),
                           ),
-                          SizedBox(height: 15.0),
+                          const SizedBox(height: 15.0),
                           Text(
                             'ADD PROFILE PHOTO',
                             style: theme.textTheme.bodyText1,
@@ -232,9 +239,9 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 20.0),
-                    Divider(height: 5.0),
-                    SizedBox(height: 15.0),
+                    const SizedBox(height: 20.0),
+                    const Divider(height: 5.0),
+                    const SizedBox(height: 15.0),
                     //upload image
                     Container(
                       child: Column(
@@ -246,18 +253,18 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           ).tr(),
                           Text(
                             'Make sure your id proof should not be blurred',
-                            style: theme.textTheme.headline3
+                            style: theme.textTheme.headline3!
                                 .copyWith(color: kLightColor),
                           ).tr(),
-                          SizedBox(height: 10.0),
+                          const SizedBox(height: 10.0),
                           Column(
                             children: [
                               DropdownButtonFormField(
-                                hint: Text('Select Id Type'),
+                                hint: const Text('Select Id Type'),
                                 value: _documentType,
                                 onChanged: (value) {
                                   setState(() {
-                                    _documentType = value;
+                                    _documentType = value.toString();
                                     _message = '';
                                   });
                                   // print(_documentType);
@@ -269,32 +276,32 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                   );
                                 }).toList(),
                               ),
-                              SizedBox(height: 10.0),
+                              const SizedBox(height: 10.0),
                               InkWell(
                                   onTap: () {},
-                                  child: _documentImageToDisplay != null
+                                  child: _documentImageToDisplay != ''
                                       ? Container(
                                           width: double.infinity,
                                           child: CachedNetworkImage(
                                             imageUrl: _documentImageToDisplay,
                                             useOldImageOnUrlChange: false,
                                             placeholder: (context, url) =>
-                                                CircularProgressIndicator(),
+                                                const CircularProgressIndicator(),
                                             errorWidget:
                                                 (context, url, error) =>
-                                                    Icon(Icons.error),
+                                                    const Icon(Icons.error),
                                           ),
                                         )
                                       : Container()),
-                              _document != null
+                              _document != ''
                                   ? Container(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 10.0),
                                       child: InkWell(
                                         onTap: () {
                                           setState(() {
-                                            _document = null;
-                                            _documentImageToDisplay = null;
+                                            _document = '';
+                                            _documentImageToDisplay = '';
                                           });
                                         },
                                         child: Text(
@@ -305,8 +312,8 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                         ).tr(),
                                       ),
                                     )
-                                  : SizedBox.shrink(),
-                              SizedBox(height: 10.0),
+                                  : const SizedBox.shrink(),
+                              const SizedBox(height: 10.0),
                             ],
                           ),
                           InkWell(
@@ -316,9 +323,9 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 20.0),
-                    Divider(height: 5.0),
-                    SizedBox(height: 15.0),
+                    const SizedBox(height: 20.0),
+                    const Divider(height: 5.0),
+                    const SizedBox(height: 15.0),
                     //add kitchen video
                     Container(
                       child: Column(
@@ -330,19 +337,19 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           ).tr(),
                           Text(
                             'File size should be 5 MB max.',
-                            style: theme.textTheme.headline3
+                            style: theme.textTheme.headline3!
                                 .copyWith(color: kLightColor),
                           ).tr(),
-                          SizedBox(height: 10.0),
+                          const SizedBox(height: 10.0),
                           InkWell(
                               onTap: _pickVideo,
                               child: UploadBox(height: 60.0)),
                         ],
                       ),
                     ),
-                    SizedBox(height: 20.0),
-                    Divider(height: 5.0),
-                    SizedBox(height: 15.0),
+                    const SizedBox(height: 20.0),
+                    const Divider(height: 5.0),
+                    const SizedBox(height: 15.0),
                     ShowMessage(
                       message: _message,
                       isError: true,
@@ -352,21 +359,21 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
               ),
             ),
           ),
-          SizedBox(height: 5.0),
+          const SizedBox(height: 5.0),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 20.0),
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Row(
               children: [
                 LargeButton(
                   onPressed: _saveDocuments,
                   text: 'NEXT',
                 ),
-                SizedBox(width: 5.0),
-                FlatButton(onPressed: skip, child: Text('SKIP'))
+                const SizedBox(width: 5.0),
+                FlatButton(onPressed: skip, child: const Text('SKIP'))
               ],
             ),
           ),
-          SizedBox(height: 15.0),
+          const SizedBox(height: 15.0),
         ],
       ),
     );

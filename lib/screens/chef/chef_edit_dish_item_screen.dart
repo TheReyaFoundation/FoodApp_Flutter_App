@@ -1,0 +1,1258 @@
+import 'dart:io';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:provider/provider.dart';
+import 'package:toast/toast.dart';
+
+import '../../components/button_list_tile.dart';
+import '../../components/large_button.dart';
+import '../../components/show_message.dart';
+import '../../components/upload_box.dart';
+import '../../models/dish_model.dart';
+import '../../models/user_model.dart';
+import '../../providers/gst_and_commission_provider.dart';
+import '../../services/dish.dart';
+import '../../services/provide_image.dart';
+import '../../services/upload_s3.dart';
+import '../../services/user_data.dart';
+import '../../utilities/constants.dart';
+import '../../utilities/crop_image.dart';
+import '../../utilities/input_decoration_style.dart';
+import '../../utilities/shared_pref/shared_pref_util.dart';
+import 'chef_image_library_screen.dart';
+
+class ChefEditDishItemScreen extends StatefulWidget {
+  ChefEditDishItemScreen({@required this.dishData});
+  final DishModel dishData;
+  @override
+  _ChefEditDishItemScreenState createState() => _ChefEditDishItemScreenState();
+}
+
+class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
+  ProvideImage _provideImage = ProvideImage();
+  User _userData;
+  DishModel dish;
+  String supplyStartDateTime;
+  DateTime _orderCloseDate;
+  DateTime _pickedSupplyStartDate;
+  String supplyCloseDateTime;
+  String _orderCloseDateTime;
+  bool _isVeg = false;
+  List _imagesList = [];
+  List<String> _images;
+
+  TextEditingController _supplyStartDateTimeInput;
+  TextEditingController _supplyCloseDateTimeInput;
+  TextEditingController _orderCloseDateTimeInput;
+
+  bool _isLocalSelected = false;
+  bool _isGlobalSelected = false;
+
+
+  @override
+  void initState() {
+    super.initState();
+    dish = widget.dishData;
+    _orderCloseDateTimeInput =
+        TextEditingController(text: dish.orderCloseDateTime);
+    _supplyStartDateTimeInput =
+        TextEditingController(text: dish.dishSupplyStartDateTime);
+    _supplyCloseDateTimeInput =
+        TextEditingController(text: dish.dishSupplyCloseDateTime);
+    _isVeg = dish.foodType == 'veg' ? true : false;
+    _imagesList = dish.images;
+
+    _isLocalSelected = dish.servingArea == 'local' ? true : false;
+    _isGlobalSelected = dish.servingArea == 'global' ? true : false;
+    _isHomeDelivery = dish.isHomeDelivery == 'false' ? 'false' : 'true';
+    _getUserData();
+    servingCount = dish.servingCount;
+  }
+
+  final _updateDishFormKey = GlobalKey<FormState>();
+  String _message;
+  List<String> _priceTypeList = [
+    'Per Unit',
+    'Per Serve',
+    'Per Piece',
+    'Per Plate',
+    'Full Plate',
+    'Half Plate',
+    'Qtr Plate',
+    'Per Dozen',
+  ];
+  List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
+  List<String> _publish = ['Published', 'Un-Published'];
+  bool _loading = false;
+  String _dishName;
+  String _dishPrice;
+  String _selectedPriceType;
+
+  int _localServeCount = 0;
+  int _globalServeCount = 0;
+  String _weightInOneServing;
+  String _selectedUnitType;
+  String _dishSupplyStartDateTime = '';
+  String _dishSupplyCloseDateTime = '';
+  Address _supplyLocation;
+  String _description;
+  String publishStatus;
+
+  String selectedUnit;
+  String _isHomeDelivery;
+  String _deliveryCharge;
+  String _deliveryDistance;
+
+  var format = DateFormat("h:mma, dd MMMM yyyy");
+  DateTime selectedOrderCloseTime;
+  DateTime selectedSupplyStartTime;
+  int servingCount;
+
+  void _getUserData() async {
+    setState(() => _loading = true);
+    String currentUserPhone = await UserData().getCurrentUserPhone();
+    var userDetails =
+        await UserData().getChefData(phoneNumber: currentUserPhone);
+    if (userDetails != null) {
+      setState(() {
+        _userData = userDetails.user;
+        _loading = false;
+      });
+      _getImageUrl();
+    }
+  }
+
+  //on edit screen only one serving area will be shown
+  void _toggleIsLocal() {
+    setState(() {
+      if (_isLocalSelected == true) {
+        _isLocalSelected = false;
+        _localServeCount = 0;
+      } else {
+        _isLocalSelected = true;
+      }
+    });
+  }
+
+  //calculate total item quantity local + global
+  int _calculateTotal() {
+    if (_localServeCount == null) {
+      _localServeCount = 0;
+    }
+    if (_globalServeCount == null) {
+      _globalServeCount = 0;
+    }
+    return _localServeCount + _globalServeCount;
+  }
+
+  //pick gallery image
+  Future<void> _pickGalleryImage() async {
+    ImagePicker picker = ImagePicker();
+    try {
+      final pickedImage = await picker.getImage(source: ImageSource.gallery);
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
+        Navigator.pop(context);
+        setState(() => _loading = true);
+        String uploadedImage = await UploadS3()
+            .uploadFile(filePicked: croppedFile, productName: dish.productName);
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/${dish.productName}/$uploadedImage';
+        setState(() {
+          _imagesList.add(imageKey);
+          _loading = false;
+        });
+        _getImageUrl();
+      }
+    } catch (e) {
+      // print(e);
+    }
+  }
+
+  //pick image from camera
+  Future<void> _pickCameraImage() async {
+    ImagePicker picker = ImagePicker();
+    try {
+      final pickedImage = await picker.getImage(source: ImageSource.camera);
+      File croppedFile = await CropImage().crop(pickedImage);
+      if (croppedFile != null) {
+        Navigator.pop(context);
+        setState(() => _loading = true);
+        String uploadedImage = await UploadS3()
+            .uploadFile(filePicked: croppedFile, productName: dish.productName);
+        String imageKey =
+            '${PreferenceUtils.getString('userId')}/${dish.productName}/$uploadedImage';
+        setState(() {
+          _imagesList.add(imageKey);
+          _loading = false;
+        });
+        _getImageUrl();
+      }
+    } catch (e) {
+      // print(e);
+    }
+  }
+
+  //Remove uploaded image from list
+  void _removeUploadedImage(index) {
+    setState(() {
+      _images.removeAt(index);
+      _imagesList.removeAt(index);
+    });
+  }
+
+  //show bottom sheet for image upload option, gallery / Camera
+  void _showUploadImageOptions(ThemeData theme) {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return Container(
+          color: Color(0xff737373),
+          child: Container(
+            height: 250.0,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20.0),
+                topRight: Radius.circular(20.0),
+              ),
+            ),
+            child: Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.only(left: 20.0),
+                  width: double.infinity,
+                  height: 50.0,
+                  decoration: BoxDecoration(
+                    color: Color(0xff2b5075),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(20.0),
+                      topRight: Radius.circular(20.0),
+                    ),
+                  ),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'UPLOAD DISH IMAGES',
+                      style: theme.textTheme.bodyText1
+                          .copyWith(color: Colors.white),
+                    ).tr(),
+                  ),
+                ),
+                SizedBox(height: 10.0),
+                ButtonListTile(
+                  icon: Icons.insert_photo,
+                  text: 'Gallery'.tr(),
+                  onPressed: _pickGalleryImage,
+                ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Camera'.tr(),
+                  onPressed: _pickCameraImage,
+                ),
+                ButtonListTile(
+                  icon: Icons.camera_alt,
+                  text: 'Image Library'.tr(),
+                  onPressed: () async {
+                    List<String> selectedLibraryImages = await Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => ChefImageLibraryScreen(),
+                        ));
+                    if (selectedLibraryImages != null) {
+                      setState(() {
+                        _imagesList += selectedLibraryImages;
+                      });
+                      Navigator.pop(context);
+                      _getImageUrl();
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  TextFormField _buildDishNameInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.productName,
+      maxLength: 50,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the dish name'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Dish Name'.tr(),
+        labelTextStr: 'Dish Name'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _dishName = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDishPriceInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.price,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter the dish amount'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Dish Price'.tr(),
+          labelTextStr: 'Dish Price'.tr(),
+          prefixText: '${dish?.currency} '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          _dishPrice = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          _dishPrice = value;
+        });
+      },
+    );
+  }
+
+  DropdownButtonFormField<String> _buildPriceTypeDropDownInput(
+      ThemeData theme) {
+    return DropdownButtonFormField(
+      value: dish.dishPriceType,
+      onChanged: (value) {
+        setState(() {
+          _selectedPriceType = value;
+        });
+      },
+      items: _priceTypeList.map((String value) {
+        return DropdownMenuItem<String>(
+          value: value,
+          child: new Text(
+            value,
+            style: theme.textTheme.bodyText1,
+          ),
+        );
+      }).toList(),
+      decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'.tr()),
+      onSaved: (value) {
+        setState(() {
+          _selectedPriceType = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildLocalServeInput() {
+    return TextFormField(
+      onTap: () {
+        setState(() {
+          if (_isLocalSelected == false) {
+            _isLocalSelected = true;
+          }
+        });
+      },
+      initialValue: dish.servingCount.toString(),
+      validator: (value) {
+        if (_isLocalSelected == true) {
+          if (value.isEmpty || value == '0') {
+            return 'Required'.tr();
+          }
+        }
+        return null;
+      },
+      decoration: InputDecoration(
+        filled: true,
+        border: InputBorder.none,
+        hintText: '0',
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          servingCount = 0;
+          _isLocalSelected = true;
+          _localServeCount = int.tryParse(value);
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          _localServeCount = int.tryParse(value);
+        });
+      },
+    );
+  }
+
+  TextFormField _buildGlobalServeInput() {
+    return TextFormField(
+      onTap: () {
+        setState(() {
+          if (_isGlobalSelected == false) {
+            _isGlobalSelected = true;
+          }
+        });
+      },
+      initialValue: dish.servingCount.toString(),
+      validator: (value) {
+        if (_isGlobalSelected == true) {
+          if (value.isEmpty || value == '0') {
+            return 'Required'.tr();
+          }
+        }
+        return null;
+      },
+      decoration: InputDecoration(
+        filled: true,
+        border: InputBorder.none,
+        hintText: '0',
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: (value) {
+        setState(() {
+          servingCount = 0;
+          _isGlobalSelected = true;
+          _globalServeCount = int.tryParse(value);
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          _globalServeCount = int.tryParse(value);
+        });
+      },
+    );
+  }
+
+  TextFormField _buildIn1ServingInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.dishWeight,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter serving weight'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Weight'.tr(),
+        labelTextStr: 'Weight'.tr(),
+      ),
+      keyboardType: TextInputType.number,
+      onSaved: (value) {
+        setState(() {
+          _weightInOneServing = value;
+        });
+      },
+    );
+  }
+
+  DropdownButtonFormField<String> _buildUnitTypeDropdownInput(ThemeData theme) {
+    return DropdownButtonFormField(
+      hint: Text(
+        'Select unit'.tr(),
+        style: theme.textTheme.bodyText1,
+      ),
+      value: dish.unitType.tr(),
+      onChanged: (value) {
+        setState(() {
+          _selectedUnitType = value;
+        });
+      },
+      items: _unitType.map((String value) {
+        return DropdownMenuItem<String>(
+          value: value,
+          child: new Text(
+            value,
+            style: theme.textTheme.bodyText1,
+          ),
+        );
+      }).toList(),
+      decoration: InputStyle.textFieldStyle(),
+      onSaved: (value) {
+        setState(() {
+          _selectedUnitType = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildOrderCloseDateTime(
+      BuildContext context, ThemeData theme) {
+    return TextFormField(
+      controller: _orderCloseDateTimeInput,
+      readOnly: true,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please select supply start date & time'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Order Close Date & Time'.tr(),
+          labelTextStr: 'Order Close Date & Time'.tr(),
+          suffixIcon: Icons.watch_later),
+      onTap: () {
+        setState(() {
+          _supplyStartDateTimeInput.clear();
+          _supplyCloseDateTimeInput.clear();
+        });
+        DateTime today = DateTime.now();
+        DatePicker.showDatePicker(context,
+            showTitleActions: true,
+            minTime: DateTime(today.year, today.month, today.day),
+            maxTime: DateTime(today.year, today.month, today.day + 5),
+            onChanged: (date) {},
+            onConfirm: (date) {
+          String pickedDate = DateFormat("d MMMM y").format(date);
+          setState(() {
+            _orderCloseDate = DateTime(
+                date.year, date.month, date.day, date.hour, date.minute, 0);
+          });
+
+          DatePicker.showTime12hPicker(context, onConfirm: (time) {
+            String pickedTime = DateFormat("h:mma").format(time);
+            setState(() {
+              DateTime selectedTime = DateTime(
+                  _orderCloseDate.year,
+                  _orderCloseDate.month,
+                  _orderCloseDate.day,
+                  time.hour,
+                  time.minute,
+                  0);
+              DateTime now = DateTime.now();
+              DateTime currentTime = DateTime(
+                  now.year, now.month, now.day, now.hour, now.minute, 0);
+              if (selectedTime.compareTo(currentTime) >= 0) {
+                _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+                selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
+              }else{
+                Toast.show(
+                    'Please select valid time', context,
+                    duration: Toast.LENGTH_LONG);
+              }
+            });
+          });
+        }, currentTime: DateTime.now(), locale: LocaleType.en);
+      },
+      onSaved: (value) {
+        setState(() {
+          _orderCloseDateTime = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDishSupplyStartDateTime(
+      BuildContext context, ThemeData theme) {
+    return TextFormField(
+      controller: _supplyStartDateTimeInput,
+      readOnly: true,
+
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please select supply start date & time'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Dish Supply Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Date & Time'.tr(),
+          suffixIcon: Icons.watch_later),
+      onTap: () {
+        setState(() {
+          _supplyCloseDateTimeInput.clear();
+        });
+        DateTime today = DateTime.now();
+        DatePicker.showDatePicker(context,
+            showTitleActions: true,
+            minTime: _orderCloseDate,
+            maxTime: DateTime(today.year, today.month, today.day + 5),
+            onChanged: (date) {}, onConfirm: (date) {
+          String pickedDate = DateFormat("d MMMM y").format(date);
+          setState(() {
+            _pickedSupplyStartDate = date;
+          });
+
+          DatePicker.showTime12hPicker(context,
+              currentTime: selectedOrderCloseTime.add(Duration(minutes: 45)),
+              onConfirm: (time) {
+            String pickedTime = DateFormat("h:mma").format(time);
+            setState(() {
+              selectedSupplyStartTime =
+                  format.parse('$pickedTime, $pickedDate');
+              if (selectedSupplyStartTime.difference(selectedOrderCloseTime) >=
+                  Duration(minutes: 45)) {
+                _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
+              } else {
+                Toast.show(
+                    'Minimum time gap is 45 mins, Please choose again', context,
+                    duration: Toast.LENGTH_LONG);
+              }
+            });
+          });
+        }, currentTime: DateTime.now(), locale: LocaleType.en);
+      },
+      onSaved: (value) {
+        setState(() {
+          _dishSupplyStartDateTime = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDishSupplyCloseDateTime(
+      BuildContext context, ThemeData theme) {
+    return TextFormField(
+      controller: _supplyCloseDateTimeInput,
+      readOnly: true,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please select supply close date & time'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
+          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
+          suffixIcon: Icons.watch_later),
+      onTap: () {
+        DatePicker.showDatePicker(context,
+            showTitleActions: true,
+            minTime: _pickedSupplyStartDate,
+            maxTime: DateTime(_pickedSupplyStartDate.year,
+                _pickedSupplyStartDate.month, _pickedSupplyStartDate.day + 5),
+            onChanged: (date) {}, onConfirm: (date) {
+          String pickedDate = DateFormat("d MMMM y").format(date);
+
+          DatePicker.showTime12hPicker(context,
+              currentTime: selectedSupplyStartTime.add(Duration(minutes: 45)),
+              onConfirm: (time) {
+            String pickedTime = DateFormat("h:mma").format(time);
+            setState(() {
+              if (format
+                      .parse('$pickedTime, $pickedDate')
+                      .difference(selectedSupplyStartTime) >=
+                  Duration(minutes: 45)) {
+                _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
+              } else {
+                Toast.show(
+                    'Minimum time gap is 45 mins, Please choose again', context,
+                    duration: Toast.LENGTH_LONG);
+              }
+            });
+          });
+        }, currentTime: DateTime.now(), locale: LocaleType.en);
+      },
+      onSaved: (value) {
+        setState(() {
+          _dishSupplyCloseDateTime = value;
+        });
+      },
+    );
+  }
+
+  DropdownButtonFormField _buildSupplyLocationDropdownInput(ThemeData theme) {
+    Address selectedAddress;
+    if (_userData != null) {
+      selectedAddress = _userData.addresses.singleWhere(
+          (element) => element.addressId == dish.pickUpLocationId,
+          orElse: () => null);
+    }
+
+    return DropdownButtonFormField<Address>(
+      isExpanded: true,
+      hint: Text('Select Pickup Location').tr(),
+      validator: (value) {
+        if (value == null) {
+          return 'Please select pickup location'.tr();
+        }
+        return null;
+      },
+      items: _userData != null
+          ? _userData.addresses
+              .map((Address data) => DropdownMenuItem(
+                  value: data,
+                  child: Text(
+                    data.address ?? '',
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyText1,
+                  )))
+              .toList()
+          : null,
+      value: selectedAddress,
+      onChanged: (value) {
+        setState(() {
+          _supplyLocation = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          _supplyLocation = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDescriptionInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.description,
+      maxLines: 4,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter a dish description'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+        hintTextStr: 'Description'.tr(),
+        labelTextStr: 'Description'.tr(),
+      ),
+      onSaved: (value) {
+        setState(() {
+          _description = value;
+        });
+      },
+    );
+  }
+
+  Row _buildVegNonVegToggle(ThemeData theme) {
+    return Row(
+      children: [
+        IconButton(
+          onPressed: () {
+            setState(() {
+              _isVeg = true;
+            });
+          },
+          icon: Icon(
+            Icons.check_circle,
+            color: _isVeg ? theme.primaryColor : Colors.black45,
+          ),
+        ),
+        SizedBox(height: 10.0),
+        Text('Veg').tr(),
+        Spacer(),
+        IconButton(
+          onPressed: () {
+            setState(() {
+              _isVeg = false;
+            });
+          },
+          icon: Icon(
+            Icons.check_circle,
+            color: _isVeg ? Colors.black45 : theme.primaryColor,
+          ),
+        ),
+        SizedBox(height: 10.0),
+        Text('Non Veg').tr()
+      ],
+    );
+  }
+
+  Widget _buildHomeDeliveryCheckBox(ThemeData theme) {
+    return Row(
+      children: [
+        Text(
+          'Is home delivery available?'.toUpperCase(),
+          style: theme.textTheme.bodyText1,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Checkbox(
+            value: _isHomeDelivery == 'false' ? false : true,
+            activeColor: theme.primaryColor,
+            onChanged: (value) {
+              setState(() {
+                _isHomeDelivery = value.toString();
+              });
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  TextFormField _buildDeliveryPriceInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.deliveryCharge,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter delivery charge'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: '0'.tr(),
+          labelTextStr: 'Delivery Charge'.tr(),
+          prefixText: '${_userData?.currency} '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onSaved: (value) {
+        setState(() {
+          _deliveryCharge = value;
+        });
+      },
+    );
+  }
+
+  TextFormField _buildDeliveryRadiusInput(ThemeData theme) {
+    return TextFormField(
+      initialValue: dish.deliveryDistance,
+      style: theme.textTheme.bodyText1,
+      validator: (value) {
+        if (value.isEmpty) {
+          return 'Please enter delivery distance'.tr();
+        }
+        return null;
+      },
+      decoration: InputStyle.textFieldStyle(
+          hintTextStr: '0'.tr(),
+          labelTextStr: 'Up to Distance'.tr(),
+          prefixText: 'KM '),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onSaved: (value) {
+        setState(() {
+          _deliveryDistance = value;
+        });
+      },
+    );
+  }
+
+  //This is the final post body to be sent
+  Future<Map> _postBody() async {
+    var servingCount;
+
+    if (dish.servingArea == 'global') {
+      servingCount = _globalServeCount;
+    } else {
+      servingCount = _localServeCount;
+    }
+
+    double dishPriceWithCommission = ((int.parse(_dishPrice) *
+                context.read<GstAndCommissionProvider>().commission) /
+            100) +
+        int.parse(_dishPrice);
+
+    Map postBody = {
+      "productOfferingId": dish.productOfferingId,
+      'userId': dish.userId,
+      'phoneNumber': dish.phoneNumber,
+      "productStatus": dish.productStatus,
+      'productName': _dishName,
+      'price': _dishPrice,
+      'priceWithCommission': dishPriceWithCommission.toString(),
+      'dishPriceType': _selectedPriceType,
+      'servingArea': dish.servingArea,
+      'servingCount': servingCount,
+      'dishWeight': _weightInOneServing,
+      'unitType': _selectedUnitType,
+      'orderCloseDateTime': _orderCloseDateTime,
+      'dishSupplyStartDateTime': _dishSupplyStartDateTime,
+      'dishSupplyCloseDateTime': _dishSupplyCloseDateTime,
+      'pickUpLocationId': _supplyLocation.addressId.toString(),
+      'supplyLocation': _supplyLocation.address.toString(),
+      'description': _description,
+      'foodType': _isVeg ? 'veg' : 'non-veg',
+      'images': _imagesList,
+      'pickupLocation': {
+        'Lat': _supplyLocation.pickupLocation.lat,
+        'Long': _supplyLocation.pickupLocation.long,
+      },
+      'isHomeDelivery': _isHomeDelivery,
+      'deliveryCharge': _deliveryCharge,
+      'deliveryDistance': _deliveryDistance,
+      'publishStatus': publishStatus,
+    };
+    return postBody;
+  }
+
+  void _updateDish() async {
+    setState(() {
+      _loading = true;
+    });
+    Map postBody = await _postBody();
+    DishModel updatedDish =
+        await Dish().update(postBody: postBody, dishId: dish.productOfferingId);
+    if (updatedDish != null) {
+      setState(() {
+        _loading = false;
+        _message = '';
+      });
+      Navigator.pop(context, updatedDish);
+    } else {
+      setState(() {
+        _loading = false;
+        _message = 'Something went wrong';
+      });
+    }
+  }
+
+  DropdownButtonFormField _buildPublishDropdownInput(ThemeData theme) {
+    return DropdownButtonFormField<String>(
+      validator: (value) {
+        if (value == null) {
+          return 'Please select pickup location';
+        }
+        return null;
+      },
+      items: _publish
+          .map(
+            (String data) => DropdownMenuItem(
+              value: data,
+              child: Text(
+                data == 'Published' ? 'Activate My Dish' : 'Save My Dish',
+                style: theme.textTheme.bodyText1,
+              ),
+            ),
+          )
+          .toList(),
+      value: dish.publishStatus,
+      onChanged: (value) {
+        setState(() {
+          publishStatus = value;
+        });
+      },
+      onSaved: (value) {
+        setState(() {
+          publishStatus = value;
+        });
+      },
+    );
+  }
+
+  LargeButton _buildSubmitButton() {
+    return LargeButton(
+      onPressed: () async {
+        if (_updateDishFormKey.currentState.validate()) {
+          _updateDishFormKey.currentState.save();
+
+          _updateDish();
+        } else {
+          setState(() {
+            _message = 'Please fill the required details';
+          });
+        }
+      },
+      text: 'UPDATE DISH'.tr(),
+    );
+  }
+
+  Widget imageWidget(String imageUrl) {
+    try {
+      return Image.network(
+        imageUrl,
+        fit: BoxFit.cover,
+      );
+    } catch (e) {
+      return Image.asset('assets/images/no-image.png');
+    }
+  }
+
+  void _getImageUrl() async {
+    setState(() => _loading = true);
+    if (widget.dishData != null) {
+      ProvideImage provideImage = ProvideImage();
+      if (_imagesList.length > 0) {
+        List<String> urls = await provideImage.getImageUrlList(_imagesList);
+        setState(() {
+          _images = urls;
+          _loading = false;
+        });
+      }
+      setState(() => _loading = false);
+    }
+  }
+
+  String totalPriceWithCommission(String dishPrice, commission) {
+    if (dishPrice != '') {
+      var total =
+          ((int.parse(dishPrice) * commission) / 100) + int.parse(dishPrice);
+      return total.toString();
+    } else {
+      return 0.toString();
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _supplyStartDateTimeInput.dispose();
+    _supplyCloseDateTimeInput.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final double commission =
+        context.watch<GstAndCommissionProvider>().commission;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Edit Menu Item'),
+      ),
+      body: ModalProgressHUD(
+        inAsyncCall: _loading,
+        child: SingleChildScrollView(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              FocusScope.of(context).unfocus();
+            },
+            child: Container(
+              padding: EdgeInsets.all(20.0),
+              child: Form(
+                key: _updateDishFormKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildDishNameInput(theme),
+                    SizedBox(height: 20.0),
+                    if (_dishPrice != null)
+                      Text(
+                        'Total Price:'.tr() +
+                            ' ${dish?.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
+                        style: theme.textTheme.bodyText1,
+                      ),
+                    SizedBox(height: 5.0),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildDishPriceInput(theme),
+                        ),
+                        SizedBox(width: 10.0),
+                        SizedBox(
+                          width: 150.0,
+                          child: _buildPriceTypeDropDownInput(theme),
+                        )
+                      ],
+                    ),
+                    SizedBox(height: 30.0),
+                    Text(
+                      'Total Serving Count: ${ servingCount + _calculateTotal()}',
+                      style: theme.textTheme.bodyText1,
+                    ),
+                    SizedBox(height: 20.0),
+                    Row(
+                      children: [
+                        dish.servingArea == 'local'
+                            ? Expanded(
+                                child: Row(
+                                  children: [
+                                    IconButton(
+                                      icon: Padding(
+                                        padding: EdgeInsets.only(bottom: 3.0),
+                                        child: Icon(
+                                          Icons.check_circle,
+                                          color: (_isLocalSelected == true)
+                                              ? kChefPrimaryColor
+                                              : Colors.black45,
+                                        ),
+                                      ),
+                                      onPressed: _toggleIsLocal,
+                                    ),
+                                    SizedBox(height: 10.0),
+                                    Text(
+                                      'My Clients',
+                                      style: kInputTextStyle,
+                                    ),
+                                    SizedBox(width: 20.0),
+                                    Expanded(
+                                      child: Container(
+                                        child: _buildLocalServeInput(),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              )
+                            : Container(),
+                        dish.servingArea == 'global'
+                            ? Expanded(
+                                child: Row(
+                                  children: [
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: Padding(
+                                        padding: EdgeInsets.only(bottom: 3.0),
+                                        child: Icon(
+                                          Icons.check_circle,
+                                          color: (_isGlobalSelected == true)
+                                              ? kChefPrimaryColor
+                                              : Colors.black45,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(height: 10.0),
+                                    Text(
+                                      'All Users',
+                                      style: kInputTextStyle,
+                                    ),
+                                    SizedBox(width: 20.0),
+                                    Expanded(
+                                      child: Container(
+                                        child: _buildGlobalServeInput(),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              )
+                            : Container(),
+                      ],
+                    ),
+                    SizedBox(height: 15.0),
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: _buildIn1ServingInput(theme),
+                        ),
+                        SizedBox(width: 10.0),
+                        Container(
+                          width: 110.0,
+                          child: _buildUnitTypeDropdownInput(theme),
+                        )
+                      ],
+                    ),
+                    SizedBox(height: 10.0),
+                    _buildOrderCloseDateTime(context, theme),
+                    SizedBox(height: 10.0),
+                    _buildDishSupplyStartDateTime(context, theme),
+                    SizedBox(height: 10.0),
+                    _buildDishSupplyCloseDateTime(context, theme),
+                    SizedBox(height: 30.0),
+                    Text(
+                      'Select Supply Location:',
+                      style: kInputTextStyle,
+                    ),
+                    SizedBox(height: 10.0),
+                    _buildSupplyLocationDropdownInput(theme),
+                    SizedBox(height: 20.0),
+                    SizedBox(height: 10.0),
+                    _buildDescriptionInput(theme),
+                    SizedBox(height: 10.0),
+                    _buildVegNonVegToggle(theme),
+                    SizedBox(height: 20.0),
+                    Text(
+                      'ADD DISH IMAGES',
+                      style: theme.textTheme.bodyText1,
+                    ),
+                    Text(
+                      'Upload clear images taken under good lighting.',
+                      style: theme.textTheme.headline3
+                          .copyWith(color: Color.fromRGBO(147, 159, 174, 1)),
+                    ),
+                    SizedBox(height: 20.0),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: _images != null
+                          ? Row(
+                              children: List.generate(
+                                  _images.length,
+                                  (index) => Stack(
+                                        children: [
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                bottom: 20.0, right: 5.0),
+                                            width: 100.0,
+                                            height: 100.0,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(5.0),
+                                              child: CachedNetworkImage(
+                                                imageUrl: _images[index],
+                                                useOldImageOnUrlChange: false,
+                                                fit: BoxFit.cover,
+                                                placeholder: (context, url) =>
+                                                    CircularProgressIndicator(),
+                                                errorWidget:
+                                                    (context, url, error) =>
+                                                        Icon(Icons.error),
+                                              ),
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: -4.0,
+                                            top: -9.0,
+                                            child: IconButton(
+                                              icon: Icon(
+                                                Icons.remove_circle,
+                                                color: Colors.white,
+                                              ),
+                                              onPressed: () {
+                                                _removeUploadedImage(index);
+                                              },
+                                            ),
+                                          )
+                                        ],
+                                      )),
+                            )
+                          : SizedBox(),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        _showUploadImageOptions(theme);
+                      },
+                      child: UploadBox(
+                        height: 80.0,
+                      ),
+                    ),
+                    SizedBox(height: 20.0),
+                    _buildHomeDeliveryCheckBox(theme),
+                    if (_isHomeDelivery == 'true')
+                      Row(
+                        children: [
+                          Expanded(child: _buildDeliveryPriceInput(theme)),
+                          SizedBox(width: 10.0),
+                          Expanded(
+                            child: _buildDeliveryRadiusInput(theme),
+                          )
+                        ],
+                      ),
+                    SizedBox(height: 30.0),
+                    _buildPublishDropdownInput(theme),
+                    SizedBox(height: 20.0),
+                    Center(
+                      child: _buildSubmitButton(),
+                    ),
+                    SizedBox(height: 20.0),
+                    Center(
+                      child: ShowMessage(
+                        message: _message,
+                        isError: true,
+                      ),
+                    ),
+                    SizedBox(height: 10.0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

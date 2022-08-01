@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class OptionTextLink extends StatelessWidget {
-  OptionTextLink({@required this.text, @required this.onPressed});
+  OptionTextLink({required this.text, required this.onPressed});
 
   final String text;
   final Function onPressed;
@@ -10,7 +10,7 @@ class OptionTextLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return InkWell(
-      onTap: onPressed,
+      onTap: () => onPressed(),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 12.0),
         child: Row(

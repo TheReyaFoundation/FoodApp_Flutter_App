@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 class VegNonVegIcon extends StatelessWidget {
   VegNonVegIcon({this.isVeg, this.isNonVeg});
-  final bool isVeg;
-  final bool isNonVeg;
+  final bool? isVeg;
+  final bool? isNonVeg;
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(3),
+      padding: const EdgeInsets.all(3),
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(

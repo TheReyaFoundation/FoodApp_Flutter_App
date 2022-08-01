@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class NameAvatar extends StatelessWidget {
-  const NameAvatar({Key key, @required this.name, @required this.color})
+  const NameAvatar({Key? key, required this.name, required this.color})
       : super(key: key);
 
   final String name;
@@ -13,7 +13,7 @@ class NameAvatar extends StatelessWidget {
       backgroundColor: color,
       child: Text(
         name[0].toUpperCase(),
-        style: TextStyle(
+        style: const TextStyle(
             fontSize: 20.0, fontWeight: FontWeight.bold, color: Colors.white),
       ),
     );

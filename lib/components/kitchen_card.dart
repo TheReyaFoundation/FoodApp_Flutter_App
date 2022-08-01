@@ -5,11 +5,11 @@ import 'name_avatar.dart';
 
 class KitchenCard extends StatelessWidget {
   const KitchenCard({
-    @required this.name,
-    @required this.location,
-    @required this.chefId,
-    @required this.chefPhone,
-    Key key,
+    required this.name,
+    required this.location,
+    required this.chefId,
+    required this.chefPhone,
+    Key? key,
   }) : super(key: key);
 
   final String name;
@@ -40,7 +40,7 @@ class KitchenCard extends StatelessWidget {
               name: name,
             ),
           ),
-          SizedBox(width: 15.0),
+          const SizedBox(width: 15.0),
           Expanded(
             child: Row(
               children: [
@@ -55,7 +55,7 @@ class KitchenCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 15.0),
+                const SizedBox(width: 15.0),
                 Icon(
                   Icons.arrow_forward,
                   color: theme.primaryColor,

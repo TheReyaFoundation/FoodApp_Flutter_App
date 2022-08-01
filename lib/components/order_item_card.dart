@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:strings/strings.dart';
+import 'package:stringr/stringr.dart';
 
 import '../models/country_data_model.dart';
 import '../models/dish_model.dart';
@@ -11,11 +11,11 @@ import 'small_chip.dart';
 
 class OrderItemCard extends StatelessWidget {
   const OrderItemCard({
-    @required this.dish,
-    @required this.count,
-    @required this.price,
-    @required this.status,
-    this.showStatus,
+    required this.dish,
+    required this.count,
+    required this.price,
+    required this.status,
+    required this.showStatus,
   });
 
   final DishModel dish;
@@ -27,13 +27,13 @@ class OrderItemCard extends StatelessWidget {
   String _calculatePrice(
       String price, GstAndCommissionProvider gstAndCommission) {
     try {
-      if (gstAndCommission != null && price != null) {
-        double priceWithCommission = double.tryParse(price.toString());
+      // if (gstAndCommission != null && price != null) {
+        double? priceWithCommission = double.tryParse(price.toString());
         int gst = int.parse(gstAndCommission.gst.toString());
-        double priceWithGst = ((priceWithCommission * gst) / 100).toDouble() +
+        double priceWithGst = ((priceWithCommission! * gst) / 100).toDouble() +
             priceWithCommission;
         return priceWithGst.toStringAsFixed(2);
-      }
+      // }
     } catch (e) {
       return '';
     }
@@ -73,55 +73,54 @@ class OrderItemCard extends StatelessWidget {
     final theme = Theme.of(context);
     final gstAndCommission = Provider.of<GstAndCommissionProvider>(context);
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 5.0),
+      padding: const EdgeInsets.symmetric(vertical: 5.0),
       child: gstAndCommission != null && CountryDataModel != null
           ? Row(
               children: [
                 DishThumbnailBox(
                     imagePath: dish.images != null && dish.images.length > 0
-                        ? dish.images[0]
-                        : null,
+                        ? dish.images[0]  : '',
                     isVeg: dish.foodType == 'veg' ? true : false,
                     isNonVeg: dish.foodType == 'non-veg' ? true : false),
-                SizedBox(width: 10.0),
+                const SizedBox(width: 10.0),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       child: Text(
-                        camelize(dish.productName),
+                        dish.productName.camelCase(),
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.headline3,
                       ),
                     ),
                     Text(
                       'Supply Starts: ${dish.dishSupplyStartDateTime}',
-                      style: TextStyle(fontSize: 8.0),
+                      style: const TextStyle(fontSize: 8.0),
                     ),
                     Text(
                       'Supply Ends: ${dish.dishSupplyCloseDateTime}',
-                      style: TextStyle(fontSize: 8.0),
+                      style: const TextStyle(fontSize: 8.0),
                     ),
-                    SizedBox(height: 5.0),
+                    const SizedBox(height: 5.0),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
                           'Qty: $count',
-                          style: theme.textTheme.headline3
+                          style: theme.textTheme.headline3!
                               .copyWith(color: kLightColor),
                         ),
-                        Padding(
+                        const Padding(
                           padding: EdgeInsets.only(
                               bottom: 4.0, left: 5.0, right: 5.0),
                           child: Icon(Icons.adjust, size: 5.0),
                         ),
                         Text(
                           '${dish.currency ?? '...'} ${_calculatePrice(dish.priceWithCommission ?? '0', gstAndCommission)}',
-                          style: theme.textTheme.headline3
+                          style: theme.textTheme.headline3!
                               .copyWith(color: kLightColor),
                         ),
-                        Padding(
+                        const Padding(
                           padding: EdgeInsets.only(
                               bottom: 4.0, left: 5.0, right: 5.0),
                           child: Icon(Icons.adjust, size: 5.0),
@@ -138,11 +137,11 @@ class OrderItemCard extends StatelessWidget {
                     )
                   ],
                 ),
-                SizedBox(width: 5.0),
+                const SizedBox(width: 5.0),
               ],
             )
-          : Center(
-              child: CircularProgressIndicator(),
+          : const Center(
+              child: const CircularProgressIndicator(),
             ),
     );
   }

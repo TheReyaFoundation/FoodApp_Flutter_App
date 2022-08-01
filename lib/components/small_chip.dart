@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 class SmallChip extends StatelessWidget {
   const SmallChip({
-    Key key,
-    @required this.label,
-    @required this.color,
+    Key? key,
+    required this.label,
+    required this.color,
   }) : super(key: key);
 
   final String label;
@@ -14,7 +14,7 @@ class SmallChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.0),
+      padding: const EdgeInsets.symmetric(horizontal: 2.0),
       height: screenSize.width * 0.03,
       decoration:
           BoxDecoration(color: color, borderRadius: BorderRadius.circular(3.0)),

@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 class LanguageDropdown extends StatefulWidget {
   LanguageDropdown({this.textColor, this.dropdownColor});
 
-  final Color textColor;
-  final Color dropdownColor;
+  final Color? textColor;
+  final Color? dropdownColor;
   @override
   _LanguageDropdownState createState() => _LanguageDropdownState();
 }
 
 class _LanguageDropdownState extends State<LanguageDropdown> {
-  String selectedLanguage;
+  String selectedLanguage = 'English';
 
   List<String> languages = [
     'English',
@@ -92,26 +92,24 @@ class _LanguageDropdownState extends State<LanguageDropdown> {
   @override
   Widget build(BuildContext context) {
     getAndSwitchLanguage();
-    return Container(
-      child: DropdownButton(
-        value: selectedLanguage,
-        iconEnabledColor: widget.textColor ?? Colors.white,
-        dropdownColor: widget.dropdownColor ?? Colors.blueGrey,
-        underline: SizedBox(),
-        items: List.generate(
-          languages.length,
-          (index) => DropdownMenuItem(
-            value: languages[index],
-            child: Text(
-              languages[index],
-              style: TextStyle(color: widget.textColor ?? Colors.white),
-            ),
+    return DropdownButton(
+      value: selectedLanguage,
+      iconEnabledColor: widget.textColor ?? Colors.white,
+      dropdownColor: widget.dropdownColor ?? Colors.blueGrey,
+      underline: SizedBox(),
+      items: List.generate(
+        languages.length,
+        (index) => DropdownMenuItem(
+          value: languages[index],
+          child: Text(
+            languages[index],
+            style: TextStyle(color: widget.textColor ?? Colors.white),
           ),
         ),
-        onChanged: (value) {
-          changeLanguage(context, value);
-        },
       ),
+      onChanged: (value) {
+        changeLanguage(context, value.toString());
+      },
     );
   }
 }

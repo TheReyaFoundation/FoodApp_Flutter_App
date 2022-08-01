@@ -1,25 +1,25 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:strings/strings.dart';
+import 'package:stringr/stringr.dart';
 
 import '../utilities/constants.dart';
 import 'name_avatar.dart';
 
 class ReferredUserCard extends StatelessWidget {
   const ReferredUserCard({
-    @required this.name,
-    @required this.amount,
+    required this.name,
+    required this.amount,
     this.accentColor,
-    @required this.userId,
+    required this.userId,
     this.userType,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   final String name;
   final String amount;
-  final Color accentColor;
+  final Color? accentColor;
   final String userId;
-  final String userType;
+  final String? userType;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class ReferredUserCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    camelize(name),
+                    name.camelCase(),
                     style: theme.textTheme.headline2,
                   ),
                 ],
