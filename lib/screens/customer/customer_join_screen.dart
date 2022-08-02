@@ -146,7 +146,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
             'type': _type,
           };
           // print(userJoinData);
-          CountryDataModel countryData =
+          CountryDataModel? countryData =
               await CountryDataProvider().getCountryData();
           // print(countryData);
           if (countryData != null) {

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
-import 'package:strings/strings.dart';
+import 'package:stringr/stringr.dart';
 import 'package:toast/toast.dart';
 
 import '../../components/dish_search_header.dart';
@@ -23,7 +23,7 @@ class CustomerFavKitchenScreen extends StatefulWidget {
 
 class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
   bool _loading = false;
-  Map _userData;
+  late Map _userData;
 
   void searchAllChefs() async {
     setState(() {
@@ -57,15 +57,15 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
       return true;
     } else {
       setState(() => _loading = false);
-      Toast.show("Something went wrong, please try again".tr(), context,
-          duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+      Toast.show("Something went wrong, please try again".tr(),
+          duration: Toast.lengthLong, gravity: Toast.bottom);
       return false;
     }
   }
 
   Future<void> _getUserData() async {
     setState(() => _loading = true);
-    String getCurrentUserPhone = PreferenceUtils.getString('customerPhone');
+    String getCurrentUserPhone = PreferenceUtils.getString('customerPhone')??'';
     var userDetails =
         await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
 
@@ -97,7 +97,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
               children: [
                 Text(
                   'ADD',
-                  style: theme.textTheme.bodyText1.copyWith(
+                  style: theme.textTheme.bodyText1!.copyWith(
                       color: Colors.white, fontWeight: FontWeight.w400),
                 ).tr(),
               ],
@@ -157,8 +157,8 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                 itemCount: filteredChefs.length,
                                 itemBuilder: (context, index) {
                                   return KitchenCard(
-                                    name: camelize(
-                                        filteredChefs[index]['fullName']),
+                                    name:
+                                        filteredChefs[index]['fullName'].toString().camelCase(),
                                     location: filteredChefs[index]['address'],
                                     chefId: filteredChefs[index]['userId'],
                                     chefPhone: filteredChefs[index]
@@ -178,7 +178,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                   ),
                                   Text(
                                     'No Chefs Added',
-                                    style: theme.textTheme.headline3
+                                    style: theme.textTheme.headline3!
                                         .copyWith(color: kLightColor),
                                   ).tr()
                                 ],

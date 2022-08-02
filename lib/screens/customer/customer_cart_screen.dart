@@ -4,7 +4,7 @@ import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:latlong/latlong.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -31,7 +31,7 @@ class CustomerCartScreen extends StatefulWidget {
 }
 
 class _CustomerCartScreenState extends State<CustomerCartScreen> {
-  Razorpay _razorpay;
+  late Razorpay _razorpay;
   bool _loading = false;
   List<String> deliveryNotAvailableForDishes = [];
   bool notAvailableToAddress = false;
@@ -60,9 +60,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       _loading = true;
     });
     var confirm = await payment.confirmPayment(
-        paymentId: response.paymentId,
-        orderId: response.orderId,
-        signature: response.signature);
+        paymentId: response.paymentId!,
+        orderId: response.orderId!,
+        signature: response.signature!);
     setState(() {
       _loading = false;
     });
@@ -75,9 +75,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //on payment error
   void _handlePaymentError(PaymentFailureResponse response) {
-    Toast.show("Payment was unsuccessful".tr(), context,
-        duration: Toast.LENGTH_LONG,
-        gravity: Toast.BOTTOM,
+    Toast.show("Payment was unsuccessful".tr(),
+        duration: Toast.lengthLong,
+        gravity: Toast.bottom,
         backgroundColor: Colors.red);
   }
 
@@ -89,8 +89,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Toast.show(
-          'Please add a delivery address to place the order'.tr(), context,
-          duration: Toast.LENGTH_LONG);
+          'Please add a delivery address to place the order'.tr(),
+          duration: Toast.lengthLong);
       return;
     }
 
@@ -104,11 +104,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = false;
     });
-    String customerPhone = await PreferenceUtils.getString('customerPhone');
-    String customerEmail = await PreferenceUtils.getString('customerEmail');
+    String customerPhone = await PreferenceUtils.getString('customerPhone')??'';
+    String customerEmail = await PreferenceUtils.getString('customerEmail')??'';
     var options = {
       'key': razorPayLiveKey,
-      'order_id': createOrder['orderDetails']['razorpayOrderId'],
+      'order_id': (createOrder as Map)['orderDetails']['razorpayOrderId'],
       'currency': currency,
       'prefill': {
         'contact': customerPhone ?? '',
@@ -130,8 +130,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Toast.show(
-          'Please add a delivery address to place the order'.tr(), context,
-          duration: Toast.LENGTH_LONG);
+          'Please add a delivery address to place the order'.tr(),
+          duration: Toast.lengthLong);
       return;
     }
     return showDialog<void>(
@@ -181,7 +181,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       _loading = false;
     });
 
-    String paymentMode = createOrder['orderDetails']['paymentMode'];
+    String paymentMode = (createOrder as Map)['orderDetails']['paymentMode'];
 
     if (paymentMode != 'cod') {
       context.read<CartData>().resetCart();
@@ -190,9 +190,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       // Navigator.push(context,
       //     MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
     } else {
-      Toast.show("Something went wrong, please try again".tr(), context,
-          duration: Toast.LENGTH_LONG,
-          gravity: Toast.BOTTOM,
+      Toast.show("Something went wrong, please try again".tr(),
+          duration: Toast.lengthLong,
+          gravity: Toast.bottom,
           backgroundColor: Colors.red);
     }
   }
@@ -238,7 +238,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   bool _isClosed(DishModel dish) {
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(dish.orderCloseDateTime);
+    DateTime endTime = format.parse(dish.orderCloseDateTime!);
     if (timeNow.isBefore(endTime)) {
       return false;
     } else {
@@ -263,13 +263,13 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       });
       bool _isValidate = true;
       for (var item in cartItem) {
-        DishModel liveDish =
+        DishModel? liveDish =
             await Dish().getDish(item['dish']['productOfferingId']);
-        int remainingDish = liveDish.servingCount - liveDish.totalQuantitySold;
-        if ((liveDish.totalQuantitySold >= liveDish.servingCount) ||
+        int remainingDish = (liveDish?.servingCount as int) - (liveDish?.totalQuantitySold as int);
+        if ((liveDish?.totalQuantitySold >= liveDish?.servingCount) ||
             (item['count'] > remainingDish)) {
           _isValidate = false;
-          context.read<CartData>().removeSingleDishData(liveDish);
+          context.read<CartData>().removeSingleDishData(liveDish!);
         }
       }
       setState(() {
@@ -307,7 +307,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //warning dialogue
   Future<void> _showWarningAlert(
-      {@required String title, @required String bodyTitle}) async {
+      {required String title, required String bodyTitle}) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -366,8 +366,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   //add delivery address
-  void _addDeliveryAddress(BuildContext context, Map customerData) async {
-    String customerId = await PreferenceUtils.getString('customerId');
+  void _addDeliveryAddress(BuildContext context, Map<String, dynamic> customerData) async {
+    String customerId = await PreferenceUtils.getString('customerId')??'';
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -508,7 +508,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         double dishLong = double.parse(dish.pickupLocation.long);
         final double km = distance.as(LengthUnit.Kilometer,
             new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
-        if (km.round() > int.parse(dish.deliveryDistance)) {
+        if (km.round() > int.parse(dish.deliveryDistance!)) {
           if (!deliveryNotAvailableForDishes.contains(dish.productOfferingId)) {
             setState(() {
               deliveryNotAvailableForDishes.add(dish.productOfferingId);
@@ -536,7 +536,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final Map customerData = context.watch<CustomerDataProvider>().customerData;
+    final Map<String, dynamic> customerData = context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
     final double gst = context.watch<GstAndCommissionProvider>().gst;
@@ -663,7 +663,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                 'No address found, please add a new address',
                                                                 style: theme
                                                                     .textTheme
-                                                                    .headline3
+                                                                    .headline3!
                                                                     .copyWith(
                                                                         color:
                                                                             kLightColor),
@@ -755,7 +755,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                     child: Text(
                                                       'Home delivery not available for current address',
                                                       style: theme
-                                                          .textTheme.headline3
+                                                          .textTheme.headline3!
                                                           .copyWith(
                                                               color:
                                                                   kLightColor),
@@ -848,7 +848,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                     Text(
                                                       'Cart Value:',
                                                       style: theme
-                                                          .textTheme.headline3
+                                                          .textTheme.headline3!
                                                           .copyWith(
                                                               color:
                                                                   kLightColor),
@@ -869,7 +869,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       Text(
                                                         'Delivery Charge:',
                                                         style: theme
-                                                            .textTheme.headline3
+                                                            .textTheme.headline3!
                                                             .copyWith(
                                                                 color:
                                                                     kLightColor),
@@ -889,7 +889,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       Text(
                                                         'GST (${gst ?? ''}%):',
                                                         style: theme
-                                                            .textTheme.headline3
+                                                            .textTheme.headline3!
                                                             .copyWith(
                                                                 color:
                                                                     kLightColor),
@@ -972,9 +972,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               } else {
                                                 Toast.show(
                                                     'Something went wrong, please clear the cart and try again',
-                                                    context,
                                                     duration:
-                                                        Toast.LENGTH_LONG);
+                                                        Toast.lengthLong);
                                               }
                                             },
                                           ),
@@ -1023,9 +1022,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               } else {
                                                 Toast.show(
                                                     'Something went wrong, please clear the cart and try again',
-                                                    context,
                                                     duration:
-                                                        Toast.LENGTH_LONG);
+                                                        Toast.lengthLong);
                                               }
                                             },
                                           ),

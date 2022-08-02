@@ -7,10 +7,10 @@ enum Area { local, global }
 
 class ToggleOrdersPage extends StatefulWidget {
   ToggleOrdersPage(
-      {@required this.pageOne, @required this.pageTwo, this.bgColor});
+      {required this.pageOne, required this.pageTwo, this.bgColor});
   final Widget pageOne;
   final Widget pageTwo;
-  final Color bgColor;
+  final Color? bgColor;
 
   @override
   _ToggleOrdersPageState createState() => _ToggleOrdersPageState();
@@ -84,7 +84,7 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
                                 child: Center(
                                     child: Text(
                                   'My Clients',
-                                  style: theme.textTheme.bodyText2
+                                  style: theme.textTheme.bodyText2!
                                       .copyWith(fontWeight: FontWeight.w400),
                                 ).tr()),
                               ),
@@ -92,7 +92,7 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
                                 child: Center(
                                     child: Text(
                                   'All Users',
-                                  style: theme.textTheme.bodyText2
+                                  style: theme.textTheme.bodyText2!
                                       .copyWith(fontWeight: FontWeight.w400),
                                 ).tr()),
                               )
@@ -118,7 +118,7 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
                             (_selectedPage == Area.local)
                                 ? 'My Clients'
                                 : 'All Users',
-                            style: theme.textTheme.bodyText2.copyWith(
+                            style: theme.textTheme.bodyText2!.copyWith(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w400),
                           ).tr()),

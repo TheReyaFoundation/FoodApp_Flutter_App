@@ -5,8 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
 import 'package:provider/provider.dart';
-import 'package:share/share.dart';
-import 'package:strings/strings.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:stringr/stringr.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../components/custom_card.dart';
@@ -30,7 +31,7 @@ class CustomerMoreScreen extends StatefulWidget {
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   bool _loading = false;
-  User user;
+  late User user;
 
   void _sendInvite(String referralCode) {
     Share.share(
@@ -42,9 +43,11 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   }
 
   void _logOut(context) async {
-    PreferenceUtils.setString('customerId', null);
-    PreferenceUtils.setString('customerPhone', null);
-    PreferenceUtils.setString('customerEmail', null);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove('userPhone');
+    prefs.remove('customerId');
+    prefs.remove('customerPhone');
+    prefs.remove('customerEmail');
 
     Navigator.pushNamedAndRemoveUntil(
         context, SelectRoleScreen.id, (route) => false);
@@ -128,7 +131,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Map _userData = context.watch<CustomerDataProvider>().customerData;
+    Map<String, dynamic> _userData = context.watch<CustomerDataProvider>().customerData;
     return Scaffold(
       body: ModalProgressHUD(
         inAsyncCall: _userData != null ? false : true,
@@ -170,15 +173,15 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      camelize(_userData.containsKey('fullName')
+                                      (_userData.containsKey('fullName')
                                           ? _userData['fullName']
-                                          : "..."),
-                                      style: theme.textTheme.headline2
+                                          : "...").toString().camelCase(),
+                                      style: theme.textTheme.headline2!
                                           .copyWith(color: Colors.white),
                                     ),
                                     Text(
-                                      camelize(_userData['phoneNumber']),
-                                      style: theme.textTheme.headline3
+                                      (_userData['phoneNumber']).toString().camelCase(),
+                                      style: theme.textTheme.headline3!
                                           .copyWith(color: Colors.white),
                                     ),
                                   ],
@@ -209,7 +212,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               children: [
                                 Text(
                                   'EDIT PROFILE'.tr(),
-                                  style: theme.textTheme.headline3
+                                  style: theme.textTheme.headline3!
                                       .copyWith(color: Colors.white),
                                 ),
                                 SizedBox(width: 5.0),

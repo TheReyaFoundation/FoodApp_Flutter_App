@@ -115,7 +115,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
         await showSearch(context: context, delegate: LocationSearch());
     if (isLocationSelected != null) {
       Map selectedLocation =
-          jsonDecode(PreferenceUtils.getString('searchedLocation'));
+          jsonDecode(PreferenceUtils.getString('searchedLocation')??'');
       context.read<GlobalDishProvider>().fetchDishes(
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
@@ -124,8 +124,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
   }
 
   void _resetToCurrentLocation() async {
-    context.read<GlobalDishProvider>().resetAddress(null);
-    PreferenceUtils.setString('searchedLocation', null);
+    context.read<GlobalDishProvider>().resetAddress('');
+    PreferenceUtils.setString('searchedLocation', '');
     context.read<GlobalDishProvider>().fetchDishes();
   }
 
@@ -165,7 +165,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                 context.watch<GlobalDishProvider>().address != null
                     ? Text(
                         context.watch<GlobalDishProvider>().address,
-                        style: theme.textTheme.headline3.copyWith(
+                        style: theme.textTheme.headline3!.copyWith(
                             color: Colors.white, fontWeight: FontWeight.w400),
                       )
                     : SpinKitThreeBounce(
@@ -230,7 +230,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                         children: [
                                           Text(
                                             'Veg Only',
-                                            style: theme.textTheme.headline3
+                                            style: theme.textTheme.headline3!
                                                 .copyWith(
                                                     fontWeight:
                                                         FontWeight.w400),
@@ -260,7 +260,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                       ),
                                       Text(
                                         'Distance: ',
-                                        style: theme.textTheme.headline3
+                                        style: theme.textTheme.headline3!
                                             .copyWith(
                                                 fontWeight: FontWeight.w400),
                                       ).tr(),
@@ -271,7 +271,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                           children: [
                                             Text(
                                               '${globalDishProvider.radius} km',
-                                              style: theme.textTheme.headline3
+                                              style: theme.textTheme.headline3!
                                                   .copyWith(
                                                       fontWeight:
                                                           FontWeight.w400),
@@ -402,7 +402,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                                   Text(
                                                     'No Dishes Found Near You',
                                                     style: theme
-                                                        .textTheme.headline3
+                                                        .textTheme.headline3!
                                                         .copyWith(
                                                             color: kLightColor),
                                                   ).tr(),

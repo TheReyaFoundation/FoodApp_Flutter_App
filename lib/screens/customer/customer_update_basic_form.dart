@@ -11,7 +11,7 @@ import '../../utilities/input_decoration_style.dart';
 
 class CustomerUpdateBasicForm extends StatefulWidget {
   CustomerUpdateBasicForm({
-    @required this.userData,
+    required this.userData,
   });
 
   final User userData;
@@ -24,17 +24,17 @@ class CustomerUpdateBasicForm extends StatefulWidget {
 class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
   final _basicFormKey = GlobalKey<FormState>();
   bool _loading = false;
-  bool isCompleted;
-  String _name;
-  String _phone;
-  String _email;
+  late bool isCompleted;
+  String _name = '';
+  String _phone = '';
+  String _email = '';
 
   Widget buildNameInput(ThemeData theme) {
     return TextFormField(
       initialValue: widget.userData.fullName,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter your name';
         }
         return null;
@@ -43,7 +43,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
           labelTextStr: "Full Name", hintTextStr: "Full Name"),
       onSaved: (value) {
         setState(() {
-          _name = value;
+          _name = value!;
         });
       },
     );
@@ -59,7 +59,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       keyboardType: TextInputType.phone,
       onSaved: (value) {
         setState(() {
-          _phone = value;
+          _phone = value!;
         });
       },
     );
@@ -72,7 +72,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       validator: (value) {
         if (!RegExp(
             r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-            .hasMatch(value)) {
+            .hasMatch(value!)) {
           return 'Please enter a valid email';
         }
         return null;
@@ -81,7 +81,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
           labelTextStr: "Email", hintTextStr: "Email"),
       onSaved: (value) {
         setState(() {
-          _email = value;
+          _email = value!;
         });
       },
     );
@@ -90,8 +90,8 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
   Widget buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
-        if (_basicFormKey.currentState.validate()) {
-          _basicFormKey.currentState.save();
+        if (_basicFormKey.currentState!.validate()) {
+          _basicFormKey.currentState!.save();
           Map userUpdateBasic = {
             'name': _name,
             'phone': _phone,
@@ -114,13 +114,12 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       _loading = false;
     });
     if (customerUpdate == true) {
-      Toast.show('Details was updated successfully!'.tr(), context,
-          backgroundColor: Colors.green, duration: Toast.LENGTH_LONG);
+      Toast.show('Details was updated successfully!'.tr(),
+          backgroundColor: Colors.green, duration: Toast.lengthLong);
       Navigator.pop(context, true);
     } else {
       Toast.show(
-          'Something went wrong, please check the forms & try again'.tr(),
-          context);
+          'Something went wrong, please check the forms & try again'.tr(),);
     }
   }
 

@@ -30,7 +30,7 @@ import '../../utilities/shared_pref/shared_pref_util.dart';
 import 'chef_image_library_screen.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
-  ChefEditDishItemScreen({@required this.dishData});
+  ChefEditDishItemScreen({required this.dishData});
   final DishModel dishData;
   @override
   _ChefEditDishItemScreenState createState() => _ChefEditDishItemScreenState();
@@ -38,20 +38,20 @@ class ChefEditDishItemScreen extends StatefulWidget {
 
 class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   ProvideImage _provideImage = ProvideImage();
-  User _userData;
-  DishModel dish;
-  String supplyStartDateTime;
-  DateTime _orderCloseDate;
-  DateTime _pickedSupplyStartDate;
-  String supplyCloseDateTime;
-  String _orderCloseDateTime;
+  late User _userData;
+  late DishModel dish;
+  String supplyStartDateTime = '';
+  DateTime _orderCloseDate = DateTime.now();
+  DateTime _pickedSupplyStartDate = DateTime.now();
+  String supplyCloseDateTime = '';
+  String _orderCloseDateTime = '';
   bool _isVeg = false;
-  List _imagesList = [];
-  List<String> _images;
+  List<String> _imagesList = [];
+  List<String> _images = [];
 
-  TextEditingController _supplyStartDateTimeInput;
-  TextEditingController _supplyCloseDateTimeInput;
-  TextEditingController _orderCloseDateTimeInput;
+  TextEditingController _supplyStartDateTimeInput =  TextEditingController();
+  TextEditingController _supplyCloseDateTimeInput = TextEditingController();
+  TextEditingController _orderCloseDateTimeInput = TextEditingController();
 
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
@@ -78,7 +78,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   }
 
   final _updateDishFormKey = GlobalKey<FormState>();
-  String _message;
+  String _message = '';
   List<String> _priceTypeList = [
     'Per Unit',
     'Per Serve',
@@ -92,29 +92,29 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
-  String _dishName;
-  String _dishPrice;
-  String _selectedPriceType;
+  String _dishName = '';
+  String _dishPrice = '';
+  String _selectedPriceType =  '';
 
   int _localServeCount = 0;
   int _globalServeCount = 0;
-  String _weightInOneServing;
-  String _selectedUnitType;
+  String _weightInOneServing = '';
+  String _selectedUnitType = '';
   String _dishSupplyStartDateTime = '';
   String _dishSupplyCloseDateTime = '';
-  Address _supplyLocation;
-  String _description;
-  String publishStatus;
+  late Address _supplyLocation;
+  String _description = '';
+  String publishStatus = '';
 
-  String selectedUnit;
-  String _isHomeDelivery;
-  String _deliveryCharge;
-  String _deliveryDistance;
+  String selectedUnit = '';
+  String _isHomeDelivery = '';
+  String _deliveryCharge  = '';
+  String _deliveryDistance  = '';
 
   var format = DateFormat("h:mma, dd MMMM yyyy");
-  DateTime selectedOrderCloseTime;
-  DateTime selectedSupplyStartTime;
-  int servingCount;
+  DateTime selectedOrderCloseTime = DateTime.now();
+  DateTime selectedSupplyStartTime = DateTime.now();
+  int servingCount = 0;
 
   void _getUserData() async {
     setState(() => _loading = true);
@@ -158,11 +158,11 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      File croppedFile = await CropImage().crop(pickedImage);
+      File? croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage = await UploadS3()
+        String? uploadedImage = await UploadS3()
             .uploadFile(filePicked: croppedFile, productName: dish.productName);
         String imageKey =
             '${PreferenceUtils.getString('userId')}/${dish.productName}/$uploadedImage';
@@ -182,11 +182,11 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.camera);
-      File croppedFile = await CropImage().crop(pickedImage);
+      File? croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage = await UploadS3()
+        String? uploadedImage = await UploadS3()
             .uploadFile(filePicked: croppedFile, productName: dish.productName);
         String imageKey =
             '${PreferenceUtils.getString('userId')}/${dish.productName}/$uploadedImage';
@@ -242,7 +242,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'UPLOAD DISH IMAGES',
-                      style: theme.textTheme.bodyText1
+                      style: theme.textTheme.bodyText1!
                           .copyWith(color: Colors.white),
                     ).tr(),
                   ),
@@ -290,7 +290,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       maxLength: 50,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter the dish name'.tr();
         }
         return null;
@@ -301,7 +301,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       ),
       onSaved: (value) {
         setState(() {
-          _dishName = value;
+          _dishName = value!;
         });
       },
     );
@@ -312,7 +312,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       initialValue: dish.price,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter the dish amount'.tr();
         }
         return null;
@@ -330,7 +330,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _dishPrice = value;
+          _dishPrice = value!;
         });
       },
     );
@@ -342,7 +342,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       value: dish.dishPriceType,
       onChanged: (value) {
         setState(() {
-          _selectedPriceType = value;
+          _selectedPriceType = value!;
         });
       },
       items: _priceTypeList.map((String value) {
@@ -357,7 +357,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'.tr()),
       onSaved: (value) {
         setState(() {
-          _selectedPriceType = value;
+          _selectedPriceType = value!;
         });
       },
     );
@@ -375,7 +375,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       initialValue: dish.servingCount.toString(),
       validator: (value) {
         if (_isLocalSelected == true) {
-          if (value.isEmpty || value == '0') {
+          if (value!.isEmpty || value == '0') {
             return 'Required'.tr();
           }
         }
@@ -392,12 +392,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         setState(() {
           servingCount = 0;
           _isLocalSelected = true;
-          _localServeCount = int.tryParse(value);
+          _localServeCount = int.tryParse(value)!;
         });
       },
       onSaved: (value) {
         setState(() {
-          _localServeCount = int.tryParse(value);
+          _localServeCount = int.tryParse(value!)!;
         });
       },
     );
@@ -415,7 +415,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       initialValue: dish.servingCount.toString(),
       validator: (value) {
         if (_isGlobalSelected == true) {
-          if (value.isEmpty || value == '0') {
+          if (value!.isEmpty || value == '0') {
             return 'Required'.tr();
           }
         }
@@ -432,12 +432,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         setState(() {
           servingCount = 0;
           _isGlobalSelected = true;
-          _globalServeCount = int.tryParse(value);
+          _globalServeCount = int.tryParse(value)!;
         });
       },
       onSaved: (value) {
         setState(() {
-          _globalServeCount = int.tryParse(value);
+          _globalServeCount = int.tryParse(value!)!;
         });
       },
     );
@@ -448,7 +448,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       initialValue: dish.dishWeight,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter serving weight'.tr();
         }
         return null;
@@ -460,7 +460,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       keyboardType: TextInputType.number,
       onSaved: (value) {
         setState(() {
-          _weightInOneServing = value;
+          _weightInOneServing = value!;
         });
       },
     );
@@ -475,7 +475,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       value: dish.unitType.tr(),
       onChanged: (value) {
         setState(() {
-          _selectedUnitType = value;
+          _selectedUnitType = value!;
         });
       },
       items: _unitType.map((String value) {
@@ -490,7 +490,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputStyle.textFieldStyle(),
       onSaved: (value) {
         setState(() {
-          _selectedUnitType = value;
+          _selectedUnitType = value!;
         });
       },
     );
@@ -503,7 +503,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       readOnly: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please select supply start date & time'.tr();
         }
         return null;
@@ -548,8 +548,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                 selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
               }else{
                 Toast.show(
-                    'Please select valid time', context,
-                    duration: Toast.LENGTH_LONG);
+                    'Please select valid time',
+                    duration: Toast.lengthLong);
               }
             });
           });
@@ -557,7 +557,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _orderCloseDateTime = value;
+          _orderCloseDateTime = value!;
         });
       },
     );
@@ -571,7 +571,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please select supply start date & time'.tr();
         }
         return null;
@@ -607,8 +607,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                 _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
               } else {
                 Toast.show(
-                    'Minimum time gap is 45 mins, Please choose again', context,
-                    duration: Toast.LENGTH_LONG);
+                    'Minimum time gap is 45 mins, Please choose again',
+                    duration: Toast.lengthLong);
               }
             });
           });
@@ -616,7 +616,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _dishSupplyStartDateTime = value;
+          _dishSupplyStartDateTime = value!;
         });
       },
     );
@@ -629,7 +629,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       readOnly: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please select supply close date & time'.tr();
         }
         return null;
@@ -659,8 +659,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                 _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
               } else {
                 Toast.show(
-                    'Minimum time gap is 45 mins, Please choose again', context,
-                    duration: Toast.LENGTH_LONG);
+                    'Minimum time gap is 45 mins, Please choose again',
+                    duration: Toast.lengthLong);
               }
             });
           });
@@ -668,18 +668,19 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _dishSupplyCloseDateTime = value;
+          _dishSupplyCloseDateTime = value!;
         });
       },
     );
   }
 
   DropdownButtonFormField _buildSupplyLocationDropdownInput(ThemeData theme) {
-    Address selectedAddress;
+    late Address selectedAddress;
+    late Address add = {} as Address;
     if (_userData != null) {
       selectedAddress = _userData.addresses.singleWhere(
           (element) => element.addressId == dish.pickUpLocationId,
-          orElse: () => null);
+          orElse: () => add);
     }
 
     return DropdownButtonFormField<Address>(
@@ -705,12 +706,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       value: selectedAddress,
       onChanged: (value) {
         setState(() {
-          _supplyLocation = value;
+          _supplyLocation = value!;
         });
       },
       onSaved: (value) {
         setState(() {
-          _supplyLocation = value;
+          _supplyLocation = value!;
         });
       },
     );
@@ -722,7 +723,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       maxLines: 4,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter a dish description'.tr();
         }
         return null;
@@ -733,7 +734,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       ),
       onSaved: (value) {
         setState(() {
-          _description = value;
+          _description = value!;
         });
       },
     );
@@ -801,7 +802,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       initialValue: dish.deliveryCharge,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter delivery charge'.tr();
         }
         return null;
@@ -814,7 +815,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
         setState(() {
-          _deliveryCharge = value;
+          _deliveryCharge = value!;
         });
       },
     );
@@ -825,7 +826,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       initialValue: dish.deliveryDistance,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter delivery distance'.tr();
         }
         return null;
@@ -838,7 +839,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
         setState(() {
-          _deliveryDistance = value;
+          _deliveryDistance = value!;
         });
       },
     );
@@ -897,7 +898,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       _loading = true;
     });
     Map postBody = await _postBody();
-    DishModel updatedDish =
+    DishModel? updatedDish =
         await Dish().update(postBody: postBody, dishId: dish.productOfferingId);
     if (updatedDish != null) {
       setState(() {
@@ -935,12 +936,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       value: dish.publishStatus,
       onChanged: (value) {
         setState(() {
-          publishStatus = value;
+          publishStatus = value!;
         });
       },
       onSaved: (value) {
         setState(() {
-          publishStatus = value;
+          publishStatus = value!;
         });
       },
     );
@@ -949,8 +950,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   LargeButton _buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
-        if (_updateDishFormKey.currentState.validate()) {
-          _updateDishFormKey.currentState.save();
+        if (_updateDishFormKey.currentState!.validate()) {
+          _updateDishFormKey.currentState!.save();
 
           _updateDish();
         } else {
@@ -1162,7 +1163,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     ),
                     Text(
                       'Upload clear images taken under good lighting.',
-                      style: theme.textTheme.headline3
+                      style: theme.textTheme.headline3!
                           .copyWith(color: Color.fromRGBO(147, 159, 174, 1)),
                     ),
                     SizedBox(height: 20.0),

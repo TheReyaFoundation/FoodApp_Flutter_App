@@ -46,13 +46,13 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return WillPopScope(
-      onWillPop: () {
+      onWillPop: () async {
         if (Navigator.canPop(context)) {
           Navigator.pushNamedAndRemoveUntil(
               context, SelectRoleScreen.id, (route) => false);
-          return null;
+          return true;
         }
-        return null;
+        return false;
       },
       child: Scaffold(
         body: MultiProvider(

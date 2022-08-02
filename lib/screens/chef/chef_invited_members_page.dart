@@ -30,14 +30,14 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done) {
                 if (snapshot.data != null) {
-                  if (snapshot.data.length > 0) {
+                  if ((snapshot.data as Map).length > 0) {
                     var filteredMembers = snapshot.data;
                     // print(filteredMembers);
                     return Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Column(
                         children:
-                            List.generate(filteredMembers.length, (index) {
+                            List.generate((filteredMembers as Map).length, (index) {
                           return filteredMembers[index] != null
                               ? Column(
                                   children: [
@@ -72,7 +72,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                           ),
                           Text(
                             'No Members Found',
-                            style: theme.textTheme.headline3
+                            style: theme.textTheme.headline3!
                                 .copyWith(color: kLightColor),
                           )
                         ],

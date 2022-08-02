@@ -124,7 +124,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                   text: TextSpan(
                                                     text: 'Order ID: ',
                                                     style: theme
-                                                        .textTheme.headline3
+                                                        .textTheme.headline3!
                                                         .copyWith(
                                                             color: kLightColor),
                                                     children: <TextSpan>[
@@ -185,7 +185,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                           ),
                                           Text(
                                             'No Orders Yet',
-                                            style: theme.textTheme.headline3
+                                            style: theme.textTheme.headline3!
                                                 .copyWith(color: kLightColor),
                                           ).tr()
                                         ],

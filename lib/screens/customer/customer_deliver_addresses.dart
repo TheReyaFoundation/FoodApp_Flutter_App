@@ -20,9 +20,9 @@ class CustomerDeliveryAddresses extends StatefulWidget {
 class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
   bool _loading = false;
 
-  void _addDeliveryAddress(BuildContext context, Map customerData,
+  void _addDeliveryAddress(BuildContext context, Map<String, dynamic> customerData,
       CustomerDataProvider customerProvider) async {
-    String customerId = PreferenceUtils.getString('customerId');
+    String customerId = PreferenceUtils.getString('customerId')??'';
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -69,13 +69,13 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
             _loading = false;
           });
           if (addAddress) {
-            Toast.show('Address was added successfully', context,
-                duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+            Toast.show('Address was added successfully',
+                duration: Toast.lengthLong, backgroundColor: Colors.green);
             customerProvider.getUserData();
           }
         }else{
-          Toast.show('Duplicate Address', context,
-              duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+          Toast.show('Duplicate Address',
+              duration: Toast.lengthLong, backgroundColor: Colors.green);
           customerProvider.getUserData();
         }
       } else {//first time address add case
@@ -99,8 +99,8 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
           _loading = false;
         });
         if (addAddress) {
-          Toast.show('Address was added successfully', context,
-              duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+          Toast.show('Address was added successfully',
+              duration: Toast.lengthLong, backgroundColor: Colors.green);
           customerProvider.getUserData();
         }
       }
@@ -108,7 +108,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
   }//function end bracket
 
   void _deleteAddress(CustomerDataProvider customerProvider, int index) async {
-    String customerId = PreferenceUtils.getString('customerId');
+    String customerId = PreferenceUtils.getString('customerId')??'';
 
     List<Map> oldDeliveryAddressList = [];
 
@@ -129,15 +129,15 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
         addressList: oldDeliveryAddressList, userId: customerId);
 
     if (deleteAddress) {
-      Toast.show('Address was deleted successfully'.tr(), context,
-          duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+      Toast.show('Address was deleted successfully'.tr(),
+          duration: Toast.lengthLong, backgroundColor: Colors.green);
       customerProvider.getUserData();
       setState(() {
         _loading = false;
       });
     } else {
-      Toast.show('Something went wrong, please try again'.tr(), context,
-          duration: Toast.LENGTH_LONG, backgroundColor: Colors.red);
+      Toast.show('Something went wrong, please try again'.tr(),
+          duration: Toast.lengthLong, backgroundColor: Colors.red);
       setState(() {
         _loading = false;
       });
@@ -181,7 +181,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
 
   void _setDefaultAddress(
       CustomerDataProvider customerProvider, String createdOn) async {
-    String customerId = PreferenceUtils.getString('customerId');
+    String customerId = PreferenceUtils.getString('customerId')??'';
 
     List<Map> oldDeliveryAddressList = [];
 
@@ -201,15 +201,15 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
         addressList: oldDeliveryAddressList, userId: customerId);
 
     if (setDefaultAddress) {
-      Toast.show('Default address changed successfully'.tr(), context,
-          duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+      Toast.show('Default address changed successfully'.tr(),
+          duration: Toast.lengthLong, backgroundColor: Colors.green);
       customerProvider.getUserData();
       setState(() {
         _loading = false;
       });
     } else {
-      Toast.show('Something went wrong, please try again'.tr(), context,
-          duration: Toast.LENGTH_LONG, backgroundColor: Colors.red);
+      Toast.show('Something went wrong, please try again'.tr(),
+          duration: Toast.lengthLong, backgroundColor: Colors.red);
       setState(() {
         _loading = false;
       });
@@ -224,7 +224,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
       create: (context) => CustomerDataProvider(),
       child: Consumer<CustomerDataProvider>(
         builder: (context, customerData, _) {
-          Map data = customerData.customerData;
+          Map<String, dynamic> data = customerData.customerData;
           return Scaffold(
             appBar: AppBar(
               title: Text(
@@ -325,7 +325,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                   ),
                                   Text(
                                     'Opps... No addresses found, please add a new one',
-                                    style: theme.textTheme.headline3
+                                    style: theme.textTheme.headline3!
                                         .copyWith(color: kLightColor),
                                   ).tr(),
                                 ],

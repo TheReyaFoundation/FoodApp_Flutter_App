@@ -44,12 +44,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   final _orderCloseDateTimeInput = TextEditingController();
   final _supplyStartDateTimeInput = TextEditingController();
-  DateTime _orderCloseDate;
-  DateTime _pickedSupplyStartDate;
+  DateTime _orderCloseDate = DateTime.now();
+  DateTime _pickedSupplyStartDate = DateTime.now();
   final _supplyCloseDateTimeInput = TextEditingController();
   final _addDishFormKey = GlobalKey<FormState>();
-  User _userData;
-  String _message;
+  late User _userData;
+  late String _message;
   List<String> _priceTypeList = [
     'Per Unit',
     'Per Serve',
@@ -63,22 +63,22 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
   List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
-  String _dishName;
-  String _dishPrice;
-  String _selectedPriceType;
+  String _dishName = '';
+  String _dishPrice =  '';
+  String _selectedPriceType = '';
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
   int _localServeCount = 0;
   int _globalServeCount = 0;
-  String _weightInOneServing;
-  String _selectedUnitType;
+  String _weightInOneServing = '';
+  String _selectedUnitType = '';
   String _dishSupplyStartDateTime = '';
   String _dishSupplyCloseDateTime = '';
   String _orderCloseDateTime = '';
-  Address _supplyLocation;
-  String _description;
+  late Address _supplyLocation;
+  String _description = '';
   bool _isVeg = true;
-  String publishStatus;
+  String publishStatus = '';
   String _isHomeDelivery = 'false';
   String _deliveryCharge = '0';
   String _deliveryDistance = '0';
@@ -90,8 +90,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   var format = DateFormat("h:mma, dd MMMM yyyy");
   //////////
-  DateTime selectedOrderCloseTime;
-  DateTime selectedSupplyStartTime;
+  DateTime selectedOrderCloseTime = DateTime.now();
+  DateTime selectedSupplyStartTime = DateTime.now();
 
   initState() {
     super.initState();
@@ -99,7 +99,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _getTemplates();
   }
 
-  String selectedUnit;
+  String selectedUnit = '';
 
   //fetch saved dishes
   void _getTemplates() async {
@@ -166,11 +166,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      File croppedFile = await CropImage().crop(pickedImage);
+      File? croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage = await UploadS3().uploadFile(
+        String? uploadedImage = await UploadS3().uploadFile(
           filePicked: croppedFile,
           productName: _dishNameInput.text,
         );
@@ -192,11 +192,11 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.getImage(source: ImageSource.camera);
-      File croppedFile = await CropImage().crop(pickedImage);
+      File? croppedFile = await CropImage().crop(pickedImage);
       if (croppedFile != null) {
         Navigator.pop(context);
         setState(() => _loading = true);
-        String uploadedImage = await UploadS3().uploadFile(
+        String? uploadedImage = await UploadS3().uploadFile(
           filePicked: croppedFile,
           productName: _dishNameInput.text,
         );
@@ -256,7 +256,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'UPLOAD DISH IMAGES',
-                      style: theme.textTheme.bodyText1
+                      style: theme.textTheme.bodyText1!
                           .copyWith(color: Colors.white),
                     ).tr(),
                   ),
@@ -329,7 +329,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       style: theme.textTheme.bodyText1,
       maxLength: 50,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter the dish name';
         }
         return null;
@@ -345,7 +345,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _dishName = value;
+          _dishName = value!;
         });
       },
     );
@@ -356,7 +356,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       controller: _priceInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter the dish amount';
         }
         return null;
@@ -374,7 +374,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _dishPrice = value;
+          _dishPrice = value!;
         });
       },
     );
@@ -386,7 +386,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       value: _selectedPriceType ?? _priceTypeList[0],
       onChanged: (value) {
         setState(() {
-          _selectedPriceType = value;
+          _selectedPriceType = value!;
         });
       },
       items: _priceTypeList.map((String value) {
@@ -401,7 +401,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       decoration: InputStyle.textFieldStyle(hintTextStr: 'Price Type'.tr()),
       onSaved: (value) {
         setState(() {
-          _selectedPriceType = value;
+          _selectedPriceType = value!;
         });
       },
     );
@@ -418,7 +418,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       },
       validator: (value) {
         if (_isLocalSelected == true) {
-          if (value.isEmpty || value == '0') {
+          if (value!.isEmpty || value == '0') {
             return 'Required';
           }
         }
@@ -431,12 +431,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       onChanged: (value) {
         setState(() {
           _isLocalSelected = true;
-          _localServeCount = int.tryParse(value);
+          _localServeCount = int.tryParse(value)!;
         });
       },
       onSaved: (value) {
         setState(() {
-          _localServeCount = int.tryParse(value);
+          _localServeCount = int.tryParse(value!)!;
         });
       },
     );
@@ -453,7 +453,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       },
       validator: (value) {
         if (_isGlobalSelected == true) {
-          if (value.isEmpty || value == '0') {
+          if (value!.isEmpty || value == '0') {
             return 'Required';
           }
         }
@@ -469,12 +469,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       onChanged: (value) {
         setState(() {
           _isGlobalSelected = true;
-          _globalServeCount = int.tryParse(value);
+          _globalServeCount = int.tryParse(value)!;
         });
       },
       onSaved: (value) {
         setState(() {
-          _globalServeCount = int.tryParse(value);
+          _globalServeCount = int.tryParse(value!)!;
         });
       },
     );
@@ -485,7 +485,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       controller: _dishWeightInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter serving weight';
         }
         return null;
@@ -497,7 +497,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       keyboardType: TextInputType.number,
       onSaved: (value) {
         setState(() {
-          _weightInOneServing = value;
+          _weightInOneServing = value!;
         });
       },
     );
@@ -512,7 +512,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       value: _selectedUnitType ?? _unitType[0],
       onChanged: (value) {
         setState(() {
-          _selectedUnitType = value;
+          _selectedUnitType = value!;
         });
       },
       items: _unitType.map((String value) {
@@ -527,7 +527,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       decoration: InputStyle.textFieldStyle(),
       onSaved: (value) {
         setState(() {
-          _selectedUnitType = value;
+          _selectedUnitType = value!;
         });
       },
     );
@@ -540,7 +540,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       readOnly: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please select order close date & time';
         }
         return null;
@@ -586,8 +586,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                 selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
               }else{
                 Toast.show(
-                    'Please select valid time', context,
-                    duration: Toast.LENGTH_LONG);
+                    'Please select valid time',duration: Toast.lengthLong);
               }
             });
           });
@@ -595,7 +594,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _orderCloseDateTime = value;
+          _orderCloseDateTime = value!;
         });
       },
     );
@@ -608,7 +607,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       readOnly: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please select supply start date & time';
         }
         return null;
@@ -646,20 +645,19 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
                 } else {
                   Toast.show('Minimum time gap is 45 mins, Please choose again',
-                      context,
-                      duration: Toast.LENGTH_LONG);
+                      duration: Toast.lengthLong);
                 }
               });
             });
           }, locale: LocaleType.en);
         } else {
-          Toast.show("Please select order close date & time".tr(), context,
-              duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+          Toast.show("Please select order close date & time".tr(),
+              duration: Toast.lengthLong, gravity: Toast.bottom);
         }
       },
       onSaved: (value) {
         setState(() {
-          _dishSupplyStartDateTime = value;
+          _dishSupplyStartDateTime = value!;
         });
       },
     );
@@ -672,7 +670,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       readOnly: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please select supply close date & time';
         }
         return null;
@@ -703,20 +701,19 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
                 } else {
                   Toast.show('Minimum time gap is 45 mins, Please choose again',
-                      context,
-                      duration: Toast.LENGTH_LONG);
+                      duration: Toast.lengthLong);
                 }
               });
             });
           }, currentTime: DateTime.now(), locale: LocaleType.en);
         } else {
-          Toast.show("Please select order supply start time".tr(), context,
-              duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+          Toast.show("Please select order supply start time".tr(),
+              duration: Toast.lengthLong, gravity: Toast.bottom);
         }
       },
       onSaved: (value) {
         setState(() {
-          _dishSupplyCloseDateTime = value;
+          _dishSupplyCloseDateTime = value!;
         });
       },
     );
@@ -754,12 +751,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               : null,
       onChanged: (value) {
         setState(() {
-          _supplyLocation = value;
+          _supplyLocation = value!;
         });
       },
       onSaved: (value) {
         setState(() {
-          _supplyLocation = value;
+          _supplyLocation = value!;
         });
       },
     );
@@ -772,7 +769,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       maxLines: maxLine,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter a dish description';
         }
         return null;
@@ -785,7 +782,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       ),
       onSaved: (value) {
         setState(() {
-          _description = value;
+          _description = value!;
         });
       },
     );
@@ -853,7 +850,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       controller: _deliveryChargeInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter delivery charge'.tr();
         }
         return null;
@@ -866,7 +863,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
         setState(() {
-          _deliveryCharge = value;
+          _deliveryCharge = value!;
         });
       },
     );
@@ -877,7 +874,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       controller: _deliveryRadiusInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter delivery distance'.tr();
         }
         return null;
@@ -890,7 +887,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
         setState(() {
-          _deliveryDistance = value;
+          _deliveryDistance = value!;
         });
       },
     );
@@ -898,8 +895,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   //this the main post body which will be sent
   Future<Map> _postBody({isLocal, isGlobal}) async {
-    String servingArea;
-    int servingCount;
+    String servingArea = '';
+    int servingCount = 0;
     if (isLocal == true) {
       servingArea = 'local';
       servingCount = _localServeCount;
@@ -968,12 +965,12 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       value: publishStatus ?? _publish[1],
       onChanged: (value) {
         setState(() {
-          publishStatus = value;
+          publishStatus = value!;
         });
       },
       onSaved: (value) {
         setState(() {
-          publishStatus = value;
+          publishStatus = value!;
         });
       },
     );
@@ -982,9 +979,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
   LargeButton _buildSubmitButton() {
     return LargeButton(
       onPressed: () async {
-        if (_addDishFormKey.currentState.validate()) {
+        if (_addDishFormKey.currentState!.validate()) {
           FocusScope.of(context).unfocus();
-          _addDishFormKey.currentState.save();
+          _addDishFormKey.currentState!.save();
 
           if (!_isLocalSelected && !_isGlobalSelected) {
             setState(() {
@@ -992,19 +989,19 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   'Please enter My Client or All Users serving count or both';
             });
           } else {
-            _addDishFormKey.currentState.save();
+            _addDishFormKey.currentState!.save();
 
             if (_userData.userStatus == 'InActive' &&
                 publishStatus == 'Published') {
-              Toast.show('Your account is pending for approval'.tr(), context,
-                  duration: Toast.LENGTH_LONG, gravity: Toast.BOTTOM);
+              Toast.show('Your account is pending for approval'.tr(),
+                  duration: Toast.lengthLong, gravity: Toast.bottom);
             } else {
               List<DishModel> addedDishes = [];
 
               if (_isLocalSelected) {
                 Map postBody = await _postBody(isLocal: true);
                 setState(() => _loading = true);
-                DishModel newDish = await Dish().addDish(postBody: postBody);
+                DishModel? newDish = await Dish().addDish(postBody: postBody);
                 if (newDish != null) {
                   addedDishes.add(newDish);
                   setState(() {
@@ -1019,7 +1016,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
               if (_isGlobalSelected) {
                 Map postBody = await _postBody(isGlobal: true);
                 setState(() => _loading = true);
-                DishModel newDish = await Dish().addDish(postBody: postBody);
+                DishModel? newDish = await Dish().addDish(postBody: postBody);
                 if (newDish != null) {
                   addedDishes.add(newDish);
                   setState(() {
@@ -1073,9 +1070,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     _imagesList = dishTemplate.images ?? [];
     if (dishTemplate.isHomeDelivery != null &&
         dishTemplate.isHomeDelivery == 'true') {
-      _isHomeDelivery = dishTemplate.isHomeDelivery;
-      _deliveryChargeInput.text = dishTemplate.deliveryCharge;
-      _deliveryRadiusInput.text = dishTemplate.deliveryDistance;
+      _isHomeDelivery = dishTemplate.isHomeDelivery!;
+      _deliveryChargeInput.text = dishTemplate.deliveryCharge!;
+      _deliveryRadiusInput.text = dishTemplate.deliveryDistance!;
     } else {
       _isHomeDelivery = 'false';
       _deliveryChargeInput.text = '';
@@ -1279,7 +1276,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         ).tr(),
                         Text(
                           'Upload clear images taken under good lighting.',
-                          style: theme.textTheme.headline3.copyWith(
+                          style: theme.textTheme.headline3!.copyWith(
                               color: Color.fromRGBO(147, 159, 174, 1)),
                         ).tr(),
                         SizedBox(height: 20.0),
@@ -1336,8 +1333,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                         GestureDetector(
                           onTap: () {
                             if (_dishNameInput.text == '') {
-                              Toast.show('Please enter the dish name', context,
-                                  duration: Toast.LENGTH_LONG);
+                              Toast.show('Please enter the dish name',
+                                  duration: Toast.lengthLong);
                             } else {
                               FocusScope.of(context).unfocus();
                               _showUploadImageOptions(theme);

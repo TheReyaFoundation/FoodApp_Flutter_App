@@ -28,7 +28,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
   bool _disposed = false;
-  String orderId;
+  String? orderId;
   List<Map> orderPickupList = [];
   bool _loading = false;
   DateTime dateTime = DateTime.now();
@@ -43,11 +43,11 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
 
   //This will fetch all the dishes
   void _fetchDishes() async {
-    String userId = PreferenceUtils.getString('userId');
+    String userId = PreferenceUtils.getString('userId')??'';
     if (!_disposed) {
       setState(() => _loading = true);
     }
-    List<DishModel> dishes = await Dish().dishListForChefOrders(userId: userId);
+    List<DishModel>? dishes = await Dish().dishListForChefOrders(userId: userId);
     if (dishes != null) {
       if (dishes.length > 0) {
         if (!_disposed) {

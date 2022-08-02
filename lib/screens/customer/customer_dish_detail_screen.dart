@@ -42,23 +42,22 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
   }
 
   void _addToCart(DishModel dish) {
-    int itemRemaining = dish.servingCount - dish.totalQuantitySold;
+    int itemRemaining = (dish.servingCount as int) - (dish.totalQuantitySold as int);
     int _count = _getAddedItemCount(dish);
     if (_count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
-        Toast.show('Item added to cart'.tr(), context,
-            duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        Toast.show('Item added to cart'.tr(),
+            duration: Toast.lengthLong, backgroundColor: Colors.green);
         Navigator.pop(context);
       } else {
         Toast.show(
             'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
                 .tr(),
-            context,
-            duration: Toast.LENGTH_LONG);
+            duration: Toast.lengthLong);
       }
     } else {
-      Toast.show('Out of stock'.tr(), context, duration: Toast.LENGTH_LONG);
+      Toast.show('Out of stock'.tr(), duration: Toast.lengthLong);
     }
   }
 
@@ -136,7 +135,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           Container(
                             width: pWidth * 0.50,
                             child: Text(
-                              camelize(widget.dish.productName) ?? '',
+                              widget.dish.productName.camelCase() ?? '',
                               style: theme.textTheme.bodyText1,
                             ),
                           ),
@@ -153,7 +152,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                               ),
                               Text(
                                 '${widget.dish.orderCloseDateTime}',
-                                style: theme.textTheme.headline3
+                                style: theme.textTheme.headline3!
                                     .copyWith(color: kLightColor),
                               )
                             ],

@@ -6,12 +6,13 @@ import '../../../../models/dish_model.dart';
 
 class MenuItemDetails extends StatelessWidget {
   MenuItemDetails(
-      {this.title,
-      this.totalQty,
-      this.orderPlaced,
-      this.pickedUp,
-      this.orderCloseTime,
-      this.dish});
+      {
+      required this.title,
+      required this.totalQty,
+      required this.orderPlaced,
+      required this.pickedUp,
+      required this.orderCloseTime,
+      required this.dish});
 
   final String title;
   final String totalQty;
@@ -24,7 +25,7 @@ class MenuItemDetails extends StatelessWidget {
   String _calculateTimeLeft() {
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
-    var supplyEndTime = format.parse(dish.orderCloseDateTime);
+    var supplyEndTime = format.parse(dish.orderCloseDateTime!);
     var timeRemaining = supplyEndTime.difference(timeNow).toString().split(':');
     String rHour = timeRemaining[0];
     String rMinute = timeRemaining[1];
@@ -139,7 +140,7 @@ class MenuItemDetails extends StatelessWidget {
                   : Text(
                       'Closed',
                       style:
-                          theme.textTheme.headline3.copyWith(color: Colors.red),
+                          theme.textTheme.headline3!.copyWith(color: Colors.red),
                     ),
             ],
           ),

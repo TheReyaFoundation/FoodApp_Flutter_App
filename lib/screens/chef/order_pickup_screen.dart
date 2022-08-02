@@ -1,4 +1,4 @@
-import 'package:barcode_scan/barcode_scan.dart';
+import 'package:barcode_scan2/barcode_scan2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -19,25 +19,25 @@ class OrderPickupScreen extends StatefulWidget {
 }
 
 class _OrderPickupScreenState extends State<OrderPickupScreen> {
-  TextEditingController orderIdField;
-  List<Map> orderPickupList;
+  TextEditingController orderIdField = TextEditingController();
+  List<Map> orderPickupList = [];
   bool _loading = false;
-  String userOrderId;
-  String orderId;
-  String btnText;
-  String _message;
-  String orderStatus;
+  String userOrderId = '';
+  String orderId = '';
+  String btnText = '';
+  String _message = '';
+  String orderStatus = '';
 
   List<String> _pickedDishes = [];
   List<DishModel> _dishesListForConfirmPickup = [];
-  Map _products;
-  Map _tempProducts;
+  Map _products = {};
+  Map _tempProducts = {};
 
   initState() {
     super.initState();
     orderIdField = TextEditingController();
-    orderPickupList = null;
-    if (orderPickupList == null) {
+    orderPickupList.clear();
+    if (orderPickupList.isEmpty) {
       btnText = 'SEARCH';
     } else {
       btnText = 'CONFIRM PICKUP';
@@ -52,7 +52,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       _loading = true;
       _message = '';
     });
-    Map userOrders = await Order().getOrderDetailForChef(userOrderId);
+    Map? userOrders = await Order().getOrderDetailForChef(userOrderId);
     if (userOrders != null) {
       setState(() {
         orderStatus = userOrders['orderStatus'];
@@ -63,7 +63,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       });
       List<Map> ordersData = [];
       orders.forEach((key, value) async {
-        DishModel dish = await Dish().getDish(key);
+        DishModel? dish = await Dish().getDish(key);
         Map singleOrder = {
           'dish': dish,
           'count': value['count'],
@@ -109,9 +109,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       setState(() {
         _loading = false;
       });
-      Toast.show("Order was picked".tr(), context,
-          duration: Toast.LENGTH_LONG,
-          gravity: Toast.BOTTOM,
+      Toast.show("Order was picked".tr(),
+          duration: Toast.lengthLong,
+          gravity: Toast.bottom,
           backgroundColor: Colors.green);
       Navigator.pop(context, true);
     } else {
@@ -162,8 +162,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       onPressed: () {
         //if not items selected for pickup then show Dialog
         if (_pickedDishes.length < 1) {
-          Toast.show('Please select at least one dish to proceed', context,
-              duration: Toast.LENGTH_LONG);
+          Toast.show('Please select at least one dish to proceed',
+              duration: Toast.lengthLong);
           return;
         }else if(_dishesListForConfirmPickup.length>0){
           for(DishModel dish in _dishesListForConfirmPickup){
@@ -179,13 +179,13 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             // print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
             if(presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)){
               // print('Dish Supply has not been started yet');
-              Toast.show('Dish Supply has not been started yet', context,
-                  duration: Toast.LENGTH_LONG);
+              Toast.show('Dish Supply has not been started yet',
+                  duration: Toast.lengthLong);
               return;
             }else if(presentDateTimeParsed.isAfter(dishSupplyEndDateTimeParsed)){
               // print('Dish Supply has ended');
-              Toast.show('Dish Supply has ended', context,
-                  duration: Toast.LENGTH_LONG);
+              Toast.show('Dish Supply has ended',
+                  duration: Toast.lengthLong);
               return;
             }
           }
@@ -197,12 +197,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
           _showCODConfirmDialog();
         } else if (orderStatus == 'picked') {
           Toast.show(
-              'This order is already picked by the customer'.tr(), context,
-              duration: Toast.LENGTH_LONG);
+              'This order is already picked by the customer'.tr(),
+              duration: Toast.lengthLong);
         } else {
           Toast.show(
-              'The payment for this order is not confirmed'.tr(), context,
-              duration: Toast.LENGTH_LONG);
+              'The payment for this order is not confirmed'.tr(),
+              duration: Toast.lengthLong);
         }
       },
       text: 'CONFIRM PICKUP'.tr(),

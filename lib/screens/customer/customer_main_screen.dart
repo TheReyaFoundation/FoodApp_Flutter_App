@@ -56,15 +56,15 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
   Widget build(BuildContext context) {
     int cartItemCount = context.watch<CartData>().cartItemCount;
     return WillPopScope(
-      onWillPop: () {
+      onWillPop: () async {
         if (Navigator.canPop(context)) {
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => SelectRoleScreen()),
               (route) => false);
-          return null;
+          return true;
         }
-        return null;
+        return false;
       },
       child: Scaffold(
         body: MultiProvider(

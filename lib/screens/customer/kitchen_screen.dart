@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:location/location.dart';
 import 'package:modal_progress_hud/modal_progress_hud.dart';
-import 'package:strings/strings.dart';
+import 'package:stringr/stringr.dart';
 
 import '../../components/customer_dish_item_card.dart';
 import '../../models/dish_model.dart';
@@ -14,7 +14,7 @@ import '../../services/provide_image.dart';
 import '../../services/user_data.dart';
 
 class KitchenScreen extends StatefulWidget {
-  KitchenScreen({@required this.chefId, @required this.chefPhone});
+  KitchenScreen({required this.chefId, required this.chefPhone});
 
   final String chefId;
   final String chefPhone;
@@ -25,13 +25,13 @@ class KitchenScreen extends StatefulWidget {
 class _KitchenScreenState extends State<KitchenScreen> {
   bool _veg = false;
   bool _loading = false;
-  Map _chefData;
-  List<DishModel> _dishList;
-  List<DishModel> _filteredDishList;
-  String _profileImageUrl;
-  LocationData userLatLong;
+  late Map<String,  dynamic> _chefData;
+  List<DishModel> _dishList  = [];
+  List<DishModel> _filteredDishList = [];
+  String _profileImageUrl = '';
+  late LocationData userLatLong;
   bool isRefresh = false;
-  OverlayEntry _popupDialog;
+  late OverlayEntry _popupDialog;
 
   @override
   void initState() {
@@ -111,7 +111,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
   void _fetchDishes() async {
     String userId = widget.chefId;
     setState(() => _loading = true);
-    List<DishModel> dishes = await Dish().dishList(userId: userId);
+    List<DishModel>? dishes = await Dish().dishList(userId: userId);
     // print(dishes.length);
     if (dishes != null) {
       if (dishes.length > 0) {
@@ -128,27 +128,31 @@ class _KitchenScreenState extends State<KitchenScreen> {
       if (this.mounted) setState(() => _loading = false);
     }
     //get user lat long
-    LocationData latLong = await _getUserLatLong();
+    LocationData? latLong = await _getUserLatLong();
     setState(() {
-      userLatLong = latLong;
+      if(latLong!=null) {
+        userLatLong = latLong;
+      }
     });
   }
 
   void _getImageUrl() async {
     if (_chefData != null && _chefData['profileImage'] != null) {
       ProvideImage provideImage = ProvideImage();
-      String url = await provideImage.getImageUrl(_chefData['profileImage']);
+      String? url = await provideImage.getImageUrl(_chefData['profileImage']);
       setState(() {
-        _profileImageUrl = url;
+        if(url != null) {
+          _profileImageUrl = url;
+        }
       });
     }
   }
 
   //get user lat long
-  Future<LocationData> _getUserLatLong() async {
+  Future<LocationData?> _getUserLatLong() async {
     setState(() => _loading = true);
     LocationHelper locationHelper = LocationHelper();
-    LocationData latLong = await locationHelper.getUserLatLong();
+    LocationData? latLong = await locationHelper.getUserLatLong();
 
     if (latLong != null) {
       setState(() => _loading = false);
@@ -227,7 +231,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    camelize(_chefData['fullName']),
+                                    _chefData['fullName'].toString().camelCase(),
                                     style: theme.textTheme.bodyText1,
                                   ),
                                   Text(
@@ -261,7 +265,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                           isRefresh = false;
                                         }
                                       });
-                                      var dishList = [];
+                                      List<DishModel> dishList = [];
                                       if (value == true) {
                                         dishList = _filteredDishList
                                                 ?.where((element) =>
@@ -409,7 +413,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
 
 class CustomDivider extends StatelessWidget {
   const CustomDivider({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override
@@ -423,7 +427,7 @@ class CustomDivider extends StatelessWidget {
 
 // This a widget to implement the image scale animation, and background grey out effect.
 class AnimatedDialog extends StatefulWidget {
-  const AnimatedDialog({Key key, this.child}) : super(key: key);
+  const AnimatedDialog({Key? key, required this.child}) : super(key: key);
 
   final Widget child;
 
@@ -433,7 +437,7 @@ class AnimatedDialog extends StatefulWidget {
 
 class AnimatedDialogState extends State<AnimatedDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
+  AnimationController controller = AnimationController(vsync: this);
   Animation<double> opacityAnimation;
   Animation<double> scaleAnimation;
 

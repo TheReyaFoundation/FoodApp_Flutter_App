@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:strings/strings.dart';
+import 'package:stringr/stringr.dart';
 
 import '../../../models/dish_model.dart';
 import 'components/menu_item_details.dart';
@@ -11,7 +11,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
       RefreshController(initialRefresh: false);
   final Function onPullDown;
 
-  ChefGlobalOrdersPage({Key key, this.dishList, this.onPullDown});
+  ChefGlobalOrdersPage({Key? key, required this.dishList, required this.onPullDown});
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +27,14 @@ class ChefGlobalOrdersPage extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: 10.0),
+            const SizedBox(height: 10.0),
             dishList.length > 0
                 ? Column(
                     children: List.generate(dishList.length, (index) {
                       if (dishList[index].servingArea == 'global') {
                         return MenuItemDetails(
                           dish: dishList[index],
-                          title: camelize(dishList[index].productName),
+                          title: dishList[index].productName.camelCase(),
                           totalQty: '${dishList[index].servingCount} Servings',
                           orderPlaced:
                               '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} Servings',
@@ -44,7 +44,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                               '${dishList[index].orderCloseDateTime}',
                         );
                       } else {
-                        return SizedBox();
+                        return const SizedBox();
                       }
                     }),
                   )
@@ -66,7 +66,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
                       ),
                     ),
                   ),
-            SizedBox(
+            const SizedBox(
               height: 300.0,
             )
           ],
