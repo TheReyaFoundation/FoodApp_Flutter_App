@@ -1,6 +1,6 @@
-# food_app
+# foodapp
 
-FAC Kitchen Food App
+A new Flutter project.
 
 ## Getting Started
 

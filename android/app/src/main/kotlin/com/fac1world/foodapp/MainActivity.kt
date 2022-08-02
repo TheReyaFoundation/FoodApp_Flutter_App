@@ -1,4 +1,4 @@
-package com.fac1world.foodapp.food_app
+package com.fac1world.foodapp
 
 import io.flutter.embedding.android.FlutterActivity
 
