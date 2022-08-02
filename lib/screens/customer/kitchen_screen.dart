@@ -436,8 +436,8 @@ class AnimatedDialog extends StatefulWidget {
 }
 
 class AnimatedDialogState extends State<AnimatedDialog>
-    with SingleTickerProviderStateMixin {
-  AnimationController controller = AnimationController(vsync: this);
+    with TickerProviderStateMixin {
+  late AnimationController controller;
   late Animation<double> opacityAnimation;
   late Animation<double> scaleAnimation;
 
