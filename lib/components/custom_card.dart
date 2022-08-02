@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CustomCard extends StatelessWidget {
-  CustomCard({this.width, this.height, required this.child, this.color});
+  const CustomCard({this.width, this.height, required this.child, this.color});
 
   final Color? color;
   final double? height;
@@ -15,7 +15,7 @@ class CustomCard extends StatelessWidget {
       width: width,
       decoration: BoxDecoration(
         color: color ?? Colors.white,
-        boxShadow: <BoxShadow>[
+        boxShadow: const <BoxShadow>[
           BoxShadow(
               color: Colors.black12,
               blurRadius: 10.0,

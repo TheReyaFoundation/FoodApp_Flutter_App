@@ -16,7 +16,7 @@ class InputStyle {
       hintStyle: const TextStyle(
         fontSize: 18.0,
         fontWeight: FontWeight.w600,
-        color: const Color.fromRGBO(147, 159, 174, 1),
+        color: Color.fromRGBO(147, 159, 174, 1),
       ),
       suffixIcon: suffixIcon != null
           ? IconButton(

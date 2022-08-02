@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
 import 'package:toast/toast.dart';
@@ -87,7 +87,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         context.watch<JoinedChefsProvider>().filteredChefs;
     return Scaffold(
       appBar: AppBar(
-        title: Text('My Fav Kitchens').tr(),
+        title: const Text('My Fav Kitchens').tr(),
         actions: [
           GestureDetector(
             onTap: () {
@@ -104,7 +104,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.add),
+            icon: const Icon(Icons.add),
             onPressed: () async {
               searchAllChefs();
             },
@@ -115,16 +115,16 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         inAsyncCall: _loading,
         child: Column(
           children: [
-            SizedBox(height: 10.0),
+            const SizedBox(height: 10.0),
             SearchHeader(
               onSearch: (value) {
                 joinedChefsProvider.searchJoinedChefs(value);
               },
             ),
             Padding(
-              padding: EdgeInsets.only(
+              padding: const EdgeInsets.only(
                   left: 20.0, top: 20.0, bottom: 20.0, right: 20.0),
-              child: Container(
+              child: SizedBox(
                 width: double.infinity,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,20 +137,20 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                       'Your handpicked chefs',
                       style: theme.textTheme.subtitle2,
                     ).tr(),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                   ],
                 ),
               ),
             ),
             filteredChefs != null
                 ? Expanded(
-                    child: filteredChefs.length > 0
+                    child: filteredChefs.isNotEmpty
                         ? Padding(
                             padding:
                                 const EdgeInsets.only(left: 20.0, right: 20.0),
                             child: ListView.separated(
-                                separatorBuilder: (context, index) => Padding(
-                                      padding: const EdgeInsets.symmetric(
+                                separatorBuilder: (context, index) => const Padding(
+                                      padding: EdgeInsets.symmetric(
                                           vertical: 5.0),
                                       child: Divider(),
                                     ),
@@ -186,7 +186,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                             ),
                           ),
                   )
-                : CircularProgressIndicator(),
+                : const CircularProgressIndicator(),
           ],
         ),
       ),

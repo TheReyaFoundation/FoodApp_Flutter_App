@@ -33,6 +33,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   // bool _isRefresh = false;
   
 
+  @override
   initState() {
     super.initState();
     // _isRefresh = widget.isRefresh;
@@ -40,14 +41,14 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 
   //calculate distance between dish and customer
   int _calculateDistance() {
-    final Distance distance = new Distance();
+    const Distance distance = Distance();
     double? userLat = widget.userLocation.latitude;
     double? userLong = widget.userLocation.longitude;
     double dishLat = double.parse(widget.dish.pickupLocation.lat);
     double dishLong = double.parse(widget.dish.pickupLocation.long);
 
     final double km = distance.as(LengthUnit.Kilometer,
-        new LatLng(userLat!, userLong!), new LatLng(dishLat, dishLong));
+        LatLng(userLat!, userLong!), LatLng(dishLat, dishLong));
     return km.round();
   }
 
@@ -98,7 +99,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 5.0),
-                child: Container(
+                child: SizedBox(
                   width: 15.0,
                   height: 15.0,
                   child: VegNonVegIcon(
@@ -107,10 +108,10 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 ),
               ),
               const SizedBox(width: 5.0),
-              Container(
+              SizedBox(
                 width: screenSize.width * 0.80,
                 child: Text(
-                  widget.dish.productName.camelCase() ?? '',
+                  widget.dish.productName.camelCase(),
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                       fontSize: screenSize.width * 0.037,
@@ -141,14 +142,14 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
               child: Row(
                 children: [
                   LargeDishThumbnailBox(
-                    imagePath: (widget.dish.images != null && widget.dish.images.length > 0) ?
+                    imagePath: (widget.dish.images.isNotEmpty) ?
                     widget.dish.images[0] : '',
                     isVeg: widget.dish.foodType == 'veg' ? true : false,
                     isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
                     key: UniqueKey(),
                   ),
                   const SizedBox(width: 14.0),
-                  Container(
+                  SizedBox(
                     width: screenSize.width * 0.38,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +186,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                         ),
                         const Text(
                           'ORDER BEFORE:',
-                          style: const TextStyle(fontSize: 6),
+                          style: TextStyle(fontSize: 6),
                         ),
                         Text(
                           '${widget.dish.orderCloseDateTime}',
@@ -224,7 +225,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                 if (_isSold() == true)
                   const Text(
                     'Sold Out',
-                    style: const TextStyle(fontSize: 10.0, color: Colors.grey),
+                    style: TextStyle(fontSize: 10.0, color: Colors.grey),
                   )
               ],
             ),
@@ -237,7 +238,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 }
 
 class CustomerNameFromDish extends StatefulWidget {
-  CustomerNameFromDish({required this.phoneNumber});
+  const CustomerNameFromDish({required this.phoneNumber});
 
   final String phoneNumber;
 
@@ -248,6 +249,7 @@ class CustomerNameFromDish extends StatefulWidget {
 class _CustomerNameFromDishState extends State<CustomerNameFromDish> {
   StreamController<Map> customerNameController = StreamController<Map>();
 
+  @override
   initState() {
     super.initState();
     _getUserData(widget.phoneNumber);

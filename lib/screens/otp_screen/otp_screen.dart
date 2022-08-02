@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 
 import '../../components/large_button.dart';
@@ -18,7 +17,7 @@ import '../customer/customer_main_screen.dart';
 import '../select_role_screen/select_role_screen.dart';
 
 class OTPScreen extends StatefulWidget {
-  OTPScreen({required this.phoneNumber, required this.role});
+  const OTPScreen({required this.phoneNumber, required this.role});
 
   final String phoneNumber;
   final String role;
@@ -191,7 +190,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('Verification').tr(),
+        title: const Text('Verification').tr(),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -206,14 +205,13 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20.0, vertical: 20.0),
                       child: Text(
-                        "Please enter OTP, you have received on".tr() +
-                            '\n ${widget.phoneNumber}',
+                        '${"Please enter OTP, you have received on".tr()}\n ${widget.phoneNumber}',
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyText2,
                       ),
                     ),
                     SizedBox(height: screenSize.height * 0.03),
-                    Container(
+                    SizedBox(
                       width: screenSize.width * 0.7,
                       child: PinFieldAutoFill(
                         codeLength: 4,
@@ -240,9 +238,9 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                         text: 'LOGIN'.tr(),
                       ),
                     ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     ShowMessage(message: _message, isError: _isError),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
@@ -250,7 +248,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                           'Didn\'t get OTP?'.tr(),
                           style: theme.textTheme.bodyText1,
                         ),
-                        SizedBox(width: 10.0),
+                        const SizedBox(width: 10.0),
                         GestureDetector(
                           onTap: () {
                             if (_otpResent != true) {
@@ -267,7 +265,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                         ),
                       ],
                     ),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                   ],
                 ),
               ),

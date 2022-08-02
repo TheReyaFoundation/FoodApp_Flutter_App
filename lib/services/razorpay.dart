@@ -20,13 +20,13 @@ class Razorpay {
   static const INCOMPATIBLE_PLUGIN = 4;
   static const UNKNOWN_ERROR = 100;
 
-  static const MethodChannel _channel = const MethodChannel('razorpay_flutter');
+  static const MethodChannel _channel = MethodChannel('razorpay_flutter');
 
   // EventEmitter instance used for communication
   late EventEmitter _eventEmitter;
 
   Razorpay() {
-    _eventEmitter = new EventEmitter();
+    _eventEmitter = EventEmitter();
   }
 
   /// Opens Razorpay checkout
@@ -129,7 +129,7 @@ class PaymentSuccessResponse {
     String signature = map["razorpay_signature"];
     String orderId = map["razorpay_order_id"];
 
-    return new PaymentSuccessResponse(paymentId, orderId, signature);
+    return PaymentSuccessResponse(paymentId, orderId, signature);
   }
 }
 
@@ -142,7 +142,7 @@ class PaymentFailureResponse {
   static PaymentFailureResponse fromMap(Map<dynamic, dynamic> map) {
     var code = map["code"] as int;
     var message = map["message"] as String;
-    return new PaymentFailureResponse(code, message);
+    return PaymentFailureResponse(code, message);
   }
 }
 
@@ -153,6 +153,6 @@ class ExternalWalletResponse {
 
   static ExternalWalletResponse fromMap(Map<dynamic, dynamic> map) {
     var walletName = map["external_wallet"] as String;
-    return new ExternalWalletResponse(walletName);
+    return ExternalWalletResponse(walletName);
   }
 }

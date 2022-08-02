@@ -66,7 +66,7 @@ class ChefOrdersList extends StatelessWidget {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         title: Text('Orders List'.tr()),
         backgroundColor: kChefPrimaryColor,
       ),
@@ -82,13 +82,13 @@ class ChefOrdersList extends StatelessWidget {
                   .sort((a, b) => b['createdAt'].compareTo(a['createdAt']));
             }
             return Container(
-              padding: EdgeInsets.only(top: 10.0),
+              padding: const EdgeInsets.only(top: 10.0),
               child: ListView.separated(
                 separatorBuilder: (context, index) {
                   if (orderData[index]['orderStatus'] != 'created') {
-                    return Divider();
+                    return const Divider();
                   } else {
-                    return SizedBox();
+                    return const SizedBox();
                   }
                 },
                 itemCount: orderData.length,
@@ -129,7 +129,7 @@ class ChefOrdersList extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: 3.0),
+                          const SizedBox(height: 3.0),
                           if (orderData[index]['customerName'] != null)
                             Row(
                               children: [
@@ -143,11 +143,11 @@ class ChefOrdersList extends StatelessWidget {
                                 ),
                               ],
                             ),
-                          SizedBox(height: 3.0),
+                          const SizedBox(height: 3.0),
                           if (orderData[index]['customerPhone'] != null)
                             Row(
                               children: [
-                                SizedBox(height: 3.0),
+                                const SizedBox(height: 3.0),
                                 Text(
                                   'Phone: ',
                                   style: theme.textTheme.bodyText1,
@@ -166,7 +166,7 @@ class ChefOrdersList extends StatelessWidget {
                               ],
                             ),
                           if (orderData[index]['customerName'] != null)
-                            SizedBox(height: 3.0),
+                            const SizedBox(height: 3.0),
                           if (orderData[index]['deliveryAddress'] != null &&
                               orderData[index]['deliveryAddress'] is Map)
                             Row(
@@ -181,7 +181,7 @@ class ChefOrdersList extends StatelessWidget {
                                     _openMap(
                                         orderData[index]['deliveryAddress']);
                                   },
-                                  child: Container(
+                                  child: SizedBox(
                                     width: screenSize.width * 0.7,
                                     child: Text(
                                       '${orderData[index]['deliveryAddress']['address']}',
@@ -194,7 +194,7 @@ class ChefOrdersList extends StatelessWidget {
                             ),
                           if (orderData[index]['deliveryAddress'] != null &&
                               orderData[index]['deliveryAddress'] is Map)
-                            SizedBox(height: 3.0),
+                            const SizedBox(height: 3.0),
                           Row(
                             children: [
                               Text('Status: ',
@@ -212,7 +212,7 @@ class ChefOrdersList extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: 3.0),
+                          const SizedBox(height: 3.0),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -231,13 +231,13 @@ class ChefOrdersList extends StatelessWidget {
                       ),
                     );
                   } else {
-                    return SizedBox();
+                    return const SizedBox();
                   }
                 },
               ),
             );
           } else {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
         },
       ),

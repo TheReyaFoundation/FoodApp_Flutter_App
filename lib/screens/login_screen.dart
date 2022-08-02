@@ -1,8 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 import 'package:fl_country_code_picker/fl_country_code_picker.dart';
 import '../classes/custom_snack_bar.dart';
@@ -14,7 +13,7 @@ import '../utilities/shared_pref/shared_pref_util.dart';
 import 'otp_screen/otp_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  LoginScreen({required this.role});
+  const LoginScreen({required this.role});
   final String role;
   @override
   _LoginScreenState createState() => _LoginScreenState();
@@ -31,6 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String _selectedPhoneCode = '+91';
   final countryPicker = const FlCountryCodePicker();
 
+  @override
   initState() {
     super.initState();
     myFocusNode = FocusNode();
@@ -104,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 context: context,
                 isError: true,
                 text: 'Please enter a valid phone number'.tr());
-          } else if (phoneNumber != null && phoneNumber.length > 16) {
+          } else if (phoneNumber.length > 16) {
             CustomSnackBar.showSnackBar(
                 context: context,
                 isError: true,
@@ -143,13 +143,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          LoginScreenHeader(joinAs: widget.role ?? ''),
+                          LoginScreenHeader(joinAs: widget.role),
                           SizedBox(height: screenSize.width * 0.08),
                           // INPUT Number
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              Container(
+                              SizedBox(
                                 width: screenSize.width * 0.7,
                                 child: Row(
                                   children: [

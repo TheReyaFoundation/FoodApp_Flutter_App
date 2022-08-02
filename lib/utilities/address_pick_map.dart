@@ -39,11 +39,9 @@ Future<PickedAddressData> pickAddress(BuildContext context, Map<String, dynamic>
         confirmButtonTextColor: Colors.white,
       );
   User userData = User.fromJson(user);
-  if (result != null) {
-    lat = result.latlng.latitude;
-    long = result.latlng.longitude;
-    await _showAddressConfirmDialog(context, result, userData);
-  }
+  lat = result.latlng.latitude;
+  long = result.latlng.longitude;
+  await _showAddressConfirmDialog(context, result, userData);
 
   PickedAddressData addressData =
       PickedAddressData(address: newAddress, lat: lat, long: long);
@@ -86,6 +84,7 @@ class ConfirmAddressDialogue extends StatefulWidget {
 
 class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
   String _address = '';
+  @override
   initState() {
     super.initState();
     _address = widget.addressData.address;

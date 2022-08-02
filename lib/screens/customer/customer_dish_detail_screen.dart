@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:map_launcher/map_launcher.dart';
@@ -16,7 +15,7 @@ import '../../providers/cart_data.dart';
 import '../../utilities/constants.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
-  CustomerDishDetailScreen({required this.dish});
+  const CustomerDishDetailScreen({required this.dish});
 
   final DishModel dish;
 
@@ -28,7 +27,7 @@ class CustomerDishDetailScreen extends StatefulWidget {
 class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
   int _getAddedItemCount(DishModel dish) {
     Map cart = context.read<CartData>().cart;
-    if (cart != null && cart.length > 0) {
+    if (cart.isNotEmpty) {
       var cartItems = cart.values;
       for (Map dishItem in cartItems) {
         if (dishItem['dish'].productOfferingId == dish.productOfferingId) {
@@ -42,9 +41,9 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
   }
 
   void _addToCart(DishModel dish) {
-    int itemRemaining = (dish.servingCount as int) - (dish.totalQuantitySold as int);
-    int _count = _getAddedItemCount(dish);
-    if (_count + 1 <= itemRemaining) {
+    int itemRemaining = (dish.servingCount) - (dish.totalQuantitySold as int);
+    int count = _getAddedItemCount(dish);
+    if (count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
         Toast.show('Item added to cart'.tr(),
@@ -67,7 +66,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     DateTime currentDishSupplyStartTime =
         format.parse(dish.dishSupplyStartDateTime);
     String currentDishId = dish.productOfferingId;
-    if (cart != null && cart.length > 0) {
+    if (cart.isNotEmpty) {
       for (Map cartDish in cart.values) {
         var format = DateFormat("h:mma, dd MMMM yyyy");
         DateTime supplyStartTime =
@@ -109,14 +108,14 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            iconTheme: IconThemeData(
+            iconTheme: const IconThemeData(
               color: Colors.white,
             ),
             pinned: true,
-            title: Text(''),
+            title: const Text(''),
             expandedHeight: pHeight * 0.35,
             flexibleSpace: CustomerImageSlider(
-              images: widget.dish.images.length > 0 ? widget.dish.images : [],
+              images: widget.dish.images.isNotEmpty ? widget.dish.images : [],
             ),
           ),
           SliverFillRemaining(
@@ -125,24 +124,24 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  padding: EdgeInsets.all(20.0),
+                  padding: const EdgeInsets.all(20.0),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
+                          SizedBox(
                             width: pWidth * 0.50,
                             child: Text(
-                              widget.dish.productName.camelCase() ?? '',
+                              widget.dish.productName.camelCase(),
                               style: theme.textTheme.bodyText1,
                             ),
                           ),
                           OrderTimeLeftText(
                             dish: widget.dish,
                           ),
-                          SizedBox(height: 20.0),
+                          const SizedBox(height: 20.0),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -159,11 +158,11 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                           )
                         ],
                       ),
-                      Spacer(),
+                      const Spacer(),
                       Column(
                         children: [
                           // DishRatingIconText(),
-                          SizedBox(height: 10.0),
+                          const SizedBox(height: 10.0),
                           Text(
                             '${widget.dish.currency ?? '...'} ${widget.dish.priceWithCommission}/${widget.dish.dishPriceType}',
                             style: theme.textTheme.bodyText1,
@@ -174,7 +173,7 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -184,17 +183,17 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                       ).tr(),
                       Row(
                         children: [
-                          Container(
+                          SizedBox(
                             width: pWidth * 0.6,
                             child: Text(
                               widget.dish.supplyLocation,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 14.0,
                               ),
                             ),
                           ),
                           IconButton(
-                            icon: FaIcon(
+                            icon: const FaIcon(
                               FontAwesomeIcons.directions,
                               color: kCustomerPrimaryColor,
                             ),
@@ -207,20 +206,20 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height: 10.0),
+                const SizedBox(height: 10.0),
                 CustomerPickupTimeCard(dish: widget.dish),
                 Expanded(
                   child: Container(
-                    padding: EdgeInsets.all(20.0),
+                    padding: const EdgeInsets.all(20.0),
                     child: Text(
-                      '''${widget.dish.description}''',
-                      style: TextStyle(
+                      widget.dish.description,
+                      style: const TextStyle(
                           fontWeight: FontWeight.w500, fontSize: 16.0),
                     ),
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.only(bottom: 20.0),
+                  padding: const EdgeInsets.only(bottom: 20.0),
                   child: Center(
                     child: LargeButton(
                       color: kCustomerPrimaryColor,

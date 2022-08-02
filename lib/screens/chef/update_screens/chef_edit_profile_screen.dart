@@ -10,7 +10,7 @@ import 'chef_update_document_form.dart';
 import 'chef_update_tabs.dart';
 
 class ChefEditProfileScreen extends StatefulWidget {
-  ChefEditProfileScreen({required this.userData});
+  const ChefEditProfileScreen({required this.userData});
   final User userData;
   @override
   _ChefEditProfileScreenState createState() => _ChefEditProfileScreenState();
@@ -47,7 +47,7 @@ class _ChefEditProfileScreenState extends State<ChefEditProfileScreen>
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          title: Text('Edit Profile'),
+          title: const Text('Edit Profile'),
           bottom: TabBar(
             controller: _tabController,
             isScrollable: true,

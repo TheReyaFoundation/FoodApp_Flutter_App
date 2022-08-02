@@ -74,11 +74,11 @@ class OrderItemCard extends StatelessWidget {
     final gstAndCommission = Provider.of<GstAndCommissionProvider>(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5.0),
-      child: gstAndCommission != null && CountryDataModel != null
+      child: CountryDataModel != null
           ? Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: dish.images != null && dish.images.length > 0
+                    imagePath: dish.images.isNotEmpty
                         ? dish.images[0]  : '',
                     isVeg: dish.foodType == 'veg' ? true : false,
                     isNonVeg: dish.foodType == 'non-veg' ? true : false),
@@ -125,7 +125,7 @@ class OrderItemCard extends StatelessWidget {
                               bottom: 4.0, left: 5.0, right: 5.0),
                           child: Icon(Icons.adjust, size: 5.0),
                         ),
-                        if (showStatus != null && showStatus)
+                        if (showStatus)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 5.0),
                             child: SmallChip(
@@ -141,7 +141,7 @@ class OrderItemCard extends StatelessWidget {
               ],
             )
           : const Center(
-              child: const CircularProgressIndicator(),
+              child: CircularProgressIndicator(),
             ),
     );
   }

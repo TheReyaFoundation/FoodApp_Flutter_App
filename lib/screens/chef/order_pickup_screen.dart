@@ -1,8 +1,7 @@
 import 'package:barcode_scan2/barcode_scan2.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../components/large_button.dart';
@@ -31,8 +30,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
   List<String> _pickedDishes = [];
   List<DishModel> _dishesListForConfirmPickup = [];
   Map _products = {};
-  Map _tempProducts = {};
+  final Map _tempProducts = {};
 
+  @override
   initState() {
     super.initState();
     orderIdField = TextEditingController();
@@ -144,7 +144,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     return LargeButton(
       onPressed: () async {
         FocusScope.of(context).unfocus();
-        var result = await BarcodeScanner.scan(options: ScanOptions());
+        var result = await BarcodeScanner.scan(options: const ScanOptions());
         if (result.rawContent != '') {
           setState(() {
             userOrderId = result.rawContent;
@@ -161,11 +161,11 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     return LargeButton(
       onPressed: () {
         //if not items selected for pickup then show Dialog
-        if (_pickedDishes.length < 1) {
+        if (_pickedDishes.isEmpty) {
           Toast.show('Please select at least one dish to proceed',
               duration: Toast.lengthLong);
           return;
-        }else if(_dishesListForConfirmPickup.length>0){
+        }else if(_dishesListForConfirmPickup.isNotEmpty){
           for(DishModel dish in _dishesListForConfirmPickup){
             DateTime now = DateTime.now();
             // print("$now");
@@ -216,23 +216,23 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Cash on delivery order'),
+          title: const Text('Cash on delivery order'),
           content: SingleChildScrollView(
             child: ListBody(
-              children: <Widget>[
+              children: const <Widget>[
                 Text('Please confirm if payment received'),
               ],
             ),
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text('Payment Received'),
+              child: const Text('Payment Received'),
               onPressed: () {
                 Navigator.of(context).pop();
                 updateOrder(userOrderId);
@@ -267,7 +267,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         },
       );
     } else {
-      return SizedBox();
+      return const SizedBox();
     }
   }
 
@@ -283,7 +283,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Confirm Pickup',
         ).tr(),
       ),
@@ -294,7 +294,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             children: [
               Stack(
                 children: [
-                  Container(
+                  SizedBox(
                     height: screenSize.height / 4,
                     width: double.infinity,
                     child: Image.asset(
@@ -307,25 +307,25 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                       alignment: Alignment.bottomCenter,
                       child: Container(
                         width: screenSize.height / 14,
-                        padding: EdgeInsets.only(top: 40.0),
+                        padding: const EdgeInsets.only(top: 40.0),
                         child: Image.asset('assets/images/logo-white@3x.png'),
                       ),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 20.0),
+              const SizedBox(height: 20.0),
               Text(
                 'CONFIRM PICKUP',
                 style: theme.textTheme.headline2,
               ).tr(),
               Container(
-                padding: EdgeInsets.all(20.0),
+                padding: const EdgeInsets.all(20.0),
                 child: TextField(
                   controller: orderIdField,
                   style: theme.textTheme.bodyText1,
                   decoration: InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
+                      contentPadding: const EdgeInsets.symmetric(
                           vertical: 20.0, horizontal: 10.0),
                       filled: true,
                       hintText: 'Enter Order ID Here'.tr()),
@@ -337,17 +337,17 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: orderPickupList != null
                     ? Column(
-                        children: orderPickupList.length > 0
+                        children: orderPickupList.isNotEmpty
                             ? List.generate(
                                 orderPickupList.length,
                                 (index) => Column(
                                   children: [
                                     Row(
                                       children: [
-                                        Container(
+                                        SizedBox(
                                           width: screenSize.width * 0.75,
                                           child: OrderItemCard(
                                             dish: orderPickupList[index]
@@ -364,34 +364,34 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
                                             showStatus: true,
                                           ),
                                         ),
-                                        Spacer(),
-                                        SizedBox(),
+                                        const Spacer(),
+                                        const SizedBox(),
                                         buildCheckbox(index),
                                       ],
                                     ),
-                                    Divider()
+                                    const Divider()
                                   ],
                                 ),
                               )
                             : [],
                       )
-                    : SizedBox(),
+                    : const SizedBox(),
               ),
               SizedBox(height: screenSize.height * 0.05),
               orderPickupList == null
                   ? _buildOrderSearchButton()
                   : _buildOrderConfirmPickupButton(),
-              if (_message != null && _message.length > 0)
+              if (_message.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: ShowMessage(message: _message, isError: true),
                 ),
-              SizedBox(height: 15.0),
+              const SizedBox(height: 15.0),
               Text(
                 'OR',
                 style: theme.textTheme.bodyText1,
               ).tr(),
-              SizedBox(height: 10.0),
+              const SizedBox(height: 10.0),
               _buildScanBtn(),
               SizedBox(height: screenSize.height * 0.08)
             ],

@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../components/invited_member_card.dart';
 import '../../services/user_data.dart';
@@ -12,7 +12,7 @@ class ChefInvitedMembersPage extends StatefulWidget {
 }
 
 class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
-  bool _loading = false;
+  final bool _loading = false;
   List<Map> members = [];
 
   @override
@@ -20,7 +20,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('My Clients').tr(),
+        title: const Text('My Clients').tr(),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -30,7 +30,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done) {
                 if (snapshot.data != null) {
-                  if ((snapshot.data as Map).length > 0) {
+                  if ((snapshot.data as Map).isNotEmpty) {
                     var filteredMembers = snapshot.data;
                     // print(filteredMembers);
                     return Padding(
@@ -44,16 +44,16 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                                     InvitedMemberCard(
                                       name: filteredMembers[index]['fullName'],
                                     ),
-                                    SizedBox(height: 20.0),
+                                    const SizedBox(height: 20.0),
                                   ],
                                 )
-                              : SizedBox();
+                              : const SizedBox();
                         }),
                       ),
                     );
                   } else {
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 50),
+                    return const Padding(
+                      padding: EdgeInsets.only(top: 50),
                       child: Center(
                         child: Text('Opps.. No members found'),
                       ),
@@ -65,7 +65,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                       padding: const EdgeInsets.only(top: 50.0),
                       child: Column(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.face,
                             color: Colors.black12,
                             size: 100.0,
@@ -81,8 +81,8 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                   );
                 }
               } else {
-                return Padding(
-                  padding: const EdgeInsets.only(top: 40.0),
+                return const Padding(
+                  padding: EdgeInsets.only(top: 40.0),
                   child: Center(
                     child: CircularProgressIndicator(),
                   ),

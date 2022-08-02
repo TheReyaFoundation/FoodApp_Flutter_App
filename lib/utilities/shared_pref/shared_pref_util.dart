@@ -19,7 +19,7 @@ class PreferenceUtils {
 
   static Future<bool> setString(String key, String value) async {
     var prefs = await _instance;
-    return prefs.setString(key, value) ?? Future.value(false);
+    return prefs.setString(key, value);
   }
 
   static bool? getBool(String key, [bool? defValue]) {
@@ -28,7 +28,7 @@ class PreferenceUtils {
 
   static Future<bool> setBool(String key, bool value) async {
     var prefs = await _instance;
-    return prefs.setBool(key, value) ?? Future.value(false);
+    return prefs.setBool(key, value);
   }
 
   static double? getDouble(String key, [double? defValue]) {
@@ -37,6 +37,6 @@ class PreferenceUtils {
 
   static Future<bool> setDouble(String key, double value) async {
     var prefs = await _instance;
-    return prefs?.setDouble(key, value) ?? Future.value(false);
+    return prefs.setDouble(key, value);
   }
 }

@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:upgrader/upgrader.dart';
@@ -22,7 +21,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: UpgradeAlert(
-        child: Container(
+        child: SizedBox(
           height: double.infinity,
           width: double.infinity,
           child: Stack(
@@ -32,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 'assets/images/splash_screen.jpg',
                 fit: BoxFit.fill,
               ),
-              SpinKitWanderingCubes(
+              const SpinKitWanderingCubes(
                 color: Colors.orange,
                 size: 50.0,
               )

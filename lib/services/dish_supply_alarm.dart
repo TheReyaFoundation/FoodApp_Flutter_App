@@ -6,7 +6,7 @@ import '../models/dish_model.dart';
 
 scheduleAlarm(DishModel dish) async {
   var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-  String supplyStartTime = dish.dishSupplyStartDateTime!;
+  String supplyStartTime = dish.dishSupplyStartDateTime;
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime startTime = format.parse(supplyStartTime);
   // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));

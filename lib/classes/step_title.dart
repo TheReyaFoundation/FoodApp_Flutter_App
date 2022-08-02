@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class StepsTitle extends StatelessWidget {
-  StepsTitle(
+  const StepsTitle(
       {required this.stepNumber, required this.title, this.isCompleted});
 
   final String stepNumber;
@@ -33,7 +33,7 @@ class StepsTitle extends StatelessWidget {
           ),
         ),
         Container(
-          padding: EdgeInsets.fromLTRB(10, 5, 10, 0),
+          padding: const EdgeInsets.fromLTRB(10, 5, 10, 0),
           height: 40.0,
           child: Center(
             child: Text(

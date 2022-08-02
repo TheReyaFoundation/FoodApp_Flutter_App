@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:toast/toast.dart';
 
@@ -151,23 +151,23 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Are you sure?').tr(),
+          title: const Text('Are you sure?').tr(),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text('Please select delete to remove the address').tr(),
+                const Text('Please select delete to remove the address').tr(),
               ],
             ),
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Cancel').tr(),
+              child: const Text('Cancel').tr(),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text('Delete').tr(),
+              child: const Text('Delete').tr(),
               onPressed: () {
                 Navigator.of(context).pop();
                 _deleteAddress(customerData, index);
@@ -227,7 +227,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
           Map<String, dynamic> data = customerData.customerData;
           return Scaffold(
             appBar: AppBar(
-              title: Text(
+              title: const Text(
                 'Delivery Addresses',
               ).tr(),
               actions: [
@@ -235,7 +235,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                   onPressed: () {
                     _addDeliveryAddress(context, data, customerData);
                   },
-                  icon: Icon(Icons.add),
+                  icon: const Icon(Icons.add),
                 )
               ],
             ),
@@ -245,15 +245,15 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                     child: data['deliveryAddresses'] != null &&
                             data['deliveryAddresses'].length > 0
                         ? Container(
-                            padding: EdgeInsets.only(top: 10.0),
+                            padding: const EdgeInsets.only(top: 10.0),
                             child: ListView.separated(
                               separatorBuilder: (context, index) {
-                                return Divider();
+                                return const Divider();
                               },
                               itemCount: data['deliveryAddresses'].length,
                               itemBuilder: (context, index) {
                                 return ListTile(
-                                  leading: Icon(Icons.location_on),
+                                  leading: const Icon(Icons.location_on),
                                   title: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -263,11 +263,11 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                             ['address'],
                                         style: theme.textTheme.bodyText1,
                                       ),
-                                      SizedBox(height: 5.0),
+                                      const SizedBox(height: 5.0),
                                       (data['deliveryAddresses'][index]
                                                   ['isDefault'] ==
                                               'true')
-                                          ? Container(
+                                          ? const SizedBox(
                                               width: 50.0,
                                               child: SmallChip(
                                                 label: 'Default',
@@ -284,7 +284,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                                     deliveryAddress[
                                                         'createdOn']);
                                               },
-                                              child: Text(
+                                              child: const Text(
                                                 'SET DEFAULT',
                                                 style: TextStyle(
                                                     fontSize: 13.0,
@@ -303,7 +303,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                                             _confirmDeleteDialog(
                                                 customerData, index);
                                           },
-                                          icon: Icon(
+                                          icon: const Icon(
                                             Icons.delete,
                                             color: Colors.red,
                                           ),
@@ -333,7 +333,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                             ),
                           ),
                   )
-                : Center(child: CircularProgressIndicator()),
+                : const Center(child: CircularProgressIndicator()),
           );
         },
       ),

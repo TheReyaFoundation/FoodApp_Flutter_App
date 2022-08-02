@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ShowMessage extends StatelessWidget {
-  ShowMessage({required this.message, required this.isError});
+  const ShowMessage({required this.message, required this.isError});
 
   final String message;
   final bool isError;
@@ -18,7 +18,7 @@ class ShowMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      message ?? '',
+      message,
       textAlign: TextAlign.center,
       style: TextStyle(color: calculateColor()),
     ).tr();

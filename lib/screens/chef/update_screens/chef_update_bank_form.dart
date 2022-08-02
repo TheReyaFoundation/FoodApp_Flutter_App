@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../../components/large_button.dart';
@@ -11,7 +11,7 @@ import '../../../utilities/banks.dart';
 import '../../../utilities/input_decoration_style.dart';
 
 class ChefUpdateBankForm extends StatefulWidget {
-  ChefUpdateBankForm({required this.tabController, required this.userData});
+  const ChefUpdateBankForm({required this.tabController, required this.userData});
 
   final TabController tabController;
   final User userData;
@@ -29,6 +29,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
   String _IFSCCode = '';
   String _message = '';
 
+  @override
   initState() {
     super.initState();
     if (widget.userData.bankname != '') {
@@ -59,7 +60,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
           (index) => DropdownMenuItem<String>(
             value: kBankList[index],
             child: Text(
-              '''${kBankList[index]}''',
+              kBankList[index],
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -73,7 +74,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
       initialValue: widget.userData.accountNumber,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty!) {
+        if (value!.isEmpty) {
           return 'Please enter a bank account number';
         } else if (value == widget.userData.accountNumber) {
           return 'Please enter a different account number';

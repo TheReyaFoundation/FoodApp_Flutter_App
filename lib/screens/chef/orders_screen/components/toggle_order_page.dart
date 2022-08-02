@@ -6,7 +6,7 @@ import '../../../../utilities/constants.dart';
 enum Area { local, global }
 
 class ToggleOrdersPage extends StatefulWidget {
-  ToggleOrdersPage(
+  const ToggleOrdersPage(
       {required this.pageOne, required this.pageTwo, this.bgColor});
   final Widget pageOne;
   final Widget pageTwo;
@@ -17,7 +17,7 @@ class ToggleOrdersPage extends StatefulWidget {
 }
 
 class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
-  PageController _areaPageController = PageController();
+  final PageController _areaPageController = PageController();
   var _selectedPage = Area.local;
 
   void _togglePage() {
@@ -25,12 +25,12 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
       if (_selectedPage == Area.local) {
         _selectedPage = Area.global;
         _areaPageController.animateToPage(1,
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOutQuint);
       } else {
         _selectedPage = Area.local;
         _areaPageController.animateToPage(0,
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOutQuint);
       }
     });
@@ -61,15 +61,16 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
         builder: (context, constraints) {
           return Column(
             children: [
-              SizedBox(height: 15.0),
-              Container(
+              const SizedBox(height: 15.0),
+              SizedBox(
                 width: constraints.maxWidth > 700.0 ? 400.0 : null,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Stack(
                     children: [
                       InkWell(
                         onTap: _togglePage,
+                        borderRadius: BorderRadius.circular(20.0),
                         child: Container(
                           width: double.infinity,
                           height: 40.0,
@@ -99,10 +100,9 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
                             ],
                           ),
                         ),
-                        borderRadius: BorderRadius.circular(20.0),
                       ),
                       AnimatedAlign(
-                        duration: Duration(milliseconds: 200),
+                        duration: const Duration(milliseconds: 200),
                         alignment: _selectedPage == Area.local
                             ? Alignment.centerLeft
                             : Alignment.centerRight,
@@ -128,7 +128,7 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
                   ),
                 ),
               ),
-              SizedBox(height: 10.0),
+              const SizedBox(height: 10.0),
               Container(
                 child: Expanded(
                   child: PageView(

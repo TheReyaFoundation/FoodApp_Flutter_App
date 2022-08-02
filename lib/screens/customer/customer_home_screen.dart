@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -25,10 +24,10 @@ class CustomerHomeScreen extends StatefulWidget {
 
 class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBindingObserver {
   var notificationToken = NotificationToken();
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
-  bool _showFilter = true;
+  final bool _showFilter = true;
   bool _showKMSlider = false;
   bool _isOnlyVeg = false;
   bool isRefresh = false;
@@ -152,7 +151,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
     // }
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Home',
         ).tr(),
         actions: [
@@ -168,7 +167,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                         style: theme.textTheme.headline3!.copyWith(
                             color: Colors.white, fontWeight: FontWeight.w400),
                       )
-                    : SpinKitThreeBounce(
+                    : const SpinKitThreeBounce(
                         color: Colors.white,
                         size: 20.0,
                       )
@@ -176,7 +175,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
             ),
           ),
           IconButton(
-            icon: Icon(Icons.gps_fixed),
+            icon: const Icon(Icons.gps_fixed),
             onPressed: () async {
               _resetToCurrentLocation();
             },
@@ -189,7 +188,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
             hasScrollBody: true,
             child: Column(
               children: [
-                SizedBox(height: 10.0),
+                const SizedBox(height: 10.0),
                 SearchHeader(
                   onSearch: (value) {
                     globalDishProvider.searchDish(value);
@@ -212,12 +211,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                     },
                     child: SingleChildScrollView(
                       child: Padding(
-                        padding: EdgeInsets.only(
+                        padding: const EdgeInsets.only(
                             left: 20.0, top: 10.0, bottom: 20.0, right: 20.0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: 5.0),
+                            const SizedBox(height: 5.0),
                             //banners
                             ImageSlider(),
                             Column(
@@ -235,7 +234,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                                     fontWeight:
                                                         FontWeight.w400),
                                           ).tr(),
-                                          SizedBox(width: 5.0),
+                                          const SizedBox(width: 5.0),
                                           Switch(
                                             value: _isOnlyVeg,
                                             onChanged: (value) {
@@ -264,7 +263,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                             .copyWith(
                                                 fontWeight: FontWeight.w400),
                                       ).tr(),
-                                      SizedBox(width: 5.0),
+                                      const SizedBox(width: 5.0),
                                       InkWell(
                                         onTap: _toggleKMSlider,
                                         child: Row(
@@ -276,18 +275,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                                       fontWeight:
                                                           FontWeight.w400),
                                             ),
-                                            Icon(Icons.arrow_drop_down)
+                                            const Icon(Icons.arrow_drop_down)
                                           ],
                                         ),
                                       ),
                                       //Delivery Filter
-                                      SizedBox(width: 8.0),
+                                      const SizedBox(width: 8.0),
                                       FaIcon(
                                         FontAwesomeIcons.biking,
                                         color: kCustomerPrimaryColor,
                                         size: screenSize.width * 0.035,
                                       ),
-                                      SizedBox(width: 4.0),
+                                      const SizedBox(width: 4.0),
                                       Switch(
                                         value: _isDeliveryOnly,
                                         onChanged: (value) {
@@ -334,7 +333,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                   )
                               ],
                             ),
-                            SizedBox(height: 10.0),
+                            const SizedBox(height: 10.0),
                             if (context
                                 .watch<GlobalDishProvider>()
                                 .isLargeRadius)
@@ -351,7 +350,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                       'Showing results outside your local radius',
                                       style: theme.textTheme.subtitle2,
                                     ),
-                                    SizedBox(height: 20.0),
+                                    const SizedBox(height: 20.0),
                                   ],
                                 ),
                               ),
@@ -377,7 +376,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                                         globalDishProvider
                                                             .userLatLong,
                                                   ),
-                                                  Padding(
+                                                  const Padding(
                                                     padding:
                                                         EdgeInsets.symmetric(
                                                             vertical: 5.0),
@@ -411,7 +410,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                             ),
                                           ),
                                   )
-                                : Center(
+                                : const Center(
                                     child: CircularProgressIndicator(),
                                   ),
                           ],

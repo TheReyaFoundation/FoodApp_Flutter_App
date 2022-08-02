@@ -39,7 +39,7 @@ class CartData extends ChangeNotifier {
   }
 
   void removeSingleDishData(DishModel dish) {
-    if (savedCart.length > 0) {
+    if (savedCart.isNotEmpty) {
       int itemCount = savedCart[dish.productOfferingId]['count'];
       _cartItemCount = _cartItemCount - itemCount;
       cart.remove(dish.productOfferingId);
@@ -53,7 +53,7 @@ class CartData extends ChangeNotifier {
   //this refreshes the ui with delivery enabled or disabled
   void _refreshHomeDeliveryBool() {
     bool homDelivery = false;
-    if (cart.length > 0) {
+    if (cart.isNotEmpty) {
       for (var item in cart.values.toList()) {
         if (item['isHomeDelivery'] == 'true') {
           homDelivery = true;
@@ -118,7 +118,7 @@ class CartData extends ChangeNotifier {
 
   //this removes item from cart
   void removeFromCart({required DishModel dish}) {
-    if (cart.length > 0) {
+    if (cart.isNotEmpty) {
       var cartItemList = cart.values.toList();
       if (cart.containsKey(dish.productOfferingId)) {
         if (cart[dish.productOfferingId]['count'] > 1) {
@@ -146,7 +146,7 @@ class CartData extends ChangeNotifier {
   //this counts the item in cart
   void countCartItems() {
     int count = 0;
-    if (cart.keys.length > 0) {
+    if (cart.keys.isNotEmpty) {
       for (Map item in cart.values) {
         count += int.parse(item['count'].toString());
       }
@@ -163,7 +163,7 @@ class CartData extends ChangeNotifier {
     savedCart = {};
     _cartItemCount = 0;
     _deliveryCharge = 0;
-    late var _deliveryAddressData;
+    late var deliveryAddressData;
     _isHomDelivery = false;
     saveCartLocally();
     notifyListeners();
@@ -240,7 +240,7 @@ class CartData extends ChangeNotifier {
   //this calculates the total cart value with delivery charges if applicable
   void calculateTotalCartValue() {
     totalCartValue = 0.0;
-    if (cart.length > 0) {
+    if (cart.isNotEmpty) {
       var cartItemList = cart.values.toList();
       for (var item in cartItemList) {
         DishModel dish = item['dish'];

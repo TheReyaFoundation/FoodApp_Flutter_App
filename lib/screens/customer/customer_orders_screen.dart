@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
@@ -47,7 +46,7 @@ class CustomerOrdersScreen extends StatelessWidget {
     final Size screenSize = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Orders',
         ).tr(),
       ),
@@ -70,7 +69,7 @@ class CustomerOrdersScreen extends StatelessWidget {
               child: Consumer<CustomerOrdersProvider>(
                 builder: (context, orderData, _) {
                   List<OrderModel> data = orderData.orders;
-                  if (data != null && data.length > 0) {
+                  if (data.isNotEmpty) {
                     data.sort((a, b) {
                       try {
                         return DateTime.parse(b.createdOn)
@@ -88,7 +87,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                     },
                     child: data != null
                         ? Container(
-                            child: data.length > 0
+                            child: data.isNotEmpty
                                 ? ListView.builder(
                                     itemCount: data.length,
                                     itemBuilder: (context, index) {
@@ -119,7 +118,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                SizedBox(height: 5.0),
+                                                const SizedBox(height: 5.0),
                                                 RichText(
                                                   text: TextSpan(
                                                     text: 'Order ID: ',
@@ -130,14 +129,14 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                     children: <TextSpan>[
                                                       TextSpan(
                                                         text:
-                                                            '${data[index].userOrderId}',
+                                                            data[index].userOrderId,
                                                         style: theme.textTheme
                                                             .headline3,
                                                       ),
                                                     ],
                                                   ),
                                                 ),
-                                                SizedBox(height: 5.0),
+                                                const SizedBox(height: 5.0),
                                                 Row(
                                                   children: [
                                                     Text(
@@ -145,7 +144,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                       style: theme
                                                           .textTheme.headline4,
                                                     ),
-                                                    SizedBox(width: 5.0),
+                                                    const SizedBox(width: 5.0),
                                                     Padding(
                                                       padding:
                                                           const EdgeInsets.only(
@@ -160,15 +159,15 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                     )
                                                   ],
                                                 ),
-                                                SizedBox(height: 5.0),
+                                                const SizedBox(height: 5.0),
                                               ],
                                             ),
                                             trailing: Text(
-                                              '${data[index].currency ?? '...'} ${data[index].amount}',
+                                              '${data[index].currency} ${data[index].amount}',
                                               style: theme.textTheme.headline3,
                                             ),
                                           ),
-                                          Divider(),
+                                          const Divider(),
                                         ],
                                       );
                                     },
@@ -193,7 +192,7 @@ class CustomerOrdersScreen extends StatelessWidget {
                                     ),
                                   ),
                           )
-                        : Center(child: CircularProgressIndicator()),
+                        : const Center(child: CircularProgressIndicator()),
                   );
                 },
               ),

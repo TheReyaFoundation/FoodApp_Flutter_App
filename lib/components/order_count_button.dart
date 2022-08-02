@@ -7,7 +7,7 @@ import '../models/dish_model.dart';
 import '../providers/cart_data.dart';
 
 class OrderCountButton extends StatefulWidget {
-  OrderCountButton({required this.dish});
+  const OrderCountButton({required this.dish});
   final DishModel dish;
   @override
   _OrderCountButtonState createState() => _OrderCountButtonState();
@@ -17,7 +17,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
   //get all the items count
   int _getAddedItemCount(DishModel dish) {
     Map cart = context.read<CartData>().cart;
-    if (cart != null && cart.length > 0) {
+    if (cart.isNotEmpty) {
       var cartItems = cart.values;
       for (Map dishItem in cartItems) {
         if (dishItem['dish'].productOfferingId == dish.productOfferingId) {
@@ -67,7 +67,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
     DateTime currentDishSupplyStartTime =
         format.parse(dish.dishSupplyStartDateTime);
     String currentDishId = dish.productOfferingId;
-    if (cart != null && cart.length > 0) {
+    if (cart.isNotEmpty) {
       for (Map cartDish in cart.values) {
         var format = DateFormat("h:mma, dd MMMM yyyy");
         DateTime supplyStartTime =

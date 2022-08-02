@@ -7,7 +7,7 @@ class RoleSelectButton extends StatelessWidget {
   final String label;
   final Function onPress;
 
-  RoleSelectButton({required this.imagePath, required this.label, required this.onPress});
+  const RoleSelectButton({required this.imagePath, required this.label, required this.onPress});
 
   @override
   Widget build(BuildContext context) {

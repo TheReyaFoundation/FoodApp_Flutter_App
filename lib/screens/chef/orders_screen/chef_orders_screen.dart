@@ -1,8 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -25,7 +24,7 @@ class ChefOrdersScreen extends StatefulWidget {
 
 class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
   var notificationToken = NotificationToken();
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
   bool _disposed = false;
   String? orderId;
@@ -49,7 +48,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
     }
     List<DishModel>? dishes = await Dish().dishListForChefOrders(userId: userId);
     if (dishes != null) {
-      if (dishes.length > 0) {
+      if (dishes.isNotEmpty) {
         if (!_disposed) {
           List<DishModel> activeLocalDishes = [];
           List<DishModel> activeGlobalDishes = [];
@@ -99,7 +98,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         title: Text('Orders'.tr()),
       ),
       body: ModalProgressHUD(
@@ -107,7 +106,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
         child: Column(
           children: [
             ImageSlider(),
-            SizedBox(height: 18.0),
+            const SizedBox(height: 18.0),
             ToggleOrdersPage(
               pageOne: ChefLocalOrdersPage(
                 dishList: _localDishList,
@@ -131,19 +130,19 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
           FloatingActionButton(
             heroTag: 'orders',
             tooltip: 'See list of orders',
-            child: FaIcon(FontAwesomeIcons.listAlt),
+            child: const FaIcon(FontAwesomeIcons.listAlt),
             onPressed: () async {
               Navigator.pushNamed(context, ChefOrdersList.id);
             },
           ),
-          SizedBox(height: 10.0),
+          const SizedBox(height: 10.0),
           FloatingActionButton(
             tooltip: 'Scan QR or Search by Order ID',
-            child: FaIcon(FontAwesomeIcons.qrcode),
+            child: const FaIcon(FontAwesomeIcons.qrcode),
             onPressed: () async {
               bool updateOrder = await Navigator.push(context,
                   MaterialPageRoute(builder: (context) => OrderPickupScreen()));
-              if (updateOrder != null && updateOrder) {
+              if (updateOrder) {
                 _fetchDishes();
               }
             },

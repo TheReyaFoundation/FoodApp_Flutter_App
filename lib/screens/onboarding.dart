@@ -1,5 +1,3 @@
-import 'package:flutter/animation.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,9 +15,9 @@ class OnBoarding extends StatefulWidget {
 }
 
 class _OnBoardingState extends State<OnBoarding> {
-  PageController _controller = PageController();
+  final PageController _controller = PageController();
   int _currentPage = 0;
-  int _lastSlideIndex = OnBoardingSlides().slides.length - 1;
+  final int _lastSlideIndex = OnBoardingSlides().slides.length - 1;
 
   void _setHasSeenCustomerIntroFlag() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -54,7 +52,7 @@ class _OnBoardingState extends State<OnBoarding> {
                 },
               ),
             ),
-            SizedBox(height: 10.0),
+            const SizedBox(height: 10.0),
             //Rounded scroll indicator
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10.0),
@@ -71,7 +69,7 @@ class _OnBoardingState extends State<OnBoarding> {
                       onPressed: () {
                         _controller.animateToPage(
                             OnBoardingSlides().slides.length,
-                            duration: Duration(milliseconds: 300),
+                            duration: const Duration(milliseconds: 300),
                             curve: Curves.easeInOutQuint);
                       },
                       child: Text(
@@ -87,8 +85,8 @@ class _OnBoardingState extends State<OnBoarding> {
                         (index) {
                       return AnimatedContainer(
                         curve: Curves.easeIn,
-                        margin: EdgeInsets.all(5.0),
-                        duration: Duration(milliseconds: 300),
+                        margin: const EdgeInsets.all(5.0),
+                        duration: const Duration(milliseconds: 300),
                         height: 12,
                         width: (index == _currentPage) ? 25.0 : 12,
                         decoration: BoxDecoration(
@@ -105,7 +103,7 @@ class _OnBoardingState extends State<OnBoarding> {
                     FlatButton(
                       onPressed: () {
                         _controller.nextPage(
-                            duration: Duration(milliseconds: 300),
+                            duration: const Duration(milliseconds: 300),
                             curve: Curves.easeInOutQuint);
                       },
                       child: Text(
@@ -131,7 +129,7 @@ class _OnBoardingState extends State<OnBoarding> {
                 ],
               ),
             ),
-            SizedBox(height: 10.0),
+            const SizedBox(height: 10.0),
           ],
         ),
       ),

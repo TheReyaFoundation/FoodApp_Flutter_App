@@ -13,10 +13,10 @@ class ChefDashboardPage extends StatelessWidget {
     final Map<String, dynamic> userDataMap = context.watch<ChefDataProvider>().chefData;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Dashboard').tr(),
+        title: const Text('Dashboard').tr(),
       ),
       body: Container(
-        color: Color(0xfff0f4f8),
+        color: const Color(0xfff0f4f8),
         child: Column(
           children: [
             ChefEarningReferralEarningToggle(

@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../components/large_button.dart';
@@ -10,7 +10,7 @@ import '../../utilities/banks.dart';
 import '../../utilities/input_decoration_style.dart';
 
 class UpdateBankDetailsScreen extends StatefulWidget {
-  UpdateBankDetailsScreen({required this.userData});
+  const UpdateBankDetailsScreen({required this.userData});
 
   final Map userData;
 
@@ -25,8 +25,9 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   String _bankName = '';
   String _accountNumber = '';
   String _IFSCCode = '';
-  String _message = '';
+  final String _message = '';
 
+  @override
   initState() {
     super.initState();
     // print(widget.userData['bankname']);
@@ -46,8 +47,8 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     // print("mapdata ${widget.userData}");
     return ButtonTheme(
       child: DropdownButton(
-        hint: Text('Select Bank'),
-        underline: Divider(
+        hint: const Text('Select Bank'),
+        underline: const Divider(
           height: 0.0,
           thickness: 1.0,
           color: Colors.black38,
@@ -66,7 +67,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
           (index) => DropdownMenuItem<String>(
             value: kBankList[index],
             child: Text(
-              '''${kBankList[index]}''',
+              kBankList[index],
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -108,15 +109,13 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (_accountNumber != null) {
-          if (value!.isEmpty) {
-            return 'Please confirm account number';
-          }
-          if (value != _accountNumber) {
-            return 'Account number does not match';
-          }
-          return null;
+        if (value!.isEmpty) {
+          return 'Please confirm account number';
         }
+        if (value != _accountNumber) {
+          return 'Account number does not match';
+        }
+        return null;
         return null;
       },
       decoration: InputStyle.textFieldStyle(
@@ -214,20 +213,20 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
               child: SingleChildScrollView(
                 child: Container(
                   padding:
-                      EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                      const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
                   width: double.infinity,
                   child: Form(
                     key: _bankFormKey,
                     child: Column(
                       children: [
                         _buildSelectBankInput(theme),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                         _buildAccountNumber(theme),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                         _buildConfirmAccountNumber(theme),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                         _buildIFSCCodeInput(theme),
-                        SizedBox(height: 20.0),
+                        const SizedBox(height: 20.0),
                         ShowMessage(
                           message: _message,
                           isError: true,
@@ -238,17 +237,17 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
                 ),
               ),
             ),
-            SizedBox(height: 5.0),
+            const SizedBox(height: 5.0),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Column(
                 children: [
                   _buildSubmitButton(),
-                  SizedBox(width: 5.0),
+                  const SizedBox(width: 5.0),
                 ],
               ),
             ),
-            SizedBox(height: 15.0),
+            const SizedBox(height: 15.0),
           ],
         ),
       ),

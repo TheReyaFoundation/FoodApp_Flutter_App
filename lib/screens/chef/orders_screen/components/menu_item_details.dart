@@ -1,11 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../models/dish_model.dart';
 
 class MenuItemDetails extends StatelessWidget {
-  MenuItemDetails(
+  const MenuItemDetails(
       {
       required this.title,
       required this.totalQty,
@@ -47,10 +46,10 @@ class MenuItemDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
-      margin: EdgeInsets.only(bottom: 10.0),
+      padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+      margin: const EdgeInsets.only(bottom: 10.0),
       width: double.infinity,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: <BoxShadow>[
           BoxShadow(
@@ -63,26 +62,26 @@ class MenuItemDetails extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${dish.productName}',
+            dish.productName,
             style: theme.textTheme.bodyText1,
           ),
-          SizedBox(height: 5.0),
+          const SizedBox(height: 5.0),
           RichText(
             text: TextSpan(
               style: DefaultTextStyle.of(context).style,
               children: <TextSpan>[
-                TextSpan(
+                const TextSpan(
                     text: 'Created On: ',
                     style:
                         TextStyle(fontWeight: FontWeight.bold, fontSize: 10.0)),
                 TextSpan(
                     text:
-                        '${DateFormat.yMEd().add_jms().format(dish.createdAt)}',
-                    style: TextStyle(fontSize: 10.0)),
+                        DateFormat.yMEd().add_jms().format(dish.createdAt),
+                    style: const TextStyle(fontSize: 10.0)),
               ],
             ),
           ),
-          SizedBox(height: 10.0),
+          const SizedBox(height: 10.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -91,12 +90,12 @@ class MenuItemDetails extends StatelessWidget {
                 style: theme.textTheme.headline3,
               ).tr(),
               Text(
-                '$totalQty',
+                totalQty,
                 style: theme.textTheme.headline3,
               ),
             ],
           ),
-          SizedBox(height: 7.0),
+          const SizedBox(height: 7.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -105,12 +104,12 @@ class MenuItemDetails extends StatelessWidget {
                 style: theme.textTheme.headline3,
               ).tr(),
               Text(
-                '$orderPlaced',
+                orderPlaced,
                 style: theme.textTheme.headline3,
               ),
             ],
           ),
-          SizedBox(height: 7.0),
+          const SizedBox(height: 7.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -119,12 +118,12 @@ class MenuItemDetails extends StatelessWidget {
                 style: theme.textTheme.headline3,
               ).tr(),
               Text(
-                '$pickedUp',
+                pickedUp,
                 style: theme.textTheme.headline3,
               ),
             ],
           ),
-          SizedBox(height: 7.0),
+          const SizedBox(height: 7.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -134,7 +133,7 @@ class MenuItemDetails extends StatelessWidget {
               ).tr(),
               isClosed() != true
                   ? Text(
-                      '$orderCloseTime',
+                      orderCloseTime,
                       style: theme.textTheme.headline3,
                     )
                   : Text(
@@ -144,7 +143,7 @@ class MenuItemDetails extends StatelessWidget {
                     ),
             ],
           ),
-          SizedBox(height: 7.0),
+          const SizedBox(height: 7.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -153,12 +152,12 @@ class MenuItemDetails extends StatelessWidget {
                 style: theme.textTheme.headline3,
               ).tr(),
               Text(
-                '${dish.dishSupplyStartDateTime}',
+                dish.dishSupplyStartDateTime,
                 style: theme.textTheme.headline3,
               )
             ],
           ),
-          SizedBox(height: 7.0),
+          const SizedBox(height: 7.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -167,7 +166,7 @@ class MenuItemDetails extends StatelessWidget {
                 style: theme.textTheme.headline3,
               ).tr(),
               Text(
-                '${dish.dishSupplyCloseDateTime}',
+                dish.dishSupplyCloseDateTime,
                 style: theme.textTheme.headline3,
               )
             ],

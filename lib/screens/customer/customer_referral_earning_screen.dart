@@ -6,7 +6,7 @@ import '../../components/referral_earning_card.dart';
 import '../../providers/customer_data_provider.dart';
 
 class CustomerReferralEarningScreen extends StatefulWidget {
-  CustomerReferralEarningScreen({required this.customerData});
+  const CustomerReferralEarningScreen({required this.customerData});
 
   final Map<String, dynamic> customerData;
   @override

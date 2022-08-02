@@ -125,7 +125,7 @@ class GlobalDishProvider extends ChangeNotifier {
         customerId: customerId, radius: _radius, userLocation: userLocation);
 
     if (dishes != null) {
-      if (dishes.length > 0) {
+      if (dishes.isNotEmpty) {
         List<DishModel> globalDishes = dishes
             .where((DishModel element) => element.servingArea == 'global')
             .toList();
@@ -193,7 +193,7 @@ class GlobalDishProvider extends ChangeNotifier {
         customerId: customerId, radius: 20, userLocation: userLocation);
 
     if (dishes != null) {
-      if (dishes.length > 0) {
+      if (dishes.isNotEmpty) {
         List<DishModel> globalDishes = dishes
             .where((DishModel element) => element.servingArea == 'global')
             .toList();

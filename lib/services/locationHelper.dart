@@ -137,23 +137,23 @@ class LocationHelper {
   //   }
   // }
   Future<gps.LocationData?> getUserLatLong() async {
-    gps.Location location = new gps.Location();
-    bool _serviceEnabled;
-    gps.PermissionStatus _permissionGranted;
+    gps.Location location = gps.Location();
+    bool serviceEnabled;
+    gps.PermissionStatus permissionGranted;
 
-    _serviceEnabled = await location.serviceEnabled();
-    if (!_serviceEnabled) {
-      _serviceEnabled = await location.requestService();
-      if (!_serviceEnabled) {
+    serviceEnabled = await location.serviceEnabled();
+    if (!serviceEnabled) {
+      serviceEnabled = await location.requestService();
+      if (!serviceEnabled) {
         return null;
       }
     }
 
-    _permissionGranted = await location.hasPermission();
-    if (_permissionGranted == gps.PermissionStatus.denied || _permissionGranted == gps.PermissionStatus.deniedForever) {
+    permissionGranted = await location.hasPermission();
+    if (permissionGranted == gps.PermissionStatus.denied || permissionGranted == gps.PermissionStatus.deniedForever) {
       // print("_permisiion granted value $_permissionGranted");
-      _permissionGranted = await location.requestPermission();
-      if (_permissionGranted != gps.PermissionStatus.granted) {
+      permissionGranted = await location.requestPermission();
+      if (permissionGranted != gps.PermissionStatus.granted) {
         return null;
       }
     }
@@ -175,10 +175,10 @@ class LocationHelper {
     //   return null;
     // }
 
-    gps.LocationData _locationData;
-    _locationData = await location.getLocation();
-    if (_locationData != null) {
-      return _locationData;
+    gps.LocationData locationData;
+    locationData = await location.getLocation();
+    if (locationData != null) {
+      return locationData;
     } else {
       return null;
     }

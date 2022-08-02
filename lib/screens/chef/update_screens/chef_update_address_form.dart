@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../../components/large_button.dart';
@@ -12,7 +12,7 @@ import '../../../utilities/input_decoration_style.dart';
 import '../../../utilities/shared_pref/shared_pref_util.dart';
 
 class ChefUpdateAddressForm extends StatefulWidget {
-  ChefUpdateAddressForm(
+  const ChefUpdateAddressForm(
       {required this.tabController, required this.userData});
 
   final TabController tabController;
@@ -32,6 +32,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
   String _state = '';
   bool _loading = false;
 
+  @override
   initState() {
     super.initState();
     _country = widget.userData.country;
@@ -190,22 +191,22 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       inAsyncCall: _loading,
       child: SingleChildScrollView(
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
           width: double.infinity,
           child: Form(
             key: _addressFormKey,
             child: Column(
               children: [
                 buildAddressInput(theme),
-                SizedBox(height: 25.0),
+                const SizedBox(height: 25.0),
                 buildStreetInput(theme),
-                SizedBox(height: 25.0),
+                const SizedBox(height: 25.0),
                 buildPinCodeInput(theme),
-                SizedBox(height: 10.0),
+                const SizedBox(height: 10.0),
                 buildStateInput(theme),
-                SizedBox(height: 25.0),
+                const SizedBox(height: 25.0),
                 buildCountryInput(theme),
-                SizedBox(height: 30.0),
+                const SizedBox(height: 30.0),
                 submitButton(),
               ],
             ),

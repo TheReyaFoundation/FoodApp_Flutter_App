@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 class LargeButton extends StatelessWidget {
-  LargeButton({
+  const LargeButton({
     required this.text,
     this.icon,
     this.color,
-    this.onPressed,
+    required this.onPressed,
   });
 
   final String text;
   final Icon? icon;
   final Color? color;
-  final Function? onPressed;
+  final Function onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -21,15 +21,15 @@ class LargeButton extends StatelessWidget {
       height: 55.0,
       width: pWidth * 0.6,
       child: FlatButton(
-        onPressed: () => onPressed,
+        onPressed: () => onPressed(),
         color: color ?? theme.primaryColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              text ?? '',
-              style: TextStyle(color: Colors.white),
+              text,
+              style: const TextStyle(color: Colors.white),
             ),
           ],
         ),

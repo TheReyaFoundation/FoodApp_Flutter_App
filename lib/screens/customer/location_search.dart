@@ -12,7 +12,7 @@ class LocationSearch extends SearchDelegate {
   List<Widget> buildActions(BuildContext context) {
     return [
       IconButton(
-        icon: Icon(Icons.clear),
+        icon: const Icon(Icons.clear),
         onPressed: () {
           query = '';
         },
@@ -23,7 +23,7 @@ class LocationSearch extends SearchDelegate {
   @override
   Widget buildLeading(BuildContext context) {
     return IconButton(
-      icon: Icon(
+      icon: const Icon(
         Icons.arrow_back,
       ),
       onPressed: () {
@@ -35,7 +35,7 @@ class LocationSearch extends SearchDelegate {
   @override
   Widget buildResults(BuildContext context) {
     // throw UnimplementedError();
-    return SizedBox();
+    return const SizedBox();
   }
 
   @override
@@ -54,18 +54,18 @@ class LocationSearch extends SearchDelegate {
                         'searchedLocation', jsonEncode(snapshot.data));
                     close(context, true);
                   },
-                  leading: Icon(Icons.location_on),
-                  title: Text((snapshot.data as Map)['Address'].toString() ?? ''),
+                  leading: const Icon(Icons.location_on),
+                  title: Text((snapshot.data as Map)['Address'].toString()),
                 );
               } else {
-                return Center(child: CircularProgressIndicator());
+                return const Center(child: CircularProgressIndicator());
               }
             } else {
-              return Center(child: CircularProgressIndicator());
+              return const Center(child: CircularProgressIndicator());
             }
           });
     } else {
-      return SizedBox();
+      return const SizedBox();
     }
   }
 }

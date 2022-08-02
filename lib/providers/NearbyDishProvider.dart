@@ -21,9 +21,7 @@ class NearbyDishProvider extends ChangeNotifier {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String customerId = prefs.getString('customerId')??'';
     //get user consumer latLong if no latlong provided
-    if (userLatLong == null) {
-      userLatLong = (await _getUserCurrentLatLong())!;
-    }
+    userLatLong = (await _getUserCurrentLatLong())!;
     // print(userLatLong);
     String url =
         'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/checkIfWithInRange';

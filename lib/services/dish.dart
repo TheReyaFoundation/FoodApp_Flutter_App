@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,7 +11,7 @@ import 'network_helper.dart';
 
 class Dish {
   Future<DishModel?> addDish({postBody}) async {
-    String url = kApiBaseUrl + '/addOffering';
+    String url = '$kApiBaseUrl/addOffering';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
@@ -31,7 +30,7 @@ class Dish {
           dishSupplyCloseDateTime: dishData["dishSupplyCloseDateTime"] ?? '',
           userId: dishData["userId"] ?? '',
           dishWeight: dishData["dishWeight"] ?? '',
-          images: List<String>.from(dishData["images"].map((x) => x)) ?? [],
+          images: List<String>.from(dishData["images"].map((x) => x)),
           foodType: dishData["foodType"] ?? '',
           description: dishData["description"] ?? '',
           price: dishData["price"] ?? '',
@@ -59,7 +58,7 @@ class Dish {
   }
 
   Future<DishModel?> getDish(dishId) async {
-    String dishUrl = kApiBaseUrl + '/getOffering/$dishId';
+    String dishUrl = '$kApiBaseUrl/getOffering/$dishId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(dishUrl);
     if (response.statusCode == 200) {
@@ -100,7 +99,7 @@ class Dish {
   }
 
   Future<List<DishModel>?> dishList({required String userId}) async {
-    String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    String url = '$kApiBaseUrl/getUserOfferings/$userId';
     // print("user offerings===========url $url");
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
@@ -126,7 +125,7 @@ class Dish {
 
   Future<List<DishModel>?> dishListForChefOrders(
       {required String userId}) async {
-    String url = kApiBaseUrl + '/getUserOfferings/$userId';
+    String url = '$kApiBaseUrl/getUserOfferings/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     DateTime timeNow = DateTime.now();
@@ -141,7 +140,7 @@ class Dish {
           DateTime supplyEndDateTime =
               format.parse(listItem.dishSupplyCloseDateTime);
           DateTime yesterday = timeNow.subtract(
-            Duration(days: 1),
+            const Duration(days: 1),
           );
           if (supplyEndDateTime.isAfter(yesterday)) {
             listDish.add(listItem);
@@ -160,7 +159,7 @@ class Dish {
     required int radius,
     required String customerId,
   }) async {
-    String url = kApiBaseUrl + '/checkIfWithInRange';
+    String url = '$kApiBaseUrl/checkIfWithInRange';
     Map postBody = {
       "userLatLng": userLocation,
       "km": radius,
@@ -232,7 +231,7 @@ class Dish {
       "productStatus": "disabled",
     };
 
-    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
+    String url = '$kApiBaseUrl/updateOffering/${dish.productOfferingId}';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -251,7 +250,7 @@ class Dish {
   }
 
   Future<DishModel?> update({postBody, dishId}) async {
-    String url = kApiBaseUrl + '/updateOffering/$dishId';
+    String url = '$kApiBaseUrl/updateOffering/$dishId';
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -308,7 +307,7 @@ class Dish {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/offering/getProviderOfferingTemplates/$userId';
+    String url = '$kApiBaseUrl/offering/getProviderOfferingTemplates/$userId';
 
     http.Response response = await networkHelper.getData(url);
 
@@ -325,7 +324,7 @@ class Dish {
   }
 
   Future togglePublish({required DishModel dish}) async {
-    String url = kApiBaseUrl + '/updateOffering/${dish.productOfferingId}';
+    String url = '$kApiBaseUrl/updateOffering/${dish.productOfferingId}';
 
     NetworkHelper networkHelper = NetworkHelper();
 

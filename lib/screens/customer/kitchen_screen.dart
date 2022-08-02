@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:location/location.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stringr/stringr.dart';
 
 import '../../components/customer_dish_item_card.dart';
@@ -14,7 +14,7 @@ import '../../services/provide_image.dart';
 import '../../services/user_data.dart';
 
 class KitchenScreen extends StatefulWidget {
-  KitchenScreen({required this.chefId, required this.chefPhone});
+  const KitchenScreen({required this.chefId, required this.chefPhone});
 
   final String chefId;
   final String chefPhone;
@@ -49,7 +49,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
   }
 
   Widget _createPopupContent(String url, String username) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16.0),
           child: Column(
@@ -67,18 +67,18 @@ class _KitchenScreenState extends State<KitchenScreen> {
       );
 
   Widget _createPhotoTitle(String username) => Container(
-        padding: EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+        padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
         width: double.infinity,
         color: Colors.grey,
-        child: Text('$username', style: TextStyle(color: Colors.white)),
+        child: Text(username, style: const TextStyle(color: Colors.white)),
       );
 
   Widget _createActionBar() => Container(
-        padding: EdgeInsets.symmetric(vertical: 5.0),
+        padding: const EdgeInsets.symmetric(vertical: 5.0),
         color: Theme.of(context).primaryColor,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
+          children: const [
             Icon(
               Icons.favorite_border,
               color: Colors.white,
@@ -99,12 +99,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
     setState(() => _loading = true);
     Map chefDetails =
         await UserData().getCustomerData(phoneNumber: widget.chefPhone);
-    if (chefDetails != null) {
-      setState(() {
-        _chefData = chefDetails['User'];
-        _loading = false;
-      });
-    }
+    setState(() {
+      _chefData = chefDetails['User'];
+      _loading = false;
+    });
     _getImageUrl();
   }
 
@@ -114,7 +112,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
     List<DishModel>? dishes = await Dish().dishList(userId: userId);
     // print(dishes.length);
     if (dishes != null) {
-      if (dishes.length > 0) {
+      if (dishes.isNotEmpty) {
         setState(() {
           _dishList = dishes;
           _filteredDishList = dishes;
@@ -122,10 +120,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
         });
         _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
-        if (this.mounted) setState(() => _loading = false);
+        if (mounted) setState(() => _loading = false);
       }
     } else {
-      if (this.mounted) setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
     //get user lat long
     LocationData? latLong = await _getUserLatLong();
@@ -137,7 +135,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
   }
 
   void _getImageUrl() async {
-    if (_chefData != null && _chefData['profileImage'] != null) {
+    if (_chefData['profileImage'] != null) {
       ProvideImage provideImage = ProvideImage();
       String? url = await provideImage.getImageUrl(_chefData['profileImage']);
       setState(() {
@@ -185,11 +183,11 @@ class _KitchenScreenState extends State<KitchenScreen> {
         child: CustomScrollView(
           slivers: [
             SliverAppBar(
-              iconTheme: IconThemeData(
+              iconTheme: const IconThemeData(
                 color: Colors.white,
               ),
               pinned: true,
-              title: Text(''),
+              title: const Text(''),
               expandedHeight: pHeight * 0.35,
               flexibleSpace: FlexibleSpaceBar(
                 background: _profileImageUrl != null
@@ -200,15 +198,15 @@ class _KitchenScreenState extends State<KitchenScreen> {
                         //   Overlay.of(context).insert(_popupDialog);
                         // },
                         // remove the OverlayEntry from Overlay, so it would be hidden
-                        onLongPressEnd: (details) => _popupDialog?.remove(),
+                        onLongPressEnd: (details) => _popupDialog.remove(),
                         child: CachedNetworkImage(
                           imageUrl: _profileImageUrl,
                           fit: BoxFit.cover,
                           useOldImageOnUrlChange: false,
                           placeholder: (context, url) =>
-                              CircularProgressIndicator(),
+                              const CircularProgressIndicator(),
                           errorWidget: (context, url, error) =>
-                              Icon(Icons.error),
+                              const Icon(Icons.error),
                         ),
                       )
                     : Image.asset(
@@ -223,7 +221,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: EdgeInsets.all(20.0),
+                    padding: const EdgeInsets.all(20.0),
                     child: Row(
                       children: [
                         _chefData != null
@@ -235,26 +233,23 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                     style: theme.textTheme.bodyText1,
                                   ),
                                   Text(
-                                    _chefData != null &&
-                                            _chefData['address'] != null
-                                        ? _chefData['address']
-                                        : '',
+                                    _chefData['address'] ?? '',
                                     style: theme.textTheme.headline4,
                                   ),
                                   // DishRatingIconText(),
                                 ],
                               )
-                            : SpinKitThreeBounce(
+                            : const SpinKitThreeBounce(
                                 color: Colors.blue,
                                 size: 30.0,
                               ),
-                        Spacer(),
+                        const Spacer(),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Row(
                               children: [
-                                Text('Veg Only').tr(),
+                                const Text('Veg Only').tr(),
                                 Switch(
                                     value: _veg,
                                     onChanged: (value) {
@@ -268,21 +263,22 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                       List<DishModel> dishList = [];
                                       if (value == true) {
                                         dishList = _filteredDishList
-                                                ?.where((element) =>
+                                                .where((element) =>
                                                     element.foodType == 'veg')
-                                                ?.toList() ??
-                                            <DishModel>[];
-                                        if (this.mounted)
+                                                .toList();
+                                        if (mounted) {
                                           setState(() {
                                             _veg = value;
                                             _filteredDishList = dishList;
                                           });
+                                        }
                                       } else {
-                                        if (this.mounted)
+                                        if (mounted) {
                                           setState(() {
                                             _veg = value;
                                             _filteredDishList = _dishList;
                                           });
+                                        }
                                       }
                                     }),
                               ],
@@ -292,23 +288,21 @@ class _KitchenScreenState extends State<KitchenScreen> {
                       ],
                     ),
                   ),
-                  Padding(
+                  const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20.0),
                     child: Divider(),
                   ),
                   Expanded(
                     child: SingleChildScrollView(
                       child: Container(
-                        padding: EdgeInsets.all(20.0),
+                        padding: const EdgeInsets.all(20.0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: 20.0),
-                            _filteredDishList != null &&
-                                    _filteredDishList.isNotEmpty
+                            const SizedBox(height: 20.0),
+                            _filteredDishList.isNotEmpty
                                 ? Column(
-                                    children: _filteredDishList.length > 0 &&
-                                            userLatLong != null
+                                    children: _filteredDishList.isNotEmpty
                                         ? List.generate(
                                             _filteredDishList.length, (index) {
                                             if (_filteredDishList[index]
@@ -328,12 +322,12 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                                       dish: _filteredDishList[
                                                           index],
                                                     ),
-                                                    CustomDivider(),
+                                                    const CustomDivider(),
                                                   ],
                                                 ],
                                               );
                                             } else {
-                                              return SizedBox();
+                                              return const SizedBox();
                                             }
                                           })
                                         : [],
@@ -357,12 +351,12 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                       ),
                                     ),
                                   ),
-                            SizedBox(height: 20.0),
+                            const SizedBox(height: 20.0),
                             Text(
                               'Our Measure for your Safety',
                               style: theme.textTheme.bodyText1,
                             ).tr(),
-                            SizedBox(height: 10.0),
+                            const SizedBox(height: 10.0),
                             SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
@@ -379,7 +373,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                       fit: BoxFit.fill,
                                     ),
                                   ),
-                                  SizedBox(width: 20.0),
+                                  const SizedBox(width: 20.0),
                                   Container(
                                     decoration: BoxDecoration(
                                         color: Colors.blueGrey,
@@ -395,7 +389,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                 ],
                               ),
                             ),
-                            SizedBox(height: 40.0),
+                            const SizedBox(height: 40.0),
                           ],
                         ),
                       ),
@@ -418,7 +412,7 @@ class CustomDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return const Padding(
       padding: EdgeInsets.symmetric(vertical: 5.0),
       child: Divider(),
     );

@@ -3,9 +3,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:foodapp/models/ImageModel.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../../components/big_button.dart';
@@ -55,16 +54,14 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
   }
 
   void _getFileUrl(filePath) async {
-    if (widget.userData != null) {
-      ProvideImage provideImage = ProvideImage();
-      String? imageUrl = await provideImage.getImageUrl(filePath);
-      // print(imageUrl);
-      setState(() {
-        if(imageUrl != null) {
-          _profileImageView = imageUrl;
-        }
-      });
-    }
+    ProvideImage provideImage = ProvideImage();
+    String? imageUrl = await provideImage.getImageUrl(filePath);
+    // print(imageUrl);
+    setState(() {
+      if(imageUrl != null) {
+        _profileImageView = imageUrl;
+      }
+    });
   }
 
   void showSnackBar({required String text, bool? isError}) {
@@ -262,7 +259,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                     Column(
                       children: [
                         DropdownButtonFormField(
-                          hint: (_documentType=="" || _documentType=='') ?  const Text('Select id Type') : Text('$_documentType'),
+                          hint: (_documentType=="" || _documentType=='') ?  const Text('Select id Type') : Text(_documentType),
                           onChanged: (value) {
                             setState(() {
                               _documentType = value.toString();
@@ -281,7 +278,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                         InkWell(
                             onTap: () {},
                             child: _documentImageToDisplay != ''
-                                ? Container(
+                                ? SizedBox(
                                     width: double.infinity,
                                     child: CachedNetworkImage(
                                       imageUrl: _documentImageToDisplay,
@@ -317,7 +314,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                     ),
                     InkWell(
                       onTap: _pickDocumentImage,
-                      child: UploadBox(height: 60.0),
+                      child: const UploadBox(height: 60.0),
                     ),
                   ],
                 ),

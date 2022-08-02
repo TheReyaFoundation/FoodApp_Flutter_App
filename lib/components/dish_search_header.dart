@@ -26,6 +26,7 @@ class _SearchHeaderState extends State<SearchHeader> {
   var searchInput = TextEditingController();
   late stt.SpeechToText speech;
 
+  @override
   initState() {
     super.initState();
     speech = stt.SpeechToText();

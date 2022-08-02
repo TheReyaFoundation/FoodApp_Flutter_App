@@ -6,7 +6,7 @@ import 'dashboard_card.dart';
 import 'total_earning_card.dart';
 
 class AllOrderEarningCard extends StatelessWidget {
-  AllOrderEarningCard({required this.orders, required this.earning});
+  const AllOrderEarningCard({required this.orders, required this.earning});
   final String orders;
   final String earning;
 
@@ -14,7 +14,7 @@ class AllOrderEarningCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: 20.0,
         vertical: 20.0,
       ),
@@ -28,20 +28,20 @@ class AllOrderEarningCard extends StatelessWidget {
             'LIFETIME EARNINGS',
             style: theme.textTheme.bodyText1!.copyWith(color: kLightColor),
           ).tr(),
-          SizedBox(height: 10.0),
+          const SizedBox(height: 10.0),
           Row(
             children: [
               Expanded(
                 child: DashboardCard(
-                  color: Color(0xffffa43d),
-                  topText: orders ?? '0',
+                  color: const Color(0xffffa43d),
+                  topText: orders,
                   bottomText: 'Total Orders'.tr(),
                 ),
               ),
-              SizedBox(width: 10.0),
+              const SizedBox(width: 10.0),
               Expanded(
                 child: TotalEarningCard(
-                  amount: earning ?? '0',
+                  amount: earning ,
                 ),
               )
             ],

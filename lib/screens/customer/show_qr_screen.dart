@@ -73,38 +73,38 @@ class ShowQRScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(height: 30.0),
+                  const SizedBox(height: 30.0),
                   Text(
                     'Show this code while\n picking up your order'
                         .toUpperCase(),
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 15.0,
                         fontFamily: 'Calibre',
                         fontWeight: FontWeight.w500),
                   ).tr(),
-                  SizedBox(height: 20.0),
+                  const SizedBox(height: 20.0),
                   Container(
-                    constraints: BoxConstraints(maxHeight: 300),
+                    constraints: const BoxConstraints(maxHeight: 300),
                     child: QrImage(
                       data: userOrderId,
                       version: QrVersions.auto,
                       size: screenSize.width * 0.7,
                     ),
                   ),
-                  SizedBox(height: 10.0),
+                  const SizedBox(height: 10.0),
                   Text(
                     'Order id: $userOrderId',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 15.0,
                         fontFamily: 'Calibre',
                         fontWeight: FontWeight.w500),
                   ),
-                  SizedBox(height: 10.0),
+                  const SizedBox(height: 10.0),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
+                      const Text(
                         'Order status: ',
                         style: TextStyle(
                             fontSize: 15.0,
@@ -120,7 +120,7 @@ class ShowQRScreen extends StatelessWidget {
                       )
                     ],
                   ),
-                  SizedBox(height: 30.0),
+                  const SizedBox(height: 30.0),
                   Container(
                     child: FutureBuilder(
                       future: Order().getOrderDetailForConsumer(orderId),
@@ -140,7 +140,7 @@ class ShowQRScreen extends StatelessWidget {
                                       ConnectionState.done) {
                                     DishModel dish = snapshot.data as DishModel;
                                     var dishData = orders[0].values.toList();
-                                    return Container(
+                                    return SizedBox(
                                       width: screenSize.width * 0.8,
                                       child: Column(
                                         children: [
@@ -156,7 +156,7 @@ class ShowQRScreen extends StatelessWidget {
                                                 showStatus: false,
                                               ),
                                               IconButton(
-                                                icon: FaIcon(
+                                                icon: const FaIcon(
                                                   FontAwesomeIcons.directions,
                                                   color: kCustomerPrimaryColor,
                                                 ),
@@ -166,12 +166,12 @@ class ShowQRScreen extends StatelessWidget {
                                               )
                                             ],
                                           ),
-                                          Divider(),
+                                          const Divider(),
                                         ],
                                       ),
                                     );
                                   } else {
-                                    return Center(
+                                    return const Center(
                                         child: CircularProgressIndicator());
                                   }
                                 },
@@ -179,19 +179,19 @@ class ShowQRScreen extends StatelessWidget {
                             }),
                           );
                         } else {
-                          return CircularProgressIndicator();
+                          return const CircularProgressIndicator();
                         }
                       },
                     ),
                   ),
                   FlatButton.icon(
-                    icon: Icon(Icons.arrow_back),
-                    label: Text('BACK'),
+                    icon: const Icon(Icons.arrow_back),
+                    label: const Text('BACK'),
                     onPressed: () {
                       Navigator.pop(context);
                     },
                   ),
-                  SizedBox(height: 30.0),
+                  const SizedBox(height: 30.0),
                 ],
               ),
             ),

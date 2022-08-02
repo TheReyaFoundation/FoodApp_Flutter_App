@@ -8,7 +8,7 @@ import '../../../../components/small_chip.dart';
 import '../../../../models/dish_model.dart';
 
 class MenuItemCard extends StatelessWidget {
-  MenuItemCard({
+  const MenuItemCard({
     required this.onPressed,
     required this.onDelete,
     required this.onUpdate,
@@ -37,7 +37,7 @@ class MenuItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final pWidth = MediaQuery.of(context).size.width;
-    return Container(
+    return SizedBox(
       width: pWidth * 0.9,
       child: Row(
         children: [
@@ -55,10 +55,10 @@ class MenuItemCard extends StatelessWidget {
             children: [
               InkWell(
                 onTap: () => onPressed(),
-                child: Container(
+                child: SizedBox(
                   width: pWidth * 0.68,
                   child: Text(
-                    dish.productName.camelCase() ?? '',
+                    dish.productName.camelCase(),
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: pWidth * 0.040,
@@ -117,7 +117,7 @@ class MenuItemCard extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        if (dish != null && dish.totalQuantitySold < 1)
+                        if (dish.totalQuantitySold < 1)
                           InkWell(
                             onTap: () => onUpdate(),
                             child: const Icon(
@@ -126,7 +126,7 @@ class MenuItemCard extends StatelessWidget {
                             ),
                           ),
                         const SizedBox(width: 20.0),
-                        if (dish != null && dish.totalQuantitySold < 1)
+                        if (dish.totalQuantitySold < 1)
                           InkWell(
                             onTap: () => onDelete(),
                             child: Icon(

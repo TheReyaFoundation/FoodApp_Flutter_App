@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import '../models/country_data_model.dart';
 import '../models/user_model.dart';
 import 'locationHelper.dart';
@@ -12,7 +11,7 @@ import 'package:http/http.dart' as http;
 
 class UserAccount {
   Future registerChef(CountryDataModel countryData) async {
-    String url = kApiBaseUrl + '/registerUser';
+    String url = '$kApiBaseUrl/registerUser';
 
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -71,7 +70,7 @@ class UserAccount {
 
   Future<bool> registerCustomer(
       Map userData, CountryDataModel countryData) async {
-    String url = kApiBaseUrl + '/registerUser';
+    String url = '$kApiBaseUrl/registerUser';
     NetworkHelper networkHelper = NetworkHelper();
     Map postBody = {
       'currency': countryData.currency,
@@ -112,9 +111,9 @@ class UserAccount {
   }
 
   Future<bool> convertToChef(String customerId) async {
-    String convertCustomerUrl = kApiBaseUrl + '/userType/$customerId';
+    String convertCustomerUrl = '$kApiBaseUrl/userType/$customerId';
 
-    String updateUserDataUrl = kApiBaseUrl + '/user/$customerId';
+    String updateUserDataUrl = '$kApiBaseUrl/user/$customerId';
 
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -215,7 +214,7 @@ class UserAccount {
   Future updateAddress() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress')??'');
 
@@ -238,7 +237,7 @@ class UserAccount {
   Future updateBasic(Map basicData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {
       'fullName': basicData['name'],
@@ -257,7 +256,7 @@ class UserAccount {
   Future updateBankDetails(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
@@ -270,7 +269,7 @@ class UserAccount {
   Future updateDocuments(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
@@ -283,7 +282,7 @@ class UserAccount {
   Future updateCustomerBank(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('customerId')??'';
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -297,7 +296,7 @@ class UserAccount {
 
   Future<bool> addPickUpAddress(
       {required String userId, required List<Address> addressList}) async {
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {'addresses': addressList};
@@ -311,7 +310,7 @@ class UserAccount {
 
   Future<bool> addDeliveryAddress(
       {required String userId, required List<Map> addressList}) async {
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {'deliveryAddresses': addressList};
@@ -325,7 +324,7 @@ class UserAccount {
 
   Future<bool> addDeviceToken(
       {required String userId, required List<dynamic> tokenList}) async {
-    String url = kApiBaseUrl + '/user/$userId';
+    String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {'deviceTokens': tokenList};
@@ -350,7 +349,7 @@ class UserAccount {
     String consumerId = prefs.getString('customerId')??'';
     String consumerPhone = prefs.getString('customerPhone')??'';
 
-    String url = kApiBaseUrl + '/joinProvider/$consumerId';
+    String url = '$kApiBaseUrl/joinProvider/$consumerId';
 
     Map putBody = {
       "consumerId": consumerId,

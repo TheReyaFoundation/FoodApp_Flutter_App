@@ -5,7 +5,7 @@ import '../utilities/constants.dart';
 import 'name_avatar.dart';
 
 class InvitedMemberCard extends StatelessWidget {
-  InvitedMemberCard({required this.name});
+  const InvitedMemberCard({required this.name});
 
   final String name;
 

@@ -28,7 +28,7 @@ class ChefGlobalOrdersPage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 10.0),
-            dishList.length > 0
+            dishList.isNotEmpty
                 ? Column(
                     children: List.generate(dishList.length, (index) {
                       if (dishList[index].servingArea == 'global') {

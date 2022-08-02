@@ -13,7 +13,7 @@ const KTextStyle = TextStyle(
     fontWeight: FontWeight.w500);
 
 class OrderTimeLeftText extends StatefulWidget {
-  OrderTimeLeftText({
+  const OrderTimeLeftText({
     required this.dish,
   });
 
@@ -26,9 +26,10 @@ class OrderTimeLeftText extends StatefulWidget {
 class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
   String timeLeft = '00:00';
   late Timer _timer;
+  @override
   initState() {
     super.initState();
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         timeLeft = _calculateTimeLeft();
       });
@@ -73,14 +74,14 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
         ? Row(
             children: [
               Padding(
-                padding: EdgeInsets.only(bottom: 5.0),
+                padding: const EdgeInsets.only(bottom: 5.0),
                 child: Icon(
                   Icons.watch_later,
                   color: theme.primaryColor,
                   size: 15.0,
                 ),
               ),
-              SizedBox(width: 5.0),
+              const SizedBox(width: 5.0),
               Text(
                 timeLeft,
                 style: TextStyle(
@@ -88,7 +89,7 @@ class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {
                     fontSize: screenSize.width * 0.03,
                     color: theme.primaryColor),
               ),
-              SizedBox(width: 5.0),
+              const SizedBox(width: 5.0),
               Text(
                 'Time left to order',
                 style: TextStyle(

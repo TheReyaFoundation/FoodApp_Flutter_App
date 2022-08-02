@@ -20,7 +20,7 @@ class SelectRoleScreen extends StatelessWidget {
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
-            child: Container(
+            child: SizedBox(
               width: screenSize.width,
               child: Stack(
                 alignment: Alignment.center,
@@ -35,7 +35,7 @@ class SelectRoleScreen extends StatelessWidget {
                       width: screenSize.width,
                     ),
                   ),
-                  Positioned(
+                  const Positioned(
                     right: 20.0,
                     top: 30.0,
                     child: LanguageDropdown(dropdownColor: null,),
@@ -51,7 +51,7 @@ class SelectRoleScreen extends StatelessWidget {
                             !.copyWith(color: Colors.white),
                       ).tr(),
                       SizedBox(height: screenSize.height * 0.025),
-                      Container(
+                      SizedBox(
                         width: screenSize.width * 0.8,
                         child: Card(
                           elevation: 2,

@@ -23,7 +23,7 @@ class SmallChip extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(top: 2.0),
           child: Text(
-            label ?? '',
+            label,
             style: TextStyle(
                 fontSize: screenSize.width * 0.02, color: Colors.white),
           ),

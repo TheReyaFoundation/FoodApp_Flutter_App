@@ -1,7 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../models/dashboard_model.dart';
@@ -25,9 +23,7 @@ class ChefLocalDashboardPage extends StatelessWidget {
     final theme = Theme.of(context);
     final Map<String, dynamic> userDataMap = context.watch<ChefDataProvider>().chefData;
     late User userData;
-    if (userDataMap != null) {
-      userData = User.fromJson(userDataMap);
-    }
+    userData = User.fromJson(userDataMap);
     // print("userdata===============${userData.fullName}");
     // print("userdata===============${userData.address}");
     // print("userdata===============${userData.street}");
@@ -45,7 +41,7 @@ class ChefLocalDashboardPage extends StatelessWidget {
             return Container(
               child: Column(
                 children: [
-                  SizedBox(height: 5.0),
+                  const SizedBox(height: 5.0),
                   //today's details
                   FutureBuilder(
                     future: Dashboard()
@@ -58,13 +54,13 @@ class ChefLocalDashboardPage extends StatelessWidget {
                           earning: allData.totalEarningOfProvider.toString(),
                         );
                       } else {
-                        return Center(
+                        return const Center(
                           child: CircularProgressIndicator(),
                         );
                       }
                     },
                   ),
-                  SizedBox(height: 5.0),
+                  const SizedBox(height: 5.0),
                   if (userData != null)
                     Align(
                       alignment: Alignment.centerRight,
@@ -88,15 +84,15 @@ class ChefLocalDashboardPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                  SizedBox(height: 5.0),
+                  const SizedBox(height: 5.0),
                   //today's details
                   DailyOrderEarningCard(
                     orders: data.totalProviderOrdersCount.toString(),
                     earning: data.totalEarningOfProvider.toString(),
                   ),
-                  SizedBox(height: 10.0),
+                  const SizedBox(height: 10.0),
                   //monthly earning
-                  Padding(
+                  const Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: 20.0,
                       vertical: 15.0,
@@ -107,17 +103,17 @@ class ChefLocalDashboardPage extends StatelessWidget {
                     ),
                   ),
                   //button
-                  SizedBox(height: 30.0),
+                  const SizedBox(height: 30.0),
                   // LargeIconButton(
                   //     text: 'EXPORT', icon: Icons.forward, onPressed: () {}),
-                  SizedBox(height: 50.0)
+                  const SizedBox(height: 50.0)
                 ],
               ),
             );
           } else {
             return Center(
               child: Column(
-                children: [
+                children: const [
                   SizedBox(height: 50.0),
                   CircularProgressIndicator(),
                 ],

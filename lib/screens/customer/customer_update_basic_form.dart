@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../components/large_button.dart';
@@ -10,7 +10,7 @@ import '../../utilities/input_decoration_style.dart';
 
 
 class CustomerUpdateBasicForm extends StatefulWidget {
-  CustomerUpdateBasicForm({
+  const CustomerUpdateBasicForm({
     required this.userData,
   });
 
@@ -128,14 +128,14 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text("Edit Profile"),
+        title: const Text("Edit Profile"),
         centerTitle: true,
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
         child: SingleChildScrollView(
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
             width: double.infinity,
             child: Form(
               key: _basicFormKey,
@@ -143,13 +143,13 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
                 children: [
                   // full name
                   buildNameInput(theme),
-                  SizedBox(height: 25.0),
+                  const SizedBox(height: 25.0),
                   buildPhoneInput(theme),
-                  SizedBox(height: 25.0),
+                  const SizedBox(height: 25.0),
                   buildEmailInput(theme),
-                  SizedBox(height: 30.0),
+                  const SizedBox(height: 30.0),
                   buildSubmitButton(),
-                  SizedBox(height: 20.0),
+                  const SizedBox(height: 20.0),
                 ],
               ),
             ),

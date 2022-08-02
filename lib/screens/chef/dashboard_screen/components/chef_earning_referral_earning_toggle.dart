@@ -6,7 +6,7 @@ import '../../../../utilities/constants.dart';
 enum Earning { chef, referral }
 
 class ChefEarningReferralEarningToggle extends StatefulWidget {
-  ChefEarningReferralEarningToggle(
+  const ChefEarningReferralEarningToggle(
       {required this.pageOne, required this.pageTwo, this.bgColor});
   final Widget pageOne;
   final Widget pageTwo;
@@ -18,7 +18,7 @@ class ChefEarningReferralEarningToggle extends StatefulWidget {
 
 class _LocalGlobalTogglePageState
     extends State<ChefEarningReferralEarningToggle> {
-  PageController _areaPageController = PageController();
+  final PageController _areaPageController = PageController();
   var _selectedPage = Earning.chef;
 
   void _togglePage() {
@@ -26,12 +26,12 @@ class _LocalGlobalTogglePageState
       if (_selectedPage == Earning.chef) {
         _selectedPage = Earning.referral;
         _areaPageController.animateToPage(1,
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOutQuint);
       } else {
         _selectedPage = Earning.chef;
         _areaPageController.animateToPage(0,
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOutQuint);
       }
     });
@@ -56,15 +56,16 @@ class _LocalGlobalTogglePageState
         builder: (context, constraints) {
           return Column(
             children: [
-              SizedBox(height: 15.0),
-              Container(
+              const SizedBox(height: 15.0),
+              SizedBox(
                 width: constraints.maxWidth > 700.0 ? 400.0 : null,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Stack(
                     children: [
                       InkWell(
                         onTap: _togglePage,
+                        borderRadius: BorderRadius.circular(20.0),
                         child: Container(
                           width: double.infinity,
                           height: 40.0,
@@ -94,10 +95,9 @@ class _LocalGlobalTogglePageState
                             ],
                           ),
                         ),
-                        borderRadius: BorderRadius.circular(20.0),
                       ),
                       AnimatedAlign(
-                        duration: Duration(milliseconds: 200),
+                        duration: const Duration(milliseconds: 200),
                         alignment: _selectedPage == Earning.chef
                             ? Alignment.centerLeft
                             : Alignment.centerRight,
@@ -123,7 +123,7 @@ class _LocalGlobalTogglePageState
                   ),
                 ),
               ),
-              SizedBox(height: 10.0),
+              const SizedBox(height: 10.0),
               Container(
                 child: Expanded(
                   child: PageView(

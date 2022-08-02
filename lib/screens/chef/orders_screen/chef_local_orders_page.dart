@@ -28,27 +28,24 @@ class ChefLocalOrdersPage extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: 10.0),
-            dishList.length > 0
+            const SizedBox(height: 10.0),
+            dishList.isNotEmpty
                 ? Column(
                     children: List.generate(dishList.length, (index) {
                       if (dishList[index].servingArea == 'local') {
                         return MenuItemDetails(
                           dish: dishList[index],
                           title: dishList[index].productName.camelCase(),
-                          totalQty: '${dishList[index].servingCount} ' +
-                              'Servings'.tr(),
+                          totalQty: '${dishList[index].servingCount} ${'Servings'.tr()}',
                           orderPlaced:
-                              '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} ' +
-                                  'Servings'.tr(),
+                              '${dishList[index].totalQuantitySold}/${dishList[index].servingCount} ${'Servings'.tr()}',
                           pickedUp:
-                              '${dishList[index].pickedQuantity}/${dishList[index].totalQuantitySold} ' +
-                                  'Items'.tr(),
+                              '${dishList[index].pickedQuantity}/${dishList[index].totalQuantitySold} ${'Items'.tr()}',
                           orderCloseTime:
                               '${dishList[index].orderCloseDateTime}',
                         );
                       } else {
-                        return SizedBox();
+                        return const SizedBox();
                       }
                     }),
                   )
@@ -70,7 +67,7 @@ class ChefLocalOrdersPage extends StatelessWidget {
                       ),
                     ),
                   ),
-            SizedBox(
+            const SizedBox(
               height: 300.0,
             )
           ],

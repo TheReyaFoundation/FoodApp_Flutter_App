@@ -10,7 +10,7 @@ import 'network_helper.dart';
 class Payment {
   Future<Map?> generateOrderId(double gst, String currency, Map customerData,
       Map deliveryAddressData) async {
-    String url = kApiBaseUrl + '/order/';
+    String url = '$kApiBaseUrl/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Map cart = jsonDecode(prefs.getString('cart')??'');
@@ -68,7 +68,7 @@ class Payment {
 
   Future<Map?> generateCODOrder(double gst, String currency, Map customerData,
       Map deliveryAddressData) async {
-    String url = kApiBaseUrl + '/order/';
+    String url = '$kApiBaseUrl/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     Map cart = jsonDecode(prefs.getString('cart')??'');
@@ -154,7 +154,7 @@ class Payment {
         };
       }
     });
-    String url = kApiBaseUrl + '/capturePayment/';
+    String url = '$kApiBaseUrl/capturePayment/';
     Map postBody = {
       'userId': prefs.getString('customerId'),
       'razorpay_payment_id': paymentId,

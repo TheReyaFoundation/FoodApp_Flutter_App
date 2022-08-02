@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
 import '../../../../models/user_model.dart';
@@ -17,6 +16,7 @@ class ConfirmAddressDialogue extends StatefulWidget {
 
 class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
   late String _address;
+  @override
   initState() {
     super.initState();
     _address = widget.addressData.address;
@@ -25,7 +25,7 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text('Confirm Address').tr(),
+      title: const Text('Confirm Address').tr(),
       content: SingleChildScrollView(
         child: Column(
           children: [
@@ -48,14 +48,14 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('Cancel').tr(),
+          child: const Text('Cancel').tr(),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
-        if (_address != null && _address.length > 20)
+        if (_address.length > 20)
           TextButton(
-            child: Text('Confirm').tr(),
+            child: const Text('Confirm').tr(),
             onPressed: () async {
               Navigator.of(context).pop();
               widget.onUpdated!(true, _address);

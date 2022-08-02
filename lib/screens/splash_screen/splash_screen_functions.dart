@@ -7,12 +7,12 @@ import '../select_role_screen/select_role_screen.dart';
 void loadNextScreen(context) async {
   bool hasOnBoardingSeen = await _hasSeenOnBoarding();
   if (!hasOnBoardingSeen) {
-    Future.delayed(Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushNamedAndRemoveUntil(
           context, OnBoarding.id, (route) => false);
     });
   } else {
-    Future.delayed(Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushNamedAndRemoveUntil(
           context, SelectRoleScreen.id, (route) => false);
     });

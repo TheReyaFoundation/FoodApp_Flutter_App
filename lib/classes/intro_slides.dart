@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class IntroSlide extends StatelessWidget {
-  IntroSlide({required this.title, required this.imagePath, required this.description});
+  const IntroSlide({required this.title, required this.imagePath, required this.description});
   final String imagePath;
   final String title;
   final String description;
@@ -15,7 +15,7 @@ class IntroSlide extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
+          SizedBox(
             width: double.infinity,
             child: Image.asset(
               imagePath,
@@ -23,7 +23,7 @@ class IntroSlide extends StatelessWidget {
               height: pHeight * 0.55,
             ),
           ),
-          SizedBox(height: 40.0),
+          const SizedBox(height: 40.0),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: Text(
@@ -33,7 +33,7 @@ class IntroSlide extends StatelessWidget {
                   theme.textTheme.headline2!.copyWith(color: kChefPrimaryColor),
             ),
           ),
-          SizedBox(height: 10.0),
+          const SizedBox(height: 10.0),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Text(

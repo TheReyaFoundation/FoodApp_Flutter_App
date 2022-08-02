@@ -2,10 +2,9 @@ import 'dart:async';
 
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:toast/toast.dart';
@@ -104,22 +103,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = false;
     });
-    String customerPhone = await PreferenceUtils.getString('customerPhone')??'';
-    String customerEmail = await PreferenceUtils.getString('customerEmail')??'';
+    String customerPhone = PreferenceUtils.getString('customerPhone')??'';
+    String customerEmail = PreferenceUtils.getString('customerEmail')??'';
     var options = {
       'key': razorPayLiveKey,
       'order_id': (createOrder as Map)['orderDetails']['razorpayOrderId'],
       'currency': currency,
       'prefill': {
-        'contact': customerPhone ?? '',
+        'contact': customerPhone,
         'email': customerEmail,
       },
       "theme": {"color": "#fe772c"}
     };
     try {
-      if (createOrder != null) {
-        _razorpay.open(options);
-      }
+      _razorpay.open(options);
     } catch (e) {
       // print(e);
     }
@@ -139,23 +136,23 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Are you sure?'),
+          title: const Text('Are you sure?'),
           content: SingleChildScrollView(
             child: ListBody(
-              children: <Widget>[
+              children: const <Widget>[
                 Text('Please confirm to place cash on delivery order'),
               ],
             ),
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text('Place Order'),
+              child: const Text('Place Order'),
               onPressed: () {
                 Navigator.of(context).pop();
                 _cashOnDelivery(
@@ -205,10 +202,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         return ChangeNotifierProvider(
           create: (screenContext) => CartData(),
           child: AlertDialog(
-            title: Text('Are you sure?').tr(),
+            title: const Text('Are you sure?').tr(),
             content: SingleChildScrollView(
               child: ListBody(
-                children: <Widget>[
+                children: const <Widget>[
                   Text(
                       'If confirmed all the dishes in the cart will be removed.'),
                 ],
@@ -216,13 +213,13 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
             ),
             actions: <Widget>[
               TextButton(
-                child: Text('Cancel').tr(),
+                child: const Text('Cancel').tr(),
                 onPressed: () {
                   Navigator.of(screenContext).pop();
                 },
               ),
               TextButton(
-                child: Text('Confirm').tr(),
+                child: const Text('Confirm').tr(),
                 onPressed: () {
                   context.read<CartData>().resetCart();
                   Navigator.of(screenContext).pop();
@@ -261,14 +258,14 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       setState(() {
         _loading = true;
       });
-      bool _isValidate = true;
+      bool isValidate = true;
       for (var item in cartItem) {
         DishModel? liveDish =
             await Dish().getDish(item['dish']['productOfferingId']);
         int remainingDish = (liveDish?.servingCount as int) - (liveDish?.totalQuantitySold as int);
         if ((liveDish?.totalQuantitySold >= liveDish?.servingCount) ||
             (item['count'] > remainingDish)) {
-          _isValidate = false;
+          isValidate = false;
           context.read<CartData>().removeSingleDishData(liveDish!);
         }
       }
@@ -276,7 +273,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         _loading = false;
       });
       _refreshCustomerHome();
-      return _isValidate;
+      return isValidate;
     } else {
       return true;
     }
@@ -285,7 +282,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   //this returns expired and sold items
   List<DishModel> expiredOrSoldItems(List cartData) {
     List<DishModel> expiredOrSoldItemsList = [];
-    if (cartData.length > 0) {
+    if (cartData.isNotEmpty) {
       for (var item in cartData) {
         DishModel dish = DishModel.fromJson(item['dish']);
         bool isSold = _isSold(dish);
@@ -323,7 +320,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('OK'),
+              child: const Text('OK'),
               onPressed: () {
                 setState(() {});
                 Navigator.pop(context);
@@ -367,7 +364,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //add delivery address
   void _addDeliveryAddress(BuildContext context, Map<String, dynamic> customerData) async {
-    String customerId = await PreferenceUtils.getString('customerId')??'';
+    String customerId = PreferenceUtils.getString('customerId')??'';
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -444,7 +441,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Select an address').tr(),
+          title: const Text('Select an address').tr(),
           content: SingleChildScrollView(
             child: ListBody(
                 children: List.generate(
@@ -467,14 +464,14 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                       style: theme.textTheme.headline3,
                     ),
                   ),
-                  Divider()
+                  const Divider()
                 ],
               );
             })),
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Close').tr(),
+              child: const Text('Close').tr(),
               onPressed: () {
                 Navigator.of(context).pop();
               },
@@ -491,7 +488,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       deliveryNotAvailableForDishes = <String>[];
     });
-    final Distance distance = new Distance();
+    const Distance distance = Distance();
     Map userAddressData = cartData.deliveryAddressData;
     //if no address selected then do nothing
     if (userAddressData == null) {
@@ -507,7 +504,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         double dishLat = double.parse(dish.pickupLocation.lat);
         double dishLong = double.parse(dish.pickupLocation.long);
         final double km = distance.as(LengthUnit.Kilometer,
-            new LatLng(userLat, userLong), new LatLng(dishLat, dishLong));
+            LatLng(userLat, userLong), LatLng(dishLat, dishLong));
         if (km.round() > int.parse(dish.deliveryDistance!)) {
           if (!deliveryNotAvailableForDishes.contains(dish.productOfferingId)) {
             setState(() {
@@ -542,14 +539,14 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     final double gst = context.watch<GstAndCommissionProvider>().gst;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Cart').tr(),
+        title: const Text('Cart').tr(),
         actions: [
-          if (cart.length > 0)
+          if (cart.isNotEmpty)
             IconButton(
               onPressed: () {
                 _clearCart(context);
               },
-              icon: Icon(Icons.delete_forever),
+              icon: const Icon(Icons.delete_forever),
             )
         ],
       ),
@@ -561,40 +558,41 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                   children: [
                     Container(
                       child: Consumer<CartData>(
-                        builder: (context, _cartData, child) {
+                        builder: (context, cartData, child) {
                           var cart = [];
-                          if (_cartData == null) {
+                          if (cartData == null) {
                             cart = [];
                           } else {
-                            cart = _cartData.savedCart.values.toList();
-                            if (cart.length > 0) {
-                              _cartData.setCurrency(
+                            cart = cartData.savedCart.values.toList();
+                            if (cart.isNotEmpty) {
+                              cartData.setCurrency(
                                   currency: cart[0]['dish']['currency'],
                                   isListen: false);
                             }
                           }
 
-                          return cart.length > 0
+                          return cart.isNotEmpty
                               ? Container(
-                                  padding: EdgeInsets.symmetric(
+                                  padding: const EdgeInsets.symmetric(
                                       vertical: 20.0, horizontal: 20.0),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
                                       AnimatedSwitcher(
-                                        duration: Duration(milliseconds: 200),
+                                        duration: const Duration(milliseconds: 200),
                                         transitionBuilder: (Widget child,
                                             Animation<double> animation) {
                                           return ScaleTransition(
-                                              child: child, scale: animation);
+                                              scale: animation,
+                                              child: child);
                                         },
-                                        child: _cartData.isHomeDelivery
+                                        child: cartData.isHomeDelivery
                                             ? Column(
                                                 children: [
                                                   Container(
                                                     padding:
-                                                        EdgeInsets.all(15.0),
+                                                        const EdgeInsets.all(15.0),
                                                     decoration: BoxDecoration(
                                                         color:
                                                             Colors.grey.shade50,
@@ -615,7 +613,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                   .textTheme
                                                                   .bodyText1,
                                                             ).tr(),
-                                                            Spacer(),
+                                                            const Spacer(),
                                                             if (customerData[
                                                                     'deliveryAddresses'] !=
                                                                 null)
@@ -626,7 +624,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                       theme,
                                                                       customerData);
                                                                 },
-                                                                child: Text(
+                                                                child: const Text(
                                                                         'Change')
                                                                     .tr(),
                                                               ),
@@ -637,7 +635,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                     context,
                                                                     customerData);
                                                               },
-                                                              child: Text(
+                                                              child: const Text(
                                                                       'Add New')
                                                                   .tr(),
                                                             ),
@@ -649,9 +647,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                         'deliveryAddresses'] !=
                                                                     []
                                                             ? Text(
-                                                                _cartData.deliveryAddressData !=
+                                                                cartData.deliveryAddressData !=
                                                                         null
-                                                                    ? _cartData
+                                                                    ? cartData
                                                                             .deliveryAddressData[
                                                                         'address']
                                                                     : 'Please select a delivery address',
@@ -677,7 +675,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                               0.03),
                                                 ],
                                               )
-                                            : SizedBox(),
+                                            : const SizedBox(),
                                       ),
                                       Column(
                                         children: List.generate(
@@ -729,7 +727,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                           activeColor: theme
                                                               .primaryColor,
                                                           onChanged: (value) {
-                                                            _cartData
+                                                            cartData
                                                                 .toggleHomeDelivery(
                                                               dish,
                                                               value.toString(),
@@ -737,7 +735,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                             _selectDefaultDeliveryAddress(
                                                                 customerData);
                                                             _isHomeDeliveryAvailable(
-                                                              _cartData,
+                                                              cartData,
                                                               customerData,
                                                             );
                                                           },
@@ -761,7 +759,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                   kLightColor),
                                                     ).tr(),
                                                   ),
-                                                Padding(
+                                                const Padding(
                                                   padding: EdgeInsets.symmetric(
                                                       vertical: 5.0),
                                                   child: Divider(),
@@ -814,9 +812,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                       //   ),
                                       // ),
                                       // SizedBox(height: 30.0),
-                                      if (expiredOrSoldDishes.length > 0)
+                                      if (expiredOrSoldDishes.isNotEmpty)
                                         Container(
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 10.0, vertical: 10.0),
                                           color: Colors.red.shade50,
                                           child: Column(
@@ -831,20 +829,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 onPressed: () {
                                                   _clearExpiredOrSoldDishes(
                                                       expiredOrSoldDishes,
-                                                      _cartData);
+                                                      cartData);
                                                 },
-                                                child: Text('Clear'),
+                                                child: const Text('Clear'),
                                               )
                                             ],
                                           ),
                                         ),
-                                      SizedBox(height: 10.0),
-                                      _cartData.currency != null && gst != null
+                                      const SizedBox(height: 10.0),
+                                      cartData.currency != null
                                           ? Column(
                                               children: [
                                                 Row(
                                                   children: [
-                                                    Spacer(),
+                                                    const Spacer(),
                                                     Text(
                                                       'Cart Value:',
                                                       style: theme
@@ -853,19 +851,19 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                               color:
                                                                   kLightColor),
                                                     ).tr(),
-                                                    SizedBox(width: 20.0),
+                                                    const SizedBox(width: 20.0),
                                                     Text(
-                                                      '${_cartData.currency} ${(_cartData.totalSavedCartValue - _cartData.deliveryCharge).toStringAsFixed(2)}',
+                                                      '${cartData.currency} ${(cartData.totalSavedCartValue - cartData.deliveryCharge).toStringAsFixed(2)}',
                                                       style: theme
                                                           .textTheme.headline3,
                                                     )
                                                   ],
                                                 ),
-                                                if (_cartData.deliveryCharge >
+                                                if (cartData.deliveryCharge >
                                                     0)
                                                   Row(
                                                     children: [
-                                                      Spacer(),
+                                                      const Spacer(),
                                                       Text(
                                                         'Delivery Charge:',
                                                         style: theme
@@ -874,9 +872,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                 color:
                                                                     kLightColor),
                                                       ).tr(),
-                                                      SizedBox(width: 20.0),
+                                                      const SizedBox(width: 20.0),
                                                       Text(
-                                                        '${_cartData.currency} ${_cartData.deliveryCharge.toStringAsFixed(2)}',
+                                                        '${cartData.currency} ${cartData.deliveryCharge.toStringAsFixed(2)}',
                                                         style: theme.textTheme
                                                             .headline3,
                                                       )
@@ -885,38 +883,35 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                 if (gst != null)
                                                   Row(
                                                     children: [
-                                                      Spacer(),
+                                                      const Spacer(),
                                                       Text(
-                                                        'GST (${gst ?? ''}%):',
+                                                        'GST ($gst%):',
                                                         style: theme
                                                             .textTheme.headline3!
                                                             .copyWith(
                                                                 color:
                                                                     kLightColor),
                                                       ),
-                                                      SizedBox(width: 20.0),
+                                                      const SizedBox(width: 20.0),
                                                       Text(
-                                                        '${_cartData.currency} ${((_cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}' ??
-                                                            '',
+                                                        '${cartData.currency} ${((cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}',
                                                         style: theme.textTheme
                                                             .headline3,
                                                       )
                                                     ],
                                                   ),
-                                                if (gst != null &&
-                                                    _cartData != null)
+                                                if (cartData != null)
                                                   Row(
                                                     children: [
-                                                      Spacer(),
+                                                      const Spacer(),
                                                       Text(
                                                         'Total Amount:',
                                                         style: theme.textTheme
                                                             .bodyText1,
                                                       ).tr(),
-                                                      SizedBox(width: 20.0),
+                                                      const SizedBox(width: 20.0),
                                                       Text(
-                                                        '${_cartData.currency} ${(((_cartData.totalSavedCartValue * gst) / 100) + _cartData.totalSavedCartValue).toStringAsFixed(2)}' ??
-                                                            '',
+                                                        '${cartData.currency} ${(((cartData.totalSavedCartValue * gst) / 100) + cartData.totalSavedCartValue).toStringAsFixed(2)}',
                                                         style: theme.textTheme
                                                             .headline3,
                                                       )
@@ -924,10 +919,10 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   ),
                                               ],
                                             )
-                                          : Center(
+                                          : const Center(
                                               child:
                                                   CircularProgressIndicator()),
-                                      SizedBox(height: 30.0),
+                                      const SizedBox(height: 30.0),
                                       if (gst != null)
                                         Center(
                                           child: LargeButton(
@@ -937,9 +932,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                               List<DishModel>
                                                   expiredAndSoldList =
                                                   expiredOrSoldItems(cart);
-                                              if (_cartData.currency != null) {
-                                                if (expiredAndSoldList.length >
-                                                    0) {
+                                              if (cartData.currency != null) {
+                                                if (expiredAndSoldList.isNotEmpty) {
                                                   _showWarningAlert(
                                                       title:
                                                           "One or more items in the cart is no longer available",
@@ -951,9 +945,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   if (isValidate &&
                                                       !notAvailableToAddress) {
                                                     _initiatePayment(
-                                                        _cartData.currency,
+                                                        cartData.currency,
                                                         customerData,
-                                                        _cartData
+                                                        cartData
                                                             .deliveryAddressData);
                                                   } else if (notAvailableToAddress) {
                                                     _showWarningAlert(
@@ -978,17 +972,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             },
                                           ),
                                         ),
-                                      SizedBox(height: 20.0),
+                                      const SizedBox(height: 20.0),
                                       if (gst != null)
                                         Center(
                                           child: LargeButton(
                                             text: 'CASH ON DELIVERY'.tr(),
                                             color: theme.primaryColor,
                                             onPressed: () async {
-                                              if (_cartData.currency != null) {
-                                                if (expiredOrSoldItems(cart)
-                                                        .length >
-                                                    0) {
+                                              if (cartData.currency != null) {
+                                                if (expiredOrSoldItems(cart).isNotEmpty) {
                                                   _showWarningAlert(
                                                       title:
                                                           "One or more items in the cart is no longer available",
@@ -1001,9 +993,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       !notAvailableToAddress) {
                                                     _confirmCOD(
                                                         context,
-                                                        _cartData,
+                                                        cartData,
                                                         customerData,
-                                                        _cartData
+                                                        cartData
                                                             .deliveryAddressData);
                                                   } else if (notAvailableToAddress) {
                                                     _showWarningAlert(
@@ -1038,17 +1030,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                     padding: const EdgeInsets.only(top: 50.0),
                                     child: Column(
                                       children: [
-                                        Container(
+                                        SizedBox(
                                           width: screenSize.width * 0.7,
                                           child: Image.asset(
                                               'assets/images/empty_cart.png'),
                                         ),
-                                        SizedBox(height: 20.0),
-                                        Text(
+                                        const SizedBox(height: 20.0),
+                                        const Text(
                                           'Your cart is empty',
                                           style: TextStyle(fontSize: 20.0),
                                         ).tr(),
-                                        SizedBox(height: 20.0),
+                                        const SizedBox(height: 20.0),
                                       ],
                                     ),
                                   ),
@@ -1060,7 +1052,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                 ),
               ),
             )
-          : Center(
+          : const Center(
               child: CircularProgressIndicator(),
             ),
     );
@@ -1074,10 +1066,10 @@ class ClearCartAlert extends StatelessWidget {
         create: (context) => CartData(),
         builder: (context, _) {
           return AlertDialog(
-            title: Text('Are you sure?'),
+            title: const Text('Are you sure?'),
             content: SingleChildScrollView(
               child: ListBody(
-                children: <Widget>[
+                children: const <Widget>[
                   Text(
                       'If confirmed all the data in the cart will be removed.'),
                 ],
@@ -1085,13 +1077,13 @@ class ClearCartAlert extends StatelessWidget {
             ),
             actions: <Widget>[
               TextButton(
-                child: Text('Cancel'),
+                child: const Text('Cancel'),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
-                child: Text('Confirm'),
+                child: const Text('Confirm'),
                 onPressed: () {
                   context.read<CartData>().resetCart();
                   Navigator.of(context).pop();

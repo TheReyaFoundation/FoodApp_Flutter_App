@@ -1,19 +1,17 @@
-import 'package:flutter/animation.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../utilities/constants.dart';
 import '../utilities/intro_slides.dart';
 
 class OnBoardingHelp extends StatefulWidget {
-  OnBoardingHelp({this.role});
+  const OnBoardingHelp({this.role});
   final String? role;
   @override
   _OnBoardingHelpState createState() => _OnBoardingHelpState();
 }
 
 class _OnBoardingHelpState extends State<OnBoardingHelp> {
-  PageController _controller = PageController();
+  final PageController _controller = PageController();
   int _currentPage = 0;
 
   @override

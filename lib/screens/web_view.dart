@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -29,7 +29,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: WebView(
-            initialUrl: '${widget.url}',
+            initialUrl: widget.url,
 
             navigationDelegate: (NavigationRequest request)
             {
@@ -42,10 +42,10 @@ class _WebViewScreenState extends State<WebViewScreen> {
                   try {
                     // print("==============try");
                     // launch("market://details?id=" + "com.fac1world.foodapp");
-                    launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
-                  } on PlatformException catch(e) {
+                    launch("https://play.google.com/store/apps/details?id=" "com.fac1world.foodapp");
+                  } on PlatformException {
                     // print("==============onplatformException");
-                    launch("https://play.google.com/store/apps/details?id=" + "com.fac1world.foodapp");
+                    launch("https://play.google.com/store/apps/details?id=" "com.fac1world.foodapp");
                   }
                   // finally {
                   //   print("==================finally");

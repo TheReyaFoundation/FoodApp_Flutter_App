@@ -1,10 +1,9 @@
 import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:location/location.dart' as gps;
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../../components/large_button.dart';
@@ -21,7 +20,7 @@ import '../../../utilities/shared_pref/shared_pref_util.dart';
 import '../chef_main_screen.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
-  ChefJoinAddressForm(
+  const ChefJoinAddressForm(
       {required this.tabController,
       required this.phoneNumber,
       this.isCustomer});
@@ -35,12 +34,12 @@ class ChefJoinAddressForm extends StatefulWidget {
 }
 
 class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
-  gps.Location location = new gps.Location();
+  gps.Location location = gps.Location();
   final _addressFormKey = GlobalKey<FormState>();
-  var _stateInput = TextEditingController();
-  var _streetInput = TextEditingController();
-  var _pinInput = TextEditingController();
-  var _countryInput = TextEditingController();
+  final _stateInput = TextEditingController();
+  final _streetInput = TextEditingController();
+  final _pinInput = TextEditingController();
+  final _countryInput = TextEditingController();
   bool isCompleted = false;
   String _address = '';
   String _country = '';
@@ -189,7 +188,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
           if(value.length == 6) {
             _fetchAddressWithPinCode();
             _pinCode = value;
-          }else if(value.length == 0){
+          }else if(value.isEmpty){
             _stateInput.text = "";
             _countryInput.text = "";
           }
@@ -286,7 +285,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     if (chefRegister == true) {
       //get user data
       UserModel? userData =
-          await UserData().getChefData(phoneNumber: '${widget.phoneNumber}');
+          await UserData().getChefData(phoneNumber: widget.phoneNumber);
       PreferenceUtils.setString('userPhone', userData!.user.phoneNumber);
       PreferenceUtils.setString('userId', userData.user.userId);
       PreferenceUtils.setString('userEmail', userData.user.email);
@@ -311,7 +310,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     });
     //get user data
     Map userData =
-        await UserData().getCustomerData(phoneNumber: '${widget.phoneNumber}');
+        await UserData().getCustomerData(phoneNumber: widget.phoneNumber);
     String customerId = userData['User']['userId'];
     String customerPhone = userData['User']['phoneNumber'];
     String customerEmail = userData['User']['email'];

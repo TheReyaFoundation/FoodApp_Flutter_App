@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
 
@@ -10,7 +9,7 @@ import '../../../../services/dashboard.dart';
 import '../../../../utilities/constants.dart';
 
 class MonthlyEarningCard extends StatefulWidget {
-  MonthlyEarningCard({
+  const MonthlyEarningCard({
     required this.totalOrders,
     required this.totalEarning,
   });
@@ -46,27 +45,27 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4.0),
+          padding: const EdgeInsets.symmetric(horizontal: 4.0),
           child: Row(
             children: [
               Text('MONTHLY',
                       style: theme.textTheme.bodyText1!
                           .copyWith(color: kLightColor))
                   .tr(),
-              Spacer(),
+              const Spacer(),
               Icon(
                 Icons.calendar_today,
                 color: theme.primaryColor,
               ),
-              SizedBox(width: 5.0),
+              const SizedBox(width: 5.0),
               InkWell(
                 onTap: () {
                   showMonthPicker(
                     context: context,
                     firstDate: DateTime(DateTime.now().year - 1, 5),
                     lastDate: DateTime.now(),
-                    initialDate: selectedDate ?? DateTime.now(),
-                    locale: Locale("en"),
+                    initialDate: selectedDate,
+                    locale: const Locale("en"),
                   ).then((date) {
                     if (date != null) {
                       setState(() {
@@ -75,7 +74,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                       if (selectedDate.month != dateToday.month) {
                         setState(() {
                           endDate = selectedDate
-                              .add(Duration(days: 30))
+                              .add(const Duration(days: 30))
                               .toIso8601String()
                               .substring(0, 10);
                         });
@@ -93,12 +92,8 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                 },
                 child: Text(
                   selectedDate != null
-                      ? DateFormat('MMM').format(selectedDate) +
-                          ' ' +
-                          selectedDate.year.toString()
-                      : DateFormat('MMM').format(DateTime.now()) +
-                          ' ' +
-                          currentYear,
+                      ? '${DateFormat('MMM').format(selectedDate)} ${selectedDate.year}'
+                      : '${DateFormat('MMM').format(DateTime.now())} $currentYear',
                   style: theme.textTheme.headline3!.copyWith(
                       color: theme.primaryColor, fontWeight: FontWeight.w400),
                 ),
@@ -106,14 +101,14 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
             ],
           ),
         ),
-        SizedBox(height: 10.0),
-        Container(
+        const SizedBox(height: 10.0),
+        SizedBox(
           width: double.infinity,
           child: Card(
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.0)),
             child: Padding(
-              padding: EdgeInsets.all(20.0),
+              padding: const EdgeInsets.all(20.0),
               child: FutureBuilder(
                 future: Dashboard().getDashboardDataByRange(
                     selectedDate != null
@@ -139,7 +134,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                             ),
                           ],
                         ),
-                        SizedBox(height: 20.0),
+                        const SizedBox(height: 20.0),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -156,7 +151,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                       ],
                     );
                   } else {
-                    return Center(
+                    return const Center(
                       child: CircularProgressIndicator(),
                     );
                   }

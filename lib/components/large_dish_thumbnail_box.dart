@@ -81,7 +81,7 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
     final Size screenSize = MediaQuery.of(context).size;
     return Stack(
       children: [
-        Container(
+        SizedBox(
           width: screenSize.width * 0.2,
           height: screenSize.width * 0.18,
           child: ClipRRect(
@@ -90,7 +90,7 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
                 ? FadeInImage(
                     fit: BoxFit.cover,
                     placeholder:
-                        AssetImage('assets/images/no-dish-image-customer.png'),
+                        const AssetImage('assets/images/no-dish-image-customer.png'),
                     image: MemoryImage(_image),
                   )
                 : Image.asset('assets/images/no-dish-image-customer.png',

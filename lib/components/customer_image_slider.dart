@@ -1,12 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
-
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import '../services/provide_image.dart';
 import '../utilities/constants.dart';
 
 class CustomerImageSlider extends StatefulWidget {
-  CustomerImageSlider({required this.images});
+  const CustomerImageSlider({required this.images});
   final List<String> images;
 
   @override
@@ -17,28 +16,25 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
   List<String> _images = [];
   bool _loading = false;
 
+  @override
   initState() {
     super.initState();
     _getImageUrl();
   }
 
-  PageController _sliderController = PageController();
+  final PageController _sliderController = PageController();
   int _currentPage = 0;
 
   void _getImageUrl() async {
     setState(() {
       _loading = true;
     });
-    if (widget.images != null) {
-      ProvideImage provideImage = ProvideImage();
-      List<String> urls = await provideImage.getImageUrlList(widget.images);
-      if (urls != null) {
-        setState(() {
-          _images = urls;
-          _loading = false;
-        });
-      }
-    }
+    ProvideImage provideImage = ProvideImage();
+    List<String> urls = await provideImage.getImageUrlList(widget.images);
+    setState(() {
+      _images = urls;
+      _loading = false;
+    });
     setState(() {
       _loading = false;
     });
@@ -57,9 +53,9 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
       inAsyncCall: _loading,
       child: Stack(
         children: [
-          Container(
+          SizedBox(
             height: double.infinity,
-            child: _images.length > 0
+            child: _images.isNotEmpty
                 ? PageView.builder(
                     onPageChanged: (index) {
                       setState(() {
@@ -75,13 +71,13 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                           useOldImageOnUrlChange: false,
                           fit: BoxFit.cover,
                           placeholder: (context, url) =>
-                              CircularProgressIndicator(),
+                              const CircularProgressIndicator(),
                           errorWidget: (context, url, error) =>
-                              Icon(Icons.error),
+                              const Icon(Icons.error),
                         ),
                       );
                     })
-                : Container(
+                : SizedBox(
                     width: double.infinity,
                     child: Image.asset(
                       'assets/images/no-dish-image-customer.png',
@@ -96,7 +92,7 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                 ? Row(
                     children: List.generate(_images.length, (index) {
                       return Container(
-                        margin: EdgeInsets.all(2.0),
+                        margin: const EdgeInsets.all(2.0),
                         width: 10.0,
                         height: 10.0,
                         decoration: BoxDecoration(

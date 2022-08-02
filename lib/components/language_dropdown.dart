@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class LanguageDropdown extends StatefulWidget {
-  LanguageDropdown({this.textColor, this.dropdownColor});
+  const LanguageDropdown({this.textColor, this.dropdownColor});
 
   final Color? textColor;
   final Color? dropdownColor;
@@ -26,21 +26,21 @@ class _LanguageDropdownState extends State<LanguageDropdown> {
   void changeLanguage(BuildContext context, String value) {
     // print(value);
     if (value == 'English') {
-      context.locale = Locale('en', 'US');
+      context.locale = const Locale('en', 'US');
     } else if (value == "हिंदी") {
-      context.locale = Locale('hi', 'IN');
+      context.locale = const Locale('hi', 'IN');
     } else if (value == "বাংলা") {
-      context.locale = Locale('bn', 'IN');
+      context.locale = const Locale('bn', 'IN');
     } else if (value == "ગુજરાતી") {
-      context.locale = Locale('gu', 'IN');
+      context.locale = const Locale('gu', 'IN');
     } else if (value == "ಕನ್ನಡ") {
-      context.locale = Locale('kn', 'IN');
+      context.locale = const Locale('kn', 'IN');
     } else if (value == "తెలుగు") {
-      context.locale = Locale('te', 'IN');
+      context.locale = const Locale('te', 'IN');
     } else if (value == "മലയാളം") {
-      context.locale = Locale('ml', 'IN');
+      context.locale = const Locale('ml', 'IN');
     } else if (value == "தமிழ்") {
-      context.locale = Locale('ta', 'IN');
+      context.locale = const Locale('ta', 'IN');
     }
   }
 
@@ -96,7 +96,7 @@ class _LanguageDropdownState extends State<LanguageDropdown> {
       value: selectedLanguage,
       iconEnabledColor: widget.textColor ?? Colors.white,
       dropdownColor: widget.dropdownColor ?? Colors.blueGrey,
-      underline: SizedBox(),
+      underline: const SizedBox(),
       items: List.generate(
         languages.length,
         (index) => DropdownMenuItem(

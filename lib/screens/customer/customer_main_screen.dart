@@ -31,6 +31,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
   var notificationToken = NotificationToken();
   int _selectedPage = 0;
 
+  @override
   initState() {
     super.initState();
     //fetch local cart
@@ -89,18 +90,18 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
           items: [
             BottomNavigationBarItem(
               label: 'Home'.tr(),
-              icon: Icon(Icons.home),
+              icon: const Icon(Icons.home),
             ),
             BottomNavigationBarItem(
               label: 'Kitchens'.tr(),
-              icon: Icon(Icons.restaurant),
+              icon: const Icon(Icons.restaurant),
             ),
             BottomNavigationBarItem(
               label: 'Cart'.tr(),
               icon: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Icon(Icons.shopping_cart),
+                  const Icon(Icons.shopping_cart),
                   if (cartItemCount > 0)
                     Positioned(
                       top: -5.0,
@@ -108,13 +109,13 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                       child: Container(
                         width: 15.0,
                         height: 15.0,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                             color: kCustomerPrimaryColor,
                             shape: BoxShape.circle),
                         child: Center(
                           child: Text(
                             cartItemCount.toString(),
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 8.0,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white),
@@ -128,11 +129,11 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
             ),
             BottomNavigationBarItem(
               label: 'Orders'.tr(),
-              icon: Icon(Icons.history),
+              icon: const Icon(Icons.history),
             ),
             BottomNavigationBarItem(
               label: 'More'.tr(),
-              icon: Icon(Icons.dehaze),
+              icon: const Icon(Icons.dehaze),
             )
           ],
           onTap: (index) {

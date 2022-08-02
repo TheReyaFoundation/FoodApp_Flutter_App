@@ -40,17 +40,17 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
       create: (_) => LibraryImageProvider(),
       child: Scaffold(
           appBar: AppBar(
-            title: Text('Image Library'),
+            title: const Text('Image Library'),
             actions: [
               IconButton(
                   onPressed: null,
                   icon: Text(selectedImages.length.toString())),
-              if (selectedImages.length > 0)
+              if (selectedImages.isNotEmpty)
                 IconButton(
                   onPressed: () {
                     Navigator.pop(context, selectedImages);
                   },
-                  icon: Icon(Icons.done),
+                  icon: const Icon(Icons.done),
                 )
             ],
           ),
@@ -61,13 +61,13 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 10.0),
                       child: Column(
                         children: [
-                          SizedBox(height: 20.0),
+                          const SizedBox(height: 20.0),
                           Row(
                             children: [
                               Expanded(
                                 child: TextField(
                                   controller: searchText,
-                                  decoration: InputDecoration(
+                                  decoration: const InputDecoration(
                                       filled: true,
                                       border: InputBorder.none,
                                       hintText: 'Search images'),
@@ -80,10 +80,10 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                                   },
                                 ),
                               ),
-                              SizedBox(width: 10.0),
+                              const SizedBox(width: 10.0),
                               IconButton(
-                                icon: Icon(Icons.search),
-                                color: Theme.of(context).accentColor,
+                                icon: const Icon(Icons.search),
+                                color: Theme.of(context).colorScheme.secondary,
                                 onPressed: () {
                                   var searchString = searchText.text != ''
                                       ? searchText.text
@@ -93,11 +93,11 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                               )
                             ],
                           ),
-                          SizedBox(height: 10.0),
-                          if (data.liabraryImages.length > 0)
+                          const SizedBox(height: 10.0),
+                          if (data.liabraryImages.isNotEmpty)
                             Expanded(
                               child: GridView.count(
-                                padding: EdgeInsets.symmetric(vertical: 10.0),
+                                padding: const EdgeInsets.symmetric(vertical: 10.0),
                                 crossAxisSpacing: 10,
                                 mainAxisSpacing: 10,
                                 crossAxisCount: 2,
@@ -114,9 +114,9 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                                       fit: BoxFit.cover,
                                       imageUrl: data.liabraryImages[index].url,
                                       placeholder: (context, url) =>
-                                          CircularProgressIndicator(),
+                                          const CircularProgressIndicator(),
                                       errorWidget: (context, url, error) =>
-                                          Icon(Icons.error),
+                                          const Icon(Icons.error),
                                       color: Colors.black.withOpacity(0.1),
                                       colorBlendMode:
                                           isExists(data.liabraryImages[index])
@@ -127,10 +127,10 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                                 }),
                               ),
                             ),
-                          if (data.liabraryImages.length < 1)
+                          if (data.liabraryImages.isEmpty)
                             Center(
                               child: Column(
-                                children: [
+                                children: const [
                                   SizedBox(height: 40.0),
                                   Text('No images found'),
                                 ],
@@ -139,7 +139,7 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                         ],
                       ),
                     )
-                  : Center(
+                  : const Center(
                       child: CircularProgressIndicator(),
                     );
             },

@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class ButtonListTile extends StatelessWidget {
-  ButtonListTile({this.onPressed, required this.icon, required this.text});
+  const ButtonListTile({required this.onPressed, required this.icon, required this.text});
 
-  final Function? onPressed;
+  final Function onPressed;
   final IconData icon;
   final String text;
 
@@ -13,9 +13,9 @@ class ButtonListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ListTile(
-      onTap: () => onPressed,
+      onTap: () => onPressed(),
       leading: Container(
-        padding: EdgeInsets.all(3.0),
+        padding: const EdgeInsets.all(3.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5.0),
           color: kUploadBackgroundColor,
@@ -26,7 +26,7 @@ class ButtonListTile extends StatelessWidget {
         ),
       ),
       title: Text(
-        text ?? '',
+        text,
         style: theme.textTheme.bodyText1,
       ),
     );

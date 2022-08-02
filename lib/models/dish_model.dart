@@ -82,7 +82,7 @@ class DishModel {
         dishSupplyCloseDateTime: json["dishSupplyCloseDateTime"] ?? '',
         userId: json["userId"] ?? '',
         dishWeight: json["dishWeight"] ?? '',
-        images: List<String>.from(json["images"].map((x) => x)) ?? [],
+        images: List<String>.from(json["images"].map((x) => x)),
         foodType: json["foodType"] ?? '',
         description: json["description"] ?? '',
         price: json["price"] ?? '',
@@ -146,8 +146,8 @@ class PickupLocation {
   String lat;
 
   factory PickupLocation.fromJson(Map<String, dynamic> json) => PickupLocation(
-        long: json["Long"].toString() ?? '',
-        lat: json["Lat"].toString() ?? '',
+        long: json["Long"].toString(),
+        lat: json["Lat"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

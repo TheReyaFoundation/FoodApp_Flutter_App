@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as latlng;
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stringr/stringr.dart';
@@ -37,7 +37,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   bool _loading = false;
   late User _userData;
   String? _profileImageUrl;
-  String _address = '';
+  final String _address = '';
 
   @override
   void initState() {
@@ -64,24 +64,22 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   }
 
   void _getImageUrl() async {
-    if (_userData != null) {
-      if (_userData.profileImage != '') {
-        // print(_userData.profileImage);
-        ProvideImage provideImage = ProvideImage();
-        String? url = await provideImage.getImageUrl(_userData.profileImage);
-        if (!_disposed) {
-          setState(() {
-            if(url != null) {
-              _profileImageUrl = url;
-            }
-          });
-        }
-      } else {
-        if (!_disposed) {
-          setState(() {
-            _profileImageUrl = null;
-          });
-        }
+    if (_userData.profileImage != '') {
+      // print(_userData.profileImage);
+      ProvideImage provideImage = ProvideImage();
+      String? url = await provideImage.getImageUrl(_userData.profileImage);
+      if (!_disposed) {
+        setState(() {
+          if(url != null) {
+            _profileImageUrl = url;
+          }
+        });
+      }
+    } else {
+      if (!_disposed) {
+        setState(() {
+          _profileImageUrl = null;
+        });
       }
     }
   }
@@ -98,7 +96,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   Future<bool> _addPickUpLocation(
       AddressResult addressData, String address) async {
     setState(() => _loading = true);
-    List<Address> addresses = _userData.addresses ?? [];
+    List<Address> addresses = _userData.addresses;
     String chefId = _userData.userId;
 
     if (addressData != null) {
@@ -243,7 +241,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                 child: SafeArea(
                   child: Row(
                     children: [
-                      Container(
+                      SizedBox(
                         width: 90,
                         height: 90,
                         child: CircleAvatar(
@@ -349,7 +347,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             style: theme.textTheme.bodyText1,
                           ),
                           const Spacer(),
-                          Container(
+                          SizedBox(
                             width: 30.0,
                             height: 30.0,
                             child: InkWell(
@@ -371,9 +369,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                                       pinColor: Colors.blue,
                                       confirmButtonTextColor: Colors.white,
                                     );
-                                if (result != null) {
-                                  _showAddressConfirmDialog(context, result);
-                                }
+                                _showAddressConfirmDialog(context, result);
                               },
                               child: const Icon(Icons.add),
                             ),
@@ -443,11 +439,11 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                           ).tr(),
                           InkWell(
                             onTap: () {
-                              Share.share('${_userData.referralCode}');
+                              Share.share(_userData.referralCode);
                             },
                             onLongPress: () {
                               Clipboard.setData(ClipboardData(
-                                      text: _userData.referralCode ?? ''))
+                                      text: _userData.referralCode))
                                   .then((_) {
                                 Scaffold.of(context).showSnackBar(const SnackBar(
                                     content: Text(
@@ -459,7 +455,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                                     label: Padding(
                                       padding: const EdgeInsets.only(top: 4.0),
                                       child: Text(
-                                        '${_userData.referralCode.toString()}',
+                                        _userData.referralCode.toString(),
                                         style: theme.textTheme.headline3,
                                       ),
                                     ),
@@ -486,7 +482,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         style: theme.textTheme.headline3,
                       ).tr(),
                       const Spacer(),
-                      LanguageDropdown(
+                      const LanguageDropdown(
                         textColor: Colors.black,
                         dropdownColor: Colors.white,
                       ),
@@ -524,7 +520,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         onPressed: () {
                           Navigator.push((context),
                               CupertinoPageRoute(builder: (context) {
-                            return OnBoardingHelp();
+                            return const OnBoardingHelp();
                           }));
                         },
                         text: 'Help'.tr(),

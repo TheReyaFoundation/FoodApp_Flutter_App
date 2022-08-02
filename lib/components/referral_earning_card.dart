@@ -10,7 +10,7 @@ import '../services/user_data.dart';
 import 'referred_user_card.dart';
 
 class ReferralEarningCard extends StatefulWidget {
-  ReferralEarningCard({required this.userType, required this.userData});
+  const ReferralEarningCard({required this.userType, required this.userData});
   final String userType;
   final Map<String, dynamic> userData;
   @override
@@ -20,7 +20,7 @@ class ReferralEarningCard extends StatefulWidget {
 class _ReferralEarningCardState extends State<ReferralEarningCard> {
   DateFormat formatDate = DateFormat('yyyy-MM-dd');
   //start date of the app
-  String _appStartDate = '2020-10-10';
+  final String _appStartDate = '2020-10-10';
   DateTime _startDate = DateTime.now().subtract(const Duration(days: 30));
   DateTime _lastDate = DateTime.now();
 
@@ -29,7 +29,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
     final theme = Theme.of(context);
     final Map<String, dynamic> userData = widget.userData;
     late User chefData;
-    if (widget.userType == 'chef' && userData != null) {
+    if (widget.userType == 'chef') {
       chefData = User.fromJson(userData);
     }
     return FutureBuilder(
@@ -75,7 +75,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                             };
                           }
                           if (allReferralEarningData != null) {
-                            return Container(
+                            return SizedBox(
                               width: double.infinity,
                               child: Row(
                                 children: [
@@ -135,10 +135,10 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                               ),
                             );
                           } else {
-                            return const Center(child: const CircularProgressIndicator());
+                            return const Center(child: CircularProgressIndicator());
                           }
                         } else {
-                          return const Center(child: const CircularProgressIndicator());
+                          return const Center(child: CircularProgressIndicator());
                         }
                       },
                     ),
@@ -171,7 +171,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                         ),
                       ),
                     //if user is chef redirect to chefEditProfile
-                    if (widget.userType == 'chef' && chefData != null)
+                    if (widget.userType == 'chef')
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
@@ -213,7 +213,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                               onTap: () {
                                 showDatePicker(
                                   context: context,
-                                  initialDate: _startDate ?? DateTime.now(),
+                                  initialDate: _startDate,
                                   firstDate: DateTime(2020),
                                   lastDate: DateTime.now(),
                                 ).then((value) {
@@ -233,7 +233,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                   ),
                                   const SizedBox(width: 5.0),
                                   Text(
-                                    formatDate.format(_startDate) ?? '',
+                                    formatDate.format(_startDate),
                                     style: theme.textTheme.bodyText1!.copyWith(
                                         color: theme.primaryColor,
                                         fontWeight: FontWeight.w400),
@@ -252,7 +252,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                               onTap: () {
                                 showDatePicker(
                                   context: context,
-                                  initialDate: _lastDate ?? DateTime.now(),
+                                  initialDate: _lastDate,
                                   firstDate: DateTime(2020),
                                   lastDate: DateTime.now(),
                                 ).then((value) {
@@ -271,7 +271,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                   ),
                                   const SizedBox(width: 5.0),
                                   Text(
-                                    formatDate.format(_lastDate) ?? '',
+                                    formatDate.format(_lastDate),
                                     style: theme.textTheme.bodyText1!.copyWith(
                                         color: theme.primaryColor,
                                         fontWeight: FontWeight.w400),
@@ -351,7 +351,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                 userId:
                                     '${(data as Map)['earnings']['allReferrals'][index]['userId']}',
                                 name:
-                                    '${(data as Map)['earnings']['allReferrals'][index]['fullName']}',
+                                    '${(data)['earnings']['allReferrals'][index]['fullName']}',
                                 amount: '',
                                 userType: widget.userType,
                               ),

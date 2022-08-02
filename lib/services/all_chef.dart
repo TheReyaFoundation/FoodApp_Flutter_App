@@ -9,7 +9,7 @@ import 'network_helper.dart';
 class AllChef {
   Future getChefs() async {
     String url =
-        kApiBaseUrl + '/getUsersByTypeAndStatus/provider_consumer/Active';
+        '$kApiBaseUrl/getUsersByTypeAndStatus/provider_consumer/Active';
     // print(url);
 
     NetworkHelper networkHelper = NetworkHelper();

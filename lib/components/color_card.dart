@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ColorCard extends StatelessWidget {
-  ColorCard({required this.color, required this.child});
+  const ColorCard({required this.color, required this.child});
 
   final Color color;
   final Widget child;

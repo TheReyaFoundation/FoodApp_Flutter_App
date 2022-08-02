@@ -9,7 +9,7 @@ import 'network_helper.dart';
 
 class ImageLibrary {
   static Future<ImageLibraryModel?> fetchImages({String? searchString}) async {
-    String url = kApiBaseUrl + '/s3/listAllImages';
+    String url = '$kApiBaseUrl/s3/listAllImages';
     NetworkHelper networkHelper = NetworkHelper();
     Map postBody = {
       "dishName": searchString ?? 'none',

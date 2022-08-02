@@ -5,7 +5,7 @@ import '../../../../services/provide_image.dart';
 import '../../../../utilities/constants.dart';
 
 class ImageSlider extends StatefulWidget {
-  ImageSlider({required this.images});
+  const ImageSlider({required this.images});
   final List<String> images;
 
   @override
@@ -13,25 +13,22 @@ class ImageSlider extends StatefulWidget {
 }
 
 class _ImageSliderState extends State<ImageSlider> {
-  PageController _sliderController = PageController();
+  final PageController _sliderController = PageController();
   int _currentPage = 0;
   List<String> _images = [];
 
+  @override
   initState() {
     super.initState();
     _getImageUrl();
   }
 
   void _getImageUrl() async {
-    if (widget.images != null) {
-      ProvideImage provideImage = ProvideImage();
-      List<String> urls = await provideImage.getImageUrlList(widget.images);
-      if (urls != null) {
-        setState(() {
-          _images = urls;
-        });
-      }
-    }
+    ProvideImage provideImage = ProvideImage();
+    List<String> urls = await provideImage.getImageUrlList(widget.images);
+    setState(() {
+      _images = urls;
+    });
   }
 
   @override
@@ -39,9 +36,9 @@ class _ImageSliderState extends State<ImageSlider> {
     final pWidth = MediaQuery.of(context).size.width;
     return Stack(
       children: [
-        Container(
+        SizedBox(
           height: double.infinity,
-          child: _images.length > 0
+          child: _images.isNotEmpty
               ? PageView.builder(
                   onPageChanged: (index) {
                     setState(() {
@@ -56,12 +53,12 @@ class _ImageSliderState extends State<ImageSlider> {
                         imageUrl: _images[index],
                         fit: BoxFit.cover,
                         placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
+                            const CircularProgressIndicator(),
+                        errorWidget: (context, url, error) => const Icon(Icons.error),
                       ),
                     );
                   })
-              : Container(
+              : SizedBox(
                   width: double.infinity,
                   child: Image.asset(
                     'assets/images/no-image.png',
@@ -76,7 +73,7 @@ class _ImageSliderState extends State<ImageSlider> {
               ? Row(
                   children: List.generate(_images.length, (index) {
                     return Container(
-                      margin: EdgeInsets.all(2.0),
+                      margin: const EdgeInsets.all(2.0),
                       width: 10.0,
                       height: 10.0,
                       decoration: BoxDecoration(

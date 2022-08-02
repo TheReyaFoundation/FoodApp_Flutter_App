@@ -6,7 +6,7 @@ import '../../../../components/color_card.dart';
 import '../../../../providers/chef_data_provider.dart';
 
 class TotalEarningCard extends StatelessWidget {
-  TotalEarningCard({required this.amount});
+  const TotalEarningCard({required this.amount});
 
   final String amount;
 
@@ -16,9 +16,9 @@ class TotalEarningCard extends StatelessWidget {
     final Size screenSize = MediaQuery.of(context).size;
     final userData = Provider.of<ChefDataProvider>(context).chefData;
     return ColorCard(
-      color: Color(0xff2accac),
+      color: const Color(0xff2accac),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 22.0, vertical: 25.0),
+        padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 25.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -30,16 +30,16 @@ class TotalEarningCard extends StatelessWidget {
                   style:
                       theme.textTheme.headline1!.copyWith(color: Colors.white),
                 ),
-                SizedBox(width: 5.0),
+                const SizedBox(width: 5.0),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
-                  child: Text('$amount',
+                  child: Text(amount,
                       style: theme.textTheme.headline1!
                           .copyWith(color: Colors.white)),
                 ),
               ],
             ),
-            SizedBox(height: 5.0),
+            const SizedBox(height: 5.0),
             Text(
               'Total Earnings'.tr(),
               style: theme.textTheme.headline3!.copyWith(color: Colors.white),

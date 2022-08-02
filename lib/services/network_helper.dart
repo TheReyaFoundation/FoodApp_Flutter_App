@@ -11,14 +11,14 @@ class NetworkHelper {
     try {
       http.Response response = await http
           .get(url, headers: kApiHeaders)
-          .timeout(Duration(seconds: 30));
+          .timeout(const Duration(seconds: 30));
       return response;
-    } on TimeoutException catch (e) {
+    } on TimeoutException {
       return null;
-    } on SocketException catch (e) {
+    } on SocketException {
       // print('Socket Error: $e');
       return null;
-    } on Error catch (e) {
+    } on Error {
       // print('General Error: $e');
       return null;
     }
@@ -28,14 +28,14 @@ class NetworkHelper {
     try {
       http.Response response = await http
           .post(Uri.parse(url), body: jsonEncode(postBody), headers: kApiHeaders)
-          .timeout(Duration(seconds: 30));
+          .timeout(const Duration(seconds: 30));
       return response;
-    } on TimeoutException catch (e) {
+    } on TimeoutException {
       return null;
-    } on SocketException catch (e) {
+    } on SocketException {
       // print('Socket Error: $e');
       return null;
-    } on Error catch (e) {
+    } on Error {
       // print('General Error: $e');
       return null;
     }
@@ -49,14 +49,14 @@ class NetworkHelper {
     try {
       http.Response response = await http
           .post(Uri.parse(url), body: jsonEncode(postBody), headers: kApiHeaders)
-          .timeout(Duration(seconds: 30));
+          .timeout(const Duration(seconds: 30));
       return response;
-    } on TimeoutException catch (e) {
+    } on TimeoutException {
       return null;
-    } on SocketException catch (e) {
+    } on SocketException {
       // print('Socket Error: $e');
       return null;
-    } on Error catch (e) {
+    } on Error {
       // print('General Error: $e');
       return null;
     }
@@ -66,14 +66,14 @@ class NetworkHelper {
     try {
       http.Response response = await http
           .put(Uri.parse(url), body: jsonEncode(putBody), headers: kApiHeaders)
-          .timeout(Duration(seconds: 30));
+          .timeout(const Duration(seconds: 30));
       return response;
-    } on TimeoutException catch (e) {
+    } on TimeoutException {
       return null;
-    } on SocketException catch (e) {
+    } on SocketException {
       // print('Socket Error: $e');
       return null;
-    } on Error catch (e) {
+    } on Error {
       // print('General Error: $e');
       return null;
     }

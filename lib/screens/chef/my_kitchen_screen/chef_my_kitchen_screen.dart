@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:toast/toast.dart';
@@ -24,7 +23,7 @@ class ChefMyKitchenScreen extends StatefulWidget {
 }
 
 class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
   bool _disposed = false;
@@ -50,7 +49,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     }
     List<DishModel>? dishes = await Dish().dishList(userId: userId);
     if (dishes != null) {
-      if (dishes.length > 0) {
+      if (dishes.isNotEmpty) {
         if (!_disposed) {
           setState(() {
             _dishList = dishes;
@@ -76,7 +75,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text(item.productName ?? ''),
+            title: Text(item.productName),
             content: const Text(
                 'Are you sure you want to remove dish from today\'s menu list'),
             actions: [
@@ -125,9 +124,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
         builder: (context) => ChefAddMenuItemScreen(),
       ),
     );
-    if (addedDishes != null) {
-      _fetchDishes();
-    }
+    _fetchDishes();
   }
 
   //update dish only if no order placed
@@ -140,9 +137,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
         ),
       ),
     );
-    if (updatedDish != null) {
-      _fetchDishes();
-    }
+    _fetchDishes();
   }
 
   //empty screen to show if no data available
@@ -155,7 +150,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             const CircleAvatar(
               radius: 54.0,
               backgroundImage:
-                  const AssetImage('assets/images/emptyMykitchen@3x.png'),
+                  AssetImage('assets/images/emptyMykitchen@3x.png'),
             ),
             const SizedBox(height: 20),
             Text(
@@ -214,7 +209,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                 ).tr(),
               ),
               Expanded(
-                child: _dishList != null && _dishList.length > 0
+                child: _dishList.isNotEmpty
                     ? ListView.builder(
                         key: UniqueKey(),
                         itemCount: _dishList.length,

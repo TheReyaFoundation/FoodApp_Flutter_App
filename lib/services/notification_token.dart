@@ -7,8 +7,8 @@ import 'user_account.dart';
 
 class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {
-    final FirebaseMessaging _fcm = FirebaseMessaging.instance;
-    String deviceToken = await (_fcm.getToken().toString());
+    final FirebaseMessaging fcm = FirebaseMessaging.instance;
+    String deviceToken = (fcm.getToken().toString());
     // print(deviceToken);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);

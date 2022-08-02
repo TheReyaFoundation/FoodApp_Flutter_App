@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class StepTab extends StatelessWidget {
-  StepTab({required this.stepNumber, required this.stepTitle});
+  const StepTab({required this.stepNumber, required this.stepTitle});
 
   final String stepNumber;
   final String stepTitle;
@@ -23,7 +23,7 @@ class StepTab extends StatelessWidget {
             child: Center(
               child: Text(
                 stepNumber,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12.0,
                   color: kChefPrimaryColor,
                 ),
@@ -31,12 +31,12 @@ class StepTab extends StatelessWidget {
             ),
           ),
           Container(
-            padding: EdgeInsets.fromLTRB(10, 5, 10, 0),
+            padding: const EdgeInsets.fromLTRB(10, 5, 10, 0),
             height: 40.0,
             child: Center(
               child: Text(
                 stepTitle,
-                style: TextStyle(
+                style: const TextStyle(
                   fontFamily: 'Calibre',
                   color: Colors.white,
                   fontSize: 15.0,

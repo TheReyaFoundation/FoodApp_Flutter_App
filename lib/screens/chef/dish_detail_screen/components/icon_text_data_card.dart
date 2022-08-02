@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class IconTextDataCard extends StatelessWidget {
-  IconTextDataCard({required this.icon, required this.topText, required this.bottomText});
+  const IconTextDataCard({required this.icon, required this.topText, required this.bottomText});
 
   final IconData icon;
   final String topText;
@@ -17,25 +17,25 @@ class IconTextDataCard extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-                color: Color(0xfff0f4f8),
+                color: const Color(0xfff0f4f8),
                 borderRadius: BorderRadius.circular(8.0)),
             width: pWidth * 0.1,
             height: pWidth * 0.1,
             child: Icon(icon),
           ),
-          SizedBox(width: 10.0),
+          const SizedBox(width: 10.0),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                topText ?? '',
+                topText,
                 style: theme.textTheme.bodyText1,
               ),
-              Container(
+              SizedBox(
                 width: pWidth * 0.7,
                 child: Text(
-                  bottomText ?? '',
+                  bottomText,
                   style: theme.textTheme.bodyText2,
                   overflow: TextOverflow.ellipsis,
                 ),

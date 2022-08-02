@@ -45,19 +45,17 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
     Map savedDishImages = jsonDecode(prefs.getString('dishImages')??'');
     if (!savedDishImages.containsKey(widget.imagePath)) {
       NetworkHelper networkHelper = NetworkHelper();
-      if (widget.imagePath != null) {
-        ProvideImage provideImage = ProvideImage();
-        String? url = await provideImage.getImageUrl(widget.imagePath);
-        http.Response response = await networkHelper.getData(url);
-        if (response.statusCode == 200) {
-          //save image in local
-          savedDishImages[widget.imagePath] = base64Encode(response.bodyBytes);
-          prefs.setString('dishImages', jsonEncode(savedDishImages));
-          if (!_disposed) {
-            setState(() {
-              _image = response.bodyBytes.buffer.asUint8List();
-            });
-          }
+      ProvideImage provideImage = ProvideImage();
+      String? url = await provideImage.getImageUrl(widget.imagePath);
+      http.Response response = await networkHelper.getData(url);
+      if (response.statusCode == 200) {
+        //save image in local
+        savedDishImages[widget.imagePath] = base64Encode(response.bodyBytes);
+        prefs.setString('dishImages', jsonEncode(savedDishImages));
+        if (!_disposed) {
+          setState(() {
+            _image = response.bodyBytes.buffer.asUint8List();
+          });
         }
       }
     } else {
@@ -82,7 +80,7 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
     final Size screenSize = MediaQuery.of(context).size;
     return Stack(
       children: [
-        Container(
+        SizedBox(
           width: screenSize.width * 0.18,
           height: screenSize.width * 0.18,
           child: ClipRRect(
@@ -90,7 +88,7 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
             child: _image != null
                 ? FadeInImage(
                     fit: BoxFit.cover,
-                    placeholder: AssetImage('assets/images/no-image.png'),
+                    placeholder: const AssetImage('assets/images/no-image.png'),
                     image: MemoryImage(_image),
                   )
                 : Image.asset('assets/images/no-image.png', fit: BoxFit.cover),
@@ -102,7 +100,7 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
                 right: 3.0,
                 top: 3.0,
                 child: Container(
-                  padding: EdgeInsets.all(1.5),
+                  padding: const EdgeInsets.all(1.5),
                   width: 10.0,
                   height: 10.0,
                   decoration: BoxDecoration(
@@ -121,7 +119,7 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
                   ),
                 ),
               )
-            : SizedBox(),
+            : const SizedBox(),
       ],
     );
   }

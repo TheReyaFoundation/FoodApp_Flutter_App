@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:stringr/stringr.dart';
 
@@ -26,7 +25,7 @@ class ReferredUserCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Container(
+        SizedBox(
           width: 50.0,
           height: 50.0,
           child: NameAvatar(
@@ -36,7 +35,7 @@ class ReferredUserCard extends StatelessWidget {
             name: name,
           ),
         ),
-        SizedBox(width: 15.0),
+        const SizedBox(width: 15.0),
         Expanded(
           child: Row(
             children: [

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../components/color_card.dart';
 
 class DashboardCard extends StatelessWidget {
-  DashboardCard({required this.color, this.topText, this.bottomText});
+  const DashboardCard({required this.color, this.topText, this.bottomText});
 
   final Color color;
   final String? topText;
@@ -15,14 +15,14 @@ class DashboardCard extends StatelessWidget {
     return ColorCard(
       color: color,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 22.0, vertical: 25.0),
+        padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 25.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text('$topText',
                 style: theme.textTheme.headline1!.copyWith(color: Colors.white)),
-            SizedBox(height: 5.0),
+            const SizedBox(height: 5.0),
             Text(
               '$bottomText',
               style: theme.textTheme.headline3!.copyWith(color: Colors.white),

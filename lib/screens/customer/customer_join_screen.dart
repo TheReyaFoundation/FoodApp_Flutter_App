@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../components/large_button.dart';
@@ -11,11 +11,10 @@ import '../../models/country_data_model.dart';
 import '../../providers/country_data_provider.dart';
 import '../../services/user_account.dart';
 import '../../utilities/constants.dart';
-import '../../utilities/input_decoration_style.dart';
 import 'customer_main_screen.dart';
 
 class CustomerJoinScreen extends StatefulWidget {
-  CustomerJoinScreen({
+  const CustomerJoinScreen({
     required this.phoneNumber,
     required this.otp,
   });
@@ -34,8 +33,8 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
   bool _loading = false;
   String _message = '';
 
-  String _appId = 'food';
-  String _type = 'consumer';
+  final String _appId = 'food';
+  final String _type = 'consumer';
   String _name = '';
   String _phone = '';
   String _email = '';
@@ -204,7 +203,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
           inAsyncCall: _loading,
           child: SingleChildScrollView(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
               width: double.infinity,
               child: Form(
                 key: _basicFormKey,
@@ -212,31 +211,31 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
                   children: [
                     // full name
                     buildNameInput(theme),
-                    SizedBox(height: 25.0),
+                    const SizedBox(height: 25.0),
                     buildPhoneInput(theme),
-                    SizedBox(height: 25.0),
+                    const SizedBox(height: 25.0),
                     buildEmailInput(theme),
-                    SizedBox(height: 25.0),
+                    const SizedBox(height: 25.0),
                     buildReferralInput(theme),
-                    SizedBox(height: 30.0),
+                    const SizedBox(height: 30.0),
                     buildSubmitButton(context),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     ShowMessage(message: _message, isError: true),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Column(
                       children: [
-                        Text('By joining, you are agreeing to our').tr(),
-                        SizedBox(height: 5.0),
+                        const Text('By joining, you are agreeing to our').tr(),
+                        const SizedBox(height: 5.0),
                         GestureDetector(
                           onTap: _launchTermsAndConditionsURL,
                           child: Text(
                             'Terms & Conditions'.tr(),
-                            style: TextStyle(color: kChefPrimaryColor),
+                            style: const TextStyle(color: kChefPrimaryColor),
                           ).tr(),
                         ),
                       ],
                     ),
-                    SizedBox(height: 40.0),
+                    const SizedBox(height: 40.0),
                   ],
                 ),
               ),

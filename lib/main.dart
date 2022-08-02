@@ -66,9 +66,6 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
           theme: ThemeData(
             // brightness: Brightness.light,
               primaryColor: themeData.primaryColor,
-              accentColor: themeData.primaryColor,
-              buttonColor: themeData.primaryColor,
-              primaryColorBrightness: Brightness.dark,
               fontFamily: 'Calibre',
               primaryTextTheme: const TextTheme(
                   headline6: TextStyle(
@@ -128,12 +125,12 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
               buttonTheme: ButtonThemeData(
                   padding: const EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
-                  textTheme: ButtonTextTheme.primary)),
+                  textTheme: ButtonTextTheme.primary), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: themeData.primaryColor)),
           initialRoute: SplashScreen.id,
           routes: {
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
             SplashScreen.id: (context) => SplashScreen(),
-            OnBoarding.id: (context) => OnBoarding(role: '',),
+            OnBoarding.id: (context) => const OnBoarding(role: '',),
             CustomerMainScreen.id: (context) => CustomerMainScreen(),
             ChefMainScreen.id: (context) => ChefMainScreen(),
             ChefOrdersList.id: (context) => ChefOrdersList(),

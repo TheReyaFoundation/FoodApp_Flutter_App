@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,7 +16,6 @@ import '../../components/option_text_link.dart';
 import '../../models/user_model.dart';
 import '../../providers/customer_data_provider.dart';
 import '../../services/user_data.dart';
-import '../../utilities/shared_pref/shared_pref_util.dart';
 import '../onboarding_help.dart';
 import '../select_role_screen/select_role_screen.dart';
 import 'customer_deliver_addresses.dart';
@@ -30,7 +29,7 @@ class CustomerMoreScreen extends StatefulWidget {
 }
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
-  bool _loading = false;
+  final bool _loading = false;
   late User user;
 
   void _sendInvite(String referralCode) {
@@ -39,7 +38,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   }
 
   void _sendReferralCode(String referralCode) {
-    Share.share('$referralCode');
+    Share.share(referralCode);
   }
 
   void _logOut(context) async {
@@ -100,23 +99,23 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Are you sure?').tr(),
+          title: const Text('Are you sure?').tr(),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text('Press logout to proceed').tr(),
+                const Text('Press logout to proceed').tr(),
               ],
             ),
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Cancel').tr(),
+              child: const Text('Cancel').tr(),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text('Logout').tr(),
+              child: const Text('Logout').tr(),
               onPressed: () {
                 Navigator.of(context).pop();
                 _logOut(context);
@@ -131,28 +130,27 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Map<String, dynamic> _userData = context.watch<CustomerDataProvider>().customerData;
+    Map<String, dynamic> userData = context.watch<CustomerDataProvider>().customerData;
     return Scaffold(
       body: ModalProgressHUD(
-        inAsyncCall: _userData != null ? false : true,
+        inAsyncCall: userData != null ? false : true,
         child: SingleChildScrollView(
           child: Column(
             children: [
               Container(
-                padding: EdgeInsets.fromLTRB(20.0, 40.0, 20.0, 20.0),
+                padding: const EdgeInsets.fromLTRB(20.0, 40.0, 20.0, 20.0),
                 color: theme.primaryColor,
                 child: SafeArea(
                   child: Row(
                     children: [
-                      Container(
+                      SizedBox(
                         width: 50,
                         height: 50,
                         child: CircleAvatar(
                           backgroundColor: Colors.white,
                           child: Text(
-                            (_userData != null &&
-                                    _userData.containsKey('fullName') == true)
-                                ? _userData['fullName'][0].toUpperCase()
+                            (userData.containsKey('fullName') == true)
+                                ? userData['fullName'][0].toUpperCase()
                                 : '...',
                             style: TextStyle(
                                 fontSize: 20.0,
@@ -161,39 +159,39 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 10.0),
+                      const SizedBox(width: 10.0),
                       //Name & Button
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           //Name
-                          _userData != null
+                          userData != null
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      (_userData.containsKey('fullName')
-                                          ? _userData['fullName']
+                                      (userData.containsKey('fullName')
+                                          ? userData['fullName']
                                           : "...").toString().camelCase(),
                                       style: theme.textTheme.headline2!
                                           .copyWith(color: Colors.white),
                                     ),
                                     Text(
-                                      (_userData['phoneNumber']).toString().camelCase(),
+                                      (userData['phoneNumber']).toString().camelCase(),
                                       style: theme.textTheme.headline3!
                                           .copyWith(color: Colors.white),
                                     ),
                                   ],
                                 )
-                              : SpinKitThreeBounce(
+                              : const SpinKitThreeBounce(
                                   color: Colors.white,
                                   size: 30.0,
                                 ),
-                          SizedBox(height: 5.0),
+                          const SizedBox(height: 5.0),
                           InkWell(
                             onTap: () async {
-                              user = User.fromJson(_userData);
+                              user = User.fromJson(userData);
                               bool updateUser = await Navigator.push(
                                 (context),
                                 MaterialPageRoute(
@@ -215,9 +213,9 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   style: theme.textTheme.headline3!
                                       .copyWith(color: Colors.white),
                                 ),
-                                SizedBox(width: 5.0),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 5.0),
+                                const SizedBox(width: 5.0),
+                                const Padding(
+                                  padding: EdgeInsets.only(bottom: 5.0),
                                   child: Icon(
                                     Icons.arrow_forward_ios,
                                     size: 12.0,
@@ -233,13 +231,13 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 12.0),
+              const SizedBox(height: 12.0),
               Column(
                 children: [
                   CustomCard(
                     child: Padding(
                       padding:
-                          EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                          const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
                       child: Column(
                         children: [
                           OptionTextLink(
@@ -249,14 +247,14 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   CupertinoPageRoute(
                                       builder: (context) =>
                                           CustomerReferralEarningScreen(
-                                            customerData: _userData,
+                                            customerData: userData,
                                           )));
                             },
                             text: 'My Referrals'.tr(),
                           ),
                           OptionTextLink(
                             onPressed: () {
-                              _sendInvite(_userData['referralCode'] ?? '');
+                              _sendInvite(userData['referralCode'] ?? '');
                             },
                             text: 'Refer & Earn'.tr(),
                           ),
@@ -271,25 +269,25 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               InkWell(
                                 onTap: () {
                                   _sendReferralCode(
-                                      _userData['referralCode'] ?? '');
+                                      userData['referralCode'] ?? '');
                                 },
                                 onLongPress: () {
-                                  Clipboard.setData(new ClipboardData(
+                                  Clipboard.setData(ClipboardData(
                                           text:
-                                              _userData['referralCode'] ?? ''))
+                                              userData['referralCode'] ?? ''))
                                       .then((_) {
-                                    Scaffold.of(context).showSnackBar(SnackBar(
+                                    Scaffold.of(context).showSnackBar(const SnackBar(
                                         content: Text(
                                             "Referral code was copied to clipboard")));
                                   });
                                 },
-                                child: _userData != null
+                                child: userData != null
                                     ? Chip(
                                         label: Padding(
                                           padding:
                                               const EdgeInsets.only(top: 4.0),
                                           child: Text(
-                                            '${_userData['referralCode'].toString()}',
+                                            userData['referralCode'].toString(),
                                             style: theme.textTheme.headline3,
                                           ),
                                         ),
@@ -304,7 +302,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           OptionTextLink(
                             onPressed: () async {
                               var userDetails =
-                                  await UserData().getCustomerData(phoneNumber: _userData['phoneNumber']);
+                                  await UserData().getCustomerData(phoneNumber: userData['phoneNumber']);
                               // print("UserDetails");
                               if (userDetails != null) {
                                 Navigator.push(
@@ -331,19 +329,19 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 12.0),
+                  const SizedBox(height: 12.0),
                   CustomCard(
                     child: Padding(
                       padding:
-                          EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                          const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
                       child: Row(
                         children: [
                           Text(
                             'Language',
                             style: theme.textTheme.headline3,
                           ).tr(),
-                          Spacer(),
-                          LanguageDropdown(
+                          const Spacer(),
+                          const LanguageDropdown(
                             textColor: Colors.black,
                             dropdownColor: Colors.white,
                           ),
@@ -351,11 +349,11 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 12.0),
+                  const SizedBox(height: 12.0),
                   CustomCard(
                     child: Padding(
                       padding:
-                          EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
+                          const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
@@ -381,7 +379,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             onPressed: () {
                               Navigator.push((context),
                                   CupertinoPageRoute(builder: (context) {
-                                return OnBoardingHelp();
+                                return const OnBoardingHelp();
                               }));
                             },
                             text: 'Help'.tr(),
@@ -398,7 +396,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 40.0),
+              const SizedBox(height: 40.0),
             ],
           ),
         ),

@@ -5,7 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -35,7 +35,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
   String _imageToDisplay = '';
   String _document = '';
   String _documentImageToDisplay = '';
-  List<String> _videos = [];
+  final List<String> _videos = [];
   String _documentType = '';
 
   Future<void> _pickProfileImage() async {
@@ -280,7 +280,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                               InkWell(
                                   onTap: () {},
                                   child: _documentImageToDisplay != ''
-                                      ? Container(
+                                      ? SizedBox(
                                           width: double.infinity,
                                           child: CachedNetworkImage(
                                             imageUrl: _documentImageToDisplay,
@@ -318,7 +318,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           ),
                           InkWell(
                             onTap: _pickDocumentImage,
-                            child: UploadBox(height: 60.0),
+                            child: const UploadBox(height: 60.0),
                           ),
                         ],
                       ),
@@ -343,7 +343,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                           const SizedBox(height: 10.0),
                           InkWell(
                               onTap: _pickVideo,
-                              child: UploadBox(height: 60.0)),
+                              child: const UploadBox(height: 60.0)),
                         ],
                       ),
                     ),

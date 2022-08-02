@@ -10,7 +10,7 @@ import '../../../utilities/input_decoration_style.dart';
 import '../../../utilities/shared_pref/shared_pref_util.dart';
 
 class ChefJoinBasicForm extends StatefulWidget {
-  ChefJoinBasicForm({
+  const ChefJoinBasicForm({
     required this.tabController,
     required this.phoneNumber,
     required this.otp,
@@ -30,9 +30,9 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
   final _basicFormKey = GlobalKey<FormState>();
   late bool isCompleted;
 
-  String _appId = 'food';
-  String _requestType = 'verify';
-  String _type = 'provider_consumer';
+  final String _appId = 'food';
+  final String _requestType = 'verify';
+  final String _type = 'provider_consumer';
   String _name = '';
   String _phone = '';
   String _email = '';
@@ -157,7 +157,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
         Expanded(
           child: SingleChildScrollView(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
               width: double.infinity,
               child: Form(
                 key: _basicFormKey,
@@ -165,18 +165,18 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
                   children: [
                     // full name
                     buildNameInput(theme),
-                    SizedBox(height: 25.0),
+                    const SizedBox(height: 25.0),
                     buildPhoneInput(theme),
-                    SizedBox(height: 25.0),
+                    const SizedBox(height: 25.0),
                     buildEmailInput(theme),
-                    SizedBox(height: 25.0),
+                    const SizedBox(height: 25.0),
                     if (!widget.isCustomer!) buildReferralInput(theme),
 
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Column(
                       children: [
-                        Text('By joining, you are agreeing to our').tr(),
-                        SizedBox(height: 5.0),
+                        const Text('By joining, you are agreeing to our').tr(),
+                        const SizedBox(height: 5.0),
                         InkWell(
                           onTap: () {
                             _launchTermsAndConditionsURL();
@@ -188,18 +188,18 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
                         )
                       ],
                     ),
-                    SizedBox(height: 40.0),
+                    const SizedBox(height: 40.0),
                   ],
                 ),
               ),
             ),
           ),
         ),
-        SizedBox(height: 5.0),
+        const SizedBox(height: 5.0),
         Container(
           child: buildSubmitButton(),
         ),
-        SizedBox(height: 15.0),
+        const SizedBox(height: 15.0),
       ],
     );
   }

@@ -16,7 +16,7 @@ class Dashboard {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId')??'';
     // String url = kApiBaseUrl + '/order/providerorderlist/$chefId';
-    String url = kApiBaseUrl + '/order/providerorderlist/$chefId?startDate=$today&endDate=$today';
+    String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$today&endDate=$today';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {
@@ -32,7 +32,7 @@ class Dashboard {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
+    String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {
@@ -47,11 +47,11 @@ class Dashboard {
     DateFormat formatDate = DateFormat('yyyy-MM-dd');
     String today = formatDate.format(DateTime.now());
     String fromData =
-        formatDate.format(DateTime.now().subtract(Duration(days: 30)));
+        formatDate.format(DateTime.now().subtract(const Duration(days: 30)));
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today';
+    String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today';
     // print('chef id for order list----------------------------$chefId?startDate=$fromData&endDate=$today');
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
@@ -66,7 +66,7 @@ class Dashboard {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String chefId = prefs.getString('userId')??'';
-    String url = kApiBaseUrl + '/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
+    String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
     http.Response response = await networkHelper.getData(url);
 
     if (response.statusCode == 200) {

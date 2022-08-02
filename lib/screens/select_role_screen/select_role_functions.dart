@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:stringr/stringr.dart';
 
 import '../../utilities/shared_pref/shared_pref_util.dart';
 import '../chef/chef_main_screen.dart';

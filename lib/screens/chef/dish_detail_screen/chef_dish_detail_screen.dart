@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:stringr/stringr.dart';
 
@@ -12,7 +11,7 @@ import 'components/image_slider.dart';
 
 // ignore: must_be_immutable
 class ChefDishDetailScreen extends StatefulWidget {
-  ChefDishDetailScreen({required this.dishId});
+  const ChefDishDetailScreen({required this.dishId});
 
   final String dishId;
 
@@ -33,7 +32,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
       body: WillPopScope(
         onWillPop: () {
           Navigator.pop(context, _isDishUpdated);
-          return new Future(() => _isDishUpdated);
+          return Future(() => _isDishUpdated);
         },
         child: FutureBuilder(
           future: Dish().getDish(widget.dishId),
@@ -43,14 +42,14 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    iconTheme: IconThemeData(
+                    iconTheme: const IconThemeData(
                       color: Colors.white,
                     ),
                     pinned: true,
-                    title: Text(''),
+                    title: const Text(''),
                     expandedHeight: pHeight * 0.35,
                     flexibleSpace: ImageSlider(
-                      images: _dish.images ?? [],
+                      images: _dish.images,
                     ),
                   ),
                   SliverFillRemaining(
@@ -58,13 +57,13 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                     child: Column(
                       children: [
                         Padding(
-                          padding: EdgeInsets.all(20.0),
+                          padding: const EdgeInsets.all(20.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: [
-                                  Container(
+                                  SizedBox(
                                     width: 20.0,
                                     height: 20.0,
                                     child: VegNonVegIcon(
@@ -73,74 +72,74 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                           : false,
                                     ),
                                   ),
-                                  SizedBox(width: 10.0),
+                                  const SizedBox(width: 10.0),
                                   Padding(
                                     padding: const EdgeInsets.only(top: 5.0),
                                     child: Text(
-                                      _dish.productName.camelCase() ?? '',
+                                      _dish.productName.camelCase(),
                                       style: theme.textTheme.headline2,
                                     ),
                                   )
                                 ],
                               ),
-                              SizedBox(height: 25),
+                              const SizedBox(height: 25),
                               Text(
-                                _dish.description ?? '',
+                                _dish.description,
                                 textAlign: TextAlign.left,
                                 style: theme.textTheme.bodyText1,
                               ),
-                              SizedBox(height: 25),
+                              const SizedBox(height: 25),
                               IconTextDataCard(
                                 icon: Icons.access_time,
                                 topText: 'Order Close Date & Time',
                                 bottomText: _dish.orderCloseDateTime ?? '',
                               ),
-                              SizedBox(height: 15),
+                              const SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.access_time,
                                 topText: 'Dish Supply Start Date & Time',
-                                bottomText: _dish.dishSupplyStartDateTime ?? '',
+                                bottomText: _dish.dishSupplyStartDateTime ,
                               ),
-                              SizedBox(height: 15),
+                              const SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.access_time,
                                 topText: 'Dish Supply Close Date & Time',
-                                bottomText: _dish.dishSupplyCloseDateTime ?? '',
+                                bottomText: _dish.dishSupplyCloseDateTime,
                               ),
-                              SizedBox(height: 15),
+                              const SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.location_on,
                                 topText: 'Supply Location',
-                                bottomText: _dish.supplyLocation ?? '',
+                                bottomText: _dish.supplyLocation,
                               ),
-                              SizedBox(height: 15),
-                              Divider(),
-                              SizedBox(height: 15),
+                              const SizedBox(height: 15),
+                              const Divider(),
+                              const SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.person,
                                 topText: 'In 1 Serving',
                                 bottomText:
-                                    '${_dish.dishWeight ?? ''} ${_dish.unitType ?? ''}',
+                                    '${_dish.dishWeight} ${_dish.unitType}',
                               ),
-                              SizedBox(height: 15),
+                              const SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.monetization_on,
                                 topText: 'Price',
                                 bottomText:
-                                    '${_dish.currency != null ? _dish.currency : '...'} ${_dish.price ?? ''}/ ${_dish.dishPriceType ?? ''}',
+                                    '${_dish.currency ?? '...'} ${_dish.price}/ ${_dish.dishPriceType}',
                               ),
-                              SizedBox(height: 15),
+                              const SizedBox(height: 15),
                               IconTextDataCard(
                                 icon: Icons.group,
                                 topText: 'Total Serving Count',
-                                bottomText: _dish.servingCount.toString() ?? '',
+                                bottomText: _dish.servingCount.toString(),
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(height: 20.0),
-                        Divider(),
-                        SizedBox(height: 5.0),
+                        const SizedBox(height: 20.0),
+                        const Divider(),
+                        const SizedBox(height: 5.0),
                         LargeButton(
                           onPressed: () {
                             var updatedDish = Navigator.push(
@@ -151,22 +150,20 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                                 );
                               }),
                             );
-                            if (updatedDish != null) {
-                              setState(() {
-                                _isDishUpdated = true;
-                              });
-                            }
+                            setState(() {
+                              _isDishUpdated = true;
+                            });
                           },
                           text: 'EDIT',
                         ),
-                        SizedBox(height: 25.0),
+                        const SizedBox(height: 25.0),
                       ],
                     ),
                   )
                 ],
               );
             } else {
-              return Center(child: CircularProgressIndicator());
+              return const Center(child: CircularProgressIndicator());
             }
           },
         ),

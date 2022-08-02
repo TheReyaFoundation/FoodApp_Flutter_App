@@ -32,7 +32,7 @@ class KitchenCard extends StatelessWidget {
       },
       child: Row(
         children: [
-          Container(
+          SizedBox(
             width: 50.0,
             height: 50.0,
             child: NameAvatar(

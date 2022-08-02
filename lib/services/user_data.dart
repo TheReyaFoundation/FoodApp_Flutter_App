@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,7 +16,7 @@ class UserData {
 
   Future<UserModel?> getChefData({required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
-    String url = kApiBaseUrl + '/users/$phoneNumber';
+    String url = '$kApiBaseUrl/users/$phoneNumber';
     // print("getchefData url $url");
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
@@ -34,7 +33,7 @@ class UserData {
 
   Future getCustomerData({required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
-    String url = kApiBaseUrl + '/users/$phoneNumber';
+    String url = '$kApiBaseUrl/users/$phoneNumber';
     // print("getcustomerData url $url");
     http.Response response = await networkHelper.getData(url);
     if (response != null) {
@@ -50,7 +49,7 @@ class UserData {
   }
 
   Future getJoinedUsers() async {
-    String url = kApiBaseUrl + '/commission';
+    String url = '$kApiBaseUrl/commission';
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String userId = prefs.getString('userId')??'';
     NetworkHelper networkHelper = NetworkHelper();
@@ -66,7 +65,7 @@ class UserData {
   }
 
   Future<Map?> getChefWithId(String providerId) async {
-    String url = kApiBaseUrl + '/user/$providerId';
+    String url = '$kApiBaseUrl/user/$providerId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {

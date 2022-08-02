@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:toast/toast.dart';
 
 import '../../../components/large_button.dart';
@@ -11,7 +11,7 @@ import '../../../utilities/constants.dart';
 import '../../../utilities/input_decoration_style.dart';
 
 class ChefUpdateBasicForm extends StatefulWidget {
-  ChefUpdateBasicForm({
+  const ChefUpdateBasicForm({
     required this.tabController,
     required this.userData,
   });

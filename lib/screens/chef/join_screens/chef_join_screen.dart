@@ -8,7 +8,7 @@ import 'chef_join_basic_form.dart';
 import 'chef_join_tabs.dart';
 
 class ChefJoinScreen extends StatefulWidget {
-  ChefJoinScreen(
+  const ChefJoinScreen(
       {required this.phoneNumber, required this.otp, this.isCustomer});
 
   final String phoneNumber;
@@ -71,7 +71,7 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
             automaticallyImplyLeading: false,
             elevation: 0,
             centerTitle: true,
-            title: Text(
+            title: const Text(
               'Join As Chef',
             ).tr(),
             bottom: TabBar(
@@ -88,7 +88,7 @@ class _ChefJoinScreenState extends State<ChefJoinScreen>
             ),
           ),
           body: TabBarView(
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             controller: _tabController,
             children: [
               //Basic Details Form

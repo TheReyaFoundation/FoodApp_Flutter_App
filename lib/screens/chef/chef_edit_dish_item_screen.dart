@@ -7,8 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
-import 'package:modal_progress_hud/modal_progress_hud.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:toast/toast.dart';
 
@@ -30,14 +29,14 @@ import '../../utilities/shared_pref/shared_pref_util.dart';
 import 'chef_image_library_screen.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
-  ChefEditDishItemScreen({required this.dishData});
+  const ChefEditDishItemScreen({required this.dishData});
   final DishModel dishData;
   @override
   _ChefEditDishItemScreenState createState() => _ChefEditDishItemScreenState();
 }
 
 class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
-  ProvideImage _provideImage = ProvideImage();
+  final ProvideImage _provideImage = ProvideImage();
   late User _userData;
   late DishModel dish;
   String supplyStartDateTime = '';
@@ -79,7 +78,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   final _updateDishFormKey = GlobalKey<FormState>();
   String _message = '';
-  List<String> _priceTypeList = [
+  final List<String> _priceTypeList = [
     'Per Unit',
     'Per Serve',
     'Per Piece',
@@ -89,8 +88,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     'Qtr Plate',
     'Per Dozen',
   ];
-  List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
-  List<String> _publish = ['Published', 'Un-Published'];
+  final List<String> _unitType = ['gm', 'kg', 'lb', 'ml', 'litre'];
+  final List<String> _publish = ['Published', 'Un-Published'];
   bool _loading = false;
   String _dishName = '';
   String _dishPrice = '';
@@ -144,12 +143,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   //calculate total item quantity local + global
   int _calculateTotal() {
-    if (_localServeCount == null) {
-      _localServeCount = 0;
-    }
-    if (_globalServeCount == null) {
-      _globalServeCount = 0;
-    }
+    _localServeCount = 0;
+    _globalServeCount = 0;
     return _localServeCount + _globalServeCount;
   }
 
@@ -215,10 +210,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       context: context,
       builder: (BuildContext context) {
         return Container(
-          color: Color(0xff737373),
+          color: const Color(0xff737373),
           child: Container(
             height: 250.0,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(20.0),
@@ -228,10 +223,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             child: Column(
               children: [
                 Container(
-                  padding: EdgeInsets.only(left: 20.0),
+                  padding: const EdgeInsets.only(left: 20.0),
                   width: double.infinity,
                   height: 50.0,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Color(0xff2b5075),
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(20.0),
@@ -247,7 +242,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     ).tr(),
                   ),
                 ),
-                SizedBox(height: 10.0),
+                const SizedBox(height: 10.0),
                 ButtonListTile(
                   icon: Icons.insert_photo,
                   text: 'Gallery'.tr(),
@@ -267,13 +262,11 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                         CupertinoPageRoute(
                           builder: (context) => ChefImageLibraryScreen(),
                         ));
-                    if (selectedLibraryImages != null) {
-                      setState(() {
-                        _imagesList += selectedLibraryImages;
-                      });
-                      Navigator.pop(context);
-                      _getImageUrl();
-                    }
+                    setState(() {
+                      _imagesList += selectedLibraryImages;
+                    });
+                    Navigator.pop(context);
+                    _getImageUrl();
                   },
                 ),
               ],
@@ -320,7 +313,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputStyle.textFieldStyle(
           hintTextStr: 'Dish Price'.tr(),
           labelTextStr: 'Dish Price'.tr(),
-          prefixText: '${dish?.currency} '),
+          prefixText: '${dish.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
@@ -348,7 +341,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       items: _priceTypeList.map((String value) {
         return DropdownMenuItem<String>(
           value: value,
-          child: new Text(
+          child: Text(
             value,
             style: theme.textTheme.bodyText1,
           ),
@@ -381,7 +374,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         }
         return null;
       },
-      decoration: InputDecoration(
+      decoration: const InputDecoration(
         filled: true,
         border: InputBorder.none,
         hintText: '0',
@@ -421,7 +414,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         }
         return null;
       },
-      decoration: InputDecoration(
+      decoration: const InputDecoration(
         filled: true,
         border: InputBorder.none,
         hintText: '0',
@@ -481,7 +474,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       items: _unitType.map((String value) {
         return DropdownMenuItem<String>(
           value: value,
-          child: new Text(
+          child: Text(
             value,
             style: theme.textTheme.bodyText1,
           ),
@@ -596,14 +589,14 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           });
 
           DatePicker.showTime12hPicker(context,
-              currentTime: selectedOrderCloseTime.add(Duration(minutes: 45)),
+              currentTime: selectedOrderCloseTime.add(const Duration(minutes: 45)),
               onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               selectedSupplyStartTime =
                   format.parse('$pickedTime, $pickedDate');
               if (selectedSupplyStartTime.difference(selectedOrderCloseTime) >=
-                  Duration(minutes: 45)) {
+                  const Duration(minutes: 45)) {
                 _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
               } else {
                 Toast.show(
@@ -648,14 +641,14 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           String pickedDate = DateFormat("d MMMM y").format(date);
 
           DatePicker.showTime12hPicker(context,
-              currentTime: selectedSupplyStartTime.add(Duration(minutes: 45)),
+              currentTime: selectedSupplyStartTime.add(const Duration(minutes: 45)),
               onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               if (format
                       .parse('$pickedTime, $pickedDate')
                       .difference(selectedSupplyStartTime) >=
-                  Duration(minutes: 45)) {
+                  const Duration(minutes: 45)) {
                 _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
               } else {
                 Toast.show(
@@ -677,15 +670,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   DropdownButtonFormField _buildSupplyLocationDropdownInput(ThemeData theme) {
     late Address selectedAddress;
     late Address add = {} as Address;
-    if (_userData != null) {
-      selectedAddress = _userData.addresses.singleWhere(
-          (element) => element.addressId == dish.pickUpLocationId,
-          orElse: () => add);
-    }
+    selectedAddress = _userData.addresses.singleWhere(
+        (element) => element.addressId == dish.pickUpLocationId,
+        orElse: () => add);
 
     return DropdownButtonFormField<Address>(
       isExpanded: true,
-      hint: Text('Select Pickup Location').tr(),
+      hint: const Text('Select Pickup Location').tr(),
       validator: (value) {
         if (value == null) {
           return 'Please select pickup location'.tr();
@@ -697,7 +688,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
               .map((Address data) => DropdownMenuItem(
                   value: data,
                   child: Text(
-                    data.address ?? '',
+                    data.address,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyText1,
                   )))
@@ -754,9 +745,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             color: _isVeg ? theme.primaryColor : Colors.black45,
           ),
         ),
-        SizedBox(height: 10.0),
-        Text('Veg').tr(),
-        Spacer(),
+        const SizedBox(height: 10.0),
+        const Text('Veg').tr(),
+        const Spacer(),
         IconButton(
           onPressed: () {
             setState(() {
@@ -768,8 +759,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             color: _isVeg ? Colors.black45 : theme.primaryColor,
           ),
         ),
-        SizedBox(height: 10.0),
-        Text('Non Veg').tr()
+        const SizedBox(height: 10.0),
+        const Text('Non Veg').tr()
       ],
     );
   }
@@ -810,7 +801,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       decoration: InputStyle.textFieldStyle(
           hintTextStr: '0'.tr(),
           labelTextStr: 'Delivery Charge'.tr(),
-          prefixText: '${_userData?.currency} '),
+          prefixText: '${_userData.currency} '),
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onSaved: (value) {
@@ -847,7 +838,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   //This is the final post body to be sent
   Future<Map> _postBody() async {
-    var servingCount;
+    int servingCount;
 
     if (dish.servingArea == 'global') {
       servingCount = _globalServeCount;
@@ -977,17 +968,15 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   void _getImageUrl() async {
     setState(() => _loading = true);
-    if (widget.dishData != null) {
-      ProvideImage provideImage = ProvideImage();
-      if (_imagesList.length > 0) {
-        List<String> urls = await provideImage.getImageUrlList(_imagesList);
-        setState(() {
-          _images = urls;
-          _loading = false;
-        });
-      }
-      setState(() => _loading = false);
+    ProvideImage provideImage = ProvideImage();
+    if (_imagesList.isNotEmpty) {
+      List<String> urls = await provideImage.getImageUrlList(_imagesList);
+      setState(() {
+        _images = urls;
+        _loading = false;
+      });
     }
+    setState(() => _loading = false);
   }
 
   String totalPriceWithCommission(String dishPrice, commission) {
@@ -1014,7 +1003,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         context.watch<GstAndCommissionProvider>().commission;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Edit Menu Item'),
+        title: const Text('Edit Menu Item'),
       ),
       body: ModalProgressHUD(
         inAsyncCall: _loading,
@@ -1025,39 +1014,38 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
               FocusScope.of(context).unfocus();
             },
             child: Container(
-              padding: EdgeInsets.all(20.0),
+              padding: const EdgeInsets.all(20.0),
               child: Form(
                 key: _updateDishFormKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildDishNameInput(theme),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     if (_dishPrice != null)
                       Text(
-                        'Total Price:'.tr() +
-                            ' ${dish?.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
+                        '${'Total Price:'.tr()} ${dish.currency} ${totalPriceWithCommission(_dishPrice, commission)}',
                         style: theme.textTheme.bodyText1,
                       ),
-                    SizedBox(height: 5.0),
+                    const SizedBox(height: 5.0),
                     Row(
                       children: [
                         Expanded(
                           child: _buildDishPriceInput(theme),
                         ),
-                        SizedBox(width: 10.0),
+                        const SizedBox(width: 10.0),
                         SizedBox(
                           width: 150.0,
                           child: _buildPriceTypeDropDownInput(theme),
                         )
                       ],
                     ),
-                    SizedBox(height: 30.0),
+                    const SizedBox(height: 30.0),
                     Text(
                       'Total Serving Count: ${ servingCount + _calculateTotal()}',
                       style: theme.textTheme.bodyText1,
                     ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Row(
                       children: [
                         dish.servingArea == 'local'
@@ -1066,7 +1054,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                   children: [
                                     IconButton(
                                       icon: Padding(
-                                        padding: EdgeInsets.only(bottom: 3.0),
+                                        padding: const EdgeInsets.only(bottom: 3.0),
                                         child: Icon(
                                           Icons.check_circle,
                                           color: (_isLocalSelected == true)
@@ -1076,12 +1064,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                       ),
                                       onPressed: _toggleIsLocal,
                                     ),
-                                    SizedBox(height: 10.0),
-                                    Text(
+                                    const SizedBox(height: 10.0),
+                                    const Text(
                                       'My Clients',
                                       style: kInputTextStyle,
                                     ),
-                                    SizedBox(width: 20.0),
+                                    const SizedBox(width: 20.0),
                                     Expanded(
                                       child: Container(
                                         child: _buildLocalServeInput(),
@@ -1098,7 +1086,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                     IconButton(
                                       onPressed: () {},
                                       icon: Padding(
-                                        padding: EdgeInsets.only(bottom: 3.0),
+                                        padding: const EdgeInsets.only(bottom: 3.0),
                                         child: Icon(
                                           Icons.check_circle,
                                           color: (_isGlobalSelected == true)
@@ -1107,12 +1095,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(height: 10.0),
-                                    Text(
+                                    const SizedBox(height: 10.0),
+                                    const Text(
                                       'All Users',
                                       style: kInputTextStyle,
                                     ),
-                                    SizedBox(width: 20.0),
+                                    const SizedBox(width: 20.0),
                                     Expanded(
                                       child: Container(
                                         child: _buildGlobalServeInput(),
@@ -1124,39 +1112,39 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                             : Container(),
                       ],
                     ),
-                    SizedBox(height: 15.0),
+                    const SizedBox(height: 15.0),
                     Row(
                       children: [
                         Expanded(
                           flex: 2,
                           child: _buildIn1ServingInput(theme),
                         ),
-                        SizedBox(width: 10.0),
-                        Container(
+                        const SizedBox(width: 10.0),
+                        SizedBox(
                           width: 110.0,
                           child: _buildUnitTypeDropdownInput(theme),
                         )
                       ],
                     ),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                     _buildOrderCloseDateTime(context, theme),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                     _buildDishSupplyStartDateTime(context, theme),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                     _buildDishSupplyCloseDateTime(context, theme),
-                    SizedBox(height: 30.0),
-                    Text(
+                    const SizedBox(height: 30.0),
+                    const Text(
                       'Select Supply Location:',
                       style: kInputTextStyle,
                     ),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                     _buildSupplyLocationDropdownInput(theme),
-                    SizedBox(height: 20.0),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 20.0),
+                    const SizedBox(height: 10.0),
                     _buildDescriptionInput(theme),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                     _buildVegNonVegToggle(theme),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Text(
                       'ADD DISH IMAGES',
                       style: theme.textTheme.bodyText1,
@@ -1164,9 +1152,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     Text(
                       'Upload clear images taken under good lighting.',
                       style: theme.textTheme.headline3!
-                          .copyWith(color: Color.fromRGBO(147, 159, 174, 1)),
+                          .copyWith(color: const Color.fromRGBO(147, 159, 174, 1)),
                     ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: _images != null
@@ -1176,7 +1164,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                   (index) => Stack(
                                         children: [
                                           Container(
-                                            margin: EdgeInsets.only(
+                                            margin: const EdgeInsets.only(
                                                 bottom: 20.0, right: 5.0),
                                             width: 100.0,
                                             height: 100.0,
@@ -1188,10 +1176,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                                 useOldImageOnUrlChange: false,
                                                 fit: BoxFit.cover,
                                                 placeholder: (context, url) =>
-                                                    CircularProgressIndicator(),
+                                                    const CircularProgressIndicator(),
                                                 errorWidget:
                                                     (context, url, error) =>
-                                                        Icon(Icons.error),
+                                                        const Icon(Icons.error),
                                               ),
                                             ),
                                           ),
@@ -1199,7 +1187,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                             right: -4.0,
                                             top: -9.0,
                                             child: IconButton(
-                                              icon: Icon(
+                                              icon: const Icon(
                                                 Icons.remove_circle,
                                                 color: Colors.white,
                                               ),
@@ -1211,7 +1199,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                         ],
                                       )),
                             )
-                          : SizedBox(),
+                          : const SizedBox(),
                     ),
                     GestureDetector(
                       onTap: () {
@@ -1221,32 +1209,32 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                         height: 80.0,
                       ),
                     ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     _buildHomeDeliveryCheckBox(theme),
                     if (_isHomeDelivery == 'true')
                       Row(
                         children: [
                           Expanded(child: _buildDeliveryPriceInput(theme)),
-                          SizedBox(width: 10.0),
+                          const SizedBox(width: 10.0),
                           Expanded(
                             child: _buildDeliveryRadiusInput(theme),
                           )
                         ],
                       ),
-                    SizedBox(height: 30.0),
+                    const SizedBox(height: 30.0),
                     _buildPublishDropdownInput(theme),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Center(
                       child: _buildSubmitButton(),
                     ),
-                    SizedBox(height: 20.0),
+                    const SizedBox(height: 20.0),
                     Center(
                       child: ShowMessage(
                         message: _message,
                         isError: true,
                       ),
                     ),
-                    SizedBox(height: 10.0),
+                    const SizedBox(height: 10.0),
                   ],
                 ),
               ),

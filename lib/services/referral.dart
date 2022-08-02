@@ -8,7 +8,7 @@ import 'network_helper.dart';
 
 class Referral {
   Future<Map?> fetchReferredUsers({startDate, lastDate, required String userType}) async {
-    String url = kApiBaseUrl + '/commission';
+    String url = '$kApiBaseUrl/commission';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     // print(url);
