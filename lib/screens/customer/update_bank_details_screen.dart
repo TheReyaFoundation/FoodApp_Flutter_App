@@ -10,7 +10,7 @@ import '../../utilities/banks.dart';
 import '../../utilities/input_decoration_style.dart';
 
 class UpdateBankDetailsScreen extends StatefulWidget {
-  UpdateBankDetailsScreen({this.userData});
+  UpdateBankDetailsScreen({required this.userData});
 
   final Map userData;
 
@@ -22,10 +22,10 @@ class UpdateBankDetailsScreen extends StatefulWidget {
 class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   final _bankFormKey = GlobalKey<FormState>();
   bool _loading = false;
-  String _bankName;
-  String _accountNumber;
-  String _IFSCCode;
-  String _message;
+  String _bankName = '';
+  String _accountNumber = '';
+  String _IFSCCode = '';
+  String _message = '';
 
   initState() {
     super.initState();
@@ -36,7 +36,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         if (widget.userData['bankname'] != null) {
           return element.contains(widget.userData['bankname']);
         } else {
-          return null;
+          return false;
         }
       }).toList()[0];
     }
@@ -57,7 +57,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         value: _bankName,
         onChanged: (value) {
           setState(() {
-            _bankName = value;
+            _bankName = value.toString();
             // print(_bankName);
           });
         },
@@ -81,7 +81,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       // obscureText: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter a bank account number';
         } else if (value == widget.userData['accountNumber']) {
           return 'Please enter a different account number';
@@ -98,7 +98,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       },
       onSaved: (value) {
         setState(() {
-          _accountNumber = value;
+          _accountNumber = value!;
         });
       },
     );
@@ -109,7 +109,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (_accountNumber != null) {
-          if (value.isEmpty) {
+          if (value!.isEmpty) {
             return 'Please confirm account number';
           }
           if (value != _accountNumber) {
@@ -125,7 +125,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       keyboardType: TextInputType.number,
       onSaved: (value) {
         setState(() {
-          _accountNumber = value;
+          _accountNumber = value!;
         });
       },
     );
@@ -136,7 +136,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       style: theme.textTheme.bodyText1,
       initialValue: widget.userData['ifsc_code'],
       validator: (value) {
-        if (value.isEmpty) {
+        if (value!.isEmpty) {
           return 'Please enter an IFSC code';
         } else if (value.length < 5) {
           return 'Please enter a valid IFSC code';
@@ -149,7 +149,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       ),
       onSaved: (value) {
         setState(() {
-          _IFSCCode = value;
+          _IFSCCode = value!;
         });
       },
     );
@@ -159,8 +159,8 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     return LargeButton(
       onPressed: () async {
         FocusScope.of(context).unfocus();
-        if (_bankFormKey.currentState.validate()) {
-          _bankFormKey.currentState.save();
+        if (_bankFormKey.currentState!.validate()) {
+          _bankFormKey.currentState!.save();
 
           if (_bankName != null) {
             Map putBody = {
@@ -178,18 +178,18 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
                 _loading = false;
               });
               Navigator.pop(context);
-              Toast.show('Bank Details Updated Successfully'.tr(), context,
-                  duration: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+              Toast.show('Bank Details Updated Successfully'.tr(),
+                  duration: Toast.lengthLong, backgroundColor: Colors.green);
             } else {
               setState(() {
                 _loading = false;
               });
-              Toast.show('Something went wrong, please try again'.tr(), context,
-                  duration: Toast.LENGTH_LONG);
+              Toast.show('Something went wrong, please try again'.tr(),
+                  duration: Toast.lengthLong);
             }
           } else {
-            Toast.show('Please select a bank name', context,
-                duration: Toast.LENGTH_LONG);
+            Toast.show('Please select a bank name',
+                duration: Toast.lengthLong);
           }
         }
       },

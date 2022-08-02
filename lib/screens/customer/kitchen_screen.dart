@@ -438,14 +438,14 @@ class AnimatedDialog extends StatefulWidget {
 class AnimatedDialogState extends State<AnimatedDialog>
     with SingleTickerProviderStateMixin {
   AnimationController controller = AnimationController(vsync: this);
-  Animation<double> opacityAnimation;
-  Animation<double> scaleAnimation;
+  late Animation<double> opacityAnimation;
+  late Animation<double> scaleAnimation;
 
   @override
   void initState() {
     super.initState();
     controller = AnimationController(
-        value: 0.5, duration: const Duration(milliseconds: 400));
+        value: 0.5, duration: const Duration(milliseconds: 400), vsync: this);
     scaleAnimation =
         CurvedAnimation(parent: controller, curve: Curves.easeOutExpo);
     opacityAnimation = Tween<double>(begin: 0.0, end: 0.6).animate(

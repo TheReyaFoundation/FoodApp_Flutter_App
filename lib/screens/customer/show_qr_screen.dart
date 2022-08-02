@@ -17,10 +17,10 @@ class ShowQRScreen extends StatelessWidget {
   final String status;
 
   const ShowQRScreen(
-      {Key key,
-      @required this.userOrderId,
-      @required this.orderId,
-      @required this.status})
+      {Key? key,
+      required this.userOrderId,
+      required this.orderId,
+      required this.status})
       : super(key: key);
 
   void _openMap(DishModel dish) async {
@@ -127,7 +127,7 @@ class ShowQRScreen extends StatelessWidget {
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
                           // print(snapshot.data);
-                          Map data = snapshot.data['products'];
+                          Map data = (snapshot.data as Map)['products'];
                           List orders = data.values.toList();
                           List orderIds = orders[0].keys.toList();
                           return Column(
@@ -138,7 +138,7 @@ class ShowQRScreen extends StatelessWidget {
                                 builder: (context, snapshot) {
                                   if (snapshot.connectionState ==
                                       ConnectionState.done) {
-                                    DishModel dish = snapshot.data;
+                                    DishModel dish = snapshot.data as DishModel;
                                     var dishData = orders[0].values.toList();
                                     return Container(
                                       width: screenSize.width * 0.8,

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class KitchenSearch extends SearchDelegate {
-  KitchenSearch({this.chefs, this.userData});
+  KitchenSearch({required this.chefs, required this.userData});
 
   final List chefs;
   final Map userData;
@@ -41,7 +41,7 @@ class KitchenSearch extends SearchDelegate {
 
   @override
   Widget buildSuggestions(BuildContext context) {
-    List chefsList = chefs
+    List? chefsList = chefs
         ?.where((element) =>
             element['fullName'] != null &&
             element['fullName'].toLowerCase().contains(query.toLowerCase()))
@@ -57,20 +57,20 @@ class KitchenSearch extends SearchDelegate {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(chefsList[index]['fullName'] ?? ''),
+              Text((chefsList as Map)[index]['fullName'] ?? ''),
               Text(
-                chefsList[index]['street'] ?? '',
+                (chefsList as Map)[index]['street'] ?? '',
                 style: TextStyle(fontSize: 10.0),
               )
             ],
           ),
           trailing: userData['joinedProviderIds'] != null &&
                   userData['joinedProviderIds']
-                      .contains(chefsList[index]['userId'])
+                      .contains((chefsList as Map)[index]['userId'])
               ? SizedBox()
               : IconButton(
                   onPressed: () async {
-                    close(context, chefsList[index]['userId']);
+                    close(context, (chefsList as Map)[index]['userId']);
                   },
                   icon: Icon(Icons.add),
                 ),

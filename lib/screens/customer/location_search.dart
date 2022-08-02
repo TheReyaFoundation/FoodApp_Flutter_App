@@ -55,7 +55,7 @@ class LocationSearch extends SearchDelegate {
                     close(context, true);
                   },
                   leading: Icon(Icons.location_on),
-                  title: Text(snapshot.data['Address'].toString() ?? ''),
+                  title: Text((snapshot.data as Map)['Address'].toString() ?? ''),
                 );
               } else {
                 return Center(child: CircularProgressIndicator());
