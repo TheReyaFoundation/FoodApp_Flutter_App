@@ -28,7 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String _message = '';
   bool _isError = false;
   String _selectedPhoneCode = '+91';
-  final countryPicker = const FlCountryCodePicker();
+  final countryPicker = const FlCountryCodePicker(filteredCountries: ['US', 'CA', 'IN']);
 
   @override
   initState() {
@@ -174,10 +174,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                     // Expanded(
                                     //   child: CountryCodePicker(
                                     //     onChanged: (value) {
-                                          // setState(() {
-                                          //   _selectedPhoneCode =
-                                          //       value.toString();
-                                          // });
+                                    // setState(() {
+                                    //   _selectedPhoneCode =
+                                    //       value.toString();
+                                    // });
                                     //     },
                                     //     initialSelection: 'IN',
                                     //     favorite: ['+91', 'IN'],
@@ -190,24 +190,34 @@ class _LoginScreenState extends State<LoginScreen> {
                                     // ),
                                     GestureDetector(
                                       onTap: () async {
-                                        final code = await countryPicker.showPicker(context: context);
-                                        if (code != null){
-                                                 setState(() {
+                                        final code = await countryPicker
+                                            .showPicker(context: context,);
+                                        if (code != null) {
+                                          print(code.toString());
+                                          setState(() {
                                             _selectedPhoneCode =
-                                                code.toString();
+                                                code.dialCode.toString();
                                           });
                                         }
                                       },
                                       child: Container(
+                                        height: 45.0,
+                                        // width: 50.0,
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 8.0, vertical: 4.0),
-                                        margin: const EdgeInsets.symmetric(horizontal: 8.0),
-
-                                        decoration: const BoxDecoration(
-                                            color: Colors.blue,
-                                            borderRadius: BorderRadius.all(Radius.circular(5.0))),
-                                        child: const Text('pick',
-                                            style: TextStyle(color: Colors.white)),
+                                            horizontal: 8.0, vertical: 8.0),
+                                        // margin: const EdgeInsets.symmetric(horizontal: 8.0),
+                                        decoration: BoxDecoration(
+                                            color: Colors.grey.shade200,
+                                            border: Border.all(
+                                                color: Colors.grey.shade200),
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(10.0))),
+                                        child: Center(
+                                          child: Text(_selectedPhoneCode,
+                                              style: const TextStyle(
+                                                  color: Colors.black38)),
+                                        ),
                                       ),
                                     ),
                                     const SizedBox(width: 10.0),
