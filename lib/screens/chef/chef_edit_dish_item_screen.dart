@@ -56,7 +56,6 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
 
-
   @override
   void initState() {
     super.initState();
@@ -217,7 +216,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         return Container(
           color: Color(0xff737373),
           child: Container(
-            height: 250.0,
+            height: 180.0,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
@@ -258,24 +257,24 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
                 ),
-                ButtonListTile(
-                  icon: Icons.camera_alt,
-                  text: 'Image Library'.tr(),
-                  onPressed: () async {
-                    List<String> selectedLibraryImages = await Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (context) => ChefImageLibraryScreen(),
-                        ));
-                    if (selectedLibraryImages != null) {
-                      setState(() {
-                        _imagesList += selectedLibraryImages;
-                      });
-                      Navigator.pop(context);
-                      _getImageUrl();
-                    }
-                  },
-                ),
+                // ButtonListTile(
+                //   icon: Icons.camera_alt,
+                //   text: 'Image Library'.tr(),
+                //   onPressed: () async {
+                //     List<String> selectedLibraryImages = await Navigator.push(
+                //         context,
+                //         CupertinoPageRoute(
+                //           builder: (context) => ChefImageLibraryScreen(),
+                //         ));
+                //     if (selectedLibraryImages != null) {
+                //       setState(() {
+                //         _imagesList += selectedLibraryImages;
+                //       });
+                //       Navigator.pop(context);
+                //       _getImageUrl();
+                //     }
+                //   },
+                // ),
               ],
             ),
           ),
@@ -522,8 +521,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             showTitleActions: true,
             minTime: DateTime(today.year, today.month, today.day),
             maxTime: DateTime(today.year, today.month, today.day + 5),
-            onChanged: (date) {},
-            onConfirm: (date) {
+            onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
           setState(() {
             _orderCloseDate = DateTime(
@@ -545,10 +543,10 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   now.year, now.month, now.day, now.hour, now.minute, 0);
               if (selectedTime.compareTo(currentTime) >= 0) {
                 _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-                selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
-              }else{
-                Toast.show(
-                    'Please select valid time', context,
+                selectedOrderCloseTime =
+                    format.parse('$pickedTime, $pickedDate');
+              } else {
+                Toast.show('Please select valid time', context,
                     duration: Toast.LENGTH_LONG);
               }
             });
@@ -568,7 +566,6 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     return TextFormField(
       controller: _supplyStartDateTimeInput,
       readOnly: true,
-
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value.isEmpty) {
@@ -1053,7 +1050,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     ),
                     SizedBox(height: 30.0),
                     Text(
-                      'Total Serving Count: ${ servingCount + _calculateTotal()}',
+                      'Total Serving Count: ${servingCount + _calculateTotal()}',
                       style: theme.textTheme.bodyText1,
                     ),
                     SizedBox(height: 20.0),

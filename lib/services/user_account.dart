@@ -237,15 +237,19 @@ class UserAccount {
 
   Future updateBasic(Map basicData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId');
+    String userId = prefs.getString('customerId');
     String url = kApiBaseUrl + '/user/$userId';
+    // print(url);
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {
       'fullName': basicData['name'],
       'email': basicData['email'],
     };
+    // print(putBody);
 
     var response = await networkHelper.putData(url: url, putBody: putBody);
+    // print(response.body);
+    // print(response.statusCode);
     if (response.statusCode == 200) {
       _resetSharedPrefsForUserUpdate();
       return true;

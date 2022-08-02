@@ -57,38 +57,42 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
       query: 'subject=Contact From FOOD APP',
     );
     var url = params.toString();
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url);
+    // if (await canLaunch(url)) {
+    //   await launch(url);
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   void _launchFaq() async {
     const url = 'https://fac1world.com/faq.html';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url, forceWebView: true, enableJavaScript: true);
+    // if (await canLaunch(url)) {
+    //   await launch(url, forceWebView: true, enableJavaScript: true);
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   void _launchPrivacyPolicy() async {
     const url = 'https://fac1world.com/privacy-policy.html';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url, forceWebView: true, enableJavaScript: true);
+    // if (await canLaunch(url)) {
+    //   await launch(url, forceWebView: true, enableJavaScript: true);
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   void _launchTerms() async {
     const url = 'https://fac1world.com/terms-and-conditions.html';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url, forceWebView: true, enableJavaScript: true);
+    // if (await canLaunch(url)) {
+    //   await launch(url, forceWebView: true, enableJavaScript: true);
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   Future<void> _logoutConfirmDialog(context) async {
@@ -202,7 +206,9 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 ),
                               );
                               if (updateUser == true) {
-                                context.read<CustomerDataProvider>().getUserData();
+                                context
+                                    .read<CustomerDataProvider>()
+                                    .getUserData();
                               }
                             },
                             child: Row(
@@ -300,21 +306,24 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           ),
                           OptionTextLink(
                             onPressed: () async {
-                              var userDetails =
-                                  await UserData().getCustomerData(phoneNumber: _userData['phoneNumber']);
+                              var userDetails = await UserData()
+                                  .getCustomerData(
+                                      phoneNumber: _userData['phoneNumber']);
                               // print("UserDetails");
                               if (userDetails != null) {
                                 Navigator.push(
                                     context,
                                     CupertinoPageRoute(
                                         builder: (context) =>
-                                            UpdateBankDetailsScreen(userData: userDetails['User'],)));
+                                            UpdateBankDetailsScreen(
+                                              userData: userDetails['User'],
+                                            )));
                               }
                             },
                             text: 'Update Bank Details'.tr(),
                           ),
                           OptionTextLink(
-                            onPressed: () async{
+                            onPressed: () async {
                               Navigator.push(
                                 context,
                                 CupertinoPageRoute(

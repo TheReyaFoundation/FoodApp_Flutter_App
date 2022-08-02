@@ -8,7 +8,6 @@ import '../../models/user_model.dart';
 import '../../services/user_account.dart';
 import '../../utilities/input_decoration_style.dart';
 
-
 class CustomerUpdateBasicForm extends StatefulWidget {
   CustomerUpdateBasicForm({
     @required this.userData,
@@ -71,7 +70,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (!RegExp(
-            r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
             .hasMatch(value)) {
           return 'Please enter a valid email';
         }
@@ -110,6 +109,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       _loading = true;
     });
     var customerUpdate = await UserAccount().updateBasic(basicData);
+    // print("customerUpdate $customerUpdate");
     setState(() {
       _loading = false;
     });

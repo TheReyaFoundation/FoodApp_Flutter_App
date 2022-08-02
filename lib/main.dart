@@ -32,21 +32,21 @@ void main() async {
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   runApp(
-      EasyLocalization(
-          supportedLocales: [
-            Locale('en', 'US'),
-            Locale('hi', 'IN'),
-            Locale('kn', 'IN'),
-            Locale('te', 'IN'),
-            Locale('ml', 'IN'),
-            Locale('ta', 'IN'),
-            Locale('gu', 'IN'),
-            Locale('bn', 'IN'),
-          ],
-          path: 'assets/translations', // <-- change patch to your
-          fallbackLocale: Locale('en', 'US'),
-          saveLocale: true,
-          child: MyApp()),
+    EasyLocalization(
+        supportedLocales: [
+          Locale('en', 'US'),
+          Locale('hi', 'IN'),
+          Locale('kn', 'IN'),
+          Locale('te', 'IN'),
+          Locale('ml', 'IN'),
+          Locale('ta', 'IN'),
+          Locale('gu', 'IN'),
+          Locale('bn', 'IN'),
+        ],
+        path: 'assets/translations', // <-- change patch to your
+        fallbackLocale: Locale('en', 'US'),
+        saveLocale: true,
+        child: MyApp()),
   );
 }
 
@@ -69,9 +69,6 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
           theme: ThemeData(
               // brightness: Brightness.light,
               primaryColor: themeData.primaryColor,
-              accentColor: themeData.primaryColor,
-              buttonColor: themeData.primaryColor,
-              primaryColorBrightness: Brightness.dark,
               fontFamily: 'Calibre',
               primaryTextTheme: TextTheme(
                   headline6: TextStyle(
@@ -131,7 +128,9 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
               buttonTheme: ButtonThemeData(
                   padding: EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
-                  textTheme: ButtonTextTheme.primary)),
+                  textTheme: ButtonTextTheme.primary),
+              colorScheme: ColorScheme.fromSwatch()
+                  .copyWith(secondary: themeData.primaryColor)),
           initialRoute: SplashScreen.id,
           routes: {
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
@@ -152,23 +151,23 @@ void showLocationPermissionDeniedDialog() {
   showDialog(
       context: navigatorKey.currentContext,
       builder: (context) => AlertDialog(
-        title: Text('Location Denied').tr(),
-        content: SingleChildScrollView(
-          child: ListBody(
-            children: <Widget>[
-              Text('Go to Settings and Please provide location permission to move forward').tr(),
+            title: Text('Location Denied').tr(),
+            content: SingleChildScrollView(
+              child: ListBody(
+                children: <Widget>[
+                  Text('Go to Settings and Please provide location permission to move forward')
+                      .tr(),
+                ],
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: Text('Settings').tr(),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  // openAppSettings();
+                },
+              ),
             ],
-          ),
-        ),
-        actions: <Widget>[
-          TextButton(
-            child: Text('Settings').tr(),
-            onPressed: () {
-              Navigator.of(context).pop();
-              openAppSettings();
-            },
-          ),
-        ],
-      )
-  );
+          ));
 }

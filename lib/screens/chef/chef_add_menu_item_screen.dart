@@ -231,7 +231,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
         return Container(
           color: Color(0xff737373),
           child: Container(
-            height: 250.0,
+            height: 180.0,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.only(
@@ -272,24 +272,24 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   text: 'Camera'.tr(),
                   onPressed: _pickCameraImage,
                 ),
-                ButtonListTile(
-                  icon: Icons.camera_alt,
-                  text: 'Image Library'.tr(),
-                  onPressed: () async {
-                    List<String> selectedLibraryImages = await Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (context) => ChefImageLibraryScreen(),
-                        ));
-                    if (selectedLibraryImages != null) {
-                      setState(() {
-                        _imagesList += selectedLibraryImages;
-                      });
-                      Navigator.pop(context);
-                      _getImageUrl();
-                    }
-                  },
-                ),
+                // ButtonListTile(
+                //   icon: Icons.camera_alt,
+                //   text: 'Image Library'.tr(),
+                //   onPressed: () async {
+                //     List<String> selectedLibraryImages = await Navigator.push(
+                //         context,
+                //         CupertinoPageRoute(
+                //           builder: (context) => ChefImageLibraryScreen(),
+                //         ));
+                //     if (selectedLibraryImages != null) {
+                //       setState(() {
+                //         _imagesList += selectedLibraryImages;
+                //       });
+                //       Navigator.pop(context);
+                //       _getImageUrl();
+                //     }
+                //   },
+                // ),
               ],
             ),
           ),
@@ -583,10 +583,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   now.year, now.month, now.day, now.hour, now.minute, 0);
               if (selectedTime.compareTo(currentTime) >= 0) {
                 _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-                selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
-              }else{
-                Toast.show(
-                    'Please select valid time', context,
+                selectedOrderCloseTime =
+                    format.parse('$pickedTime, $pickedDate');
+              } else {
+                Toast.show('Please select valid time', context,
                     duration: Toast.LENGTH_LONG);
               }
             });

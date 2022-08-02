@@ -130,11 +130,12 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
       query: 'subject=Contact From FOOD APP',
     );
     var url = params.toString();
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url);
+    // if (await canLaunch(url)) {
+
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   void _showAddressConfirmDialog(context, LocationResult addressData) async {
@@ -160,29 +161,31 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
 
   void _launchFaq() async {
     const url = 'https://fac1world.com/faq.html';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url, forceWebView: true, enableJavaScript: true);
+    // if (await canLaunch(url)) {
+
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   void _launchPrivacyPolicy() async {
     const url = 'https://fac1world.com/privacy-policy.html';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url, forceWebView: true, enableJavaScript: true);
+    // if (await canLaunch(url)) {
+
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   void _launchTerms() async {
     const url = 'https://fac1world.com/terms-and-conditions.html';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launch(url, forceWebView: true, enableJavaScript: true);
+    // if (await canLaunch(url)) {
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   Future<void> _logoutConfirmDialog(context) async {
