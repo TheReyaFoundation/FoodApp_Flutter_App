@@ -24,6 +24,14 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We need access to your location to track orders and delivery.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We need access to your location to track orders and delivery.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>We need access to your location to track orders and delivery.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We need access to your location to track orders and delivery.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
