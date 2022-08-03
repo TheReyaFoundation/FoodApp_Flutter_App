@@ -4,7 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/customer_image_slider.dart';
 import '../../components/customer_pickup_time_card.dart';
@@ -46,17 +46,17 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     if (count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
-        Toast.show('Item added to cart'.tr(),
-            duration: Toast.lengthLong, backgroundColor: Colors.green);
+        Fluttertoast.showToast(msg: 'Item added to cart'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
         Navigator.pop(context);
       } else {
-        Toast.show(
+        Fluttertoast.showToast(msg:
             'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
                 .tr(),
-            duration: Toast.lengthLong);
+            toastLength: Toast.LENGTH_LONG);
       }
     } else {
-      Toast.show('Out of stock'.tr(), duration: Toast.lengthLong);
+      Fluttertoast.showToast(msg: 'Out of stock'.tr(), toastLength: Toast.LENGTH_LONG);
     }
   }
 

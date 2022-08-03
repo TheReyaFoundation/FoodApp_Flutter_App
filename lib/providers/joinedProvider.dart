@@ -9,18 +9,20 @@ class JoinedProvider extends ChangeNotifier {
   Future<void> getJoinedProviders() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    String getCurrentUserPhone = prefs.getString('customerPhone')??'';
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+    String? getCurrentUserPhone = prefs.getString('customerPhone');
+    if (getCurrentUserPhone != null) {
+      var userDetails =
+          await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
 
-    if (userDetails != null) {
-      List joinedProviderIds = userDetails['User']['joinedProviderIds'];
-      if (joinedProviderIds != []) {
-        for (var providerId in joinedProviderIds) {
-          Map? userData = await UserData().getChefWithId(providerId);
-          if (userData != null) {
-            joinedChefs.add(userData['User']);
-            notifyListeners();
+      if (userDetails != null) {
+        List joinedProviderIds = userDetails['User']['joinedProviderIds'];
+        if (joinedProviderIds != []) {
+          for (var providerId in joinedProviderIds) {
+            Map? userData = await UserData().getChefWithId(providerId);
+            if (userData != null) {
+              joinedChefs.add(userData['User']);
+              notifyListeners();
+            }
           }
         }
       }

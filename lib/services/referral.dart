@@ -14,11 +14,11 @@ class Referral {
     // print(url);
     // print("....11111.......");
 
-    late String userId;
+    String? userId;
     if (userType == 'customer') {
-      userId = prefs.getString('customerId')??'';
+      userId = prefs.getString('customerId');
     } else if (userType == 'chef') {
-      userId = prefs.getString('userId')??'';
+      userId = prefs.getString('userId');
     }
     Map putBody = {
       "reqType": "referralEarnings",

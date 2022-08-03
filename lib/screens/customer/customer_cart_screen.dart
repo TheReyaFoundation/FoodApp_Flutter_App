@@ -7,7 +7,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/customer_dish_item_card.dart';
 import '../../components/large_button.dart';
@@ -74,9 +74,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //on payment error
   void _handlePaymentError(PaymentFailureResponse response) {
-    Toast.show("Payment was unsuccessful".tr(),
-        duration: Toast.lengthLong,
-        gravity: Toast.bottom,
+    Fluttertoast.showToast(msg: "Payment was unsuccessful".tr(),
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
         backgroundColor: Colors.red);
   }
 
@@ -87,9 +87,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       String currency, Map customerData, Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
-      Toast.show(
-          'Please add a delivery address to place the order'.tr(),
-          duration: Toast.lengthLong);
+      Fluttertoast.showToast(msg: 'Please add a delivery address to place the order'.tr(),
+          toastLength: Toast.LENGTH_LONG);
       return;
     }
 
@@ -103,8 +102,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = false;
     });
-    String customerPhone = PreferenceUtils.getString('customerPhone')??'';
-    String customerEmail = PreferenceUtils.getString('customerEmail')??'';
+    String? customerPhone = PreferenceUtils.getString('customerPhone');
+    String? customerEmail = PreferenceUtils.getString('customerEmail');
     var options = {
       'key': razorPayLiveKey,
       'order_id': (createOrder as Map)['orderDetails']['razorpayOrderId'],
@@ -126,9 +125,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
-      Toast.show(
-          'Please add a delivery address to place the order'.tr(),
-          duration: Toast.lengthLong);
+      Fluttertoast.showToast(msg: 'Please add a delivery address to place the order'.tr(),
+          toastLength: Toast.LENGTH_LONG);
       return;
     }
     return showDialog<void>(
@@ -187,9 +185,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       // Navigator.push(context,
       //     MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
     } else {
-      Toast.show("Something went wrong, please try again".tr(),
-          duration: Toast.lengthLong,
-          gravity: Toast.bottom,
+      Fluttertoast.showToast(msg: "Something went wrong, please try again".tr(),
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM,
           backgroundColor: Colors.red);
     }
   }
@@ -262,7 +260,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       for (var item in cartItem) {
         DishModel? liveDish =
             await Dish().getDish(item['dish']['productOfferingId']);
-        int remainingDish = (liveDish?.servingCount as int) - (liveDish?.totalQuantitySold as int);
+        int remainingDish = (liveDish?.servingCount as int) -
+            (liveDish?.totalQuantitySold as int);
         if ((liveDish?.totalQuantitySold >= liveDish?.servingCount) ||
             (item['count'] > remainingDish)) {
           isValidate = false;
@@ -363,8 +362,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   //add delivery address
-  void _addDeliveryAddress(BuildContext context, Map<String, dynamic> customerData) async {
-    String customerId = PreferenceUtils.getString('customerId')??'';
+  void _addDeliveryAddress(
+      BuildContext context, Map<String, dynamic> customerData) async {
+    String? customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -403,18 +403,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       setState(() {
         _loading = true;
       });
-      bool addAddress = await UserAccount()
-          .addDeliveryAddress(addressList: addressList, userId: customerId);
-      setState(() {
-        _loading = false;
-      });
-      if (addAddress) {
-        context.read<CustomerDataProvider>().getUserData();
-        context.read<CartData>().setAddress(addressList[0]);
-        _isHomeDeliveryAvailable(
-          context.read<CartData>(),
-          customerData,
-        );
+      if (customerId != null) {
+        bool addAddress = await UserAccount()
+            .addDeliveryAddress(addressList: addressList, userId: customerId);
+        setState(() {
+          _loading = false;
+        });
+        if (addAddress) {
+          context.read<CustomerDataProvider>().getUserData();
+          context.read<CartData>().setAddress(addressList[0]);
+          _isHomeDeliveryAvailable(
+            context.read<CartData>(),
+            customerData,
+          );
+        }
       }
     }
   }
@@ -533,7 +535,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final Map<String, dynamic> customerData = context.watch<CustomerDataProvider>().customerData;
+    final Map<String, dynamic> customerData =
+        context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
     final double gst = context.watch<GstAndCommissionProvider>().gst;
@@ -580,19 +583,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       AnimatedSwitcher(
-                                        duration: const Duration(milliseconds: 200),
+                                        duration:
+                                            const Duration(milliseconds: 200),
                                         transitionBuilder: (Widget child,
                                             Animation<double> animation) {
                                           return ScaleTransition(
-                                              scale: animation,
-                                              child: child);
+                                              scale: animation, child: child);
                                         },
                                         child: cartData.isHomeDelivery
                                             ? Column(
                                                 children: [
                                                   Container(
                                                     padding:
-                                                        const EdgeInsets.all(15.0),
+                                                        const EdgeInsets.all(
+                                                            15.0),
                                                     decoration: BoxDecoration(
                                                         color:
                                                             Colors.grey.shade50,
@@ -859,20 +863,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                     )
                                                   ],
                                                 ),
-                                                if (cartData.deliveryCharge >
-                                                    0)
+                                                if (cartData.deliveryCharge > 0)
                                                   Row(
                                                     children: [
                                                       const Spacer(),
                                                       Text(
                                                         'Delivery Charge:',
-                                                        style: theme
-                                                            .textTheme.headline3!
+                                                        style: theme.textTheme
+                                                            .headline3!
                                                             .copyWith(
                                                                 color:
                                                                     kLightColor),
                                                       ).tr(),
-                                                      const SizedBox(width: 20.0),
+                                                      const SizedBox(
+                                                          width: 20.0),
                                                       Text(
                                                         '${cartData.currency} ${cartData.deliveryCharge.toStringAsFixed(2)}',
                                                         style: theme.textTheme
@@ -886,13 +890,14 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       const Spacer(),
                                                       Text(
                                                         'GST ($gst%):',
-                                                        style: theme
-                                                            .textTheme.headline3!
+                                                        style: theme.textTheme
+                                                            .headline3!
                                                             .copyWith(
                                                                 color:
                                                                     kLightColor),
                                                       ),
-                                                      const SizedBox(width: 20.0),
+                                                      const SizedBox(
+                                                          width: 20.0),
                                                       Text(
                                                         '${cartData.currency} ${((cartData.totalSavedCartValue * gst) / 100).toStringAsFixed(2)}',
                                                         style: theme.textTheme
@@ -909,7 +914,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                         style: theme.textTheme
                                                             .bodyText1,
                                                       ).tr(),
-                                                      const SizedBox(width: 20.0),
+                                                      const SizedBox(
+                                                          width: 20.0),
                                                       Text(
                                                         '${cartData.currency} ${(((cartData.totalSavedCartValue * gst) / 100) + cartData.totalSavedCartValue).toStringAsFixed(2)}',
                                                         style: theme.textTheme
@@ -933,7 +939,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   expiredAndSoldList =
                                                   expiredOrSoldItems(cart);
                                               if (cartData.currency != null) {
-                                                if (expiredAndSoldList.isNotEmpty) {
+                                                if (expiredAndSoldList
+                                                    .isNotEmpty) {
                                                   _showWarningAlert(
                                                       title:
                                                           "One or more items in the cart is no longer available",
@@ -964,10 +971,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   }
                                                 }
                                               } else {
-                                                Toast.show(
+                                                Fluttertoast.showToast(msg:
                                                     'Something went wrong, please clear the cart and try again',
-                                                    duration:
-                                                        Toast.lengthLong);
+                                                    toastLength: Toast.LENGTH_LONG);
                                               }
                                             },
                                           ),
@@ -980,7 +986,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             color: theme.primaryColor,
                                             onPressed: () async {
                                               if (cartData.currency != null) {
-                                                if (expiredOrSoldItems(cart).isNotEmpty) {
+                                                if (expiredOrSoldItems(cart)
+                                                    .isNotEmpty) {
                                                   _showWarningAlert(
                                                       title:
                                                           "One or more items in the cart is no longer available",
@@ -1012,10 +1019,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   }
                                                 }
                                               } else {
-                                                Toast.show(
+                                                Fluttertoast.showToast(msg:
                                                     'Something went wrong, please clear the cart and try again',
-                                                    duration:
-                                                        Toast.lengthLong);
+                                                    toastLength: Toast.LENGTH_LONG);
                                               }
                                             },
                                           ),

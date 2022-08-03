@@ -16,8 +16,8 @@ class GlobalDishProvider extends ChangeNotifier {
 
   int _radius = 6;
   List<DishModel> _dishList = [];
-  late List<DishModel> _filteredDish;
-  late String _address;
+  List<DishModel> _filteredDish = [];
+  String _address = '';
   late LocationData _userLatLong;
 
   bool _isLargeRadius = false;
@@ -46,7 +46,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   void fetchDishesByRadius() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String searchedLocation = prefs.getString('searchedLocation')??'';
+    String? searchedLocation = prefs.getString('searchedLocation');
     if (searchedLocation != null) {
       Map selectedLocation = jsonDecode(searchedLocation);
       if (_address == selectedLocation['Address']) {
@@ -64,7 +64,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   void refresh() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String searchedLocation = prefs.getString('searchedLocation')??'';
+    String? searchedLocation = prefs.getString('searchedLocation');
     if (searchedLocation != null) {
       Map selectedLocation = jsonDecode(searchedLocation);
       if (_address == selectedLocation['Address']) {
@@ -85,11 +85,12 @@ class GlobalDishProvider extends ChangeNotifier {
     _filteredDish.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId')??'';
+    String? customerId = prefs.getString('customerId');
 
     late Map userLocation;
     if (lat != null && long != null) {
-      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
+      Map selectedLocation =
+          jsonDecode(prefs.getString('searchedLocation') ?? '{}');
       _address = selectedLocation['Address'];
       userLocation = {
         'Lat': lat,
@@ -97,7 +98,8 @@ class GlobalDishProvider extends ChangeNotifier {
       };
     } else {
       if (prefs.getString('searchedLocation') != null) {
-        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
+        Map selectedLocation =
+            jsonDecode(prefs.getString('searchedLocation') ?? '{}');
         _address = selectedLocation['Address'];
         userLocation = {
           'Lat': double.parse(selectedLocation['Lat']),
@@ -109,8 +111,9 @@ class GlobalDishProvider extends ChangeNotifier {
         });
       } else {
         _userLatLong = (await _getCurrentLatLong())!;
+        print(_userLatLong);
         _address = (await _getCustomerAddress(_userLatLong))!;
-        if(_userLatLong!=null || _address!=null){
+        if (_userLatLong != null || _address != null) {
           userLocation = {
             'Lat': _userLatLong.latitude,
             'Long': _userLatLong.longitude,
@@ -122,7 +125,7 @@ class GlobalDishProvider extends ChangeNotifier {
     }
     // print("radius is $_radius");
     List<DishModel>? dishes = await Dish().nearByDishList(
-        customerId: customerId, radius: _radius, userLocation: userLocation);
+        customerId: customerId??'', radius: _radius, userLocation: userLocation);
 
     if (dishes != null) {
       if (dishes.isNotEmpty) {
@@ -156,12 +159,13 @@ class GlobalDishProvider extends ChangeNotifier {
     _filteredDish.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId')??'';
+    String? customerId = prefs.getString('customerId');
 
     late Map userLocation;
     if (lat != null && long != null) {
       // print('latlong provided: $lat, $long');
-      Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
+      Map selectedLocation =
+          jsonDecode(prefs.getString('searchedLocation') ?? '{}');
       _address = selectedLocation['Address'];
       userLocation = {
         'Lat': lat,
@@ -169,7 +173,8 @@ class GlobalDishProvider extends ChangeNotifier {
       };
     } else {
       if (prefs.getString('searchedLocation') != null) {
-        Map selectedLocation = jsonDecode(prefs.getString('searchedLocation')??'');
+        Map selectedLocation =
+            jsonDecode(prefs.getString('searchedLocation') ?? '{}');
         _address = selectedLocation['Address'];
         userLocation = {
           'Lat': double.parse(selectedLocation['Lat']),
@@ -178,7 +183,7 @@ class GlobalDishProvider extends ChangeNotifier {
       } else {
         _userLatLong = (await _getCurrentLatLong())!;
         _address = (await _getCustomerAddress(_userLatLong))!;
-        if(_userLatLong!=null || _address!=null){
+        if (_userLatLong != null || _address != null) {
           userLocation = {
             'Lat': _userLatLong.latitude,
             'Long': _userLatLong.longitude,
@@ -190,7 +195,7 @@ class GlobalDishProvider extends ChangeNotifier {
     }
 
     List<DishModel>? dishes = await Dish().nearByDishList(
-        customerId: customerId, radius: 20, userLocation: userLocation);
+        customerId: customerId??'', radius: 20, userLocation: userLocation);
 
     if (dishes != null) {
       if (dishes.isNotEmpty) {
@@ -287,6 +292,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   Future<LocationData?> _getCurrentLatLong() async {
     LocationData? latLong = await LocationHelper().getUserLatLong();
+    print("latlong" + latLong.toString());
     if (latLong != null) {
       return latLong;
     } else {

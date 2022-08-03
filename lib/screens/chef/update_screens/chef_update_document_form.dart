@@ -5,7 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/big_button.dart';
 import '../../../components/show_message.dart';
@@ -160,8 +160,8 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       setState(() {
         _loading = false;
       });
-      Toast.show('Documents updated successfully!'.tr(),
-          backgroundColor: Colors.green, duration: Toast.lengthLong);
+      Fluttertoast.showToast(msg: 'Documents updated successfully!'.tr(),
+          backgroundColor: Colors.green, toastLength: Toast.LENGTH_LONG);
       Navigator.pop(context, true);
     } else {
       setState(() {

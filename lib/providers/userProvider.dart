@@ -15,17 +15,18 @@ class UserProvider extends ChangeNotifier {
     _loading = true;
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String getCurrentUserPhone = prefs.getString('customerPhone')??'';
-
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-    if (userDetails != null) {
-      _customerData = userDetails['User'];
-      _loading = false;
-      notifyListeners();
-    } else {
-      _loading = false;
-      notifyListeners();
+    String? getCurrentUserPhone = prefs.getString('customerPhone');
+    if (getCurrentUserPhone != null) {
+      var userDetails =
+          await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+      if (userDetails != null) {
+        _customerData = userDetails['User'];
+        _loading = false;
+        notifyListeners();
+      } else {
+        _loading = false;
+        notifyListeners();
+      }
     }
   }
 }

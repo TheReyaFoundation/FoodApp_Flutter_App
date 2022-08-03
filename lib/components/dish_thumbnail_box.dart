@@ -37,12 +37,12 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
 
   void _getImageUrl() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String dishImages = prefs.getString('dishImages')??'';
+    String? dishImages = prefs.getString('dishImages');
 
     if (dishImages == null) {
       prefs.setString('dishImages', jsonEncode({}));
     }
-    Map savedDishImages = jsonDecode(prefs.getString('dishImages')??'');
+    Map savedDishImages = jsonDecode(prefs.getString('dishImages') ?? '{}');
     if (!savedDishImages.containsKey(widget.imagePath)) {
       NetworkHelper networkHelper = NetworkHelper();
       ProvideImage provideImage = ProvideImage();
@@ -59,8 +59,8 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
         }
       }
     } else {
-      String dishImages = prefs.getString('dishImages')??'';
-      Map savedDishImages = jsonDecode(dishImages);
+      String? dishImages = prefs.getString('dishImages');
+      Map savedDishImages = jsonDecode(dishImages ?? '{}');
       if (!_disposed) {
         setState(() {
           _image = base64Decode(savedDishImages[widget.imagePath]);

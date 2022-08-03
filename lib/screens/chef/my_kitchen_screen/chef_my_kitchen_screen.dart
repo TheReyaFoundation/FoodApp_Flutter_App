@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/small_button.dart';
 import '../../../models/dish_model.dart';
@@ -37,35 +37,41 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     _fetchDishes();
   }
 
-  Future<String> getUserId() async {
-    return PreferenceUtils.getString('userId')??'';
+  Future<String?> getUserId() async {
+    return PreferenceUtils.getString('userId');
   }
 
   //fetch active dishes
   void _fetchDishes() async {
-    String userId = await getUserId();
+    String? userId = await getUserId();
     if (!_disposed) {
       setState(() => _loading = true);
     }
-    List<DishModel>? dishes = await Dish().dishList(userId: userId);
-    if (dishes != null) {
-      if (dishes.isNotEmpty) {
-        if (!_disposed) {
-          setState(() {
-            _dishList = dishes;
-            _loading = false;
-          });
+    if (userId != null) {
+      List<DishModel>? dishes = await Dish().dishList(userId: userId);
+      if (dishes != null) {
+        if (dishes.isNotEmpty) {
+          if (!_disposed) {
+            setState(() {
+              _dishList = dishes;
+              _loading = false;
+            });
+          }
+          _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        } else {
+          if (!_disposed) {
+            setState(() => _loading = false);
+          }
         }
-        _dishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
         if (!_disposed) {
           setState(() => _loading = false);
         }
       }
-    } else {
+    }else{
       if (!_disposed) {
-        setState(() => _loading = false);
-      }
+          setState(() => _loading = false);
+        }
     }
   }
 
@@ -252,9 +258,9 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                                         _fetchDishes();
                                       }
                                     } else {
-                                      Toast.show(
+                                      Fluttertoast.showToast(msg:
                                           'Your account is pending for approval',
-                                          duration: Toast.lengthLong);
+                                          toastLength: Toast.LENGTH_LONG);
                                     }
                                   },
                                   onUpdate: () {
@@ -267,8 +273,8 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                                 ),
                               ),
                               const Padding(
-                                padding:  EdgeInsets.symmetric(horizontal: 20.0),
-                                child:  Divider(),
+                                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                child: Divider(),
                               )
                             ],
                           );

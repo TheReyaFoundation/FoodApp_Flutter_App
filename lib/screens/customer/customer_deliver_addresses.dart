@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/small_chip.dart';
 import '../../providers/customer_data_provider.dart';
@@ -20,9 +20,11 @@ class CustomerDeliveryAddresses extends StatefulWidget {
 class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
   bool _loading = false;
 
-  void _addDeliveryAddress(BuildContext context, Map<String, dynamic> customerData,
+  void _addDeliveryAddress(
+      BuildContext context,
+      Map<String, dynamic> customerData,
       CustomerDataProvider customerProvider) async {
-    String customerId = PreferenceUtils.getString('customerId')??'';
+    String? customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
     PickedAddressData newAddress = await pickAddress(context, customerData);
     if (newAddress.address != '') {
@@ -31,19 +33,19 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
         //2nd time add address case
         List<Map> oldDeliveryAddressList = [];
         List<String> oldDeliveryAddressListOfStrings = [];
-        for(Map address in customerData['deliveryAddresses']){
-          var str = address['address'].toString().replaceAll(" ","");
+        for (Map address in customerData['deliveryAddresses']) {
+          var str = address['address'].toString().replaceAll(" ", "");
           str = str.toString().replaceAll(",", "");
           str = str.toUpperCase();
           oldDeliveryAddressListOfStrings.add(str);
         }
         // print("oldDeliveryAddressListOfStrings $oldDeliveryAddressListOfStrings");
-        var address = newAddress.address.replaceAll(" ","");
+        var address = newAddress.address.replaceAll(" ", "");
         address = address.replaceAll(",", "");
         address = address.toUpperCase();
         // print("address without comma and spaces $address");
 
-        if(!oldDeliveryAddressListOfStrings.contains(address)){
+        if (!oldDeliveryAddressListOfStrings.contains(address)) {
           for (Map address in customerData['deliveryAddresses']) {
             address['isDefault'] = 'false';
             oldDeliveryAddressList.add(address);
@@ -63,22 +65,25 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
           setState(() {
             _loading = true;
           });
-          bool addAddress = await UserAccount()
-              .addDeliveryAddress(addressList: addressList, userId: customerId);
-          setState(() {
-            _loading = false;
-          });
-          if (addAddress) {
-            Toast.show('Address was added successfully',
-                duration: Toast.lengthLong, backgroundColor: Colors.green);
-            customerProvider.getUserData();
+          if (customerId != null) {
+            bool addAddress = await UserAccount().addDeliveryAddress(
+                addressList: addressList, userId: customerId);
+            setState(() {
+              _loading = false;
+            });
+            if (addAddress) {
+              Fluttertoast.showToast(msg: 'Address was added successfully',
+                  toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+              customerProvider.getUserData();
+            }
           }
-        }else{
-          Toast.show('Duplicate Address',
-              duration: Toast.lengthLong, backgroundColor: Colors.green);
+        } else {
+          Fluttertoast.showToast(msg: 'Duplicate Address',
+              toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
           customerProvider.getUserData();
         }
-      } else {//first time address add case
+      } else {
+        //first time address add case
         addressList = [
           {
             'address': newAddress.address,
@@ -93,22 +98,24 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
         setState(() {
           _loading = true;
         });
-        bool addAddress = await UserAccount()
-            .addDeliveryAddress(addressList: addressList, userId: customerId);
-        setState(() {
-          _loading = false;
-        });
-        if (addAddress) {
-          Toast.show('Address was added successfully',
-              duration: Toast.lengthLong, backgroundColor: Colors.green);
-          customerProvider.getUserData();
+        if (customerId != null) {
+          bool addAddress = await UserAccount()
+              .addDeliveryAddress(addressList: addressList, userId: customerId);
+          setState(() {
+            _loading = false;
+          });
+          if (addAddress) {
+            Fluttertoast.showToast(msg: 'Address was added successfully',
+                toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+            customerProvider.getUserData();
+          }
         }
       }
     } //if newAddress.address != '' end bracket
-  }//function end bracket
+  } //function end bracket
 
   void _deleteAddress(CustomerDataProvider customerProvider, int index) async {
-    String customerId = PreferenceUtils.getString('customerId')??'';
+    String? customerId = PreferenceUtils.getString('customerId');
 
     List<Map> oldDeliveryAddressList = [];
 
@@ -125,19 +132,27 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
     setState(() {
       _loading = true;
     });
-    bool deleteAddress = await UserAccount().addDeliveryAddress(
-        addressList: oldDeliveryAddressList, userId: customerId);
+    if (customerId != null) {
+      bool deleteAddress = await UserAccount().addDeliveryAddress(
+          addressList: oldDeliveryAddressList, userId: customerId);
 
-    if (deleteAddress) {
-      Toast.show('Address was deleted successfully'.tr(),
-          duration: Toast.lengthLong, backgroundColor: Colors.green);
-      customerProvider.getUserData();
-      setState(() {
-        _loading = false;
-      });
+      if (deleteAddress) {
+        Fluttertoast.showToast(msg: 'Address was deleted successfully'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        customerProvider.getUserData();
+        setState(() {
+          _loading = false;
+        });
+      } else {
+        Fluttertoast.showToast(msg: 'Something went wrong, please try again'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.red);
+        setState(() {
+          _loading = false;
+        });
+      }
     } else {
-      Toast.show('Something went wrong, please try again'.tr(),
-          duration: Toast.lengthLong, backgroundColor: Colors.red);
+      Fluttertoast.showToast(msg: 'Something went wrong, please try again'.tr(),
+          toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.red);
       setState(() {
         _loading = false;
       });
@@ -181,7 +196,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
 
   void _setDefaultAddress(
       CustomerDataProvider customerProvider, String createdOn) async {
-    String customerId = PreferenceUtils.getString('customerId')??'';
+    String? customerId = PreferenceUtils.getString('customerId');
 
     List<Map> oldDeliveryAddressList = [];
 
@@ -197,23 +212,31 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
     setState(() {
       _loading = true;
     });
-    bool setDefaultAddress = await UserAccount().addDeliveryAddress(
-        addressList: oldDeliveryAddressList, userId: customerId);
+    if (customerId != null) {
+      bool setDefaultAddress = await UserAccount().addDeliveryAddress(
+          addressList: oldDeliveryAddressList, userId: customerId);
 
-    if (setDefaultAddress) {
-      Toast.show('Default address changed successfully'.tr(),
-          duration: Toast.lengthLong, backgroundColor: Colors.green);
-      customerProvider.getUserData();
-      setState(() {
-        _loading = false;
-      });
-    } else {
-      Toast.show('Something went wrong, please try again'.tr(),
-          duration: Toast.lengthLong, backgroundColor: Colors.red);
-      setState(() {
-        _loading = false;
-      });
-    }
+      if (setDefaultAddress) {
+        Fluttertoast.showToast(msg: 'Default address changed successfully'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        customerProvider.getUserData();
+        setState(() {
+          _loading = false;
+        });
+      } else {
+        Fluttertoast.showToast(msg: 'Something went wrong, please try again'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.red);
+        setState(() {
+          _loading = false;
+        });
+      }
+    }else {
+        Fluttertoast.showToast(msg: 'Something went wrong, please try again'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.red);
+        setState(() {
+          _loading = false;
+        });
+      }
   }
 
   @override

@@ -115,8 +115,8 @@ class User {
         document: json["document"] ?? '',
         type: json["type"] ?? '',
         street: json["street"] ?? '',
-        addresses: List<Address>.from(
-            json["addresses"].map((x) => Address.fromJson(x))),
+        addresses: json["addresses"]!=null ? List<Address>.from(
+            json["addresses"].map((x) => Address.fromJson(x))) : [],
         state: json["'state"] ?? '',
         joinedConsumerIds: json["joinedConsumerIds"] != null
             ? List<String>.from(json["joinedConsumerIds"].map((x) => x))
@@ -152,7 +152,7 @@ class User {
         "document": document,
         "type": type,
         "street": street,
-        "addresses": List<dynamic>.from(addresses.map((x) => x.toJson())),
+        "addresses": addresses.isNotEmpty ? List<dynamic>.from(addresses.map((x) => x.toJson())): [],
         "state": state,
         "joinedProviderIds": joinedProviderIds,
         "joinedConsumerIds": joinedConsumerIds,

@@ -42,44 +42,51 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
 
   //This will fetch all the dishes
   void _fetchDishes() async {
-    String userId = PreferenceUtils.getString('userId')??'';
+    String? userId = PreferenceUtils.getString('userId');
     if (!_disposed) {
       setState(() => _loading = true);
     }
-    List<DishModel>? dishes = await Dish().dishListForChefOrders(userId: userId);
-    if (dishes != null) {
-      if (dishes.isNotEmpty) {
-        if (!_disposed) {
-          List<DishModel> activeLocalDishes = [];
-          List<DishModel> activeGlobalDishes = [];
-          for (DishModel d in dishes) {
-            //local / my client dishes
-            if (d.publishStatus == 'Published' && d.servingArea == 'local') {
-              activeLocalDishes.add(d);
+    if (userId != null) {
+      List<DishModel>? dishes =
+          await Dish().dishListForChefOrders(userId: userId);
+      if (dishes != null) {
+        if (dishes.isNotEmpty) {
+          if (!_disposed) {
+            List<DishModel> activeLocalDishes = [];
+            List<DishModel> activeGlobalDishes = [];
+            for (DishModel d in dishes) {
+              //local / my client dishes
+              if (d.publishStatus == 'Published' && d.servingArea == 'local') {
+                activeLocalDishes.add(d);
+              }
+              //global / All Users dishes
+              if (d.publishStatus == 'Published' && d.servingArea == 'global') {
+                activeGlobalDishes.add(d);
+              }
             }
-            //global / All Users dishes
-            if (d.publishStatus == 'Published' && d.servingArea == 'global') {
-              activeGlobalDishes.add(d);
-            }
+            setState(() {
+              _localDishList = activeLocalDishes;
+              _globalDishList = activeGlobalDishes;
+              _loading = false;
+            });
           }
-          setState(() {
-            _localDishList = activeLocalDishes;
-            _globalDishList = activeGlobalDishes;
-            _loading = false;
-          });
+          _localDishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+          _globalDishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        } else {
+          if (!_disposed) {
+            setState(() => _loading = false);
+          }
         }
-        _localDishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-        _globalDishList.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       } else {
         if (!_disposed) {
           setState(() => _loading = false);
         }
       }
-    } else {
-      if (!_disposed) {
-        setState(() => _loading = false);
+    }else {
+        if (!_disposed) {
+          setState(() => _loading = false);
+        }
       }
-    }
   }
 
   @override

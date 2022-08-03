@@ -14,7 +14,7 @@ class Dashboard {
     String today = formatDate.format(DateTime.now());
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String chefId = prefs.getString('userId')??'';
+    String? chefId = prefs.getString('userId');
     // String url = kApiBaseUrl + '/order/providerorderlist/$chefId';
     String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$today&endDate=$today';
     http.Response response = await networkHelper.getData(url);
@@ -31,7 +31,7 @@ class Dashboard {
       String startDate, String endDate) async {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String chefId = prefs.getString('userId')??'';
+    String? chefId = prefs.getString('userId');
     String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
     http.Response response = await networkHelper.getData(url);
 
@@ -50,7 +50,7 @@ class Dashboard {
         formatDate.format(DateTime.now().subtract(const Duration(days: 30)));
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String chefId = prefs.getString('userId')??'';
+    String? chefId = prefs.getString('userId');
     String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$fromData&endDate=$today';
     // print('chef id for order list----------------------------$chefId?startDate=$fromData&endDate=$today');
     http.Response response = await networkHelper.getData(url);
@@ -65,7 +65,7 @@ class Dashboard {
   Future<DashboardModel?> getAllEarning(String startDate, String endDate) async {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String chefId = prefs.getString('userId')??'';
+    String? chefId = prefs.getString('userId');
     String url = '$kApiBaseUrl/order/providerorderlist/$chefId?startDate=$startDate&endDate=$endDate';
     http.Response response = await networkHelper.getData(url);
 

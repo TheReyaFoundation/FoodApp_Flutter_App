@@ -21,7 +21,8 @@ class ChefLocalDashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final Map<String, dynamic> userDataMap = context.watch<ChefDataProvider>().chefData;
+    final Map<String, dynamic> userDataMap =
+        context.watch<ChefDataProvider>().chefData;
     late User userData;
     userData = User.fromJson(userDataMap);
     // print("userdata===============${userData.fullName}");
@@ -48,7 +49,8 @@ class ChefLocalDashboardPage extends StatelessWidget {
                         .getAllEarning(appStartDate, formatDate.format(today)),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.done) {
-                        DashboardModel allData = snapshot.data as DashboardModel;
+                        DashboardModel allData =
+                            snapshot.data as DashboardModel;
                         return AllOrderEarningCard(
                           orders: allData.totalProviderOrdersCount.toString(),
                           earning: allData.totalEarningOfProvider.toString(),
@@ -66,15 +68,19 @@ class ChefLocalDashboardPage extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       child: TextButton(
                         onPressed: () async {
-                          String getCurrentUserPhone = await UserData().getCurrentUserPhone();
-                          var userDetails =
-                              await UserData().getChefData(phoneNumber: getCurrentUserPhone);
-                          if (userDetails != null) {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => ChefEditProfileScreen(
-                                        userData: userDetails.user)));
+                          String? getCurrentUserPhone =
+                              await UserData().getCurrentUserPhone();
+                          if (getCurrentUserPhone != null) {
+                            var userDetails = await UserData()
+                                .getChefData(phoneNumber: getCurrentUserPhone);
+                            if (userDetails != null) {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          ChefEditProfileScreen(
+                                              userData: userDetails.user)));
+                            }
                           }
                         },
                         child: Text(

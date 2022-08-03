@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:location/location.dart' as gps;
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/large_button.dart';
 import '../../../components/show_message.dart';
@@ -81,9 +81,9 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         }
       }
     } else {
-      Toast.show(
+      Fluttertoast.showToast(msg:
           "Unable to fetch address details, please enter manually",
-          duration: Toast.lengthLong);
+          toastLength: Toast.LENGTH_LONG);
     }
     setState(() {
       _loading = false;

@@ -9,7 +9,7 @@ import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/button_list_tile.dart';
 import '../../components/large_button.dart';
@@ -48,13 +48,12 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   List<String> _imagesList = [];
   List<String> _images = [];
 
-  TextEditingController _supplyStartDateTimeInput =  TextEditingController();
+  TextEditingController _supplyStartDateTimeInput = TextEditingController();
   TextEditingController _supplyCloseDateTimeInput = TextEditingController();
   TextEditingController _orderCloseDateTimeInput = TextEditingController();
 
   bool _isLocalSelected = false;
   bool _isGlobalSelected = false;
-
 
   @override
   void initState() {
@@ -93,7 +92,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   bool _loading = false;
   String _dishName = '';
   String _dishPrice = '';
-  String _selectedPriceType =  '';
+  String _selectedPriceType = '';
 
   int _localServeCount = 0;
   int _globalServeCount = 0;
@@ -107,8 +106,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   String selectedUnit = '';
   String _isHomeDelivery = '';
-  String _deliveryCharge  = '';
-  String _deliveryDistance  = '';
+  String _deliveryCharge = '';
+  String _deliveryDistance = '';
 
   var format = DateFormat("h:mma, dd MMMM yyyy");
   DateTime selectedOrderCloseTime = DateTime.now();
@@ -117,15 +116,17 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
 
   void _getUserData() async {
     setState(() => _loading = true);
-    String currentUserPhone = await UserData().getCurrentUserPhone();
-    var userDetails =
-        await UserData().getChefData(phoneNumber: currentUserPhone);
-    if (userDetails != null) {
-      setState(() {
-        _userData = userDetails.user;
-        _loading = false;
-      });
-      _getImageUrl();
+    String? currentUserPhone = await UserData().getCurrentUserPhone();
+    if (currentUserPhone != null) {
+      var userDetails =
+          await UserData().getChefData(phoneNumber: currentUserPhone);
+      if (userDetails != null) {
+        setState(() {
+          _userData = userDetails.user;
+          _loading = false;
+        });
+        _getImageUrl();
+      }
     }
   }
 
@@ -515,8 +516,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
             showTitleActions: true,
             minTime: DateTime(today.year, today.month, today.day),
             maxTime: DateTime(today.year, today.month, today.day + 5),
-            onChanged: (date) {},
-            onConfirm: (date) {
+            onChanged: (date) {}, onConfirm: (date) {
           String pickedDate = DateFormat("d MMMM y").format(date);
           setState(() {
             _orderCloseDate = DateTime(
@@ -538,11 +538,11 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   now.year, now.month, now.day, now.hour, now.minute, 0);
               if (selectedTime.compareTo(currentTime) >= 0) {
                 _orderCloseDateTimeInput.text = '$pickedTime, $pickedDate';
-                selectedOrderCloseTime = format.parse('$pickedTime, $pickedDate');
-              }else{
-                Toast.show(
-                    'Please select valid time',
-                    duration: Toast.lengthLong);
+                selectedOrderCloseTime =
+                    format.parse('$pickedTime, $pickedDate');
+              } else {
+                Fluttertoast.showToast(msg: 'Please select valid time',
+                    toastLength: Toast.LENGTH_LONG);
               }
             });
           });
@@ -561,7 +561,6 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     return TextFormField(
       controller: _supplyStartDateTimeInput,
       readOnly: true,
-
       style: theme.textTheme.bodyText1,
       validator: (value) {
         if (value!.isEmpty) {
@@ -589,8 +588,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           });
 
           DatePicker.showTime12hPicker(context,
-              currentTime: selectedOrderCloseTime.add(const Duration(minutes: 45)),
-              onConfirm: (time) {
+              currentTime: selectedOrderCloseTime
+                  .add(const Duration(minutes: 45)), onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               selectedSupplyStartTime =
@@ -599,9 +598,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   const Duration(minutes: 45)) {
                 _supplyStartDateTimeInput.text = '$pickedTime, $pickedDate';
               } else {
-                Toast.show(
-                    'Minimum time gap is 45 mins, Please choose again',
-                    duration: Toast.lengthLong);
+                Fluttertoast.showToast(msg: 'Minimum time gap is 45 mins, Please choose again',
+                    toastLength: Toast.LENGTH_LONG);
               }
             });
           });
@@ -641,8 +639,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           String pickedDate = DateFormat("d MMMM y").format(date);
 
           DatePicker.showTime12hPicker(context,
-              currentTime: selectedSupplyStartTime.add(const Duration(minutes: 45)),
-              onConfirm: (time) {
+              currentTime: selectedSupplyStartTime
+                  .add(const Duration(minutes: 45)), onConfirm: (time) {
             String pickedTime = DateFormat("h:mma").format(time);
             setState(() {
               if (format
@@ -651,9 +649,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                   const Duration(minutes: 45)) {
                 _supplyCloseDateTimeInput.text = '$pickedTime, $pickedDate';
               } else {
-                Toast.show(
-                    'Minimum time gap is 45 mins, Please choose again',
-                    duration: Toast.lengthLong);
+                Fluttertoast.showToast(msg: 'Minimum time gap is 45 mins, Please choose again',
+                    toastLength: Toast.LENGTH_LONG);
               }
             });
           });
@@ -1042,7 +1039,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     ),
                     const SizedBox(height: 30.0),
                     Text(
-                      'Total Serving Count: ${ servingCount + _calculateTotal()}',
+                      'Total Serving Count: ${servingCount + _calculateTotal()}',
                       style: theme.textTheme.bodyText1,
                     ),
                     const SizedBox(height: 20.0),
@@ -1054,7 +1051,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                   children: [
                                     IconButton(
                                       icon: Padding(
-                                        padding: const EdgeInsets.only(bottom: 3.0),
+                                        padding:
+                                            const EdgeInsets.only(bottom: 3.0),
                                         child: Icon(
                                           Icons.check_circle,
                                           color: (_isLocalSelected == true)
@@ -1086,7 +1084,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                     IconButton(
                                       onPressed: () {},
                                       icon: Padding(
-                                        padding: const EdgeInsets.only(bottom: 3.0),
+                                        padding:
+                                            const EdgeInsets.only(bottom: 3.0),
                                         child: Icon(
                                           Icons.check_circle,
                                           color: (_isGlobalSelected == true)
@@ -1151,8 +1150,8 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     ),
                     Text(
                       'Upload clear images taken under good lighting.',
-                      style: theme.textTheme.headline3!
-                          .copyWith(color: const Color.fromRGBO(147, 159, 174, 1)),
+                      style: theme.textTheme.headline3!.copyWith(
+                          color: const Color.fromRGBO(147, 159, 174, 1)),
                     ),
                     const SizedBox(height: 20.0),
                     SingleChildScrollView(

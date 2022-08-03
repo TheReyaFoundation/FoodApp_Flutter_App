@@ -8,9 +8,9 @@ import '../utilities/constants.dart';
 import 'network_helper.dart';
 
 class UserData {
-  Future<String> getCurrentUserPhone() async {
+  Future<String?> getCurrentUserPhone() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    var userPhone = prefs.getString('userPhone')??'';
+    String? userPhone = prefs.getString('userPhone');
     return userPhone;
   }
 
@@ -34,8 +34,9 @@ class UserData {
   Future getCustomerData({required String phoneNumber}) async {
     NetworkHelper networkHelper = NetworkHelper();
     String url = '$kApiBaseUrl/users/$phoneNumber';
-    // print("getcustomerData url $url");
+    print("getcustomerData url $url");
     http.Response response = await networkHelper.getData(url);
+    print(response.body);
     if (response != null) {
       var userData = jsonDecode(response.body);
       if (userData['message'] == null) {
@@ -51,7 +52,7 @@ class UserData {
   Future getJoinedUsers() async {
     String url = '$kApiBaseUrl/commission';
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {'reqType': 'getMembers', "userId": userId};
     http.Response response =

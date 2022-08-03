@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../models/dish_model.dart';
 import '../providers/cart_data.dart';
@@ -42,20 +42,20 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         String addedCurrency = context.read<CartData>().currency;
         if (dish.currency == addedCurrency) {
           context.read<CartData>().addToCart(dish: dish);
-          Toast.show('Item added to cart'.tr(),
-              duration: Toast.lengthLong, backgroundColor: Colors.green);
+          Fluttertoast.showToast(msg: 'Item added to cart'.tr(),
+              toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
         } else {
-          Toast.show('Can\'t add multiple currencies to the cart'.tr(),
-              duration: Toast.lengthLong);
+          Fluttertoast.showToast(msg: 'Can\'t add multiple currencies to the cart'.tr(),
+              toastLength: Toast.LENGTH_LONG);
         }
       } else {
-        Toast.show(
-            'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
+        Fluttertoast.showToast(
+            msg: 'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
                 .tr(),
-            duration: Toast.lengthLong);
+            toastLength: Toast.LENGTH_LONG);
       }
     } else {
-      Toast.show('Out of stock'.tr(),duration: Toast.lengthLong);
+      Fluttertoast.showToast(msg: 'Out of stock'.tr(),toastLength: Toast.LENGTH_LONG);
     }
   }
 
@@ -106,8 +106,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         _removeDish(screenContext, dish);
       } else {
         context.read<CartData>().removeFromCart(dish: dish);
-        Toast.show('Item removed from cart'.tr(),
-            duration: Toast.lengthLong, backgroundColor: Colors.orange);
+        Fluttertoast.showToast(msg: 'Item removed from cart'.tr(),
+            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.orange);
       }
     }
   }
@@ -140,8 +140,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
                 child: const Text('Confirm'),
                 onPressed: () {
                   context.read<CartData>().removeFromCart(dish: dish);
-                  Toast.show('Item removed from cart'.tr(),
-                      duration: Toast.lengthLong,
+                  Fluttertoast.showToast(msg: 'Item removed from cart'.tr(),
+                      toastLength: Toast.LENGTH_LONG,
                       backgroundColor: Colors.orange);
                   Navigator.of(screenContext).pop();
                 },

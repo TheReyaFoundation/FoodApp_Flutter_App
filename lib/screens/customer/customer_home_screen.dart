@@ -22,7 +22,8 @@ class CustomerHomeScreen extends StatefulWidget {
   _CustomerHomeScreenState createState() => _CustomerHomeScreenState();
 }
 
-class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBindingObserver {
+class _CustomerHomeScreenState extends State<CustomerHomeScreen>
+    with WidgetsBindingObserver {
   var notificationToken = NotificationToken();
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
@@ -75,23 +76,23 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
   //       _locationDenied = true;
   //       setState(() {});
   //     }
-      // if (status == PermissionStatus.granted) {
-      //   print('Permission granted');
-      //   setState(() {
-      //     _locationDenied = false;
-      //     context.read<GlobalDishProvider>().refresh();
-      //     _isOnlyVeg = false;
-      //     _isDeliveryOnly = false;
-      //   });
-      // } else if (status == PermissionStatus.denied) {
-      //   print('Permission denied. Show a dialog and again ask for the permission');
-      //   await Permission.location.request();
-      // } else if (status == PermissionStatus.permanentlyDenied) {
-      //   print('Take the user to the settings page.');
-      //   setState(() {
-      //     _locationDenied = true;
-      //   });
-      // }
+  // if (status == PermissionStatus.granted) {
+  //   print('Permission granted');
+  //   setState(() {
+  //     _locationDenied = false;
+  //     context.read<GlobalDishProvider>().refresh();
+  //     _isOnlyVeg = false;
+  //     _isDeliveryOnly = false;
+  //   });
+  // } else if (status == PermissionStatus.denied) {
+  //   print('Permission denied. Show a dialog and again ask for the permission');
+  //   await Permission.location.request();
+  // } else if (status == PermissionStatus.permanentlyDenied) {
+  //   print('Take the user to the settings page.');
+  //   setState(() {
+  //     _locationDenied = true;
+  //   });
+  // }
   //   }catch(e){
   //     print("exception occurred in location home");
   //   }
@@ -114,7 +115,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
         await showSearch(context: context, delegate: LocationSearch());
     if (isLocationSelected != null) {
       Map selectedLocation =
-          jsonDecode(PreferenceUtils.getString('searchedLocation')??'');
+          jsonDecode(PreferenceUtils.getString('searchedLocation') ?? '{}');
       context.read<GlobalDishProvider>().fetchDishes(
             lat: double.parse(selectedLocation['Lat']),
             long: double.parse(selectedLocation['Long']),
@@ -385,8 +386,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> with WidgetsBin
                                                 ],
                                               );
                                             }),
-                                          ) :
-                                    Center(
+                                          )
+                                        : Center(
                                             child: Padding(
                                               padding: const EdgeInsets.only(
                                                   top: 50.0),

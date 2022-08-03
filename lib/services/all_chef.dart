@@ -26,8 +26,8 @@ class AllChef {
 
   Future addChefAsFav(String providerId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId')??'';
-    String phoneNumber = prefs.getString('customerPhone')??'';
+    String? customerId = prefs.getString('customerId');
+    String? phoneNumber = prefs.getString('customerPhone');
 
     String url =
         'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/joinProvider/$customerId';

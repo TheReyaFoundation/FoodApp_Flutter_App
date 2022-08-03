@@ -16,10 +16,12 @@ class UserAccount {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData')??'');
-    Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData')??'');
-    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData')??'');
-    Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData')??'');
+    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData') ?? '{}');
+    Map addressDetails =
+        jsonDecode(prefs.getString('userJoinAddressData') ?? '{}');
+    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData') ?? '{}');
+    Map documentDetails =
+        jsonDecode(prefs.getString('userJoinDocumentsData') ?? '{}');
 
     String chefAddress =
         '${addressDetails['address']}, ${addressDetails['street']},${addressDetails['pincode']},${addressDetails['country']}';
@@ -118,11 +120,13 @@ class UserAccount {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData')??'');
+    Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData') ?? '{}');
     // print(basicDetails);
-    Map addressDetails = jsonDecode(prefs.getString('userJoinAddressData')??'');
-    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData')??'');
-    Map documentDetails = jsonDecode(prefs.getString('userJoinDocumentsData')??'');
+    Map addressDetails =
+        jsonDecode(prefs.getString('userJoinAddressData') ?? '{}');
+    Map bankDetails = jsonDecode(prefs.getString('userJoinBankData') ?? '{}');
+    Map documentDetails =
+        jsonDecode(prefs.getString('userJoinDocumentsData') ?? '{}');
 
     String chefAddress =
         '${addressDetails['address']}, ${addressDetails['street']},${addressDetails['pincode']},${addressDetails['country']}';
@@ -213,10 +217,11 @@ class UserAccount {
 
   Future updateAddress() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
-    Map addressDetails = jsonDecode(prefs.getString('userUpdateAddress')??'');
+    Map addressDetails =
+        jsonDecode(prefs.getString('userUpdateAddress') ?? '{}');
 
     Map putBody = {
       'address': addressDetails['address'],
@@ -236,7 +241,7 @@ class UserAccount {
 
   Future updateBasic(Map basicData) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     Map putBody = {
@@ -255,7 +260,7 @@ class UserAccount {
 
   Future updateBankDetails(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -268,7 +273,7 @@ class UserAccount {
 
   Future updateDocuments(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
     var response = await networkHelper.putData(url: url, putBody: putBody);
@@ -281,7 +286,7 @@ class UserAccount {
 
   Future updateCustomerBank(Map putBody) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('customerId')??'';
+    String? userId = prefs.getString('customerId');
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -346,8 +351,8 @@ class UserAccount {
 
   Future<bool> joinProvider(String providerId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String consumerId = prefs.getString('customerId')??'';
-    String consumerPhone = prefs.getString('customerPhone')??'';
+    String? consumerId = prefs.getString('customerId');
+    String? consumerPhone = prefs.getString('customerPhone');
 
     String url = '$kApiBaseUrl/joinProvider/$consumerId';
 

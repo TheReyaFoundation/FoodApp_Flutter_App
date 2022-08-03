@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/large_button.dart';
 import '../../components/show_message.dart';
@@ -22,15 +22,16 @@ class UpdateBankDetailsScreen extends StatefulWidget {
 class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   final _bankFormKey = GlobalKey<FormState>();
   bool _loading = false;
-  String _bankName = '';
+  String _bankName = 'Allahabad Bank';
   String _accountNumber = '';
   String _IFSCCode = '';
   final String _message = '';
+  String noBankFound= 'No banks found';
 
   @override
   initState() {
     super.initState();
-    // print(widget.userData['bankname']);
+    print(widget.userData['bankname']);
     if (widget.userData['bankname'] != '' &&
         widget.userData['bankname'] != null) {
       _bankName = kBankList.where((element) {
@@ -177,18 +178,18 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
                 _loading = false;
               });
               Navigator.pop(context);
-              Toast.show('Bank Details Updated Successfully'.tr(),
-                  duration: Toast.lengthLong, backgroundColor: Colors.green);
+              Fluttertoast.showToast(msg: 'Bank Details Updated Successfully'.tr(),
+                  toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
             } else {
               setState(() {
                 _loading = false;
               });
-              Toast.show('Something went wrong, please try again'.tr(),
-                  duration: Toast.lengthLong);
+              Fluttertoast.showToast(msg:'Something went wrong, please try again'.tr(),
+                  toastLength: Toast.LENGTH_LONG);
             }
           } else {
-            Toast.show('Please select a bank name',
-                duration: Toast.lengthLong);
+            Fluttertoast.showToast(msg: 'Please select a bank name',
+                toastLength: Toast.LENGTH_LONG);
           }
         }
       },
@@ -219,7 +220,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
                     key: _bankFormKey,
                     child: Column(
                       children: [
-                        _buildSelectBankInput(theme),
+                        (_bankName==null || _bankName.isEmpty) ? Container() :_buildSelectBankInput(theme),
                         const SizedBox(height: 25.0),
                         _buildAccountNumber(theme),
                         const SizedBox(height: 25.0),

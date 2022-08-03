@@ -19,7 +19,7 @@ class NearbyDishProvider extends ChangeNotifier {
     // print('fecthing nearby dishes');
     //get customer id
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String customerId = prefs.getString('customerId')??'';
+    String? customerId = prefs.getString('customerId');
     //get user consumer latLong if no latlong provided
     userLatLong = (await _getUserCurrentLatLong())!;
     // print(userLatLong);

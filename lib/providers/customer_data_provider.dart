@@ -8,19 +8,24 @@ class CustomerDataProvider extends ChangeNotifier {
     getUserData();
   }
 
-  Map? _customerData;
+  Map<String, dynamic> _customerData = {};
 
   get customerData => _customerData;
 
   void getUserData() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String getCurrentUserPhone = prefs.getString('customerPhone')??'';
+    // print((prefs.getString('customerPhone')));
+    String? getCurrentUserPhone = prefs.getString('customerPhone');
     // print('CustomerPhone: $getCurrentUserPhone');
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-    if (userDetails != null) {
-      _customerData = userDetails['User'];
-      notifyListeners();
+    if (getCurrentUserPhone != null) {
+      var userDetails =
+          await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+      // print(userDetails);
+      if (userDetails != null) {
+        _customerData = userDetails['User'];
+        // print(_customerData);
+        notifyListeners();
+      }
     }
   }
 }

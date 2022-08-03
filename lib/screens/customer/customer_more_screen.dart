@@ -303,7 +303,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                             onPressed: () async {
                               var userDetails =
                                   await UserData().getCustomerData(phoneNumber: userData['phoneNumber']);
-                              // print("UserDetails");
+                              print("UserDetails ${userDetails['User']}" );
                               if (userDetails != null) {
                                 Navigator.push(
                                     context,

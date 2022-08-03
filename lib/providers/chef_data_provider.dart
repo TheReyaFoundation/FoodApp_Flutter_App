@@ -12,15 +12,20 @@ class ChefDataProvider extends ChangeNotifier {
   get chefData => _chefData;
 
   void getChefData() async {
-    String phoneNumber = PreferenceUtils.getString('userPhone')??'';
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: phoneNumber);
-    if (userDetails != null) {
-      _chefData = userDetails['User'];
-      notifyListeners();
-    } else {
-      _chefData = null;
-      notifyListeners();
+    String? phoneNumber = PreferenceUtils.getString('userPhone');
+    if (phoneNumber != null) {
+      var userDetails =
+          await UserData().getCustomerData(phoneNumber: phoneNumber);
+      if (userDetails != null) {
+        _chefData = userDetails['User'];
+        notifyListeners();
+      } else {
+        _chefData = null;
+        notifyListeners();
+      }
+    }else{
+       _chefData = null;
+       notifyListeners();
     }
   }
 }

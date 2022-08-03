@@ -9,7 +9,7 @@ class JoinedChefsProvider extends ChangeNotifier {
   }
 
   List<Map> _chefs = [];
-  late List<Map> _filteredChefs;
+  List<Map> _filteredChefs = [];
 
   get chefs => _chefs;
   get filteredChefs => _filteredChefs;
@@ -18,25 +18,27 @@ class JoinedChefsProvider extends ChangeNotifier {
     _filteredChefs.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String getCurrentUserPhone = prefs.getString('customerPhone')??'';
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-    if (userDetails != null) {
-      List joinedProviderIds = userDetails['User']['joinedProviderIds'];
-      if (joinedProviderIds != []) {
-        _chefs = [];
-        _filteredChefs = [];
-        for (var providerId in joinedProviderIds) {
-          Map? userData = await UserData().getChefWithId(providerId);
-          if (userData != null) {
-            _chefs.add(userData['User']);
-            _filteredChefs.add(userData['User']);
+    String? getCurrentUserPhone = prefs.getString('customerPhone');
+    if (getCurrentUserPhone != null) {
+      var userDetails =
+          await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+      if (userDetails != null) {
+        List joinedProviderIds = userDetails['User']['joinedProviderIds'];
+        if (joinedProviderIds != []) {
+          _chefs = [];
+          _filteredChefs = [];
+          for (var providerId in joinedProviderIds) {
+            Map? userData = await UserData().getChefWithId(providerId);
+            if (userData != null) {
+              _chefs.add(userData['User']);
+              _filteredChefs.add(userData['User']);
+            }
           }
+          notifyListeners();
+        } else {
+          _filteredChefs.clear();
+          notifyListeners();
         }
-        notifyListeners();
-      } else {
-        _filteredChefs.clear();
-        notifyListeners();
       }
     }
   }

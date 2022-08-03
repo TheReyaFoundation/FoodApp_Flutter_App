@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -24,6 +25,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterL
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
+  await Firebase.initializeApp();
   LocalNotification localNotification = LocalNotification();
   await localNotification.init();
   await PreferenceUtils.init();
@@ -64,6 +66,9 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           theme: ThemeData(
+            appBarTheme: AppBarTheme(
+              color: themeData.primaryColor
+            ),
             // brightness: Brightness.light,
               primaryColor: themeData.primaryColor,
               fontFamily: 'Calibre',

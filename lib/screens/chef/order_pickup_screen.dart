@@ -2,7 +2,7 @@ import 'package:barcode_scan2/barcode_scan2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/large_button.dart';
 import '../../components/order_item_card.dart';
@@ -109,9 +109,9 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       setState(() {
         _loading = false;
       });
-      Toast.show("Order was picked".tr(),
-          duration: Toast.lengthLong,
-          gravity: Toast.bottom,
+      Fluttertoast.showToast(msg: "Order was picked".tr(),
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM,
           backgroundColor: Colors.green);
       Navigator.pop(context, true);
     } else {
@@ -162,8 +162,8 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       onPressed: () {
         //if not items selected for pickup then show Dialog
         if (_pickedDishes.isEmpty) {
-          Toast.show('Please select at least one dish to proceed',
-              duration: Toast.lengthLong);
+          Fluttertoast.showToast(msg: 'Please select at least one dish to proceed',
+              toastLength: Toast.LENGTH_LONG);
           return;
         }else if(_dishesListForConfirmPickup.isNotEmpty){
           for(DishModel dish in _dishesListForConfirmPickup){
@@ -179,13 +179,13 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             // print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
             if(presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)){
               // print('Dish Supply has not been started yet');
-              Toast.show('Dish Supply has not been started yet',
-                  duration: Toast.lengthLong);
+              Fluttertoast.showToast(msg: 'Dish Supply has not been started yet',
+                  toastLength: Toast.LENGTH_LONG);
               return;
             }else if(presentDateTimeParsed.isAfter(dishSupplyEndDateTimeParsed)){
               // print('Dish Supply has ended');
-              Toast.show('Dish Supply has ended',
-                  duration: Toast.lengthLong);
+              Fluttertoast.showToast(msg: 'Dish Supply has ended',
+                  toastLength: Toast.LENGTH_LONG);
               return;
             }
           }
@@ -196,13 +196,13 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         } else if (orderStatus == 'COD') {
           _showCODConfirmDialog();
         } else if (orderStatus == 'picked') {
-          Toast.show(
+          Fluttertoast.showToast(msg:
               'This order is already picked by the customer'.tr(),
-              duration: Toast.lengthLong);
+              toastLength: Toast.LENGTH_LONG);
         } else {
-          Toast.show(
+          Fluttertoast.showToast(msg:
               'The payment for this order is not confirmed'.tr(),
-              duration: Toast.lengthLong);
+              toastLength: Toast.LENGTH_LONG);
         }
       },
       text: 'CONFIRM PICKUP'.tr(),

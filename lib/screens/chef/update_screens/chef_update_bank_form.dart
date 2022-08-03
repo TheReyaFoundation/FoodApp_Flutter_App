@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/large_button.dart';
 import '../../../components/show_message.dart';
@@ -189,8 +189,8 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
             _loading = false;
           });
           if (updateBank == true) {
-            Toast.show('Bank account was updated successfully!'.tr(),
-                backgroundColor: Colors.green, duration: Toast.lengthLong);
+            Fluttertoast.showToast(msg: 'Bank account was updated successfully!'.tr(),
+                backgroundColor: Colors.green, toastLength: Toast.LENGTH_LONG);
             // ignore: use_build_context_synchronously
             Navigator.pop(context, true);
           } else {

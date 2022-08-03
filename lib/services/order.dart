@@ -28,7 +28,7 @@ class Order {
     String url = '$kApiBaseUrl/order/userOrderId/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    String chefId = prefs.getString('userId')??'';
+    String? chefId = prefs.getString('userId');
 
     NetworkHelper networkHelper = NetworkHelper();
 
@@ -99,7 +99,7 @@ class Order {
       String userOrderId, Map products, String orderStatus) async {
     String url = '$kApiBaseUrl/order/updateOrder/$userOrderId';
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     Map putBody = {
       "userOrderId": userOrderId,
       "orderStatus": orderStatus,

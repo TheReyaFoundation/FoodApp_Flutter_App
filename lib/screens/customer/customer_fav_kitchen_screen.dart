@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/dish_search_header.dart';
 import '../../components/kitchen_card.dart';
@@ -52,28 +52,29 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
     if (joinProvider) {
       setState(() => _loading = false);
       context.read<JoinedChefsProvider>().getJoinedProviders();
-   
 
       return true;
     } else {
       setState(() => _loading = false);
-      Toast.show("Something went wrong, please try again".tr(),
-          duration: Toast.lengthLong, gravity: Toast.bottom);
+      Fluttertoast.showToast(msg: "Something went wrong, please try again".tr(),
+          toastLength: Toast.LENGTH_LONG, gravity: ToastGravity.BOTTOM);
       return false;
     }
   }
 
   Future<void> _getUserData() async {
     setState(() => _loading = true);
-    String getCurrentUserPhone = PreferenceUtils.getString('customerPhone')??'';
-    var userDetails =
-        await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
+    String? getCurrentUserPhone = PreferenceUtils.getString('customerPhone');
+    if (getCurrentUserPhone != null) {
+      var userDetails =
+          await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
 
-    if (userDetails != null) {
-      setState(() {
-        _userData = userDetails['User'];
-        _loading = false;
-      });
+      if (userDetails != null) {
+        setState(() {
+          _userData = userDetails['User'];
+          _loading = false;
+        });
+      }
     }
   }
 
@@ -149,16 +150,18 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                             padding:
                                 const EdgeInsets.only(left: 20.0, right: 20.0),
                             child: ListView.separated(
-                                separatorBuilder: (context, index) => const Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: 5.0),
+                                separatorBuilder: (context, index) =>
+                                    const Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 5.0),
                                       child: Divider(),
                                     ),
                                 itemCount: filteredChefs.length,
                                 itemBuilder: (context, index) {
                                   return KitchenCard(
-                                    name:
-                                        filteredChefs[index]['fullName'].toString().camelCase(),
+                                    name: filteredChefs[index]['fullName']
+                                        .toString()
+                                        .camelCase(),
                                     location: filteredChefs[index]['address'],
                                     chefId: filteredChefs[index]['userId'],
                                     chefPhone: filteredChefs[index]

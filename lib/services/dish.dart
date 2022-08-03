@@ -306,7 +306,7 @@ class Dish {
   Future dishTemplates() async {
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String userId = prefs.getString('userId')??'';
+    String? userId = prefs.getString('userId');
     String url = '$kApiBaseUrl/offering/getProviderOfferingTemplates/$userId';
 
     http.Response response = await networkHelper.getData(url);

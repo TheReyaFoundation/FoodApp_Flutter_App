@@ -49,17 +49,19 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     if (!_disposed) {
       setState(() => _loading = true);
     }
-    String getCurrentUserPhone = await UserData().getCurrentUserPhone();
-    var userDetails =
-        await UserData().getChefData(phoneNumber: getCurrentUserPhone);
-    if (userDetails != null) {
-      if (!_disposed) {
-        setState(() {
-          _userData = userDetails.user;
-          _loading = false;
-        });
+    String? getCurrentUserPhone = await UserData().getCurrentUserPhone();
+    if (getCurrentUserPhone != null) {
+      var userDetails =
+          await UserData().getChefData(phoneNumber: getCurrentUserPhone);
+      if (userDetails != null) {
+        if (!_disposed) {
+          setState(() {
+            _userData = userDetails.user;
+            _loading = false;
+          });
+        }
+        _getImageUrl();
       }
-      _getImageUrl();
     }
   }
 
@@ -70,7 +72,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
       String? url = await provideImage.getImageUrl(_userData.profileImage);
       if (!_disposed) {
         setState(() {
-          if(url != null) {
+          if (url != null) {
             _profileImageUrl = url;
           }
         });
@@ -247,8 +249,10 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         child: CircleAvatar(
                           backgroundColor: Colors.black12,
                           backgroundImage: _profileImageUrl != null
-                              ? CachedNetworkImageProvider(_profileImageUrl!) as ImageProvider
-                              : const AssetImage('assets/images/chef_placeholder.png'),
+                              ? CachedNetworkImageProvider(_profileImageUrl!)
+                                  as ImageProvider
+                              : const AssetImage(
+                                  'assets/images/chef_placeholder.png'),
                         ),
                       ),
                       const SizedBox(width: 10.0),
@@ -354,21 +358,25 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                               onTap: () async {
                                 AddressResult result =
                                     await showGoogleMapLocationPicker(
-                                      context: context,
-                                      apiKey: kGoogleApiKey,
-                                      language: 'en',
-                                      pinWidget: const Icon(Icons.location_pin,color: Colors.red,size: 55,),
-                                      appBarTitle: 'Pick your address',
-                                      searchHint: 'Search your address',
-                                      addressTitle: 'Delivery Address',
-                                      initialLocation: const latlng.LatLng(28, 77),
-                                      confirmButtonText: 'Location confirmation',
-                                      country: 'in',
-                                      addressPlaceHolder: 'Move the map',
-                                      confirmButtonColor: Colors.blue,
-                                      pinColor: Colors.blue,
-                                      confirmButtonTextColor: Colors.white,
-                                    );
+                                  context: context,
+                                  apiKey: kGoogleApiKey,
+                                  language: 'en',
+                                  pinWidget: const Icon(
+                                    Icons.location_pin,
+                                    color: Colors.red,
+                                    size: 55,
+                                  ),
+                                  appBarTitle: 'Pick your address',
+                                  searchHint: 'Search your address',
+                                  addressTitle: 'Delivery Address',
+                                  initialLocation: const latlng.LatLng(28, 77),
+                                  confirmButtonText: 'Location confirmation',
+                                  country: 'in',
+                                  addressPlaceHolder: 'Move the map',
+                                  confirmButtonColor: Colors.blue,
+                                  pinColor: Colors.blue,
+                                  confirmButtonTextColor: Colors.white,
+                                );
                                 _showAddressConfirmDialog(context, result);
                               },
                               child: const Icon(Icons.add),
@@ -411,7 +419,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
               const SizedBox(height: 12.0),
               CustomCard(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
                   child: Column(
                     children: [
                       OptionTextLink(
@@ -474,7 +483,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
               const SizedBox(height: 12.0),
               CustomCard(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
                   child: Row(
                     children: [
                       Text(
@@ -493,8 +503,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
               const SizedBox(height: 12.0),
               CustomCard(
                 child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0, vertical: 5.0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [

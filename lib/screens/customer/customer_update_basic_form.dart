@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/large_button.dart';
 import '../../models/user_model.dart';
@@ -114,11 +114,11 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       _loading = false;
     });
     if (customerUpdate == true) {
-      Toast.show('Details was updated successfully!'.tr(),
-          backgroundColor: Colors.green, duration: Toast.lengthLong);
+      Fluttertoast.showToast(msg: 'Details was updated successfully!'.tr(),
+          backgroundColor: Colors.green, toastLength: Toast.LENGTH_LONG);
       Navigator.pop(context, true);
     } else {
-      Toast.show(
+      Fluttertoast.showToast(msg:
           'Something went wrong, please check the forms & try again'.tr(),);
     }
   }

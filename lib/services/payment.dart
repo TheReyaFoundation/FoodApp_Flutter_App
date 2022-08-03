@@ -13,7 +13,7 @@ class Payment {
     String url = '$kApiBaseUrl/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map cart = jsonDecode(prefs.getString('cart')??'');
+    Map cart = jsonDecode(prefs.getString('cart') ?? '{}');
 
     Map orderBody = {};
     cart.forEach((key, value) {
@@ -41,9 +41,9 @@ class Payment {
     });
     DateTime today = DateTime.now();
     Map baseBody = {
-      "amount":
-          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue')??0.0, gst) *
-              100,
+      "amount": _calculateTotalPriceWithTax(
+              prefs.getDouble('localCartValue') ?? 0.0, gst) *
+          100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
       "userId": prefs.getString('customerId'),
@@ -71,7 +71,7 @@ class Payment {
     String url = '$kApiBaseUrl/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map cart = jsonDecode(prefs.getString('cart')??'');
+    Map cart = jsonDecode(prefs.getString('cart') ?? '{}');
 
     Map orderBody = {};
     cart.forEach((key, value) {
@@ -99,9 +99,9 @@ class Payment {
     });
     DateTime today = DateTime.now();
     Map baseBody = {
-      "amount":
-          _calculateTotalPriceWithTax(prefs.getDouble('localCartValue')??0.0, gst) *
-              100,
+      "amount": _calculateTotalPriceWithTax(
+              prefs.getDouble('localCartValue') ?? 0.0, gst) *
+          100,
       // "amount": prefs.getDouble('localCartValue') * 100,
       "currency": currency,
       "userId": prefs.getString('customerId'),
@@ -112,7 +112,7 @@ class Payment {
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
-      // print(url);
+    // print(url);
     // print(baseBody);
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
@@ -132,9 +132,11 @@ class Payment {
   }
 
   Future<Map?> confirmPayment(
-      {required String paymentId, required String orderId, required String signature}) async {
+      {required String paymentId,
+      required String orderId,
+      required String signature}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map cart = jsonDecode(prefs.getString('cart')??'');
+    Map cart = jsonDecode(prefs.getString('cart') ?? '{}');
 
     Map orderBody = {};
     cart.forEach((key, value) {

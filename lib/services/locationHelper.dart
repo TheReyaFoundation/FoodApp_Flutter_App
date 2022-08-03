@@ -36,8 +36,9 @@ class LocationHelper {
     }
   }
 
-  Future<String?> fetchAddressFromGeoCode({required gps.LocationData locationData}) async {
-    if(locationData!=null) {
+  Future<String?> fetchAddressFromGeoCode(
+      {required gps.LocationData locationData}) async {
+    if (locationData != null) {
       String latLong = '${locationData.latitude},${locationData.longitude}';
       // print(latLong);
 
@@ -50,7 +51,7 @@ class LocationHelper {
         if (responseData['status'] == 'OK') {
           // GeoCodeModel addressData = GeoCodeModel.fromJson(responseData);
           var address =
-          responseData['results'][1]['address_components'][0]['short_name'];
+              responseData['results'][1]['address_components'][0]['short_name'];
           return address;
         } else {
           return null;
@@ -58,14 +59,14 @@ class LocationHelper {
       } else {
         return null;
       }
-    }else{
+    } else {
       return null;
     }
   }
 
   Future fetchCountryFromGeoCode() async {
     gps.LocationData? locationData = await getUserLatLong();
-    if(locationData!=null) {
+    if (locationData != null) {
       String latLong = '${locationData.latitude},${locationData.longitude}';
 
       String url =
@@ -94,7 +95,7 @@ class LocationHelper {
       } else {
         return null;
       }
-    }else{
+    } else {
       return null;
     }
   }
@@ -150,7 +151,8 @@ class LocationHelper {
     }
 
     permissionGranted = await location.hasPermission();
-    if (permissionGranted == gps.PermissionStatus.denied || permissionGranted == gps.PermissionStatus.deniedForever) {
+    if (permissionGranted == gps.PermissionStatus.denied ||
+        permissionGranted == gps.PermissionStatus.deniedForever) {
       // print("_permisiion granted value $_permissionGranted");
       permissionGranted = await location.requestPermission();
       if (permissionGranted != gps.PermissionStatus.granted) {
@@ -177,6 +179,9 @@ class LocationHelper {
 
     gps.LocationData locationData;
     locationData = await location.getLocation();
+    print("locatiionData" +
+        locationData.latitude.toString() +
+        locationData.longitude.toString());
     if (locationData != null) {
       return locationData;
     } else {
@@ -265,7 +270,7 @@ class LocationHelper {
       } else {
         return null;
       }
-    }else{
+    } else {
       return null;
     }
   }

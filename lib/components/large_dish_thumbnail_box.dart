@@ -36,12 +36,12 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
 
   void _getImageUrl() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String dishImages = prefs.getString('dishImages')??'';
+    String? dishImages = prefs.getString('dishImages');
 
     if (dishImages == null) {
       prefs.setString('dishImages', jsonEncode({}));
     }
-    Map savedDishImages = jsonDecode(prefs.getString('dishImages')??'');
+    Map savedDishImages = jsonDecode(prefs.getString('dishImages') ?? '{}');
     if (!savedDishImages.containsKey(widget.imagePath)) {
       NetworkHelper networkHelper = NetworkHelper();
       if (widget.imagePath != null) {
@@ -60,7 +60,7 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
         }
       }
     } else {
-      String dishImages = prefs.getString('dishImages')??'';
+      String dishImages = prefs.getString('dishImages') ?? '{}';
       Map savedDishImages = jsonDecode(dishImages);
       if (!_disposed) {
         setState(() {
@@ -89,8 +89,8 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
             child: _image != null
                 ? FadeInImage(
                     fit: BoxFit.cover,
-                    placeholder:
-                        const AssetImage('assets/images/no-dish-image-customer.png'),
+                    placeholder: const AssetImage(
+                        'assets/images/no-dish-image-customer.png'),
                     image: MemoryImage(_image),
                   )
                 : Image.asset('assets/images/no-dish-image-customer.png',

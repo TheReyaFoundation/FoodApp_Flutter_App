@@ -174,8 +174,8 @@ class CartData extends ChangeNotifier {
     String rawCart = jsonEncode(cart);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('cart', rawCart);
-    Map? localCart = jsonDecode(prefs.getString('cart')!);
-    savedCart = localCart!;
+    Map localCart = jsonDecode(prefs.getString('cart') ?? '{}');
+    savedCart = localCart;
     String rawDeliveryAddress = jsonEncode(_deliveryAddressData);
     prefs.setString('deliveryAddressData', rawDeliveryAddress);
     Map? savedDeliveryAddressData =
@@ -190,8 +190,8 @@ class CartData extends ChangeNotifier {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setDouble('localCartValue', totalCartValue);
     prefs.setDouble('deliveryCharge', _deliveryCharge);
-    double totalValue = prefs.getDouble('localCartValue')??0.0;
-    double deliveryCost = prefs.getDouble('deliveryCharge')??0.0;
+    double totalValue = prefs.getDouble('localCartValue') ?? 0.0;
+    double deliveryCost = prefs.getDouble('deliveryCharge') ?? 0.0;
     totalSavedCartValue = totalValue;
     _deliveryCharge = deliveryCost;
     notifyListeners();
@@ -203,7 +203,7 @@ class CartData extends ChangeNotifier {
       return;
     }
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String cartData = prefs.getString('cart')!;
+    String? cartData = prefs.getString('cart');
     if (cartData == null) {
       savedCart = {};
       // cart = {};
@@ -223,13 +223,13 @@ class CartData extends ChangeNotifier {
       }
       _refreshHomeDeliveryBool();
     }
-    double totalValue = prefs.getDouble('localCartValue')??0.0;
-    double deliveryCost = prefs.getDouble('deliveryCharge')??0.0;
+    double totalValue = prefs.getDouble('localCartValue') ?? 0.0;
+    double deliveryCost = prefs.getDouble('deliveryCharge') ?? 0.0;
     totalSavedCartValue = totalValue;
     _deliveryCharge = deliveryCost;
     if (prefs.getString('deliveryAddressData')?.isNotEmpty ?? false) {
       Map savedDeliveryAddressData =
-          jsonDecode(prefs.getString('deliveryAddressData')!);
+          jsonDecode(prefs.getString('deliveryAddressData') ?? '{}');
       _deliveryAddressData = savedDeliveryAddressData;
     } else {
       // print('Empty delivery address ${prefs.getString('deliveryAddressData')}');

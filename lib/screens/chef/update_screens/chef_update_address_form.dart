@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:toast/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/large_button.dart';
 import '../../../models/user_model.dart';
@@ -174,12 +174,12 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       _loading = false;
     });
     if (chefUpdate == true) {
-      Toast.show('Address Updated Successfully'.tr(),
-          duration: Toast.lengthLong, backgroundColor: Colors.green);
+      Fluttertoast.showToast(msg: 'Address Updated Successfully'.tr(),
+          toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
       Navigator.pop(context, true);
     } else {
-      Toast.show(
-          'Something went wrong, please check the forms & try again'.tr(),
+      Fluttertoast.showToast(
+          msg: 'Something went wrong, please check the forms & try again'.tr(),
       );
     }
   }

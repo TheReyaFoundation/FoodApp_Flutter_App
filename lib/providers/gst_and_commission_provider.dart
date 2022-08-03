@@ -10,8 +10,8 @@ class GstAndCommissionProvider extends ChangeNotifier {
   GstAndCommissionProvider() {
     getData();
   }
-  late double _gst;
-  late double _commission;
+  double _gst  = 0.0;
+  double _commission = 0.0;
 
   get gst => _gst;
   get commission => _commission;
