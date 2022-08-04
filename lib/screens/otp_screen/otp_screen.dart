@@ -220,10 +220,12 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                             strokeColorBuilder: PinListenColorBuilder(
                                 Colors.green, Colors.cyan)),
                         onCodeChanged: (value) {
-                          if (value?.length == 4) {
+                          if(value!=null){
+                            if (value.length == 4) {
                             FocusScope.of(context).requestFocus(FocusNode());
                           }
-                          _otp = value!;
+                          _otp = value;
+                          }
                         },
                       ),
                     ),

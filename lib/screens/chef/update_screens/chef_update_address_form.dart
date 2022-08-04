@@ -47,9 +47,11 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Address",
       ),
       onSaved: (value) {
-        setState(() {
-          _address = value!;
+        if(value!=null){
+          setState(() {
+          _address = value;
         });
+        }
       },
     );
   }
@@ -63,9 +65,11 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Street",
       ),
       onSaved: (value) {
-        setState(() {
-          _street = value!;
+        if(value!=null){
+          setState(() {
+          _street = value;
         });
+        }
       },
     );
   }
@@ -75,8 +79,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       initialValue: widget.userData.userState,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your state name'.tr();
+        }
         }
         return null;
       },
@@ -85,9 +91,11 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "State",
       ),
       onSaved: (value) {
-        setState(() {
-          _state = value!;
+        if(value!=null){
+          setState(() {
+          _state = value;
         });
+        }
       },
     );
   }
@@ -98,8 +106,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       initialValue: widget.userData.country,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your country name'.tr();
+        }
         }
         return null;
       },
@@ -108,9 +118,11 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Country".tr(),
       ),
       onSaved: (value) {
-        setState(() {
-          _country = value!;
+        if(value!=null){
+          setState(() {
+          _country = value;
         });
+        }
       },
     );
   }
@@ -121,12 +133,13 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       initialValue: widget.userData.pincode,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isNotEmpty) {
+        if(value!=null){
+          if (value.isNotEmpty) {
           if (value.length < 5 || value.length > 6) {
             return 'Please enter a valid pincode';
           }
         }
-
+        }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
@@ -134,9 +147,11 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Pin",
       ),
       onSaved: (value) {
-        setState(() {
-          _pinCode = value!;
+        if(value!=null){
+          setState(() {
+          _pinCode = value;
         });
+        }
       },
     );
   }
@@ -146,7 +161,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       onPressed: () async {
         // print('update address');
         if (_addressFormKey.currentState!.validate()) {
-          _addressFormKey.currentState!.save();
+          _addressFormKey.currentState?.save();
           Map userUpdateAddress = {
             'address': _address,
             'country': _country,

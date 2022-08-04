@@ -111,6 +111,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   }
 
   void changeLocation() async {
+    print("change location");
     var isLocationSelected =
         await showSearch(context: context, delegate: LocationSearch());
     if (isLocationSelected != null) {

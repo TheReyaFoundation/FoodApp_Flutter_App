@@ -56,20 +56,20 @@ class KitchenSearch extends SearchDelegate {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text((chefsList as Map)[index]['fullName'] ?? ''),
+              Text((chefsList)[index]['fullName'] ?? ''),
               Text(
-                (chefsList as Map)[index]['street'] ?? '',
+                chefsList[index]['street'] ?? '',
                 style: const TextStyle(fontSize: 10.0),
               )
             ],
           ),
           trailing: userData['joinedProviderIds'] != null &&
                   userData['joinedProviderIds']
-                      .contains((chefsList as Map)[index]['userId'])
+                      .contains(chefsList[index]['userId'])
               ? const SizedBox()
               : IconButton(
                   onPressed: () async {
-                    close(context, (chefsList as Map)[index]['userId']);
+                    close(context, chefsList[index]['userId']);
                   },
                   icon: const Icon(Icons.add),
                 ),

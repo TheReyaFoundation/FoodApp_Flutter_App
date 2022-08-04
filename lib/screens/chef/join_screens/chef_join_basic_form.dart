@@ -42,17 +42,21 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter your name'.tr();
+        }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Full Name".tr(), hintTextStr: "Full Name"),
       onSaved: (value) {
-        setState(() {
-          _name = value!;
+        if(value!=null){
+          setState(() {
+          _name = value;
         });
+        }
       },
     );
   }
@@ -68,9 +72,11 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        setState(() {
-          _phone = value!;
+        if(value!=null){
+          setState(() {
+          _phone = value;
         });
+        }
       },
     );
   }
@@ -80,18 +86,22 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (value!.isEmpty ||
+        if(value!=null){
+          if (value.isEmpty ||
             !EmailValidator.validate(value)) {
           return 'Please enter a valid email'.tr();
+        }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Email".tr(), hintTextStr: "Email"),
       onSaved: (value) {
-        setState(() {
-          _email = value!;
+        if(value!=null){
+          setState(() {
+          _email = value;
         });
+        }
       },
     );
   }
@@ -102,9 +112,11 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Referral Code".tr(), hintTextStr: "Referral Code"),
       onSaved: (value) {
-        setState(() {
-          _referralCode = value!;
+        if(value!=null){
+          setState(() {
+          _referralCode = value;
         });
+        }
       },
     );
   }
@@ -113,7 +125,7 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
     return LargeButton(
       onPressed: () async {
         if (_basicFormKey.currentState!.validate()) {
-          _basicFormKey.currentState!.save();
+          _basicFormKey.currentState?.save();
 
           Map userJoinBasicData = {
             'appId': _appId,

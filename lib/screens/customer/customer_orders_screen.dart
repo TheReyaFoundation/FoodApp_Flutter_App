@@ -68,16 +68,18 @@ class CustomerOrdersScreen extends StatelessWidget {
             Expanded(
               child: Consumer<CustomerOrdersProvider>(
                 builder: (context, orderData, _) {
-                  List<OrderModel> data = orderData.orders;
-                  if (data.isNotEmpty) {
-                    data.sort((a, b) {
-                      try {
-                        return DateTime.parse(b.createdOn)
-                            .compareTo(DateTime.parse(a.createdOn));
-                      } catch (e) {
-                        return b.createdAt.compareTo(a.createdAt);
-                      }
-                    });
+                  List<OrderModel>? data = orderData.orders;
+                  if (data != null) {
+                    if (data.isNotEmpty) {
+                      data.sort((a, b) {
+                        try {
+                          return DateTime.parse(b.createdOn)
+                              .compareTo(DateTime.parse(a.createdOn));
+                        } catch (e) {
+                          return b.createdAt.compareTo(a.createdAt);
+                        }
+                      });
+                    }
                   }
                   return SmartRefresher(
                     controller: refreshController,
@@ -128,8 +130,8 @@ class CustomerOrdersScreen extends StatelessWidget {
                                                             color: kLightColor),
                                                     children: <TextSpan>[
                                                       TextSpan(
-                                                        text:
-                                                            data[index].userOrderId,
+                                                        text: data[index]
+                                                            .userOrderId,
                                                         style: theme.textTheme
                                                             .headline3,
                                                       ),

@@ -121,7 +121,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
-  Future<void> _confirmCOD(screenContext, cartData, Map customerData,
+  Future<void> _confirmCOD(cartData, Map customerData,
       Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
@@ -130,7 +130,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       return;
     }
     return showDialog<void>(
-      context: screenContext,
+      context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
@@ -535,7 +535,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
-    final Map<String, dynamic> customerData =
+    final Map<String, dynamic>? customerData =
         context.watch<CustomerDataProvider>().customerData;
     final cart = context.watch<CartData>().savedCart.values.toList();
     List<DishModel> expiredOrSoldDishes = expiredOrSoldItems(cart);
@@ -998,12 +998,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       await validateCart(cart);
                                                   if (isValidate &&
                                                       !notAvailableToAddress) {
-                                                    _confirmCOD(
-                                                        context,
-                                                        cartData,
-                                                        customerData,
-                                                        cartData
-                                                            .deliveryAddressData);
+                                                    try{
+                                                      if(mounted) {
+                                                        _confirmCOD(
+                                                          cartData,
+                                                          customerData,
+                                                          cartData
+                                                              .deliveryAddressData);
+                                                      }
+                                                    }catch(e){
+                                                      print(e);
+                                                    }
                                                   } else if (notAvailableToAddress) {
                                                     _showWarningAlert(
                                                         title:

@@ -66,16 +66,20 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter your name'.tr();
+        }
         }
         return null;
       },
       decoration: InputDecoration(labelText: "Full Name".tr(), hintText: "Full Name".tr()),
       onSaved: (value) {
-        setState(() {
-          _name = value!;
+        if(value!=null){
+          setState(() {
+          _name = value;
         });
+        }
       },
     );
   }
@@ -91,9 +95,11 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        setState(() {
-          _phone = value!;
+        if(value!=null){
+          setState(() {
+          _phone = value;
         });
+        }
       },
     );
   }
@@ -103,16 +109,20 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (value!.isEmpty || !EmailValidator.validate(value)) {
+        if(value!=null){
+          if (value.isEmpty || !EmailValidator.validate(value)) {
           return 'Please enter a valid email'.tr();
+        }
         }
         return null;
       },
       decoration: InputDecoration(labelText: "Email".tr(), hintText: "Email".tr()),
       onSaved: (value) {
-        setState(() {
-          _email = value!;
+        if(value!=null){
+          setState(() {
+          _email = value;
         });
+        }
       },
     );
   }
@@ -122,9 +132,11 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
       style: theme.textTheme.bodyText1,
       decoration: InputDecoration(labelText: "Referral Code".tr(), hintText: "Referral Code".tr()),
       onSaved: (value) {
-        setState(() {
-          _referralCode = value!;
+        if(value!=null){
+          setState(() {
+          _referralCode = value;
         });
+        }
       },
     );
   }
@@ -133,7 +145,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
     return LargeButton(
       onPressed: () async {
         if (_basicFormKey.currentState!.validate()) {
-          _basicFormKey.currentState!.save();
+          _basicFormKey.currentState?.save();
           setState(() => _loading = true);
           Map userJoinData = {
             'appId': _appId,

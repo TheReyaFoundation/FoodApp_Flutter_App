@@ -86,9 +86,11 @@ class _LoginScreenState extends State<LoginScreen> {
       keyboardType: TextInputType.phone,
       onSaved: (value) {
         // print(value);
-        setState(() {
-          phoneNumber = _selectedPhoneCode + value!;
+        if(value!=null){
+           setState(() {
+          phoneNumber = _selectedPhoneCode + value;
         });
+        }
       },
     );
   }
@@ -98,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
       text: 'SEND OTP'.tr(),
       onPressed: () {
         if (_otpFormKey.currentState!.validate()) {
-          _otpFormKey.currentState!.save();
+          _otpFormKey.currentState?.save();
           if (phoneNumber.length < 12) {
             CustomSnackBar.showSnackBar(
                 context: context,

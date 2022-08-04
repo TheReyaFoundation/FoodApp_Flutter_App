@@ -34,17 +34,21 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       initialValue: widget.userData.fullName,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter your name';
+        }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Full Name", hintTextStr: "Full Name"),
       onSaved: (value) {
-        setState(() {
-          _name = value!;
+        if(value!=null){
+          setState(() {
+          _name = value;
         });
+        }
       },
     );
   }
@@ -58,9 +62,11 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
           labelTextStr: "Mobile Number", hintTextStr: "Mobile Number"),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        setState(() {
-          _phone = value!;
+        if(value!=null){
+          setState(() {
+          _phone = value;
         });
+        }
       },
     );
   }
@@ -70,19 +76,23 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
       initialValue: widget.userData.email,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (!RegExp(
+        if(value!=null){
+          if (!RegExp(
             r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-            .hasMatch(value!)) {
+            .hasMatch(value)) {
           return 'Please enter a valid email';
+        }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Email", hintTextStr: "Email"),
       onSaved: (value) {
-        setState(() {
-          _email = value!;
+        if(value!=null){
+          setState(() {
+          _email = value;
         });
+        }
       },
     );
   }
@@ -91,7 +101,7 @@ class _CustomerUpdateBasicFormState extends State<CustomerUpdateBasicForm> {
     return LargeButton(
       onPressed: () async {
         if (_basicFormKey.currentState!.validate()) {
-          _basicFormKey.currentState!.save();
+          _basicFormKey.currentState?.save();
           Map userUpdateBasic = {
             'name': _name,
             'phone': _phone,

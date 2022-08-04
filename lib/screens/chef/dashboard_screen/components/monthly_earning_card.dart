@@ -28,7 +28,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
 
   String startDate  = '';
   String endDate = DateTime.now().toIso8601String().substring(0, 10);
-  late DateTime selectedDate;
+  DateTime selectedDate = DateTime.now();
 
   @override
   void initState() {

@@ -115,8 +115,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your address'.tr();
+        }
         }
         return null;
       },
@@ -133,9 +135,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         });
       },
       onSaved: (value) {
-        setState(() {
-          _address = value!;
+        if(value!=null){
+          setState(() {
+          _address = value;
         });
+        }
       },
     );
   }
@@ -145,8 +149,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _streetInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your street name'.tr();
+        }
         }
         return null;
       },
@@ -155,9 +161,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "Street",
       ),
       onSaved: (value) {
-        setState(() {
-          _street = value!;
+        if(value!=null){
+          setState(() {
+          _street = value;
         });
+        }
       },
     );
   }
@@ -168,13 +176,15 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       maxLength: 6,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your pincode'.tr();
         }
         if (value.isNotEmpty) {
           if (value.length < 5 || value.length > 6) {
             return 'Please enter a valid pincode'.tr();
           }
+        }
         }
         return null;
       },
@@ -195,9 +205,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         });
       },
       onSaved: (value) {
-        setState(() {
-          _pinCode = value!;
+        if(value!=null){
+           setState(() {
+          _pinCode = value;
         });
+        }
       },
     );
   }
@@ -210,8 +222,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         // _fetchAddressWithPinCode();
       // },
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your state name'.tr();
+        }
         }
         return null;
       },
@@ -220,9 +234,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "State",
       ),
       onSaved: (value) {
-        setState(() {
-          _state = value!;
+        if(value!=null){
+          setState(() {
+          _state = value;
         });
+        }
       },
     );
   }
@@ -232,8 +248,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _countryInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'please enter your country name'.tr();
+        }
         }
         return null;
       },
@@ -242,9 +260,11 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "Country",
       ),
       onSaved: (value) {
-        setState(() {
-          _country = value!;
+        if(value!=null){
+          setState(() {
+          _country = value;
         });
+        }
       },
     );
   }
@@ -253,7 +273,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     return LargeButton(
       onPressed: () async {
         if (_addressFormKey.currentState!.validate()) {
-          _addressFormKey.currentState!.save();
+          _addressFormKey.currentState?.save();
           isCompleted = true;
           Map userJoinAddressData = {
             'address': _address,

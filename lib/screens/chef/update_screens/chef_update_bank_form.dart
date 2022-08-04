@@ -24,7 +24,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
   final _bankFormKey = GlobalKey<FormState>();
   bool _loading = false;
   late bool isCompleted;
-  String _bankName = '';
+  String _bankName = 'Allahabad Bank';
   String _accountNumber = '';
   String _IFSCCode = '';
   String _message = '';
@@ -74,10 +74,12 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
       initialValue: widget.userData.accountNumber,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter a bank account number';
         } else if (value == widget.userData.accountNumber) {
           return 'Please enter a different account number';
+        }
         }
         return null;
       },
@@ -90,9 +92,11 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
         });
       },
       onSaved: (value) {
-        setState(() {
-          _accountNumber = value!;
+        if(value!=null){
+          setState(() {
+          _accountNumber = value;
         });
+        }
       },
     );
   }
@@ -101,14 +105,16 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (_accountNumber != '') {
-          if (value!.isEmpty) {
+        if(value!=null){
+          if (_accountNumber != '') {
+          if (value.isEmpty) {
             return 'Please confirm account number';
           }
           if (value != _accountNumber) {
             return 'Account number does not match';
           }
           return null;
+        }
         }
         return null;
       },
@@ -117,9 +123,11 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
           hintTextStr: "Confirm Account Number"),
       keyboardType: TextInputType.number,
       onSaved: (value) {
-        setState(() {
-          _accountNumber = value!;
+        if(value!=null){
+          setState(() {
+          _accountNumber = value;
         });
+        }
       },
     );
   }
@@ -130,10 +138,12 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
       initialValue: widget.userData.ifscCode,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter an IFSC code';
         } else if (value.length < 5) {
           return 'Please enter a valid IFSC code';
+        }
         }
         return null;
       },
@@ -142,9 +152,11 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
         hintTextStr: "IFSC Code",
       ),
       onSaved: (value) {
-        setState(() {
-          _IFSCCode = value!;
+        if(value!=null){
+          setState(() {
+          _IFSCCode = value;
         });
+        }
       },
     );
   }
@@ -154,7 +166,7 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
       onPressed: () async {
         FocusScope.of(context).unfocus();
         if (_bankFormKey.currentState!.validate()) {
-          _bankFormKey.currentState!.save();
+          _bankFormKey.currentState?.save();
 
           List<Map> banks = [];
 

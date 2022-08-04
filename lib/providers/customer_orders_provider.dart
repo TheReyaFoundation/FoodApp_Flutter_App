@@ -8,7 +8,7 @@ class CustomerOrdersProvider extends ChangeNotifier {
     fetchOrders();
   }
 
-  List<OrderModel> _orders = [];
+  List<OrderModel>? _orders;
 
   get orders => _orders;
 

@@ -30,7 +30,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done) {
                 if (snapshot.data != null) {
-                  if ((snapshot.data as Map).isNotEmpty) {
+                  if ((snapshot.data as List).isNotEmpty) {
                     var filteredMembers = snapshot.data;
                     // print(filteredMembers);
                     return Padding(

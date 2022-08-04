@@ -25,7 +25,7 @@ class LargeDishThumbnailBox extends StatefulWidget {
 }
 
 class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
-  late Uint8List _image;
+  Uint8List? _image;
   bool _disposed = false;
 
   @override
@@ -91,7 +91,7 @@ class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {
                     fit: BoxFit.cover,
                     placeholder: const AssetImage(
                         'assets/images/no-dish-image-customer.png'),
-                    image: MemoryImage(_image),
+                    image: MemoryImage(_image!),
                   )
                 : Image.asset('assets/images/no-dish-image-customer.png',
                     fit: BoxFit.cover),

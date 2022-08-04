@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stringr/stringr.dart';
@@ -25,11 +26,11 @@ class KitchenScreen extends StatefulWidget {
 class _KitchenScreenState extends State<KitchenScreen> {
   bool _veg = false;
   bool _loading = false;
-  late Map<String,  dynamic> _chefData;
+  Map<String,  dynamic> _chefData = {};
   List<DishModel> _dishList  = [];
   List<DishModel> _filteredDishList = [];
   String _profileImageUrl = '';
-  late LocationData userLatLong;
+  LocationData? userLatLong;
   bool isRefresh = false;
   late OverlayEntry _popupDialog;
 
@@ -153,10 +154,15 @@ class _KitchenScreenState extends State<KitchenScreen> {
     LocationData? latLong = await locationHelper.getUserLatLong();
 
     if (latLong != null) {
-      setState(() => _loading = false);
+      if(mounted) {
+        setState(() => _loading = false
+      );
+      }
       return latLong;
     } else {
-      setState(() => _loading = false);
+      if(mounted) {
+        setState(() => _loading = false);
+      }
       return null;
     }
   }
@@ -318,7 +324,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                                           .publishStatus ==
                                                       "Published") ...[
                                                     CustomerDishItemCard(
-                                                      userLocation: userLatLong,
+                                                      userLocation: userLatLong ,
                                                       dish: _filteredDishList[
                                                           index],
                                                     ),

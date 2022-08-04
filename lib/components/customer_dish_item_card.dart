@@ -21,7 +21,7 @@ class CustomerDishItemCard extends StatefulWidget {
       {required this.dish, required this.userLocation, this.isRefresh,});
 
   final DishModel dish;
-  final LocationData userLocation;
+  final LocationData? userLocation;
   final bool? isRefresh;
 
   @override
@@ -42,14 +42,16 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   //calculate distance between dish and customer
   int _calculateDistance() {
     const Distance distance = Distance();
-    double? userLat = widget.userLocation.latitude;
-    double? userLong = widget.userLocation.longitude;
+    double? userLat = widget.userLocation?.latitude;
+    double? userLong = widget.userLocation?.longitude;
     double dishLat = double.parse(widget.dish.pickupLocation.lat);
     double dishLong = double.parse(widget.dish.pickupLocation.long);
-
-    final double km = distance.as(LengthUnit.Kilometer,
-        LatLng(userLat!, userLong!), LatLng(dishLat, dishLong));
-    return km.round();
+    if(userLat is double && userLong is double){
+      final double km = distance.as(LengthUnit.Kilometer,
+          LatLng(userLat, userLong), LatLng(dishLat, dishLong));
+      return km.round();
+    }
+    return 0;
   }
 
   //chef is dish is closed

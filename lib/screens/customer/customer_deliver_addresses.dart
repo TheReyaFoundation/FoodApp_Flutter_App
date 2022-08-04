@@ -247,7 +247,7 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
       create: (context) => CustomerDataProvider(),
       child: Consumer<CustomerDataProvider>(
         builder: (context, customerData, _) {
-          Map<String, dynamic> data = customerData.customerData;
+          Map<String, dynamic>? data = customerData.customerData;
           return Scaffold(
             appBar: AppBar(
               title: const Text(
@@ -256,7 +256,9 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
               actions: [
                 IconButton(
                   onPressed: () {
-                    _addDeliveryAddress(context, data, customerData);
+                    if(data!=null) {
+                      _addDeliveryAddress(context, data, customerData);
+                    }
                   },
                   icon: const Icon(Icons.add),
                 )

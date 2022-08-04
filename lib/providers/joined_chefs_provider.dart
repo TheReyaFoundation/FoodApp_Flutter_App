@@ -8,14 +8,16 @@ class JoinedChefsProvider extends ChangeNotifier {
     getJoinedProviders();
   }
 
-  List<Map> _chefs = [];
-  List<Map> _filteredChefs = [];
+  List<Map>? _chefs;
+  List<Map>? _filteredChefs;
 
   get chefs => _chefs;
   get filteredChefs => _filteredChefs;
 
   void getJoinedProviders() async {
-    _filteredChefs.clear();
+    if(_filteredChefs!=null) {
+      _filteredChefs?.clear();
+    }
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? getCurrentUserPhone = prefs.getString('customerPhone');
@@ -30,13 +32,13 @@ class JoinedChefsProvider extends ChangeNotifier {
           for (var providerId in joinedProviderIds) {
             Map? userData = await UserData().getChefWithId(providerId);
             if (userData != null) {
-              _chefs.add(userData['User']);
-              _filteredChefs.add(userData['User']);
+              _chefs?.add(userData['User']);
+              _filteredChefs?.add(userData['User']);
             }
           }
           notifyListeners();
         } else {
-          _filteredChefs.clear();
+          _filteredChefs?.clear();
           notifyListeners();
         }
       }
@@ -45,12 +47,14 @@ class JoinedChefsProvider extends ChangeNotifier {
 
   void searchJoinedChefs(String value) {
     if (value.isNotEmpty) {
-      List<Map> newList = _chefs
+      if(_chefs!=null) {
+        List<Map> newList = _chefs!
           .where((Map element) =>
               element['fullName'].toLowerCase().contains(value.toLowerCase()))
           .toList();
-      _filteredChefs = newList;
-      notifyListeners();
+          _filteredChefs = newList;
+          notifyListeners();
+      }
     } else {
       _filteredChefs = _chefs;
       notifyListeners();

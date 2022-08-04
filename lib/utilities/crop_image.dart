@@ -4,20 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 
 class CropImage {
-  Future<File?> crop(pickedImage) async {
-    File? croppedFile = (await ImageCropper().cropImage(
+  Future<CroppedFile?> crop(pickedImage, context) async {
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
         sourcePath: pickedImage.path,
-        compressQuality: 80,
+        compressQuality: 90,
+        maxHeight: 500,
+        maxWidth: 500,
         uiSettings: [
           AndroidUiSettings(
-            toolbarTitle: 'Cropper',
-            toolbarColor: Colors.deepOrange,
-            toolbarWidgetColor: Colors.white,
-            initAspectRatio: CropAspectRatioPreset.original,
-            lockAspectRatio: false),
+              toolbarTitle: 'Cropper',
+              toolbarColor: Theme.of(context).scaffoldBackgroundColor,
+              toolbarWidgetColor: Colors.white,
+              initAspectRatio: CropAspectRatioPreset.original,
+              lockAspectRatio: false),
           IOSUiSettings(
-          minimumAspectRatio: 1.0,
-        )
+            minimumAspectRatio: 1.0,
+          )
+
         ],
         aspectRatioPresets: [
           CropAspectRatioPreset.square,
@@ -26,7 +29,7 @@ class CropImage {
           CropAspectRatioPreset.ratio4x3,
           CropAspectRatioPreset.ratio16x9
         ],
-        )) as File?;
+        );
     return croppedFile;
   }
 }

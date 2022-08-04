@@ -16,7 +16,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   int _radius = 6;
   List<DishModel> _dishList = [];
-  List<DishModel> _filteredDish = [];
+  List<DishModel>? _filteredDish;
   String _address = '';
   late LocationData _userLatLong;
 
@@ -82,7 +82,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   void fetchDishes({double? lat, double? long}) async {
     _isLargeRadius = false;
-    _filteredDish.clear();
+    _filteredDish?.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? customerId = prefs.getString('customerId');
@@ -97,7 +97,7 @@ class GlobalDishProvider extends ChangeNotifier {
         'Long': long,
       };
     } else {
-      if (prefs.getString('searchedLocation') != null) {
+      if (prefs.getString('searchedLocation') != null && prefs.getString('searchedLocation')!.isNotEmpty) {
         Map selectedLocation =
             jsonDecode(prefs.getString('searchedLocation') ?? '{}');
         _address = selectedLocation['Address'];
@@ -125,7 +125,9 @@ class GlobalDishProvider extends ChangeNotifier {
     }
     // print("radius is $_radius");
     List<DishModel>? dishes = await Dish().nearByDishList(
-        customerId: customerId??'', radius: _radius, userLocation: userLocation);
+        customerId: customerId ?? '',
+        radius: _radius,
+        userLocation: userLocation);
 
     if (dishes != null) {
       if (dishes.isNotEmpty) {
@@ -156,7 +158,7 @@ class GlobalDishProvider extends ChangeNotifier {
 //temporary
   void fetchAllDishesIfEmpty({double? lat, double? long}) async {
     _isLargeRadius = true;
-    _filteredDish.clear();
+    _filteredDish?.clear();
     notifyListeners();
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? customerId = prefs.getString('customerId');
@@ -195,7 +197,7 @@ class GlobalDishProvider extends ChangeNotifier {
     }
 
     List<DishModel>? dishes = await Dish().nearByDishList(
-        customerId: customerId??'', radius: 20, userLocation: userLocation);
+        customerId: customerId ?? '', radius: 20, userLocation: userLocation);
 
     if (dishes != null) {
       if (dishes.isNotEmpty) {
@@ -226,6 +228,8 @@ class GlobalDishProvider extends ChangeNotifier {
       'Long': long,
     };
     prefs.setString('searchedLocation', jsonEncode(addressWithLatLong));
+    print("addressWithLatLong");
+    print(addressWithLatLong);
   }
 
   void filterDishes({isVegOnly, isDeliveryOnly}) {

@@ -29,7 +29,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   bool _disposed = false;
   List<DishModel> _dishList = [];
   bool _loading = false;
-  late User _userData;
+  User _userData = User(phoneNumber: '', userType: '', pincode: '', documentType: '', otpValue: '', ifscCode: '', bankname: '', createdAt: DateTime.now(), address: '', referralCode: '', fullName: '', email: '', country: '', accountNumber: '', profileImage: '', videos: [], requestType: '', userId: '', appId: '', userStatus: '', document: '', type: '', street: '', addresses: [], state: '', joinedConsumerIds: [], joinedProviderIds: [], currency: '', banks: [], userState: '');
 
   @override
   void initState() {

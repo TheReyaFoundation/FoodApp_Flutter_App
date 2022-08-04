@@ -84,7 +84,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
     final Size screenSize = MediaQuery.of(context).size;
     final JoinedChefsProvider joinedChefsProvider =
         context.watch<JoinedChefsProvider>();
-    final List<Map> filteredChefs =
+    final List<Map>? filteredChefs =
         context.watch<JoinedChefsProvider>().filteredChefs;
     return Scaffold(
       appBar: AppBar(

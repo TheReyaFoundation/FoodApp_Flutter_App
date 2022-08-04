@@ -30,13 +30,13 @@ Future<PickedAddressData> pickAddress(BuildContext context, Map<String, dynamic>
         appBarTitle: 'Pick your address',
         searchHint: 'Search your address',
         addressTitle: 'Delivery Address',
-        initialLocation: const latlng.LatLng(28, 77),
+        initialLocation: const latlng.LatLng(28.7041, 77.1025),
         confirmButtonText: 'Location confirmation',
         country: 'in',
         addressPlaceHolder: 'Move the map',
-        confirmButtonColor: Colors.blue,
+        confirmButtonColor: Colors.red,
         pinColor: Colors.blue,
-        confirmButtonTextColor: Colors.white,
+        confirmButtonTextColor: Colors.black,
       );
   User userData = User.fromJson(user);
   lat = result.latlng.latitude;

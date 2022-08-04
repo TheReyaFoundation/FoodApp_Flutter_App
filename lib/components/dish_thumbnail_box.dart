@@ -26,7 +26,7 @@ class DishThumbnailBox extends StatefulWidget {
 
 class _DishThumbnailBoxState extends State<DishThumbnailBox> {
   String imageUrl = '';
-  late Uint8List _image;
+  Uint8List? _image;
   bool _disposed = false;
 
   @override
@@ -89,7 +89,7 @@ class _DishThumbnailBoxState extends State<DishThumbnailBox> {
                 ? FadeInImage(
                     fit: BoxFit.cover,
                     placeholder: const AssetImage('assets/images/no-image.png'),
-                    image: MemoryImage(_image),
+                    image: MemoryImage(_image!),
                   )
                 : Image.asset('assets/images/no-image.png', fit: BoxFit.cover),
           ),

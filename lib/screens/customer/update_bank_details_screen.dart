@@ -83,10 +83,12 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       // obscureText: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter a bank account number';
         } else if (value == widget.userData['accountNumber']) {
           return 'Please enter a different account number';
+        }
         }
         return null;
       },
@@ -99,9 +101,11 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         });
       },
       onSaved: (value) {
-        setState(() {
-          _accountNumber = value!;
+        if(value!=null){
+          setState(() {
+          _accountNumber = value;
         });
+        }
       },
     );
   }
@@ -110,13 +114,14 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please confirm account number';
         }
         if (value != _accountNumber) {
           return 'Account number does not match';
         }
-        return null;
+        }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
@@ -124,9 +129,11 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
           hintTextStr: "Confirm Account Number"),
       keyboardType: TextInputType.number,
       onSaved: (value) {
-        setState(() {
-          _accountNumber = value!;
+        if(value!=null){
+          setState(() {
+          _accountNumber = value;
         });
+        }
       },
     );
   }
@@ -136,10 +143,12 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       style: theme.textTheme.bodyText1,
       initialValue: widget.userData['ifsc_code'],
       validator: (value) {
-        if (value!.isEmpty) {
+        if(value!=null){
+          if (value.isEmpty) {
           return 'Please enter an IFSC code';
         } else if (value.length < 5) {
           return 'Please enter a valid IFSC code';
+        }
         }
         return null;
       },
@@ -148,9 +157,11 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         hintTextStr: "IFSC Code",
       ),
       onSaved: (value) {
-        setState(() {
-          _IFSCCode = value!;
+        if(value!=null){
+          setState(() {
+          _IFSCCode = value;
         });
+        }
       },
     );
   }
@@ -160,7 +171,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       onPressed: () async {
         FocusScope.of(context).unfocus();
         if (_bankFormKey.currentState!.validate()) {
-          _bankFormKey.currentState!.save();
+          _bankFormKey.currentState?.save();
 
           if (_bankName != null) {
             Map putBody = {

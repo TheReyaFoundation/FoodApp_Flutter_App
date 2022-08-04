@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -74,9 +75,9 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
 
   Future<void> _pickProfileImage() async {
     ImagePicker picker = ImagePicker();
-    try {
-      final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      File? croppedFile = await CropImage().crop(pickedImage);
+    // try {
+      final pickedImage = await picker.pickImage(source: ImageSource.gallery);
+      CroppedFile? croppedFile = await CropImage().crop(pickedImage,context);
       if (croppedFile != null) {
         setState(() => _loading = true);
         String? uploadedImageUrl = await UploadS3()
@@ -96,16 +97,16 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
               text: 'Something went wrong while uploading', isError: true);
         }
       }
-    } catch (e) {
-      // print(e);
-    }
+    // } catch (e) {
+    //   // print(e);
+    // }
   }
 
   Future<void> _pickDocumentImage() async {
     ImagePicker picker = ImagePicker();
     try {
-      final pickedImage = await picker.getImage(source: ImageSource.gallery);
-      File? croppedFile = await CropImage().crop(pickedImage);
+      final pickedImage = await picker.pickImage(source: ImageSource.gallery);
+      CroppedFile? croppedFile = await CropImage().crop(pickedImage,context);
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload document

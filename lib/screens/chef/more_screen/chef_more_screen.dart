@@ -35,14 +35,14 @@ class ChefMoreScreen extends StatefulWidget {
 class _ChefMoreScreenState extends State<ChefMoreScreen> {
   bool _disposed = false;
   bool _loading = false;
-  late User _userData;
+  User _userData = User(phoneNumber: '', userType: '', pincode: '', documentType: '', otpValue: '', ifscCode: '', bankname: '', createdAt: DateTime.now(), address: '', referralCode: '', fullName: '', email: '', country: '', accountNumber: '', profileImage: '', videos: [], requestType: '', userId: '', appId: '', userStatus: '', document: '', type: '', street: '', addresses: [], state: '', joinedConsumerIds: [], joinedProviderIds: [], currency: '', banks: [], userState: '');
   String? _profileImageUrl;
   final String _address = '';
 
   @override
   void initState() {
-    super.initState();
     _getUserData();
+    super.initState();
   }
 
   void _getUserData() async {
@@ -54,6 +54,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
       var userDetails =
           await UserData().getChefData(phoneNumber: getCurrentUserPhone);
       if (userDetails != null) {
+        _userData = userDetails.user;
         if (!_disposed) {
           setState(() {
             _userData = userDetails.user;
