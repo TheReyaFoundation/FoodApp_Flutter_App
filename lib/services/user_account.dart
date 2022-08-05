@@ -331,9 +331,10 @@ class UserAccount {
       {required String userId, required List<dynamic> tokenList}) async {
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
-
+    print("addDeviceToken $url");
     Map putBody = {'deviceTokens': tokenList};
     var response = await networkHelper.putData(url: url, putBody: putBody);
+    print("addDeviceToken $response");
     if (response.statusCode == 200) {
       return true;
     } else {

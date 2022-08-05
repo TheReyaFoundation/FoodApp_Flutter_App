@@ -26,8 +26,8 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
       CustomerDataProvider customerProvider) async {
     String? customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
-    PickedAddressData newAddress = await pickAddress(context, customerData);
-    if (newAddress.address != '') {
+    PickedAddressData? newAddress = await pickAddress(context, customerData);
+    if (newAddress!=null && newAddress.address!=null && newAddress.address != '') {
       if (customerData['deliveryAddresses'] != null &&
           customerData['deliveryAddresses'] != []) {
         //2nd time add address case

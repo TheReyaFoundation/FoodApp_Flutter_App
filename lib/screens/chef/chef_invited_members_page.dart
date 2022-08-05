@@ -37,7 +37,7 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                       padding: const EdgeInsets.all(20.0),
                       child: Column(
                         children:
-                            List.generate((filteredMembers as Map).length, (index) {
+                            List.generate((filteredMembers as List).length, (index) {
                           return filteredMembers[index] != null
                               ? Column(
                                   children: [

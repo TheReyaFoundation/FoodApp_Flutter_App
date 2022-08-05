@@ -16,14 +16,14 @@ class CustomerDataProvider extends ChangeNotifier {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     // print((prefs.getString('customerPhone')));
     String? getCurrentUserPhone = prefs.getString('customerPhone');
-    // print('CustomerPhone: $getCurrentUserPhone');
+    print('CustomerPhone: $getCurrentUserPhone');
     if (getCurrentUserPhone != null) {
-      var userDetails =
+       var userDetails =
           await UserData().getCustomerData(phoneNumber: getCurrentUserPhone);
-      // print(userDetails);
+      print("userDetails $userDetails");
       if (userDetails != null) {
         _customerData = userDetails['User'];
-        // print(_customerData);
+        print("_customerData $_customerData");
         notifyListeners();
       }
     }

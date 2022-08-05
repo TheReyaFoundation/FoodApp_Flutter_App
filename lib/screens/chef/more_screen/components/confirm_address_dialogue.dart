@@ -1,10 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
+import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:google_map_location_picker/google_map_location_picker.dart';
 import '../../../../models/user_model.dart';
 
 class ConfirmAddressDialogue extends StatefulWidget {
-  final AddressResult addressData;
+  final LocationResult addressData;
   final User userData;
   final Function(bool value, String address)? onUpdated;
 
@@ -15,11 +16,11 @@ class ConfirmAddressDialogue extends StatefulWidget {
 }
 
 class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
-  late String _address;
+  String? _address;
   @override
   initState() {
     super.initState();
-    _address = widget.addressData.address;
+    _address = widget.addressData.formattedAddress;
   }
 
   @override
@@ -53,12 +54,13 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
             Navigator.of(context).pop();
           },
         ),
-        if (_address.length > 20)
+        if(_address != null)
+        if (_address!.length > 20)
           TextButton(
             child: const Text('Confirm').tr(),
             onPressed: () async {
               Navigator.of(context).pop();
-              widget.onUpdated!(true, _address);
+              widget.onUpdated!(true, _address!);
               setState(() {
                 _address = 'Address not found';
               });

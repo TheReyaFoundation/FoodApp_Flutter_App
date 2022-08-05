@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
+import 'package:google_map_location_picker/google_map_location_picker.dart';
 import '../models/user_model.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as latlng;
 import 'constants.dart';
@@ -17,39 +17,45 @@ class PickedAddressData {
   final double long;
 }
 
-Future<PickedAddressData> pickAddress(BuildContext context, Map<String, dynamic> user) async {
+Future<PickedAddressData?> pickAddress(
+    BuildContext context, Map<String, dynamic> user) async {
   newAddress = '';
   lat = 0;
   long = 0;
-  AddressResult result =
-      await  await showGoogleMapLocationPicker(
-        context: context,
-        apiKey: kGoogleApiKey,
-        language: 'en',
-        pinWidget: const Icon(Icons.location_pin,color: Colors.red,size: 55,),
-        appBarTitle: 'Pick your address',
-        searchHint: 'Search your address',
-        addressTitle: 'Delivery Address',
-        initialLocation: const latlng.LatLng(28.7041, 77.1025),
-        confirmButtonText: 'Location confirmation',
-        country: 'in',
-        addressPlaceHolder: 'Move the map',
-        confirmButtonColor: Colors.red,
-        pinColor: Colors.blue,
-        confirmButtonTextColor: Colors.black,
-      );
+  LocationResult? result =
+      await showLocationPicker(context, kGoogleApiKey, language: 'en');
+  // AddressResult result =
+  //     await  await showGoogleMapLocationPicker(
+  //       context: context,
+  //       apiKey: kGoogleApiKey,
+  //       language: 'en',
+  //       pinWidget: const Icon(Icons.location_pin,color: Colors.red,size: 55,),
+  //       appBarTitle: 'Pick your address',
+  //       searchHint: 'Search your address',
+  //       addressTitle: 'Delivery Address',
+  //       initialLocation: const latlng.LatLng(28.7041, 77.1025),
+  //       confirmButtonText: 'Location confirmation',
+  //       country: 'in',
+  //       addressPlaceHolder: 'Move the map',
+  //       confirmButtonColor: Colors.red,
+  //       pinColor: Colors.blue,
+  //       confirmButtonTextColor: Colors.black,
+  //     );
   User userData = User.fromJson(user);
-  lat = result.latlng.latitude;
-  long = result.latlng.longitude;
-  await _showAddressConfirmDialog(context, result, userData);
+  if (result != null) {
+    lat = result.latLng!.latitude;
+    long = result.latLng!.longitude;
+    await _showAddressConfirmDialog(context, result, userData);
 
-  PickedAddressData addressData =
-      PickedAddressData(address: newAddress, lat: lat, long: long);
-  return addressData;
+    PickedAddressData addressData =
+        PickedAddressData(address: newAddress, lat: lat, long: long);
+    return addressData;
+  }
+  return null;
 }
 
- _showAddressConfirmDialog(
-    BuildContext context, AddressResult addressData, User userData) async {
+_showAddressConfirmDialog(
+    BuildContext context, LocationResult addressData, User userData) async {
   return showDialog<void>(
     context: context,
     barrierDismissible: false, // user must tap button!
@@ -72,22 +78,24 @@ Future<PickedAddressData> pickAddress(BuildContext context, Map<String, dynamic>
 }
 
 class ConfirmAddressDialogue extends StatefulWidget {
-  final AddressResult addressData;
+  final LocationResult addressData;
   final User userData;
   final Function(bool value, String address) onUpdated;
 
   const ConfirmAddressDialogue(
-      {required this.addressData, required this.userData, required  this.onUpdated});
+      {required this.addressData,
+      required this.userData,
+      required this.onUpdated});
   @override
   _ConfirmAddressDialogueState createState() => _ConfirmAddressDialogueState();
 }
 
 class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
-  String _address = '';
+  String? _address;
   @override
   initState() {
     super.initState();
-    _address = widget.addressData.address;
+    _address = widget.addressData.formattedAddress;
   }
 
   @override
@@ -121,12 +129,13 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
             Navigator.of(context).pop();
           },
         ),
-        if (_address != '' && _address.length > 20)
+        if (_address != null)
+        if (_address != '' && _address!.length > 20)
           TextButton(
             child: const Text('Confirm').tr(),
             onPressed: () async {
               Navigator.of(context).pop();
-              widget.onUpdated(true, _address);
+              widget.onUpdated(true, _address!);
               setState(() {
                 _address = '';
               });

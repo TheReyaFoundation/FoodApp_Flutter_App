@@ -33,7 +33,9 @@ class CartData extends ChangeNotifier {
   }
 
   void setAddress(Map addressData) {
+    print("addressData in map adressData settAddress() $addressData");
     _deliveryAddressData = addressData;
+    print(deliveryAddressData);
     saveCartLocally();
     notifyListeners();
   }
@@ -219,7 +221,8 @@ class CartData extends ChangeNotifier {
           'deliveryCharge': localCart[dishId]['deliveryCharge'],
           'chefId': localCart[dishId]['chefId']
         };
-        _cartItemCount += int.parse(localCart[dishId]['count']);
+        String localCartDishIdCount = localCart[dishId]['count'].toString();
+        _cartItemCount += int.parse(localCartDishIdCount);
       }
       _refreshHomeDeliveryBool();
     }
@@ -232,7 +235,7 @@ class CartData extends ChangeNotifier {
           jsonDecode(prefs.getString('deliveryAddressData') ?? '{}');
       _deliveryAddressData = savedDeliveryAddressData;
     } else {
-      // print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
+      print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
     }
     notifyListeners();
   }

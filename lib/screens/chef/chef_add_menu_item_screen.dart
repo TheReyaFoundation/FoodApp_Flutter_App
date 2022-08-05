@@ -156,8 +156,8 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
 
   //calculate total item quantity local + global
   int _calculateTotal() {
-    _localServeCount = 0;
-    _globalServeCount = 0;
+    // _localServeCount = 0;
+    // _globalServeCount = 0;
     return _localServeCount + _globalServeCount;
   }
 

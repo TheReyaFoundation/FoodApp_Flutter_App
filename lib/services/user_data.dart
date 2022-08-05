@@ -38,10 +38,15 @@ class UserData {
     http.Response response = await networkHelper.getData(url);
     print(response.body);
     if (response != null) {
+      print("response !=null");
       var userData = jsonDecode(response.body);
+      print(userData);
       if (userData['message'] == null) {
+        print("userData['message'] == null");
+        print("userData['message'] == null User data ${userData["User"]['currency']} ");
         return userData;
       } else {
+        print("return null");
         return null;
       }
     } else {
