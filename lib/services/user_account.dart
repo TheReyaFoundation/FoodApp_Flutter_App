@@ -315,14 +315,17 @@ class UserAccount {
 
   Future<bool> addDeliveryAddress(
       {required String userId, required List<Map> addressList}) async {
+    print("addDeliveryAddress");
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {'deliveryAddresses': addressList};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
+      print("return true");
       return true;
     } else {
+      print("return false");
       return false;
     }
   }

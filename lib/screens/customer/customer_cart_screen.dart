@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:foodapp/main.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
@@ -74,7 +75,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //on payment error
   void _handlePaymentError(PaymentFailureResponse response) {
-    Fluttertoast.showToast(msg: "Payment was unsuccessful".tr(),
+    Fluttertoast.showToast(
+        msg: "Payment was unsuccessful".tr(),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: Colors.red);
@@ -87,7 +89,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       String currency, Map customerData, Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
-      Fluttertoast.showToast(msg: 'Please add a delivery address to place the order'.tr(),
+      Fluttertoast.showToast(
+          msg: 'Please add a delivery address to place the order'.tr(),
           toastLength: Toast.LENGTH_LONG);
       return;
     }
@@ -121,11 +124,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
-  Future<void> _confirmCOD(cartData, Map customerData,
-      Map deliveryAddressData) async {
+  Future<void> _confirmCOD(
+      cartData, Map customerData, Map deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
-      Fluttertoast.showToast(msg: 'Please add a delivery address to place the order'.tr(),
+      Fluttertoast.showToast(
+          msg: 'Please add a delivery address to place the order'.tr(),
           toastLength: Toast.LENGTH_LONG);
       return;
     }
@@ -185,7 +189,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       // Navigator.push(context,
       //     MaterialPageRoute(builder: (context) => CustomerOrdersScreen()));
     } else {
-      Fluttertoast.showToast(msg: "Something went wrong, please try again".tr(),
+      Fluttertoast.showToast(
+          msg: "Something went wrong, please try again".tr(),
           toastLength: Toast.LENGTH_LONG,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: Colors.red);
@@ -366,15 +371,21 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
       BuildContext context, Map<String, dynamic> customerData) async {
     String? customerId = PreferenceUtils.getString('customerId');
     List<Map> addressList = [];
-    PickedAddressData newAddress = await pickAddress(context, customerData);
-    if (newAddress.address != '') {
+    PickedAddressData? newAddress = await pickAddress(context, customerData);
+    if (newAddress != null &&
+        newAddress.address != null &&
+        newAddress.address != '') {
       if (customerData['deliveryAddresses'] != null &&
           customerData['deliveryAddresses'] != []) {
+        print(
+            "inside  if customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'] != []");
         List<Map> oldDeliveryAddressList = [];
         for (Map address in customerData['deliveryAddresses']) {
           address['isDefault'] = 'false';
           oldDeliveryAddressList.add(address);
         }
+
+        print("oldDeliveryAddressList $oldDeliveryAddressList");
 
         Map newPickedAddress = {
           'address': newAddress.address,
@@ -385,9 +396,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
           },
           'createdOn': DateTime.now().toIso8601String()
         };
+        print("newPickedAddress $newPickedAddress");
         addressList.add(newPickedAddress);
         addressList = addressList + oldDeliveryAddressList;
+        print("addressList $addressList");
       } else {
+        print("inside else");
         addressList = [
           {
             'address': newAddress.address,
@@ -399,23 +413,30 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
             'createdOn': DateTime.now().toIso8601String()
           }
         ];
+        print("else inside addressList $addressList");
       }
       setState(() {
         _loading = true;
       });
       if (customerId != null) {
+        print("inside addressList customerId != null");
         bool addAddress = await UserAccount()
             .addDeliveryAddress(addressList: addressList, userId: customerId);
+        print("inside addressList customerId != null print addAddress bool $addAddress");
         setState(() {
           _loading = false;
         });
         if (addAddress) {
+          print("inside if addAddress == true");
           context.read<CustomerDataProvider>().getUserData();
+          print("after context.read<CustomerDataProvider>().getUserData();");
           context.read<CartData>().setAddress(addressList[0]);
+          print("context.read<CartData>().setAddress(addressList[0]);");
           _isHomeDeliveryAvailable(
             context.read<CartData>(),
             customerData,
           );
+          print("_isHomeDeliveryAvailable(context.read<CartData>(),customerData,);");
         }
       }
     }
@@ -423,12 +444,21 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //this will select the default delivery address
   void _selectDefaultDeliveryAddress(Map customerData) {
+    print("selectDefaultDeliveryAddress(customerData)");
     CartData cartData = context.read<CartData>();
+    print("cartData.deliveryAddressData ${cartData.deliveryAddressData}");
+    print(
+        "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
+    print(
+        "customerData['deliveryAddresses'].length ${customerData['deliveryAddresses'].length}");
     if (cartData.deliveryAddressData == null &&
         customerData['deliveryAddresses'] != null &&
         customerData['deliveryAddresses'].length > 0) {
+      print(
+          "customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'].length > 0");
       for (Map address in customerData['deliveryAddresses']) {
         if (address['isDefault'] == 'true') {
+          print("address['isDefault'] == 'true'");
           cartData.setAddress(address);
         }
       }
@@ -486,7 +516,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //check if home delivery available
   void _isHomeDeliveryAvailable(CartData cartData, Map customerData) {
+    print("_isHomeDeliveryAvailable");
     //when called loop through cart and add dish ids to the not deliverable list
+    print(
+        "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
+    print("cartData.deliveryAddressData ${cartData.deliveryAddressData}");
     setState(() {
       deliveryNotAvailableForDishes = <String>[];
     });
@@ -496,6 +530,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     if (userAddressData == null) {
       return;
     }
+    print("userAddressData $userAddressData");
     double userLat = userAddressData['geoCode']['lat'];
     double userLong = userAddressData['geoCode']['long'];
 
@@ -652,7 +687,9 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                     []
                                                             ? Text(
                                                                 cartData.deliveryAddressData !=
-                                                                        null
+                                                                            null &&
+                                                                        cartData.deliveryAddressData['address'] !=
+                                                                            null
                                                                     ? cartData
                                                                             .deliveryAddressData[
                                                                         'address']
@@ -971,9 +1008,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   }
                                                 }
                                               } else {
-                                                Fluttertoast.showToast(msg:
-                                                    'Something went wrong, please clear the cart and try again',
-                                                    toastLength: Toast.LENGTH_LONG);
+                                                Fluttertoast.showToast(
+                                                    msg:
+                                                        'Something went wrong, please clear the cart and try again',
+                                                    toastLength:
+                                                        Toast.LENGTH_LONG);
                                               }
                                             },
                                           ),
@@ -998,15 +1037,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                       await validateCart(cart);
                                                   if (isValidate &&
                                                       !notAvailableToAddress) {
-                                                    try{
-                                                      if(mounted) {
+                                                    try {
+                                                      if (mounted) {
                                                         _confirmCOD(
-                                                          cartData,
-                                                          customerData,
-                                                          cartData
-                                                              .deliveryAddressData);
+                                                            cartData,
+                                                            customerData,
+                                                            cartData
+                                                                .deliveryAddressData);
                                                       }
-                                                    }catch(e){
+                                                    } catch (e) {
                                                       print(e);
                                                     }
                                                   } else if (notAvailableToAddress) {
@@ -1024,9 +1063,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                   }
                                                 }
                                               } else {
-                                                Fluttertoast.showToast(msg:
-                                                    'Something went wrong, please clear the cart and try again',
-                                                    toastLength: Toast.LENGTH_LONG);
+                                                Fluttertoast.showToast(
+                                                    msg:
+                                                        'Something went wrong, please clear the cart and try again',
+                                                    toastLength:
+                                                        Toast.LENGTH_LONG);
                                               }
                                             },
                                           ),
