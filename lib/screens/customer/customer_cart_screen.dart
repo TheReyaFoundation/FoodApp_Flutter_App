@@ -86,7 +86,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //
   void _initiatePayment(
-      String currency, Map customerData, Map deliveryAddressData) async {
+      String currency, Map customerData, Map? deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Fluttertoast.showToast(
@@ -125,7 +125,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   Future<void> _confirmCOD(
-      cartData, Map customerData, Map deliveryAddressData) async {
+      cartData, Map customerData, Map? deliveryAddressData) async {
     if (context.read<CartData>().isHomeDelivery == true &&
         context.read<CartData>().deliveryAddressData == null) {
       Fluttertoast.showToast(
@@ -168,7 +168,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   }
 
   void _cashOnDelivery(
-      String currency, Map customerData, Map deliveryAddressData) async {
+      String currency, Map customerData, Map? deliveryAddressData) async {
     Payment payment = Payment();
     setState(() {
       _loading = true;
@@ -451,7 +451,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
     print(
         "customerData['deliveryAddresses'].length ${customerData['deliveryAddresses'].length}");
-    if (cartData.deliveryAddressData == null &&
+    if ((cartData.deliveryAddressData == null || cartData.deliveryAddressData.isEmpty) &&
         customerData['deliveryAddresses'] != null &&
         customerData['deliveryAddresses'].length > 0) {
       print(
@@ -667,17 +667,17 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                         'Change')
                                                                     .tr(),
                                                               ),
-                                                            TextButton(
-                                                              onPressed:
-                                                                  () async {
-                                                                _addDeliveryAddress(
-                                                                    context,
-                                                                    customerData);
-                                                              },
-                                                              child: const Text(
-                                                                      'Add New')
-                                                                  .tr(),
-                                                            ),
+                                                            // TextButton(
+                                                            //   onPressed:
+                                                            //       () async {
+                                                            //     _addDeliveryAddress(
+                                                            //         context,
+                                                            //         customerData);
+                                                            //   },
+                                                            //   child: const Text(
+                                                            //           'Add New')
+                                                            //       .tr(),
+                                                            // ),
                                                           ],
                                                         ),
                                                         customerData['deliveryAddresses'] !=

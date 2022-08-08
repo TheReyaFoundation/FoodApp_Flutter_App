@@ -34,7 +34,7 @@ scheduleAlarm(DishModel dish) async {
       UILocalNotificationDateInterpretation.absoluteTime);
 }
 
-showNotification(var message) async {
+showNotification(Map<String, dynamic> message) async {
   var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
   var androidPlatformChannelSpecifics = const AndroidNotificationDetails(

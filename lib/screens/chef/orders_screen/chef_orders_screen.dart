@@ -100,7 +100,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
   Widget build(BuildContext context) {
     var chefData = context.watch<ChefDataProvider>().chefData;
     // this will store the device token in db if not saved for notification
-    if (chefData != null) {
+    if (chefData != null && chefData.isNotEmpty) {
       notificationToken.initialize(context, chefData);
     }
     return Scaffold(

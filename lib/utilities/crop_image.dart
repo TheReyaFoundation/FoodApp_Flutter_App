@@ -13,7 +13,7 @@ class CropImage {
         uiSettings: [
           AndroidUiSettings(
               toolbarTitle: 'Cropper',
-              toolbarColor: Theme.of(context).scaffoldBackgroundColor,
+              toolbarColor: Theme.of(context).appBarTheme.backgroundColor,
               toolbarWidgetColor: Colors.white,
               initAspectRatio: CropAspectRatioPreset.original,
               lockAspectRatio: false),

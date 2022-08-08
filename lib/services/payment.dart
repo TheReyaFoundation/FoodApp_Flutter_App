@@ -9,7 +9,7 @@ import 'network_helper.dart';
 
 class Payment {
   Future<Map?> generateOrderId(double gst, String currency, Map customerData,
-      Map deliveryAddressData) async {
+      Map? deliveryAddressData) async {
     String url = '$kApiBaseUrl/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -67,7 +67,7 @@ class Payment {
   }
 
   Future<Map?> generateCODOrder(double gst, String currency, Map customerData,
-      Map deliveryAddressData) async {
+      Map? deliveryAddressData) async {
     String url = '$kApiBaseUrl/order/';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();

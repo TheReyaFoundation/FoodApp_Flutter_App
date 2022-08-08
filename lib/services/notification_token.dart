@@ -7,6 +7,7 @@ import 'user_account.dart';
 
 class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {
+    print("customerData inside NotificationToken $customerData");
     final FirebaseMessaging fcm = FirebaseMessaging.instance;
     String deviceToken = (fcm.getToken().toString());
     // print(deviceToken);
@@ -14,14 +15,16 @@ class NotificationToken {
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);
     prefs.setString('deviceToken', deviceToken);
     // workaround for onLaunch: When the app is completely closed (not in the background) and opened directly from the push notification
-    FirebaseMessaging.instance.getInitialMessage().then((RemoteMessage? message) {
+    FirebaseMessaging.instance
+        .getInitialMessage()
+        .then((RemoteMessage? message) {
       print('getInitialMessage data: ${message?.data}');
       // TODO optional
     });
     // onMessage: When the app is open and it receives a push notification
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       print("onMessage: $message");
-      await showNotification(message);
+      // await showNotification(message);
     });
     // replacement for onResume: When the app is in the background and opened directly from the push notification.
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
@@ -45,9 +48,12 @@ class NotificationToken {
   }
 
   Future<bool> _storeDeviceToken(Map userData, String newToken) async {
+    print("_storeDeviceToken user data $userData");
+    print("_storeDeviceToken token $newToken");
     List<dynamic> tokens = [];
     if (userData['deviceTokens'] == null) {
       tokens.add(newToken);
+      print("userData['userId'] ${userData['userId']}");
       bool addTokens = await UserAccount()
           .addDeviceToken(userId: userData['userId'], tokenList: tokens);
       return addTokens;

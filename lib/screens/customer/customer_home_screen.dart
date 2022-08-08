@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:foodapp/services/dish_supply_alarm.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -142,7 +143,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     var customerData = context.watch<CustomerDataProvider>().customerData;
-    if (customerData != null) {
+    print(
+        "customerData inside main() before  calling initialize $customerData");
+    if (customerData != null && customerData.isNotEmpty) {
       notificationToken.initialize(context, customerData);
     }
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
@@ -153,9 +156,20 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     // }
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Home',
-        ).tr(),
+        title: GestureDetector(
+          onTap: () async {
+            Map<String, dynamic> message = {
+              "notification": {
+                "title": "Home Tapped",
+                "body": "local  notif working fine"
+              }
+            };
+            await showNotification(message);
+          },
+          child: const Text(
+            'Home',
+          ).tr(),
+        ),
         actions: [
           GestureDetector(
             onTap: () {
