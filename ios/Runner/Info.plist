@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -17,7 +19,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
@@ -29,15 +31,17 @@
 			<string>Bundle Id</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.512525476351-a69t6movnllkq7g3r29ucr6tl7c7ibv2</string>
+				<string>com.googleusercontent.apps.801242695101-1dmargk301t7cm7somgbjhhp48ap630o</string>
 				<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Permission required to capture image from camera</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
@@ -46,8 +50,6 @@
 	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Permission required to capture image from camera</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Permission required to select image from gallery</string>
 	<key>UILaunchStoryboardName</key>
@@ -69,7 +71,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
 </dict>
 </plist>
