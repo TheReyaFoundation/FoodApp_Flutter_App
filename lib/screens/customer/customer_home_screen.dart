@@ -252,6 +252,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                                           ).tr(),
                                           const SizedBox(width: 5.0),
                                           Switch(
+                                            activeColor:
+                            Theme.of(context).appBarTheme.backgroundColor,
                                             value: _isOnlyVeg,
                                             onChanged: (value) {
                                               setState(() {
@@ -304,6 +306,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                                       ),
                                       const SizedBox(width: 4.0),
                                       Switch(
+                                        activeColor:
+                            Theme.of(context).appBarTheme.backgroundColor,
                                         value: _isDeliveryOnly,
                                         onChanged: (value) {
                                           setState(() {

@@ -179,7 +179,7 @@ class ShowQRScreen extends StatelessWidget {
                             }),
                           );
                         } else {
-                          return const CircularProgressIndicator();
+                          return Center(child: const CircularProgressIndicator());
                         }
                       },
                     ),

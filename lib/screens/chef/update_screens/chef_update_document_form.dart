@@ -212,7 +212,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                                       fit: BoxFit.cover,
                                       useOldImageOnUrlChange: false,
                                       placeholder: (context, url) =>
-                                          const CircularProgressIndicator(),
+                                          Center(child: const CircularProgressIndicator()),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                     )
@@ -285,7 +285,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                                       imageUrl: _documentImageToDisplay,
                                       useOldImageOnUrlChange: false,
                                       placeholder: (context, url) =>
-                                          const CircularProgressIndicator(),
+                                          Center(child: const CircularProgressIndicator()),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                     ),

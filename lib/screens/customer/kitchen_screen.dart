@@ -210,7 +210,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                           fit: BoxFit.cover,
                           useOldImageOnUrlChange: false,
                           placeholder: (context, url) =>
-                              const CircularProgressIndicator(),
+                              Center(child: const CircularProgressIndicator()),
                           errorWidget: (context, url, error) =>
                               const Icon(Icons.error),
                         ),
@@ -257,6 +257,8 @@ class _KitchenScreenState extends State<KitchenScreen> {
                               children: [
                                 const Text('Veg Only').tr(),
                                 Switch(
+                                  activeColor:
+                            Theme.of(context).appBarTheme.backgroundColor,
                                     value: _veg,
                                     onChanged: (value) {
                                       setState(() {

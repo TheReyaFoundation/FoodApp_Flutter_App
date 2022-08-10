@@ -114,7 +114,7 @@ class _ChefImageLibraryScreenState extends State<ChefImageLibraryScreen> {
                                       fit: BoxFit.cover,
                                       imageUrl: data.liabraryImages[index].url,
                                       placeholder: (context, url) =>
-                                          const CircularProgressIndicator(),
+                                          Center(child: const CircularProgressIndicator()),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                       color: Colors.black.withOpacity(0.1),

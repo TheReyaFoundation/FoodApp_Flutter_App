@@ -111,6 +111,8 @@ class MenuItemCard extends StatelessWidget {
                     SizedBox(
                       height: 20.0,
                       child: Switch(
+                        activeColor:
+                            Theme.of(context).appBarTheme.backgroundColor,
                         value: dish.publishStatus == 'Published' ? true : false,
                         onChanged: onPublishToggle,
                       ),

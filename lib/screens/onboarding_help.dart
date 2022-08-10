@@ -62,18 +62,18 @@ class _OnBoardingHelpState extends State<OnBoardingHelp> {
                 );
               }),
             ),
-            const SizedBox(height: 40.0),
-            Container(
-              decoration: const ShapeDecoration(shape: CircleBorder()),
-              child: IconButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                icon: const Icon(
-                  Icons.arrow_back,
-                ),
-              ),
-            ),
+            // const SizedBox(height: 40.0),
+            // Container(
+            //   decoration: const ShapeDecoration(shape: CircleBorder()),
+            //   child: IconButton(
+            //     onPressed: () {
+            //       Navigator.pop(context);
+            //     },
+            //     icon: const Icon(
+            //       Icons.arrow_back,
+            //     ),
+            //   ),
+            // ),
             const SizedBox(height: 20.0),
           ],
         ),

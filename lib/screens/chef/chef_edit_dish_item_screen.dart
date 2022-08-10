@@ -1267,7 +1267,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                                 useOldImageOnUrlChange: false,
                                                 fit: BoxFit.cover,
                                                 placeholder: (context, url) =>
-                                                    const CircularProgressIndicator(),
+                                                    Center(child: const CircularProgressIndicator()),
                                                 errorWidget:
                                                     (context, url, error) =>
                                                         const Icon(Icons.error),

@@ -121,7 +121,7 @@ class ChefLocalDashboardPage extends StatelessWidget {
               child: Column(
                 children: const [
                   SizedBox(height: 50.0),
-                  CircularProgressIndicator(),
+                  Center(child: CircularProgressIndicator()),
                 ],
               ),
             );
