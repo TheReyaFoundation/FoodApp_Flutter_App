@@ -35,10 +35,12 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
   DateTime dateTime = DateTime.now();
   List<DishModel> _localDishList = [];
   List<DishModel> _globalDishList = [];
-
+  bool isFCMCalled = false;
+  
   @override
   void initState() {
     _fetchDishes();
+
     super.initState();
   }
 
@@ -102,8 +104,9 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
   Widget build(BuildContext context) {
     var chefData = context.watch<ChefDataProvider>().chefData;
     // this will store the device token in db if not saved for notification
-    if (chefData != null && chefData.isNotEmpty) {
-      notificationToken.initialize(context, chefData);
+    if (chefData != null && chefData.isNotEmpty && !isFCMCalled) {
+      isFCMCalled = true;
+      notificationToken.initialize(chefData);
     }
     return Scaffold(
       appBar: AppBar(

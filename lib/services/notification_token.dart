@@ -6,7 +6,7 @@ import 'dish_supply_alarm.dart';
 import 'user_account.dart';
 
 class NotificationToken {
-  void initialize(BuildContext context, Map customerData) async {
+  void initialize(Map customerData) async {
     // print("_________>"); // print("customerData inside NotificationToken $customerData");
     final FirebaseMessaging fcm = FirebaseMessaging.instance;
     String deviceToken = await fcm.getToken() ?? "";
@@ -39,7 +39,7 @@ class NotificationToken {
       // print('onMessageOpenedApp data: ${message.data}');
       // TODO optional
     });
-    FirebaseMessaging.onBackgroundMessage(_messageHandler);
+    // FirebaseMessaging.onBackgroundMessage(_messageHandler);
     // _fcm.configure(
     //   onMessage: (Map<String, dynamic> message) async {
     //     // // print("onMessage: $message");

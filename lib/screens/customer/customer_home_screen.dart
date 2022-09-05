@@ -38,6 +38,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   bool _isOnlyVeg = false;
   bool isRefresh = false;
   bool _isDeliveryOnly = false;
+  bool isFCMCalled = false;
   // final Permission _permission = Permission.location;
   // bool _checkingPermission = false;
   // bool _locationDenied = false;
@@ -148,9 +149,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     final Size screenSize = MediaQuery.of(context).size;
     var customerData = context.watch<CustomerDataProvider>().customerData;
     // print(
-        // "customerData inside main() before  calling initialize $customerData");
-    if (customerData != null && customerData.isNotEmpty) {
-      notificationToken.initialize(context, customerData);
+    // "customerData inside main() before  calling initialize $customerData");
+    if (customerData != null && customerData.isNotEmpty && !isFCMCalled) {
+      isFCMCalled = true;
+      notificationToken.initialize(customerData);
     }
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
     // if(globalDishProvider.dishList.isEmpty && !_callLocationFunction){
@@ -256,8 +258,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                                           ).tr(),
                                           const SizedBox(width: 5.0),
                                           Switch(
-                                            activeColor:
-                            Theme.of(context).appBarTheme.backgroundColor,
+                                            activeColor: Theme.of(context)
+                                                .appBarTheme
+                                                .backgroundColor,
                                             value: _isOnlyVeg,
                                             onChanged: (value) {
                                               setState(() {
@@ -310,8 +313,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                                       ),
                                       const SizedBox(width: 4.0),
                                       Switch(
-                                        activeColor:
-                            Theme.of(context).appBarTheme.backgroundColor,
+                                        activeColor: Theme.of(context)
+                                            .appBarTheme
+                                            .backgroundColor,
                                         value: _isDeliveryOnly,
                                         onChanged: (value) {
                                           setState(() {
