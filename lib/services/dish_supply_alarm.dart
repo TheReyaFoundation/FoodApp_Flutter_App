@@ -12,7 +12,8 @@ scheduleAlarm(DishModel dish) async {
   // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
   var dateTime = tz.TZDateTime.parse(tz.local, startTime.toString());
   var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
-      'alarm_notif', 'alarm_notif', channelDescription: 'Channel for alarm notification',
+      'alarm_notif', 'alarm_notif',
+      channelDescription: 'Channel for alarm notification',
       sound: RawResourceAndroidNotificationSound('moto_v3'),
       importance: Importance.high);
   var iosPlatformChannelSpecifics = const IOSNotificationDetails(
@@ -31,14 +32,15 @@ scheduleAlarm(DishModel dish) async {
       platformChannelSpecifics,
       androidAllowWhileIdle: true,
       uiLocalNotificationDateInterpretation:
-      UILocalNotificationDateInterpretation.absoluteTime);
+          UILocalNotificationDateInterpretation.absoluteTime);
 }
 
 showNotification(Map<String, dynamic> message) async {
   var flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   // var dateTime = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 15));
   var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
-      'alarm_notif', 'alarm_notif', channelDescription: 'Channel for alarm notification',
+      'alarm_notif', 'alarm_notif',
+      channelDescription: 'Channel for alarm notification',
       importance: Importance.high);
   var iosPlatformChannelSpecifics = const IOSNotificationDetails(
       presentAlert: true, presentBadge: true, presentSound: true);
@@ -47,8 +49,8 @@ showNotification(Map<String, dynamic> message) async {
       iOS: iosPlatformChannelSpecifics);
   await flutterLocalNotificationsPlugin.show(
       0,
-      message['notification']['title'],
-      message['notification']['body'],
+      message['notification']['title'] ?? "Notification",
+      message['notification']['body'] ?? "",
       platformChannelSpecifics,
       payload: 'default_sound');
 }

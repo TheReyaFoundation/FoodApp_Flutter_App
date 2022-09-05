@@ -2,14 +2,15 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'dish_supply_alarm.dart';
 import 'user_account.dart';
 
 class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {
-    // print("customerData inside NotificationToken $customerData");
+    // print("_________>"); // print("customerData inside NotificationToken $customerData");
     final FirebaseMessaging fcm = FirebaseMessaging.instance;
     String deviceToken = await fcm.getToken() ?? "";
-    print(deviceToken);
+    // print(deviceToken);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);
     prefs.setString('deviceToken', deviceToken);
@@ -17,17 +18,25 @@ class NotificationToken {
     FirebaseMessaging.instance
         .getInitialMessage()
         .then((RemoteMessage? message) {
-      print('getInitialMessage data: ${message?.data}');
+      // print('getInitialMessage data: ${message?.data}');
       // TODO optional
     });
     // onMessage: When the app is open and it receives a push notification
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      print("onMessage: $message");
-      // await showNotification(message);
+      // print("onMessage: ${message.notification?.title}");
+      // print("onMessage: ${message.notification?.body}");
+
+      Map<String, dynamic> _customMessage = {
+        "notification": {
+          "title": message.notification?.title ?? "Notification",
+          "body": message.notification?.body ?? ""
+        }
+      };
+      await showNotification(_customMessage);
     });
     // replacement for onResume: When the app is in the background and opened directly from the push notification.
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print('onMessageOpenedApp data: ${message.data}');
+      // print('onMessageOpenedApp data: ${message.data}');
       // TODO optional
     });
     FirebaseMessaging.onBackgroundMessage(_messageHandler);
@@ -48,7 +57,7 @@ class NotificationToken {
   }
 
   Future<void> _messageHandler(RemoteMessage event) async {
-    print('_messageHandler ${event.notification?.title}');
+    // print('_messageHandler ${event.notification?.title}');
   }
 
   Future<bool> _storeDeviceToken(Map userData, String newToken) async {

@@ -30,7 +30,7 @@ class CustomerMainScreen extends StatefulWidget {
 }
 
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
-  var notificationToken = NotificationToken();
+  // var notificationToken = NotificationToken();
   int _selectedPage = 0;
 
   @override
