@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:month_picker_dialog/month_picker_dialog.dart';
+import 'package:month_picker_dialog_2/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../models/dashboard_model.dart';
@@ -26,7 +26,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
   String currentMonth = DateTime.now().toIso8601String().substring(5, 7);
   String currentYear = DateTime.now().year.toString();
 
-  String startDate  = '';
+  String startDate = '';
   String endDate = DateTime.now().toIso8601String().substring(0, 10);
   DateTime selectedDate = DateTime.now();
 
@@ -78,7 +78,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
                               .toIso8601String()
                               .substring(0, 10);
                         });
-                        print(endDate);
+                        // print(endDate);
                       } else {
                         setState(() {
                           endDate = selectedDate

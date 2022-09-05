@@ -11,12 +11,12 @@ import 'components/image_slider.dart';
 
 // ignore: must_be_immutable
 class ChefDishDetailScreen extends StatefulWidget {
-  const ChefDishDetailScreen({required this.dishId});
+  const ChefDishDetailScreen({super.key, required this.dishId});
 
   final String dishId;
 
   @override
-  _ChefDishDetailScreenState createState() => _ChefDishDetailScreenState();
+  State<ChefDishDetailScreen> createState() => _ChefDishDetailScreenState();
 }
 
 class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
@@ -98,7 +98,7 @@ class _ChefDishDetailScreenState extends State<ChefDishDetailScreen> {
                               IconTextDataCard(
                                 icon: Icons.access_time,
                                 topText: 'Dish Supply Start Date & Time',
-                                bottomText: _dish.dishSupplyStartDateTime ,
+                                bottomText: _dish.dishSupplyStartDateTime,
                               ),
                               const SizedBox(height: 15),
                               IconTextDataCard(

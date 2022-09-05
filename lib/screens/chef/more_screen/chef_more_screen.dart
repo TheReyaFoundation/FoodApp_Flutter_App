@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_map_location_picker/google_map_location_picker.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart' as latlng;
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,14 +27,46 @@ import '../update_screens/chef_edit_profile_screen.dart';
 import 'components/confirm_address_dialogue.dart';
 
 class ChefMoreScreen extends StatefulWidget {
+  const ChefMoreScreen({super.key});
+
   @override
-  _ChefMoreScreenState createState() => _ChefMoreScreenState();
+  State<ChefMoreScreen> createState() => _ChefMoreScreenState();
 }
 
 class _ChefMoreScreenState extends State<ChefMoreScreen> {
   bool _disposed = false;
   bool _loading = false;
-  User _userData = User(phoneNumber: '', userType: '', pincode: '', documentType: '', otpValue: '', ifscCode: '', bankname: '', createdAt: DateTime.now(), address: '', referralCode: '', fullName: '', email: '', country: '', accountNumber: '', profileImage: '', videos: [], requestType: '', userId: '', appId: '', userStatus: '', document: '', type: '', street: '', addresses: [], state: '', joinedConsumerIds: [], joinedProviderIds: [], currency: '', banks: [], userState: '');
+  User _userData = User(
+      phoneNumber: '',
+      userType: '',
+      pincode: '',
+      documentType: '',
+      otpValue: '',
+      ifscCode: '',
+      bankname: '',
+      createdAt: DateTime.now(),
+      address: '',
+      referralCode: '',
+      fullName: '',
+      email: '',
+      country: '',
+      accountNumber: '',
+      profileImage: '',
+      videos: [],
+      requestType: '',
+      userId: '',
+      appId: '',
+      userStatus: '',
+      document: '',
+      type: '',
+      street: '',
+      addresses: [],
+      state: '',
+      joinedConsumerIds: [],
+      joinedProviderIds: [],
+      currency: '',
+      banks: [],
+      userState: '');
   String? _profileImageUrl;
   final String _address = '';
 
@@ -68,7 +99,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
 
   void _getImageUrl() async {
     if (_userData.profileImage != '') {
-      // print(_userData.profileImage);
+      // // print(_userData.profileImage);
       ProvideImage provideImage = ProvideImage();
       String? url = await provideImage.getImageUrl(_userData.profileImage);
       if (!_disposed) {
@@ -97,7 +128,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   }
 
   Future<bool> _addPickUpLocation(
-    LocationResult? addressData, String address) async {
+      LocationResult? addressData, String address) async {
     setState(() => _loading = true);
     List<Address> addresses = _userData.addresses;
     String chefId = _userData.userId;
@@ -378,9 +409,12 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                                 //   pinColor: Colors.blue,
                                 //   confirmButtonTextColor: Colors.white,
                                 // );
-                                LocationResult? result = await showLocationPicker(context, kGoogleApiKey, language: 'en');
-                                if(result!=null)
-                                _showAddressConfirmDialog(context, result);
+                                LocationResult? result =
+                                    await showLocationPicker(
+                                        context, kGoogleApiKey,
+                                        language: 'en');
+                                if (result != null)
+                                  _showAddressConfirmDialog(context, result);
                               },
                               child: const Icon(Icons.add),
                             ),
@@ -457,9 +491,10 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                               Clipboard.setData(ClipboardData(
                                       text: _userData.referralCode))
                                   .then((_) {
-                                Scaffold.of(context).showSnackBar(const SnackBar(
-                                    content: Text(
-                                        "Referral code was copied to clipboard")));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                        content: Text(
+                                            "Referral code was copied to clipboard")));
                               });
                             },
                             child: _userData != null

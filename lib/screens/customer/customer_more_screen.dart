@@ -24,8 +24,10 @@ import 'customer_update_basic_form.dart';
 import 'update_bank_details_screen.dart';
 
 class CustomerMoreScreen extends StatefulWidget {
+  const CustomerMoreScreen({super.key});
+
   @override
-  _CustomerMoreScreenState createState() => _CustomerMoreScreenState();
+  State<CustomerMoreScreen> createState() => _CustomerMoreScreenState();
 }
 
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
@@ -130,7 +132,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Map<String, dynamic> userData = context.watch<CustomerDataProvider>().customerData;
+    Map<String, dynamic> userData =
+        context.watch<CustomerDataProvider>().customerData;
     return Scaffold(
       body: ModalProgressHUD(
         inAsyncCall: userData != null ? false : true,
@@ -172,13 +175,17 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                   children: [
                                     Text(
                                       (userData.containsKey('fullName')
-                                          ? userData['fullName']
-                                          : "...").toString().camelCase(),
+                                              ? userData['fullName']
+                                              : "...")
+                                          .toString()
+                                          .camelCase(),
                                       style: theme.textTheme.headline2!
                                           .copyWith(color: Colors.white),
                                     ),
                                     Text(
-                                      (userData['phoneNumber']).toString().camelCase(),
+                                      (userData['phoneNumber'])
+                                          .toString()
+                                          .camelCase(),
                                       style: theme.textTheme.headline3!
                                           .copyWith(color: Colors.white),
                                     ),
@@ -203,7 +210,9 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 ),
                               );
                               if (updateUser == true) {
-                                context.read<CustomerDataProvider>().getUserData();
+                                context
+                                    .read<CustomerDataProvider>()
+                                    .getUserData();
                               }
                             },
                             child: Row(
@@ -236,8 +245,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                 children: [
                   CustomCard(
                     child: Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 5.0),
                       child: Column(
                         children: [
                           OptionTextLink(
@@ -273,12 +282,12 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 },
                                 onLongPress: () {
                                   Clipboard.setData(ClipboardData(
-                                          text:
-                                              userData['referralCode'] ?? ''))
+                                          text: userData['referralCode'] ?? ''))
                                       .then((_) {
-                                    Scaffold.of(context).showSnackBar(const SnackBar(
-                                        content: Text(
-                                            "Referral code was copied to clipboard")));
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                            content: Text(
+                                                "Referral code was copied to clipboard")));
                                   });
                                 },
                                 child: userData != null
@@ -301,21 +310,24 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           ),
                           OptionTextLink(
                             onPressed: () async {
-                              var userDetails =
-                                  await UserData().getCustomerData(phoneNumber: userData['phoneNumber']);
-                              print("UserDetails ${userDetails['User']}" );
+                              var userDetails = await UserData()
+                                  .getCustomerData(
+                                      phoneNumber: userData['phoneNumber']);
+                              // print("UserDetails ${userDetails['User']}");
                               if (userDetails != null) {
                                 Navigator.push(
                                     context,
                                     CupertinoPageRoute(
                                         builder: (context) =>
-                                            UpdateBankDetailsScreen(userData: userDetails['User'],)));
+                                            UpdateBankDetailsScreen(
+                                              userData: userDetails['User'],
+                                            )));
                               }
                             },
                             text: 'Update Bank Details'.tr(),
                           ),
                           OptionTextLink(
-                            onPressed: () async{
+                            onPressed: () async {
                               Navigator.push(
                                 context,
                                 CupertinoPageRoute(
@@ -332,8 +344,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                   const SizedBox(height: 12.0),
                   CustomCard(
                     child: Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 20, vertical: 5.0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 5.0),
                       child: Row(
                         children: [
                           Text(
@@ -352,8 +364,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                   const SizedBox(height: 12.0),
                   CustomCard(
                     child: Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5.0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 5.0),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [

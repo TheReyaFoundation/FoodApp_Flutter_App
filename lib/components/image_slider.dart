@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../screens/web_view.dart';
 import '../utilities/constants.dart';
 
 class ImageSlider extends StatefulWidget {
+  const ImageSlider({super.key});
+
   @override
-  _ImageSliderState createState() => _ImageSliderState();
+  State<ImageSlider> createState() => _ImageSliderState();
 }
 
 class _ImageSliderState extends State<ImageSlider> {
@@ -20,14 +21,14 @@ class _ImageSliderState extends State<ImageSlider> {
 
   bool _hidden = false;
 
-  void _launchWebsite() async {
-    const url = 'https://fackitchen.com/';
-    if (await canLaunch(url)) {
-      await launch(url, forceWebView: true, enableJavaScript: true);
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
+  // void _launchWebsite() async {
+  //   const url = 'https://fackitchen.com/';
+  //   if (await canLaunch(url)) {
+  //     await launch(url, forceWebView: true, enableJavaScript: true);
+  //   } else {
+  //     throw 'Could not launch $url';
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -51,18 +52,19 @@ class _ImageSliderState extends State<ImageSlider> {
                       itemCount: _images.length,
                       itemBuilder: (context, int index) {
                         return GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             // _launchWebsite();
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => const WebViewScreen(pageTitle: "FAC Kitchen",url: "https://fackitchen.com/",)));
+                                    builder: (context) => const WebViewScreen(
+                                          pageTitle: "FAC Kitchen",
+                                          url: "https://fackitchen.com/",
+                                        )));
                           },
-                          child: Container(
-                            child: Image.asset(
-                              _images[index],
-                              fit: BoxFit.cover,
-                            ),
+                          child: Image.asset(
+                            _images[index],
+                            fit: BoxFit.cover,
                           ),
                         );
                       })

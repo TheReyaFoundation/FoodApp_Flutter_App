@@ -7,7 +7,8 @@ import '../utilities/constants.dart';
 
 class SearchHeader extends StatefulWidget {
   const SearchHeader(
-      {this.text,
+      {super.key,
+      this.text,
       required this.onSearch,
       this.onTap,
       this.onVoiceSearch,
@@ -19,7 +20,7 @@ class SearchHeader extends StatefulWidget {
   final IconData? icon;
 
   @override
-  _SearchHeaderState createState() => _SearchHeaderState();
+  State<SearchHeader> createState() => _SearchHeaderState();
 }
 
 class _SearchHeaderState extends State<SearchHeader> {
@@ -57,7 +58,7 @@ class _SearchHeaderState extends State<SearchHeader> {
           });
         });
       } else {
-        // print("The user has denied the use of speech recognition.");
+        // // print("The user has denied the use of speech recognition.");
       }
     } else {
       // some time later...

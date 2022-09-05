@@ -1,26 +1,27 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:foodapp/providers/cart_data.dart';
-import 'package:foodapp/providers/gst_and_commission_provider.dart';
-import 'package:foodapp/providers/theme_color_provider.dart';
-import 'package:foodapp/screens/chef/chef_main_screen.dart';
-import 'package:foodapp/screens/chef/order_pickup_screen.dart';
-import 'package:foodapp/screens/chef/orders_list_screen/chef_orders_list.dart';
-import 'package:foodapp/screens/customer/customer_main_screen.dart';
-import 'package:foodapp/screens/onboarding.dart';
-import 'package:foodapp/screens/select_role_screen/select_role_screen.dart';
-import 'package:foodapp/screens/splash_screen/splash_screen.dart';
-import 'package:foodapp/services/local_notification.dart';
-import 'package:foodapp/utilities/constants.dart';
-import 'package:foodapp/utilities/shared_pref/shared_pref_util.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:easy_localization/easy_localization.dart';
 
+import 'providers/cart_data.dart';
+import 'providers/gst_and_commission_provider.dart';
+import 'providers/theme_color_provider.dart';
+import 'screens/chef/chef_main_screen.dart';
+import 'screens/chef/order_pickup_screen.dart';
+import 'screens/chef/orders_list_screen/chef_orders_list.dart';
+import 'screens/customer/customer_main_screen.dart';
+import 'screens/onboarding.dart';
+import 'screens/select_role_screen/select_role_screen.dart';
+import 'screens/splash_screen/splash_screen.dart';
+import 'services/local_notification.dart';
+import 'utilities/constants.dart';
+import 'utilities/shared_pref/shared_pref_util.dart';
 
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
@@ -47,11 +48,13 @@ void main() async {
         path: 'assets/translations', // <-- change patch to your
         fallbackLocale: const Locale('en', 'US'),
         saveLocale: true,
-        child: MyApp()),
+        child: const MyApp()),
   );
 }
 
 class MyApp extends StatelessWidget with WidgetsBindingObserver {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -68,10 +71,8 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           theme: ThemeData(
-            appBarTheme: AppBarTheme(
-              color: themeData.primaryColor
-            ),
-            // brightness: Brightness.light,
+              appBarTheme: AppBarTheme(color: themeData.primaryColor),
+              // brightness: Brightness.light,
               primaryColor: themeData.primaryColor,
               fontFamily: 'Calibre',
               primaryTextTheme: const TextTheme(
@@ -132,16 +133,20 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
               buttonTheme: ButtonThemeData(
                   padding: const EdgeInsets.only(top: 5.0),
                   buttonColor: themeData.primaryColor,
-                  textTheme: ButtonTextTheme.primary), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: themeData.primaryColor)),
+                  textTheme: ButtonTextTheme.primary),
+              colorScheme: ColorScheme.fromSwatch()
+                  .copyWith(secondary: themeData.primaryColor)),
           initialRoute: SplashScreen.id,
           routes: {
             SelectRoleScreen.id: (context) => SelectRoleScreen(),
             SplashScreen.id: (context) => SplashScreen(),
-            OnBoarding.id: (context) => const OnBoarding(role: '',),
-            CustomerMainScreen.id: (context) => CustomerMainScreen(),
-            ChefMainScreen.id: (context) => ChefMainScreen(),
-            ChefOrdersList.id: (context) => ChefOrdersList(),
-            OrderPickupScreen.id: (context) => OrderPickupScreen(),
+            OnBoarding.id: (context) => const OnBoarding(
+                  role: '',
+                ),
+            CustomerMainScreen.id: (context) => const CustomerMainScreen(),
+            ChefMainScreen.id: (context) => const ChefMainScreen(),
+            ChefOrdersList.id: (context) => const ChefOrdersList(),
+            OrderPickupScreen.id: (context) => const OrderPickupScreen(),
           },
         );
       }),
@@ -151,25 +156,27 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
 
 void showLocationPermissionDeniedDialog(BuildContext context) {
   showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Location Denied').tr(),
-        content: SingleChildScrollView(
-          child: ListBody(
-            children: <Widget>[
-              const Text('Go to Settings and Please provide location permission to move forward').tr(),
-            ],
-          ),
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Location Denied').tr(),
+      content: SingleChildScrollView(
+        child: ListBody(
+          children: <Widget>[
+            const Text(
+                    'Go to Settings and Please provide location permission to move forward')
+                .tr(),
+          ],
         ),
-        actions: <Widget>[
-          TextButton(
-            child: const Text('Settings').tr(),
-            onPressed: () {
-              Navigator.of(context).pop();
-              openAppSettings();
-            },
-          ),
-        ],
-      )
+      ),
+      actions: <Widget>[
+        TextButton(
+          child: const Text('Settings').tr(),
+          onPressed: () {
+            Navigator.of(context).pop();
+            openAppSettings();
+          },
+        ),
+      ],
+    ),
   );
 }

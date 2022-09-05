@@ -2,12 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class LanguageDropdown extends StatefulWidget {
-  const LanguageDropdown({this.textColor, this.dropdownColor});
+  const LanguageDropdown({super.key, this.textColor, this.dropdownColor});
 
   final Color? textColor;
   final Color? dropdownColor;
   @override
-  _LanguageDropdownState createState() => _LanguageDropdownState();
+  State<LanguageDropdown> createState() => _LanguageDropdownState();
 }
 
 class _LanguageDropdownState extends State<LanguageDropdown> {
@@ -24,7 +24,7 @@ class _LanguageDropdownState extends State<LanguageDropdown> {
   ];
 
   void changeLanguage(BuildContext context, String value) {
-    // print(value);
+    // // print(value);
     if (value == 'English') {
       context.locale = const Locale('en', 'US');
     } else if (value == "हिंदी") {

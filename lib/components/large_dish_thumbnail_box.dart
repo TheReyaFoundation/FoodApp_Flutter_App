@@ -21,7 +21,7 @@ class LargeDishThumbnailBox extends StatefulWidget {
   final bool? isNonVeg;
 
   @override
-  _LargeDishThumbnailBoxState createState() => _LargeDishThumbnailBoxState();
+  State<LargeDishThumbnailBox> createState() => _LargeDishThumbnailBoxState();
 }
 
 class _LargeDishThumbnailBoxState extends State<LargeDishThumbnailBox> {

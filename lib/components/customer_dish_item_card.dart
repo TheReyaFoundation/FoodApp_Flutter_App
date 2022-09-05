@@ -17,21 +17,24 @@ import 'small_chip.dart';
 import 'veg_non_veg_icon.dart';
 
 class CustomerDishItemCard extends StatefulWidget {
-  const CustomerDishItemCard(
-      {required this.dish, required this.userLocation, this.isRefresh,});
+  const CustomerDishItemCard({
+    super.key,
+    required this.dish,
+    required this.userLocation,
+    this.isRefresh,
+  });
 
   final DishModel dish;
   final LocationData? userLocation;
   final bool? isRefresh;
 
   @override
-  _CustomerDishItemCardState createState() => _CustomerDishItemCardState();
+  State<CustomerDishItemCard> createState() => _CustomerDishItemCardState();
 }
 
 class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   late String currency;
   // bool _isRefresh = false;
-  
 
   @override
   initState() {
@@ -46,7 +49,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
     double? userLong = widget.userLocation?.longitude;
     double dishLat = double.parse(widget.dish.pickupLocation.lat);
     double dishLong = double.parse(widget.dish.pickupLocation.long);
-    if(userLat is double && userLong is double){
+    if (userLat is double && userLong is double) {
       final double km = distance.as(LengthUnit.Kilometer,
           LatLng(userLat, userLong), LatLng(dishLat, dishLong));
       return km.round();
@@ -58,7 +61,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
   bool _isClosed() {
     DateTime timeNow = DateTime.now();
     var format = DateFormat("h:mma, dd MMMM yyyy");
-    DateTime endTime = format.parse(widget.dish.orderCloseDateTime??'');
+    DateTime endTime = format.parse(widget.dish.orderCloseDateTime ?? '');
     if (timeNow.isBefore(endTime)) {
       return false;
     } else {
@@ -144,8 +147,9 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
               child: Row(
                 children: [
                   LargeDishThumbnailBox(
-                    imagePath: (widget.dish.images.isNotEmpty) ?
-                    widget.dish.images[0] : '',
+                    imagePath: (widget.dish.images.isNotEmpty)
+                        ? widget.dish.images[0]
+                        : '',
                     isVeg: widget.dish.foodType == 'veg' ? true : false,
                     isNonVeg: widget.dish.foodType == 'non-veg' ? true : false,
                     key: UniqueKey(),
@@ -179,7 +183,7 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 7.0),
                                 child: FaIcon(
-                                  FontAwesomeIcons.biking,
+                                  FontAwesomeIcons.personBiking,
                                   color: theme.primaryColor,
                                   size: screenSize.width * 0.03,
                                 ),
@@ -240,12 +244,12 @@ class _CustomerDishItemCardState extends State<CustomerDishItemCard> {
 }
 
 class CustomerNameFromDish extends StatefulWidget {
-  const CustomerNameFromDish({required this.phoneNumber});
+  const CustomerNameFromDish({super.key, required this.phoneNumber});
 
   final String phoneNumber;
 
   @override
-  _CustomerNameFromDishState createState() => _CustomerNameFromDishState();
+  State<CustomerNameFromDish> createState() => _CustomerNameFromDishState();
 }
 
 class _CustomerNameFromDishState extends State<CustomerNameFromDish> {

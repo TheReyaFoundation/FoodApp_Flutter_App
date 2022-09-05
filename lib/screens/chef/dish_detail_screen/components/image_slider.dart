@@ -5,11 +5,11 @@ import '../../../../services/provide_image.dart';
 import '../../../../utilities/constants.dart';
 
 class ImageSlider extends StatefulWidget {
-  const ImageSlider({required this.images});
+  const ImageSlider({super.key, required this.images});
   final List<String> images;
 
   @override
-  _ImageSliderState createState() => _ImageSliderState();
+  State<ImageSlider> createState() => _ImageSliderState();
 }
 
 class _ImageSliderState extends State<ImageSlider> {
@@ -48,14 +48,13 @@ class _ImageSliderState extends State<ImageSlider> {
                   controller: _sliderController,
                   itemCount: _images.length,
                   itemBuilder: (context, int index) {
-                    return Container(
-                      child: CachedNetworkImage(
-                        imageUrl: _images[index],
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) =>
-                            Center(child: const CircularProgressIndicator()),
-                        errorWidget: (context, url, error) => const Icon(Icons.error),
-                      ),
+                    return CachedNetworkImage(
+                      imageUrl: _images[index],
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) =>
+                          const CircularProgressIndicator(),
+                      errorWidget: (context, url, error) =>
+                          const Icon(Icons.error),
                     );
                   })
               : SizedBox(

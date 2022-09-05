@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import '../models/ImageLibraryModel.dart';
-import '../models/ImageModel.dart';
+import '../models/image_library_model.dart';
+import '../models/image_model.dart';
 import '../services/image_library.dart';
 import '../services/provide_image.dart';
 

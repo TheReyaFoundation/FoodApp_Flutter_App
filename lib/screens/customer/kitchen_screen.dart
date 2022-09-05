@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stringr/stringr.dart';
@@ -15,19 +14,20 @@ import '../../services/provide_image.dart';
 import '../../services/user_data.dart';
 
 class KitchenScreen extends StatefulWidget {
-  const KitchenScreen({required this.chefId, required this.chefPhone});
+  const KitchenScreen(
+      {super.key, required this.chefId, required this.chefPhone});
 
   final String chefId;
   final String chefPhone;
   @override
-  _KitchenScreenState createState() => _KitchenScreenState();
+  State<KitchenScreen> createState() => _KitchenScreenState();
 }
 
 class _KitchenScreenState extends State<KitchenScreen> {
   bool _veg = false;
   bool _loading = false;
-  Map<String,  dynamic> _chefData = {};
-  List<DishModel> _dishList  = [];
+  Map<String, dynamic> _chefData = {};
+  List<DishModel> _dishList = [];
   List<DishModel> _filteredDishList = [];
   String _profileImageUrl = '';
   LocationData? userLatLong;
@@ -111,7 +111,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
     String userId = widget.chefId;
     setState(() => _loading = true);
     List<DishModel>? dishes = await Dish().dishList(userId: userId);
-    // print(dishes.length);
+    // // print(dishes.length);
     if (dishes != null) {
       if (dishes.isNotEmpty) {
         setState(() {
@@ -129,7 +129,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
     //get user lat long
     LocationData? latLong = await _getUserLatLong();
     setState(() {
-      if(latLong!=null) {
+      if (latLong != null) {
         userLatLong = latLong;
       }
     });
@@ -140,7 +140,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
       ProvideImage provideImage = ProvideImage();
       String? url = await provideImage.getImageUrl(_chefData['profileImage']);
       setState(() {
-        if(url != null) {
+        if (url != null) {
           _profileImageUrl = url;
         }
       });
@@ -154,13 +154,12 @@ class _KitchenScreenState extends State<KitchenScreen> {
     LocationData? latLong = await locationHelper.getUserLatLong();
 
     if (latLong != null) {
-      if(mounted) {
-        setState(() => _loading = false
-      );
+      if (mounted) {
+        setState(() => _loading = false);
       }
       return latLong;
     } else {
-      if(mounted) {
+      if (mounted) {
         setState(() => _loading = false);
       }
       return null;
@@ -235,7 +234,9 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    _chefData['fullName'].toString().camelCase(),
+                                    _chefData['fullName']
+                                        .toString()
+                                        .camelCase(),
                                     style: theme.textTheme.bodyText1,
                                   ),
                                   Text(
@@ -257,8 +258,9 @@ class _KitchenScreenState extends State<KitchenScreen> {
                               children: [
                                 const Text('Veg Only').tr(),
                                 Switch(
-                                  activeColor:
-                            Theme.of(context).appBarTheme.backgroundColor,
+                                    activeColor: Theme.of(context)
+                                        .appBarTheme
+                                        .backgroundColor,
                                     value: _veg,
                                     onChanged: (value) {
                                       setState(() {
@@ -271,9 +273,9 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                       List<DishModel> dishList = [];
                                       if (value == true) {
                                         dishList = _filteredDishList
-                                                .where((element) =>
-                                                    element.foodType == 'veg')
-                                                .toList();
+                                            .where((element) =>
+                                                element.foodType == 'veg')
+                                            .toList();
                                         if (mounted) {
                                           setState(() {
                                             _veg = value;
@@ -316,7 +318,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             if (_filteredDishList[index]
                                                     .servingArea ==
                                                 'local') {
-                                              // print("dish publish status${_filteredDishList[index].publishStatus}\n");
+                                              // // print("dish publish status${_filteredDishList[index].publishStatus}\n");
                                               return Column(
                                                 key: isRefresh
                                                     ? UniqueKey()
@@ -326,7 +328,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                                           .publishStatus ==
                                                       "Published") ...[
                                                     CustomerDishItemCard(
-                                                      userLocation: userLatLong ,
+                                                      userLocation: userLatLong,
                                                       dish: _filteredDishList[
                                                           index],
                                                     ),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class LoginScreenHeader extends StatelessWidget {
-  const LoginScreenHeader({required this.joinAs});
+  const LoginScreenHeader({super.key, required this.joinAs});
 
   final String joinAs;
 

@@ -7,12 +7,13 @@ import '../utilities/constants.dart';
 import 'network_helper.dart';
 
 class Referral {
-  Future<Map?> fetchReferredUsers({startDate, lastDate, required String userType}) async {
+  Future<Map?> fetchReferredUsers(
+      {startDate, lastDate, required String userType}) async {
     String url = '$kApiBaseUrl/commission';
     NetworkHelper networkHelper = NetworkHelper();
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    // print(url);
-    // print("....11111.......");
+    // // print(url);
+    // // print("....11111.......");
 
     String? userId;
     if (userType == 'customer') {
@@ -26,16 +27,16 @@ class Referral {
       "startDate": startDate,
       "endDate": lastDate
     };
-    // print('putBody: $putBody');
+    // // print('putBody: $putBody');
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
-    // print(putBody);
-    // print("....11111.......");
-    // print(response.body);
-    // print("....11111.55555......");
+    // // print(putBody);
+    // // print("....11111.......");
+    // // print(response.body);
+    // // print("....11111.55555......");
     if (response != null) {
-      // print("Print referral response: ${response.body}");
+      // // print("// print referral response: ${response.body}");
       return jsonDecode(response.body);
     } else {
       return null;

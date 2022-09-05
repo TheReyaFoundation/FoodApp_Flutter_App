@@ -65,7 +65,7 @@ class _OnBoardingState extends State<OnBoarding> {
                     maintainAnimation: true,
                     maintainState: true,
                     visible: _currentPage != _lastSlideIndex,
-                    child: FlatButton(
+                    child: TextButton(
                       onPressed: () {
                         _controller.animateToPage(
                             OnBoardingSlides().slides.length,
@@ -100,7 +100,7 @@ class _OnBoardingState extends State<OnBoarding> {
                   ),
                   //Next button
                   if (_currentPage != _lastSlideIndex)
-                    FlatButton(
+                    TextButton(
                       onPressed: () {
                         _controller.nextPage(
                             duration: const Duration(milliseconds: 300),
@@ -114,7 +114,7 @@ class _OnBoardingState extends State<OnBoarding> {
                     ),
                   //Get started button
                   if (_currentPage == _lastSlideIndex)
-                    FlatButton(
+                    TextButton(
                       onPressed: () {
                         _setHasSeenCustomerIntroFlag();
                         Navigator.pushNamedAndRemoveUntil(

@@ -16,8 +16,10 @@ import 'orders_screen/chef_orders_screen.dart';
 
 class ChefMainScreen extends StatefulWidget {
   static String id = 'chef_main_screen';
+
+  const ChefMainScreen({super.key});
   @override
-  _ChefMainScreenState createState() => _ChefMainScreenState();
+  State<ChefMainScreen> createState() => _ChefMainScreenState();
 }
 
 class _ChefMainScreenState extends State<ChefMainScreen> {
@@ -31,9 +33,9 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
 
   List<Widget> _buildScreens() {
     return [
-      ChefOrdersScreen(),
-      ChefMyKitchenScreen(),
-      ChefDashboardPage(),
+      const ChefOrdersScreen(),
+      const ChefMyKitchenScreen(),
+      const ChefDashboardPage(),
       ChefMoreScreen(),
     ];
   }
@@ -79,7 +81,7 @@ class _ChefMainScreenState extends State<ChefMainScreen> {
             ),
             BottomNavigationBarItem(
               label: 'My Kitchen'.tr(),
-              icon: const Icon(MyFlutterApp.my_kitchen),
+              icon: const Icon(MyFlutterApp.mykitchen),
             ),
             BottomNavigationBarItem(
               label: 'Dashboard'.tr(),

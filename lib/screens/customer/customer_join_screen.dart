@@ -15,6 +15,7 @@ import 'customer_main_screen.dart';
 
 class CustomerJoinScreen extends StatefulWidget {
   const CustomerJoinScreen({
+    super.key,
     required this.phoneNumber,
     required this.otp,
   });
@@ -23,7 +24,7 @@ class CustomerJoinScreen extends StatefulWidget {
   final String otp;
 
   @override
-  _CustomerJoinScreenState createState() => _CustomerJoinScreenState();
+  State<CustomerJoinScreen> createState() => _CustomerJoinScreenState();
 }
 
 class _CustomerJoinScreenState extends State<CustomerJoinScreen>
@@ -38,7 +39,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
   String _name = '';
   String _phone = '';
   String _email = '';
-  String _referralCode  = '';
+  String _referralCode = '';
 
   @override
   void initState() {
@@ -66,19 +67,20 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter your name'.tr();
-        }
+            return 'Please enter your name'.tr();
+          }
         }
         return null;
       },
-      decoration: InputDecoration(labelText: "Full Name".tr(), hintText: "Full Name".tr()),
+      decoration: InputDecoration(
+          labelText: "Full Name".tr(), hintText: "Full Name".tr()),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _name = value;
-        });
+            _name = value;
+          });
         }
       },
     );
@@ -95,10 +97,10 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _phone = value;
-        });
+            _phone = value;
+          });
         }
       },
     );
@@ -109,19 +111,20 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty || !EmailValidator.validate(value)) {
-          return 'Please enter a valid email'.tr();
-        }
+            return 'Please enter a valid email'.tr();
+          }
         }
         return null;
       },
-      decoration: InputDecoration(labelText: "Email".tr(), hintText: "Email".tr()),
+      decoration:
+          InputDecoration(labelText: "Email".tr(), hintText: "Email".tr()),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _email = value;
-        });
+            _email = value;
+          });
         }
       },
     );
@@ -130,12 +133,13 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
   Widget buildReferralInput(ThemeData theme) {
     return TextFormField(
       style: theme.textTheme.bodyText1,
-      decoration: InputDecoration(labelText: "Referral Code".tr(), hintText: "Referral Code".tr()),
+      decoration: InputDecoration(
+          labelText: "Referral Code".tr(), hintText: "Referral Code".tr()),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _referralCode = value;
-        });
+            _referralCode = value;
+          });
         }
       },
     );
@@ -156,14 +160,14 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
             'otpValue': widget.otp,
             'type': _type,
           };
-          // print(userJoinData);
+          // // print(userJoinData);
           CountryDataModel? countryData =
               await CountryDataProvider().getCountryData();
-          // print(countryData);
+          // // print(countryData);
           if (countryData != null) {
             bool register =
                 await UserAccount().registerCustomer(userJoinData, countryData);
-            // print(register);
+            // // print(register);
             if (register == true) {
               setState(() => _loading = false);
               Navigator.push(
@@ -215,7 +219,8 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
           inAsyncCall: _loading,
           child: SingleChildScrollView(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
               width: double.infinity,
               child: Form(
                 key: _basicFormKey,

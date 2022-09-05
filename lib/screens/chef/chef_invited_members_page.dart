@@ -7,8 +7,10 @@ import '../../services/user_data.dart';
 import '../../utilities/constants.dart';
 
 class ChefInvitedMembersPage extends StatefulWidget {
+  const ChefInvitedMembersPage({super.key});
+
   @override
-  _ChefInvitedMembersPageState createState() => _ChefInvitedMembersPageState();
+  State<ChefInvitedMembersPage> createState() => _ChefInvitedMembersPageState();
 }
 
 class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
@@ -32,12 +34,12 @@ class _ChefInvitedMembersPageState extends State<ChefInvitedMembersPage> {
                 if (snapshot.data != null) {
                   if ((snapshot.data as List).isNotEmpty) {
                     var filteredMembers = snapshot.data;
-                    // print(filteredMembers);
+                    // // print(filteredMembers);
                     return Padding(
                       padding: const EdgeInsets.all(20.0),
                       child: Column(
-                        children:
-                            List.generate((filteredMembers as List).length, (index) {
+                        children: List.generate(
+                            (filteredMembers as List).length, (index) {
                           return filteredMembers[index] != null
                               ? Column(
                                   children: [

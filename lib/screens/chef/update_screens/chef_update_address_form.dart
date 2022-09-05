@@ -13,13 +13,13 @@ import '../../../utilities/shared_pref/shared_pref_util.dart';
 
 class ChefUpdateAddressForm extends StatefulWidget {
   const ChefUpdateAddressForm(
-      {required this.tabController, required this.userData});
+      {super.key, required this.tabController, required this.userData});
 
   final TabController tabController;
   final User userData;
 
   @override
-  _ChefUpdateAddressFormState createState() => _ChefUpdateAddressFormState();
+  State<ChefUpdateAddressForm> createState() => _ChefUpdateAddressFormState();
 }
 
 class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
@@ -47,10 +47,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Address",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _address = value;
-        });
+            _address = value;
+          });
         }
       },
     );
@@ -65,10 +65,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Street",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _street = value;
-        });
+            _street = value;
+          });
         }
       },
     );
@@ -79,10 +79,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       initialValue: widget.userData.userState,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your state name'.tr();
-        }
+            return 'please enter your state name'.tr();
+          }
         }
         return null;
       },
@@ -91,10 +91,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "State",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _state = value;
-        });
+            _state = value;
+          });
         }
       },
     );
@@ -106,10 +106,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       initialValue: widget.userData.country,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your country name'.tr();
-        }
+            return 'please enter your country name'.tr();
+          }
         }
         return null;
       },
@@ -118,10 +118,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Country".tr(),
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _country = value;
-        });
+            _country = value;
+          });
         }
       },
     );
@@ -133,12 +133,12 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       initialValue: widget.userData.pincode,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isNotEmpty) {
-          if (value.length < 5 || value.length > 6) {
-            return 'Please enter a valid pincode';
+            if (value.length < 5 || value.length > 6) {
+              return 'Please enter a valid pincode';
+            }
           }
-        }
         }
         return null;
       },
@@ -147,10 +147,10 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
         hintTextStr: "Pin",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _pinCode = value;
-        });
+            _pinCode = value;
+          });
         }
       },
     );
@@ -159,7 +159,7 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
   Widget submitButton() {
     return LargeButton(
       onPressed: () async {
-        // print('update address');
+        // // print('update address');
         if (_addressFormKey.currentState!.validate()) {
           _addressFormKey.currentState?.save();
           Map userUpdateAddress = {
@@ -189,12 +189,14 @@ class _ChefUpdateAddressFormState extends State<ChefUpdateAddressForm> {
       _loading = false;
     });
     if (chefUpdate == true) {
-      Fluttertoast.showToast(msg: 'Address Updated Successfully'.tr(),
-          toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+      Fluttertoast.showToast(
+          msg: 'Address Updated Successfully'.tr(),
+          toastLength: Toast.LENGTH_LONG,
+          backgroundColor: Colors.green);
       Navigator.pop(context, true);
     } else {
       Fluttertoast.showToast(
-          msg: 'Something went wrong, please check the forms & try again'.tr(),
+        msg: 'Something went wrong, please check the forms & try again'.tr(),
       );
     }
   }

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../models/ImageLibraryModel.dart';
+import '../models/image_library_model.dart';
 import '../utilities/constants.dart';
 import '../utilities/shared_pref/shared_pref_util.dart';
 import 'network_helper.dart';

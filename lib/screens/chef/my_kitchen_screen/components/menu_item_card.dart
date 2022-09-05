@@ -8,7 +8,7 @@ import '../../../../components/small_chip.dart';
 import '../../../../models/dish_model.dart';
 
 class MenuItemCard extends StatelessWidget {
-  const MenuItemCard({
+  const MenuItemCard({super.key,
     required this.onPressed,
     required this.onDelete,
     required this.onUpdate,

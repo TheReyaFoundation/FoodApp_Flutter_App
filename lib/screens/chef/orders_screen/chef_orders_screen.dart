@@ -18,8 +18,10 @@ import 'chef_local_orders_page.dart';
 import 'components/toggle_order_page.dart';
 
 class ChefOrdersScreen extends StatefulWidget {
+  const ChefOrdersScreen({super.key});
+
   @override
-  _ChefOrdersScreenState createState() => _ChefOrdersScreenState();
+  State<ChefOrdersScreen> createState() => _ChefOrdersScreenState();
 }
 
 class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
@@ -82,11 +84,11 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
           setState(() => _loading = false);
         }
       }
-    }else {
-        if (!_disposed) {
-          setState(() => _loading = false);
-        }
+    } else {
+      if (!_disposed) {
+        setState(() => _loading = false);
       }
+    }
   }
 
   @override
@@ -112,7 +114,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
         inAsyncCall: _loading,
         child: Column(
           children: [
-            ImageSlider(),
+            const ImageSlider(),
             const SizedBox(height: 18.0),
             ToggleOrdersPage(
               pageOne: ChefLocalOrdersPage(

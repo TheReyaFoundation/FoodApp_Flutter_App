@@ -646,13 +646,13 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.2.1"
-  month_picker_dialog:
+  month_picker_dialog_2:
     dependency: "direct main"
     description:
-      name: month_picker_dialog
+      name: month_picker_dialog_2
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "0.4.0"
+    version: "0.5.4+1"
   nested:
     dependency: transitive
     description:
@@ -724,7 +724,7 @@ packages:
     source: hosted
     version: "2.0.0"
   path:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: path
       url: "https://pub.dartlang.org"
@@ -904,7 +904,7 @@ packages:
       name: rxdart
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "0.26.0"
+    version: "0.27.5"
   share_plus:
     dependency: "direct main"
     description:

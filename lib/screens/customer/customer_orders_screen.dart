@@ -12,6 +12,8 @@ import 'show_qr_screen.dart';
 
 class CustomerOrdersScreen extends StatelessWidget {
   final refreshController = RefreshController();
+
+  CustomerOrdersScreen({super.key});
   String _orderStatus(String status) {
     if (status == 'captured') {
       return 'Order Placed';

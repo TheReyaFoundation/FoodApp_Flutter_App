@@ -2,15 +2,14 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'dish_supply_alarm.dart';
 import 'user_account.dart';
 
 class NotificationToken {
   void initialize(BuildContext context, Map customerData) async {
-    print("customerData inside NotificationToken $customerData");
+    // print("customerData inside NotificationToken $customerData");
     final FirebaseMessaging fcm = FirebaseMessaging.instance;
-    String deviceToken = (fcm.getToken().toString());
-    // print(deviceToken);
+    String deviceToken = await fcm.getToken() ?? "";
+    print(deviceToken);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);
     prefs.setString('deviceToken', deviceToken);
@@ -31,29 +30,34 @@ class NotificationToken {
       print('onMessageOpenedApp data: ${message.data}');
       // TODO optional
     });
+    FirebaseMessaging.onBackgroundMessage(_messageHandler);
     // _fcm.configure(
     //   onMessage: (Map<String, dynamic> message) async {
-    //     // print("onMessage: $message");
+    //     // // print("onMessage: $message");
     //     await showNotification(message);
     //   },
     //   onLaunch: (Map<String, dynamic> message) async {
-    //     // print("onLaunch: $message");
+    //     // // print("onLaunch: $message");
     //     // TODO optional
     //   },
     //   onResume: (Map<String, dynamic> message) async {
-    //     // print("onResume: $message");
+    //     // // print("onResume: $message");
     //     // TODO optional
     //   },
     // );
   }
 
+  Future<void> _messageHandler(RemoteMessage event) async {
+    print('_messageHandler ${event.notification?.title}');
+  }
+
   Future<bool> _storeDeviceToken(Map userData, String newToken) async {
-    print("_storeDeviceToken user data $userData");
-    print("_storeDeviceToken token $newToken");
+    // print("_storeDeviceToken user data $userData");
+    // print("_storeDeviceToken token $newToken");
     List<dynamic> tokens = [];
     if (userData['deviceTokens'] == null) {
       tokens.add(newToken);
-      print("userData['userId'] ${userData['userId']}");
+      // print("userData['userId'] ${userData['userId']}");
       bool addTokens = await UserAccount()
           .addDeviceToken(userId: userData['userId'], tokenList: tokens);
       return addTokens;

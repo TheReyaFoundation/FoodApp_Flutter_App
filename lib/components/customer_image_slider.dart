@@ -1,15 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+
 import '../services/provide_image.dart';
 import '../utilities/constants.dart';
 
 class CustomerImageSlider extends StatefulWidget {
-  const CustomerImageSlider({required this.images});
+  const CustomerImageSlider({super.key, required this.images});
   final List<String> images;
 
   @override
-  _CustomerImageSliderState createState() => _CustomerImageSliderState();
+  State<CustomerImageSlider> createState() => _CustomerImageSliderState();
 }
 
 class _CustomerImageSliderState extends State<CustomerImageSlider> {
@@ -65,16 +66,14 @@ class _CustomerImageSliderState extends State<CustomerImageSlider> {
                     controller: _sliderController,
                     itemCount: _images.length,
                     itemBuilder: (context, int index) {
-                      return Container(
-                        child: CachedNetworkImage(
-                          imageUrl: _images[index],
-                          useOldImageOnUrlChange: false,
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) =>
-                              Center(child: const CircularProgressIndicator()),
-                          errorWidget: (context, url, error) =>
-                              const Icon(Icons.error),
-                        ),
+                      return CachedNetworkImage(
+                        imageUrl: _images[index],
+                        useOldImageOnUrlChange: false,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) =>
+                            const CircularProgressIndicator(),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
                       );
                     })
                 : SizedBox(

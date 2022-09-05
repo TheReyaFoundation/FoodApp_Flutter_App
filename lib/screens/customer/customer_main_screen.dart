@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../providers/NearbyDishProvider.dart';
+import '../../providers/nearby_dish_provider.dart';
 import '../../providers/cart_data.dart';
 import '../../providers/customer_data_provider.dart';
 import '../../providers/global_dish_provider.dart';
@@ -23,8 +23,10 @@ import 'customer_orders_screen.dart';
 
 class CustomerMainScreen extends StatefulWidget {
   static String id = 'customer_main_screen';
+
+  const CustomerMainScreen({super.key});
   @override
-  _CustomerMainScreenState createState() => _CustomerMainScreenState();
+  State<CustomerMainScreen> createState() => _CustomerMainScreenState();
 }
 
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
@@ -45,8 +47,8 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
 
   List<Widget> _buildScreens() {
     return [
-      CustomerHomeScreen(),
-      CustomerFavKitchenScreen(),
+      const CustomerHomeScreen(),
+      const CustomerFavKitchenScreen(),
       CustomerCartScreen(),
       CustomerOrdersScreen(),
       CustomerMoreScreen(),

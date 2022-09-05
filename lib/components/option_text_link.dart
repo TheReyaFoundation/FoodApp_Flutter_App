@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class OptionTextLink extends StatelessWidget {
-  const OptionTextLink({required this.text, required this.onPressed});
+  const OptionTextLink(
+      {super.key, required this.text, required this.onPressed});
 
   final String text;
   final Function onPressed;

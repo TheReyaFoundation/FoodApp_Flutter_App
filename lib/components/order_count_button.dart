@@ -1,16 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 import '../models/dish_model.dart';
 import '../providers/cart_data.dart';
 
 class OrderCountButton extends StatefulWidget {
-  const OrderCountButton({required this.dish});
+  const OrderCountButton({super.key, required this.dish});
   final DishModel dish;
   @override
-  _OrderCountButtonState createState() => _OrderCountButtonState();
+  State<OrderCountButton> createState() => _OrderCountButtonState();
 }
 
 class _OrderCountButtonState extends State<OrderCountButton> {
@@ -38,24 +38,29 @@ class _OrderCountButtonState extends State<OrderCountButton> {
       if (true) {
         context
             .read<CartData>()
-            .setCurrency(currency: dish.currency??'₹', isListen: true);
+            .setCurrency(currency: dish.currency ?? '₹', isListen: true);
         String addedCurrency = context.read<CartData>().currency;
         if (dish.currency == addedCurrency) {
           context.read<CartData>().addToCart(dish: dish);
-          Fluttertoast.showToast(msg: 'Item added to cart'.tr(),
-              toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+          Fluttertoast.showToast(
+              msg: 'Item added to cart'.tr(),
+              toastLength: Toast.LENGTH_LONG,
+              backgroundColor: Colors.green);
         } else {
-          Fluttertoast.showToast(msg: 'Can\'t add multiple currencies to the cart'.tr(),
+          Fluttertoast.showToast(
+              msg: 'Can\'t add multiple currencies to the cart'.tr(),
               toastLength: Toast.LENGTH_LONG);
         }
       } else {
         Fluttertoast.showToast(
-            msg: 'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
-                .tr(),
+            msg:
+                'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
+                    .tr(),
             toastLength: Toast.LENGTH_LONG);
       }
     } else {
-      Fluttertoast.showToast(msg: 'Out of stock'.tr(),toastLength: Toast.LENGTH_LONG);
+      Fluttertoast.showToast(
+          msg: 'Out of stock'.tr(), toastLength: Toast.LENGTH_LONG);
     }
   }
 
@@ -82,7 +87,7 @@ class _OrderCountButtonState extends State<OrderCountButton> {
             currentDishSupplyStartTime.difference(supplyStartTime);
         // Duration oppositeDifference =
         //     currentDishSupplyStartTime.difference(supplyStartTime);
-        // print('time delay: ${difference.inMinutes.abs()}');
+        // // print('time delay: ${difference.inMinutes.abs()}');
         if (difference.inMinutes.abs() < 20) {
           if (cartDish['dish'].userId == dish.userId) {
             return true;
@@ -106,8 +111,10 @@ class _OrderCountButtonState extends State<OrderCountButton> {
         _removeDish(screenContext, dish);
       } else {
         context.read<CartData>().removeFromCart(dish: dish);
-        Fluttertoast.showToast(msg: 'Item removed from cart'.tr(),
-            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.orange);
+        Fluttertoast.showToast(
+            msg: 'Item removed from cart'.tr(),
+            toastLength: Toast.LENGTH_LONG,
+            backgroundColor: Colors.orange);
       }
     }
   }
@@ -124,7 +131,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
             content: SingleChildScrollView(
               child: ListBody(
                 children: <Widget>[
-                  const Text('If confirmed this dish will be removed from the cart.')
+                  const Text(
+                          'If confirmed this dish will be removed from the cart.')
                       .tr(),
                 ],
               ),
@@ -140,7 +148,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
                 child: const Text('Confirm'),
                 onPressed: () {
                   context.read<CartData>().removeFromCart(dish: dish);
-                  Fluttertoast.showToast(msg: 'Item removed from cart'.tr(),
+                  Fluttertoast.showToast(
+                      msg: 'Item removed from cart'.tr(),
                       toastLength: Toast.LENGTH_LONG,
                       backgroundColor: Colors.orange);
                   Navigator.of(screenContext).pop();
@@ -177,8 +186,8 @@ class _OrderCountButtonState extends State<OrderCountButton> {
             ),
           ),
           Container(
-            padding:
-                const EdgeInsets.only(left: 10.0, right: 10.0, top: 4.0, bottom: 1.0),
+            padding: const EdgeInsets.only(
+                left: 10.0, right: 10.0, top: 4.0, bottom: 1.0),
             decoration: const BoxDecoration(
                 border: Border.symmetric(vertical: BorderSide(width: 0.5))),
             child: Consumer<CartData>(

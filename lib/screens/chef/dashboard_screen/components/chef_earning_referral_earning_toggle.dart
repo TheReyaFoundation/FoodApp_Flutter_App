@@ -7,16 +7,17 @@ enum Earning { chef, referral }
 
 class ChefEarningReferralEarningToggle extends StatefulWidget {
   const ChefEarningReferralEarningToggle(
-      {required this.pageOne, required this.pageTwo, this.bgColor});
+      {super.key, required this.pageOne, required this.pageTwo, this.bgColor});
   final Widget pageOne;
   final Widget pageTwo;
   final Color? bgColor;
 
   @override
-  _LocalGlobalTogglePageState createState() => _LocalGlobalTogglePageState();
+  State<ChefEarningReferralEarningToggle> createState() =>
+      _ChefEarningReferralEarningToggleState();
 }
 
-class _LocalGlobalTogglePageState
+class _ChefEarningReferralEarningToggleState
     extends State<ChefEarningReferralEarningToggle> {
   final PageController _areaPageController = PageController();
   var _selectedPage = Earning.chef;
@@ -124,15 +125,13 @@ class _LocalGlobalTogglePageState
                 ),
               ),
               const SizedBox(height: 10.0),
-              Container(
-                child: Expanded(
-                  child: PageView(
-                    onPageChanged: (index) {
-                      _togglePageTabs(index);
-                    },
-                    controller: _areaPageController,
-                    children: [widget.pageOne, widget.pageTwo],
-                  ),
+              Expanded(
+                child: PageView(
+                  onPageChanged: (index) {
+                    _togglePageTabs(index);
+                  },
+                  controller: _areaPageController,
+                  children: [widget.pageOne, widget.pageTwo],
                 ),
               ),
             ],

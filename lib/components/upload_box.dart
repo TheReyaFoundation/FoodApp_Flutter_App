@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class UploadBox extends StatelessWidget {
-  const UploadBox({required this.height});
+  const UploadBox({super.key, required this.height});
 
   final double height;
 

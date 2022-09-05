@@ -1,8 +1,8 @@
 import 'package:barcode_scan2/barcode_scan2.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../components/large_button.dart';
 import '../../components/order_item_card.dart';
@@ -13,8 +13,10 @@ import '../../services/order.dart';
 
 class OrderPickupScreen extends StatefulWidget {
   static String id = 'order_pickup_screen';
+
+  const OrderPickupScreen({super.key});
   @override
-  _OrderPickupScreenState createState() => _OrderPickupScreenState();
+  State<OrderPickupScreen> createState() => _OrderPickupScreenState();
 }
 
 class _OrderPickupScreenState extends State<OrderPickupScreen> {
@@ -92,7 +94,7 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       _loading = true;
     });
     for (String dishId in _products.keys) {
-      // print("_products $_products");
+      // // print("_products $_products");
       if (_pickedDishes.contains(dishId)) {
         _products[dishId]["orderStatus"] = "picked";
         // _tempProducts[dishId] = _products[dishId];
@@ -102,14 +104,15 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         }
       }
     }
-    // print("temp products $_tempProducts");
+    // // print("temp products $_tempProducts");
     bool orderPicked =
         await Order().updateOrder(orderId, _products, orderStatus);
     if (orderPicked == true) {
       setState(() {
         _loading = false;
       });
-      Fluttertoast.showToast(msg: "Order was picked".tr(),
+      Fluttertoast.showToast(
+          msg: "Order was picked".tr(),
           toastLength: Toast.LENGTH_LONG,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: Colors.green);
@@ -162,30 +165,39 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
       onPressed: () {
         //if not items selected for pickup then show Dialog
         if (_pickedDishes.isEmpty) {
-          Fluttertoast.showToast(msg: 'Please select at least one dish to proceed',
+          Fluttertoast.showToast(
+              msg: 'Please select at least one dish to proceed',
               toastLength: Toast.LENGTH_LONG);
           return;
-        }else if(_dishesListForConfirmPickup.isNotEmpty){
-          for(DishModel dish in _dishesListForConfirmPickup){
+        } else if (_dishesListForConfirmPickup.isNotEmpty) {
+          for (DishModel dish in _dishesListForConfirmPickup) {
             DateTime now = DateTime.now();
-            // print("$now");
-            String presentDateTime = DateFormat('hh:mma, d MMMM yyyy').format(now);
-            DateTime presentDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(presentDateTime);
-            DateTime dishSupplyStartDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyStartDateTime);
-            DateTime dishSupplyEndDateTimeParsed = DateFormat('hh:mma, d MMMM yyyy').parse(dish.dishSupplyCloseDateTime);
-            // print("presentDateTime $presentDateTime");
-            // print("presentDateTimeParsed $presentDateTimeParsed");
-            // print("dishSupplyStartDateTimeParsed $dishSupplyStartDateTimeParsed");
-            // print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
-            if(presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)){
-              // print('Dish Supply has not been started yet');
-              Fluttertoast.showToast(msg: 'Dish Supply has not been started yet',
+            // // print("$now");
+            String presentDateTime =
+                DateFormat('hh:mma, d MMMM yyyy').format(now);
+            DateTime presentDateTimeParsed =
+                DateFormat('hh:mma, d MMMM yyyy').parse(presentDateTime);
+            DateTime dishSupplyStartDateTimeParsed =
+                DateFormat('hh:mma, d MMMM yyyy')
+                    .parse(dish.dishSupplyStartDateTime);
+            DateTime dishSupplyEndDateTimeParsed =
+                DateFormat('hh:mma, d MMMM yyyy')
+                    .parse(dish.dishSupplyCloseDateTime);
+            // // print("presentDateTime $presentDateTime");
+            // // print("presentDateTimeParsed $presentDateTimeParsed");
+            // // print("dishSupplyStartDateTimeParsed $dishSupplyStartDateTimeParsed");
+            // // print("dishSupplyEndDateTimeParsed  $dishSupplyEndDateTimeParsed");
+            if (presentDateTimeParsed.isBefore(dishSupplyStartDateTimeParsed)) {
+              // // print('Dish Supply has not been started yet');
+              Fluttertoast.showToast(
+                  msg: 'Dish Supply has not been started yet',
                   toastLength: Toast.LENGTH_LONG);
               return;
-            }else if(presentDateTimeParsed.isAfter(dishSupplyEndDateTimeParsed)){
-              // print('Dish Supply has ended');
-              Fluttertoast.showToast(msg: 'Dish Supply has ended',
-                  toastLength: Toast.LENGTH_LONG);
+            } else if (presentDateTimeParsed
+                .isAfter(dishSupplyEndDateTimeParsed)) {
+              // // print('Dish Supply has ended');
+              Fluttertoast.showToast(
+                  msg: 'Dish Supply has ended', toastLength: Toast.LENGTH_LONG);
               return;
             }
           }
@@ -196,12 +208,12 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
         } else if (orderStatus == 'COD') {
           _showCODConfirmDialog();
         } else if (orderStatus == 'picked') {
-          Fluttertoast.showToast(msg:
-              'This order is already picked by the customer'.tr(),
+          Fluttertoast.showToast(
+              msg: 'This order is already picked by the customer'.tr(),
               toastLength: Toast.LENGTH_LONG);
         } else {
-          Fluttertoast.showToast(msg:
-              'The payment for this order is not confirmed'.tr(),
+          Fluttertoast.showToast(
+              msg: 'The payment for this order is not confirmed'.tr(),
               toastLength: Toast.LENGTH_LONG);
         }
       },
@@ -252,16 +264,23 @@ class _OrderPickupScreenState extends State<OrderPickupScreen> {
             .contains(orderPickupList[index]['dish'].productOfferingId),
         onChanged: (value) {
           String dishId = orderPickupList[index]['dish'].productOfferingId;
-          if (value == true && !_pickedDishes.contains(dishId) && !_dishesListForConfirmPickup.contains(orderPickupList[index]['dish'])) {
+          if (value == true &&
+              !_pickedDishes.contains(dishId) &&
+              !_dishesListForConfirmPickup
+                  .contains(orderPickupList[index]['dish'])) {
             setState(() {
               _pickedDishes.add(dishId);
               _dishesListForConfirmPickup.add(orderPickupList[index]['dish']);
             });
           }
-          if (value == false && _pickedDishes.contains(dishId) && _dishesListForConfirmPickup.contains(orderPickupList[index]['dish'])) {
+          if (value == false &&
+              _pickedDishes.contains(dishId) &&
+              _dishesListForConfirmPickup
+                  .contains(orderPickupList[index]['dish'])) {
             setState(() {
               _pickedDishes.remove(dishId);
-              _dishesListForConfirmPickup.remove(orderPickupList[index]['dish']);
+              _dishesListForConfirmPickup
+                  .remove(orderPickupList[index]['dish']);
             });
           }
         },

@@ -8,6 +8,8 @@ import 'chef_local_dashboard_page.dart';
 import 'components/chef_earning_referral_earning_toggle.dart';
 
 class ChefDashboardPage extends StatelessWidget {
+  const ChefDashboardPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     final Map<String, dynamic> userDataMap = context.watch<ChefDataProvider>().chefData;

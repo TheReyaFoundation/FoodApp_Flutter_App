@@ -11,6 +11,8 @@ import 'components/item_details.dart';
 class ChefOrdersList extends StatelessWidget {
   static String id = 'chef_orders_list';
 
+  const ChefOrdersList({super.key});
+
   _launchPhoneCall(String phoneNumber) async {
     String url = 'tel:$phoneNumber';
     if (await canLaunch(url)) {

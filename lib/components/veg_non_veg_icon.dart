@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class VegNonVegIcon extends StatelessWidget {
-  const VegNonVegIcon({this.isVeg, this.isNonVeg});
+  const VegNonVegIcon({super.key, this.isVeg, this.isNonVeg});
   final bool? isVeg;
   final bool? isNonVeg;
   @override

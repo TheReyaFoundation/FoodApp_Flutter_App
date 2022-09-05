@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class LargeButton extends StatelessWidget {
   const LargeButton({
+    super.key,
     required this.text,
     this.icon,
     this.color,
@@ -20,10 +21,17 @@ class LargeButton extends StatelessWidget {
     return SizedBox(
       height: 55.0,
       width: pWidth * 0.6,
-      child: FlatButton(
+      child: TextButton(
         onPressed: () => onPressed(),
-        color: color ?? theme.primaryColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5.0)),
+        style: ButtonStyle(
+          shape: MaterialStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+          ),
+          backgroundColor:
+              MaterialStateProperty.all(color ?? theme.primaryColor),
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

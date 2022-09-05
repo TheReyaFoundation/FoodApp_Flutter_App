@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:location/location.dart' as gps;
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/large_button.dart';
 import '../../../components/show_message.dart';
@@ -21,7 +21,8 @@ import '../chef_main_screen.dart';
 
 class ChefJoinAddressForm extends StatefulWidget {
   const ChefJoinAddressForm(
-      {required this.tabController,
+      {super.key,
+      required this.tabController,
       required this.phoneNumber,
       this.isCustomer});
 
@@ -30,7 +31,7 @@ class ChefJoinAddressForm extends StatefulWidget {
   final bool? isCustomer;
 
   @override
-  _ChefJoinAddressFormState createState() => _ChefJoinAddressFormState();
+  State<ChefJoinAddressForm> createState() => _ChefJoinAddressFormState();
 }
 
 class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
@@ -44,8 +45,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   String _address = '';
   String _country = '';
   String _street = '';
-  String _pinCode =  '';
-  String _state= '';
+  String _pinCode = '';
+  String _state = '';
 
   bool _loading = false;
   String _message = '';
@@ -56,7 +57,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       _loading = true;
     });
     var addressData = await LocationHelper().fetchAddressFromGeoCodeForJoin();
-    // print("addressData $addressData");
+    // // print("addressData $addressData");
     if (addressData != null) {
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'route') {
@@ -81,8 +82,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         }
       }
     } else {
-      Fluttertoast.showToast(msg:
-          "Unable to fetch address details, please enter manually",
+      Fluttertoast.showToast(
+          msg: "Unable to fetch address details, please enter manually",
           toastLength: Toast.LENGTH_LONG);
     }
     setState(() {
@@ -93,12 +94,12 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
   // this will fetch address with pin code and fill the form
   void _fetchAddressWithPinCode() async {
     var addressData = await LocationHelper().fetchAddressWithPin(_pinCode);
-    // print(addressData);
+    // // print(addressData);
     if (addressData != null) {
       for (var item in addressData[0]['address_components']) {
         if (item['types'][0] == 'administrative_area_level_1') {
           setState(() {
-            // print("item['long_name'] ${item['long_name']}");
+            // // print("item['long_name'] ${item['long_name']}");
             _stateInput.text = item['long_name'];
           });
         }
@@ -115,10 +116,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your address'.tr();
-        }
+            return 'please enter your address'.tr();
+          }
         }
         return null;
       },
@@ -135,10 +136,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         });
       },
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _address = value;
-        });
+            _address = value;
+          });
         }
       },
     );
@@ -149,10 +150,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _streetInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your street name'.tr();
-        }
+            return 'please enter your street name'.tr();
+          }
         }
         return null;
       },
@@ -161,10 +162,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "Street",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _street = value;
-        });
+            _street = value;
+          });
         }
       },
     );
@@ -176,15 +177,15 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       maxLength: 6,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your pincode'.tr();
-        }
-        if (value.isNotEmpty) {
-          if (value.length < 5 || value.length > 6) {
-            return 'Please enter a valid pincode'.tr();
+            return 'please enter your pincode'.tr();
           }
-        }
+          if (value.isNotEmpty) {
+            if (value.length < 5 || value.length > 6) {
+              return 'Please enter a valid pincode'.tr();
+            }
+          }
         }
         return null;
       },
@@ -194,21 +195,21 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       ),
       onChanged: (value) {
         setState(() {
-          // print("value.length $value}");
-          if(value.length == 6) {
+          // // print("value.length $value}");
+          if (value.length == 6) {
             _fetchAddressWithPinCode();
             _pinCode = value;
-          }else if(value.isEmpty){
+          } else if (value.isEmpty) {
             _stateInput.text = "";
             _countryInput.text = "";
           }
         });
       },
       onSaved: (value) {
-        if(value!=null){
-           setState(() {
-          _pinCode = value;
-        });
+        if (value != null) {
+          setState(() {
+            _pinCode = value;
+          });
         }
       },
     );
@@ -219,13 +220,13 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _stateInput,
       style: theme.textTheme.bodyText1,
       // onTap: () {
-        // _fetchAddressWithPinCode();
+      // _fetchAddressWithPinCode();
       // },
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your state name'.tr();
-        }
+            return 'please enter your state name'.tr();
+          }
         }
         return null;
       },
@@ -234,10 +235,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "State",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _state = value;
-        });
+            _state = value;
+          });
         }
       },
     );
@@ -248,10 +249,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       controller: _countryInput,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'please enter your country name'.tr();
-        }
+            return 'please enter your country name'.tr();
+          }
         }
         return null;
       },
@@ -260,10 +261,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         hintTextStr: "Country",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _country = value;
-        });
+            _country = value;
+          });
         }
       },
     );
@@ -313,7 +314,7 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) {
-          return ChefMainScreen();
+          return const ChefMainScreen();
         }),
       );
     } else {
@@ -345,14 +346,14 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) {
-          return ChefMainScreen();
+          return const ChefMainScreen();
         }),
       );
     } else {
       setState(() {
         _message = 'Something went wrong, please check the forms & try again';
       });
-      // print('Something went wrong, please try again');
+      // // print('Something went wrong, please try again');
     }
   }
 
@@ -412,8 +413,8 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
             Expanded(
               child: SingleChildScrollView(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0, vertical: 20.0),
                   width: double.infinity,
                   child: Form(
                     key: _addressFormKey,

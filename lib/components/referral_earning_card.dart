@@ -10,11 +10,12 @@ import '../services/user_data.dart';
 import 'referred_user_card.dart';
 
 class ReferralEarningCard extends StatefulWidget {
-  const ReferralEarningCard({required this.userType, required this.userData});
+  const ReferralEarningCard(
+      {super.key, required this.userType, required this.userData});
   final String userType;
   final Map<String, dynamic> userData;
   @override
-  _ReferralEarningCardState createState() => _ReferralEarningCardState();
+  State<ReferralEarningCard> createState() => _ReferralEarningCardState();
 }
 
 class _ReferralEarningCardState extends State<ReferralEarningCard> {
@@ -225,7 +226,7 @@ class _ReferralEarningCardState extends State<ReferralEarningCard> {
                                   firstDate: DateTime(2020),
                                   lastDate: DateTime.now(),
                                 ).then((value) {
-                                  // print(value);
+                                  // // print(value);
                                   if (value != null) {
                                     setState(() {
                                       _startDate = value;

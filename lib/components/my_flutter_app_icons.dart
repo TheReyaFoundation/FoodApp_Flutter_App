@@ -8,7 +8,7 @@ class MyFlutterApp {
 
   static const IconData orders =
       IconData(0xeba4, fontFamily: _kFontFam, fontPackage: _kFontPkg);
-  static const IconData my_kitchen =
+  static const IconData mykitchen =
       IconData(0xeba5, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData dashboard =
       IconData(0xeba6, fontFamily: _kFontFam, fontPackage: _kFontPkg);

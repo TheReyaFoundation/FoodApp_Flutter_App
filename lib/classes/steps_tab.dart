@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class StepTab extends StatelessWidget {
-  const StepTab({required this.stepNumber, required this.stepTitle});
+  const StepTab({super.key, required this.stepNumber, required this.stepTitle});
 
   final String stepNumber;
   final String stepTitle;

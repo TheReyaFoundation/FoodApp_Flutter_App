@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class ButtonListTile extends StatelessWidget {
-  const ButtonListTile({required this.onPressed, required this.icon, required this.text});
+  const ButtonListTile(
+      {super.key,
+      required this.onPressed,
+      required this.icon,
+      required this.text});
 
   final Function onPressed;
   final IconData icon;

@@ -11,6 +11,7 @@ import 'small_chip.dart';
 
 class OrderItemCard extends StatelessWidget {
   const OrderItemCard({
+    super.key,
     required this.dish,
     required this.count,
     required this.price,
@@ -28,11 +29,11 @@ class OrderItemCard extends StatelessWidget {
       String price, GstAndCommissionProvider gstAndCommission) {
     try {
       // if (gstAndCommission != null && price != null) {
-        double? priceWithCommission = double.tryParse(price.toString());
-        int gst = int.parse(gstAndCommission.gst.toString());
-        double priceWithGst = ((priceWithCommission! * gst) / 100).toDouble() +
-            priceWithCommission;
-        return priceWithGst.toStringAsFixed(2);
+      double? priceWithCommission = double.tryParse(price.toString());
+      int gst = int.parse(gstAndCommission.gst.toString());
+      double priceWithGst =
+          ((priceWithCommission! * gst) / 100).toDouble() + priceWithCommission;
+      return priceWithGst.toStringAsFixed(2);
       // }
     } catch (e) {
       return '';
@@ -54,7 +55,7 @@ class OrderItemCard extends StatelessWidget {
   }
 
   String _getStatus(String status) {
-    // print(status);
+    // // print(status);
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'COD') {
@@ -78,20 +79,17 @@ class OrderItemCard extends StatelessWidget {
           ? Row(
               children: [
                 DishThumbnailBox(
-                    imagePath: dish.images.isNotEmpty
-                        ? dish.images[0]  : '',
+                    imagePath: dish.images.isNotEmpty ? dish.images[0] : '',
                     isVeg: dish.foodType == 'veg' ? true : false,
                     isNonVeg: dish.foodType == 'non-veg' ? true : false),
                 const SizedBox(width: 10.0),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      child: Text(
-                        dish.productName.camelCase(),
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.headline3,
-                      ),
+                    Text(
+                      dish.productName.camelCase(),
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.headline3,
                     ),
                     Text(
                       'Supply Starts: ${dish.dishSupplyStartDateTime}',

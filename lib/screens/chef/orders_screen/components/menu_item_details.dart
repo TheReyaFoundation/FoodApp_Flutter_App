@@ -5,7 +5,7 @@ import '../../../../models/dish_model.dart';
 
 class MenuItemDetails extends StatelessWidget {
   const MenuItemDetails(
-      {
+      {super.key,
       required this.title,
       required this.totalQty,
       required this.orderPlaced,
@@ -75,8 +75,7 @@ class MenuItemDetails extends StatelessWidget {
                     style:
                         TextStyle(fontWeight: FontWeight.bold, fontSize: 10.0)),
                 TextSpan(
-                    text:
-                        DateFormat.yMEd().add_jms().format(dish.createdAt),
+                    text: DateFormat.yMEd().add_jms().format(dish.createdAt),
                     style: const TextStyle(fontSize: 10.0)),
               ],
             ),
@@ -138,8 +137,8 @@ class MenuItemDetails extends StatelessWidget {
                     )
                   : Text(
                       'Closed',
-                      style:
-                          theme.textTheme.headline3!.copyWith(color: Colors.red),
+                      style: theme.textTheme.headline3!
+                          .copyWith(color: Colors.red),
                     ),
             ],
           ),

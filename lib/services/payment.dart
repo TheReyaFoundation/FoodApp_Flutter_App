@@ -53,7 +53,7 @@ class Payment {
       "products": orderBody,
       "createdOn": today.toString(),
     };
-    // print(baseBody);
+    // // print(baseBody);
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
@@ -112,13 +112,13 @@ class Payment {
       "createdOn": today.toString(),
       "paymentMode": "COD"
     };
-    // print(url);
-    // print(baseBody);
+    // // print(url);
+    // // print(baseBody);
     http.Response response =
         await networkHelper.postData(url: url, postBody: baseBody);
     if (response != null) {
       var responseData = jsonDecode(response.body);
-      // print(responseData);
+      // // print(responseData);
 
       return responseData;
     } else {

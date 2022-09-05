@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 import '../models/dish_model.dart';
 import '../utilities/constants.dart';
 
-const KTextStyle = TextStyle(
+const kTextStyle = TextStyle(
     color: kCustomerPrimaryColor,
     fontFamily: 'Calibre',
     fontSize: 15.0,
@@ -14,13 +14,14 @@ const KTextStyle = TextStyle(
 
 class OrderTimeLeftText extends StatefulWidget {
   const OrderTimeLeftText({
+    super.key,
     required this.dish,
   });
 
   final DishModel dish;
 
   @override
-  _OrderTimeLeftTextState createState() => _OrderTimeLeftTextState();
+  State<OrderTimeLeftText> createState() => _OrderTimeLeftTextState();
 }
 
 class _OrderTimeLeftTextState extends State<OrderTimeLeftText> {

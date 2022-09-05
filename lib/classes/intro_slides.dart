@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import '../utilities/constants.dart';
 
 class IntroSlide extends StatelessWidget {
-  const IntroSlide({required this.title, required this.imagePath, required this.description});
+  const IntroSlide(
+      {super.key,
+      required this.title,
+      required this.imagePath,
+      required this.description});
   final String imagePath;
   final String title;
   final String description;

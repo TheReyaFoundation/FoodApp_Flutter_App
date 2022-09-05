@@ -6,7 +6,8 @@ import 'dashboard_card.dart';
 import 'total_earning_card.dart';
 
 class AllOrderEarningCard extends StatelessWidget {
-  const AllOrderEarningCard({required this.orders, required this.earning});
+  const AllOrderEarningCard(
+      {super.key, required this.orders, required this.earning});
   final String orders;
   final String earning;
 
@@ -41,7 +42,7 @@ class AllOrderEarningCard extends StatelessWidget {
               const SizedBox(width: 10.0),
               Expanded(
                 child: TotalEarningCard(
-                  amount: earning ,
+                  amount: earning,
                 ),
               )
             ],

@@ -1,5 +1,6 @@
+// ignore_for_file: avoid_unnecessary_containers
+
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -20,13 +21,13 @@ import '../../../utilities/crop_image.dart';
 
 // ignore: must_be_immutable
 class ChefJoinDocumentForm extends StatefulWidget {
-  ChefJoinDocumentForm({required this.tabController});
+  ChefJoinDocumentForm({super.key, required this.tabController});
 
   final TabController tabController;
   bool? isCompleted;
 
   @override
-  _ChefJoinDocumentFormState createState() => _ChefJoinDocumentFormState();
+  State<ChefJoinDocumentForm> createState() => _ChefJoinDocumentFormState();
 }
 
 class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
@@ -42,56 +43,55 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
   Future<void> _pickProfileImage() async {
     ImagePicker picker = ImagePicker();
     // try {
-      final pickedImage = await picker.pickImage(source: ImageSource.gallery);
-      CroppedFile? croppedFile = await CropImage().crop(pickedImage,context);
-      if (croppedFile != null) {
-        setState(() => _loading = true);
-        //upload image
-        String? uploadedImageUrl = await UploadS3().uploadFile(
-            filePicked: croppedFile, productName: basename(croppedFile.path));
-        setState(() {
-          if (uploadedImageUrl != null) {
-            _profileImage = uploadedImageUrl;
-          }
-          _loading = false;
-        });
-        String? profileImageUrl =
-            await ProvideImage().getImageUrl(_profileImage);
-        setState(() {
-          if (profileImageUrl != null) {
-            _imageToDisplay = profileImageUrl;
-          }
-        });
-      }
+    final pickedImage = await picker.pickImage(source: ImageSource.gallery);
+    CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
+    if (croppedFile != null) {
+      setState(() => _loading = true);
+      //upload image
+      String? uploadedImageUrl = await UploadS3().uploadFile(
+          filePicked: croppedFile, productName: basename(croppedFile.path));
+      setState(() {
+        if (uploadedImageUrl != null) {
+          _profileImage = uploadedImageUrl;
+        }
+        _loading = false;
+      });
+      String? profileImageUrl = await ProvideImage().getImageUrl(_profileImage);
+      setState(() {
+        if (profileImageUrl != null) {
+          _imageToDisplay = profileImageUrl;
+        }
+      });
+    }
     // } catch (e) {
-    //   // print(e);
+    //   // // print(e);
     // }
   }
 
   Future<void> _pickDocumentImage() async {
     ImagePicker picker = ImagePicker();
     // try {
-      final pickedImage = await picker.pickImage(source: ImageSource.gallery);
-      CroppedFile? croppedFile = await CropImage().crop(pickedImage,context);
-      if (croppedFile != null) {
-        setState(() => _loading = true);
-        //upload document
-        String? uploadedImageUrl = await UploadS3().uploadFile(
-            filePicked: croppedFile, productName: basename(croppedFile.path));
-        setState(() {
-          if (uploadedImageUrl != null) {
-            _document = uploadedImageUrl;
-          }
-          _loading = false;
-        });
-          String? documentImageUrl =
-              await ProvideImage().getImageUrl(_document);
-        setState(() {
-          if (documentImageUrl != null ) _documentImageToDisplay = documentImageUrl;
-        });
-      }
+    final pickedImage = await picker.pickImage(source: ImageSource.gallery);
+    CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
+    if (croppedFile != null) {
+      setState(() => _loading = true);
+      //upload document
+      String? uploadedImageUrl = await UploadS3().uploadFile(
+          filePicked: croppedFile, productName: basename(croppedFile.path));
+      setState(() {
+        if (uploadedImageUrl != null) {
+          _document = uploadedImageUrl;
+        }
+        _loading = false;
+      });
+      String? documentImageUrl = await ProvideImage().getImageUrl(_document);
+      setState(() {
+        if (documentImageUrl != null)
+          _documentImageToDisplay = documentImageUrl;
+      });
+    }
     // } catch (e) {
-    //   // print(e);
+    //   // // print(e);
     // }
   }
 
@@ -106,7 +106,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
         });
       }
     } catch (e) {
-      // print(e);
+      // // print(e);
     }
   }
 
@@ -179,7 +179,8 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
           Expanded(
             child: SingleChildScrollView(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0, vertical: 20.0),
                 width: pWidth,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,8 +211,9 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                             imageUrl: _imageToDisplay,
                                             fit: BoxFit.cover,
                                             useOldImageOnUrlChange: false,
-                                            placeholder: (context, url) =>
-                                                Center(child: const CircularProgressIndicator()),
+                                            placeholder: (context, url) => Center(
+                                                child:
+                                                    const CircularProgressIndicator()),
                                             errorWidget:
                                                 (context, url, error) =>
                                                     const Icon(Icons.error),
@@ -268,7 +270,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                     _documentType = value.toString();
                                     _message = '';
                                   });
-                                  // print(_documentType);
+                                  // // print(_documentType);
                                 },
                                 items: documentsList.map((String value) {
                                   return DropdownMenuItem(
@@ -286,8 +288,9 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                           child: CachedNetworkImage(
                                             imageUrl: _documentImageToDisplay,
                                             useOldImageOnUrlChange: false,
-                                            placeholder: (context, url) =>
-                                                Center(child: const CircularProgressIndicator()),
+                                            placeholder: (context, url) => Center(
+                                                child:
+                                                    const CircularProgressIndicator()),
                                             errorWidget:
                                                 (context, url, error) =>
                                                     const Icon(Icons.error),
@@ -370,7 +373,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                   text: 'NEXT',
                 ),
                 const SizedBox(width: 5.0),
-                FlatButton(onPressed: skip, child: const Text('SKIP'))
+                TextButton(onPressed: skip, child: const Text('SKIP'))
               ],
             ),
           ),
@@ -382,6 +385,8 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
 }
 
 class PopUp extends StatelessWidget {
+  const PopUp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container();

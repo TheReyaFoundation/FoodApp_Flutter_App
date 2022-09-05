@@ -11,6 +11,7 @@ import '../../../utilities/shared_pref/shared_pref_util.dart';
 
 class ChefJoinBasicForm extends StatefulWidget {
   const ChefJoinBasicForm({
+    super.key,
     required this.tabController,
     required this.phoneNumber,
     required this.otp,
@@ -23,7 +24,7 @@ class ChefJoinBasicForm extends StatefulWidget {
   final bool? isCustomer;
 
   @override
-  _ChefJoinBasicFormState createState() => _ChefJoinBasicFormState();
+  State<ChefJoinBasicForm> createState() => _ChefJoinBasicFormState();
 }
 
 class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
@@ -42,20 +43,20 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter your name'.tr();
-        }
+            return 'Please enter your name'.tr();
+          }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Full Name".tr(), hintTextStr: "Full Name"),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _name = value;
-        });
+            _name = value;
+          });
         }
       },
     );
@@ -72,10 +73,10 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _phone = value;
-        });
+            _phone = value;
+          });
         }
       },
     );
@@ -86,21 +87,20 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if(value!=null){
-          if (value.isEmpty ||
-            !EmailValidator.validate(value)) {
-          return 'Please enter a valid email'.tr();
-        }
+        if (value != null) {
+          if (value.isEmpty || !EmailValidator.validate(value)) {
+            return 'Please enter a valid email'.tr();
+          }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Email".tr(), hintTextStr: "Email"),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _email = value;
-        });
+            _email = value;
+          });
         }
       },
     );
@@ -112,10 +112,10 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Referral Code".tr(), hintTextStr: "Referral Code"),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _referralCode = value;
-        });
+            _referralCode = value;
+          });
         }
       },
     );
@@ -169,7 +169,8 @@ class _ChefJoinBasicFormState extends State<ChefJoinBasicForm> {
         Expanded(
           child: SingleChildScrollView(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
               width: double.infinity,
               child: Form(
                 key: _basicFormKey,

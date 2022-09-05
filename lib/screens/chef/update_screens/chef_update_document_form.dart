@@ -1,12 +1,10 @@
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/big_button.dart';
 import '../../../components/show_message.dart';
@@ -22,14 +20,14 @@ import '../../../utilities/shared_pref/shared_pref_util.dart';
 // ignore: must_be_immutable
 class ChefUpdateDocumentForm extends StatefulWidget {
   ChefUpdateDocumentForm(
-      {required this.tabController, required this.userData});
+      {super.key, required this.tabController, required this.userData});
 
   final TabController tabController;
   bool? isCompleted;
   final User userData;
 
   @override
-  _ChefUpdateDocumentFormState createState() => _ChefUpdateDocumentFormState();
+  State<ChefUpdateDocumentForm> createState() => _ChefUpdateDocumentFormState();
 }
 
 class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
@@ -57,48 +55,48 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
   void _getFileUrl(filePath) async {
     ProvideImage provideImage = ProvideImage();
     String? imageUrl = await provideImage.getImageUrl(filePath);
-    // print(imageUrl);
+    // // print(imageUrl);
     setState(() {
-      if(imageUrl != null) {
+      if (imageUrl != null) {
         _profileImageView = imageUrl;
       }
     });
   }
 
   void showSnackBar({required String text, bool? isError}) {
-    Scaffold.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: isError == true ? Colors.red : Colors.green,
-      content:
-          Container(margin: const EdgeInsets.only(bottom: 20.0), child: Text(text)),
+      content: Container(
+          margin: const EdgeInsets.only(bottom: 20.0), child: Text(text)),
     ));
   }
 
   Future<void> _pickProfileImage() async {
     ImagePicker picker = ImagePicker();
     // try {
-      final pickedImage = await picker.pickImage(source: ImageSource.gallery);
-      CroppedFile? croppedFile = await CropImage().crop(pickedImage,context);
-      if (croppedFile != null) {
-        setState(() => _loading = true);
-        String? uploadedImageUrl = await UploadS3()
-            .uploadFile(filePicked: croppedFile, productName: 'document');
-        String imageKey =
-            '${PreferenceUtils.getString('userId')}/document/$uploadedImageUrl';
-        if (uploadedImageUrl != null) {
-          setState(() {
-            _profileImage = imageKey;
-            _loading = false;
-            showSnackBar(text: 'File uploaded successfully');
-          });
-          _getFileUrl(imageKey);
-        } else {
-          setState(() => _loading = false);
-          showSnackBar(
-              text: 'Something went wrong while uploading', isError: true);
-        }
+    final pickedImage = await picker.pickImage(source: ImageSource.gallery);
+    CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
+    if (croppedFile != null) {
+      setState(() => _loading = true);
+      String? uploadedImageUrl = await UploadS3()
+          .uploadFile(filePicked: croppedFile, productName: 'document');
+      String imageKey =
+          '${PreferenceUtils.getString('userId')}/document/$uploadedImageUrl';
+      if (uploadedImageUrl != null) {
+        setState(() {
+          _profileImage = imageKey;
+          _loading = false;
+          showSnackBar(text: 'File uploaded successfully');
+        });
+        _getFileUrl(imageKey);
+      } else {
+        setState(() => _loading = false);
+        showSnackBar(
+            text: 'Something went wrong while uploading', isError: true);
       }
+    }
     // } catch (e) {
-    //   // print(e);
+    //   // // print(e);
     // }
   }
 
@@ -106,7 +104,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
     ImagePicker picker = ImagePicker();
     try {
       final pickedImage = await picker.pickImage(source: ImageSource.gallery);
-      CroppedFile? croppedFile = await CropImage().crop(pickedImage,context);
+      CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
       if (croppedFile != null) {
         setState(() => _loading = true);
         //upload document
@@ -121,13 +119,13 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
 
         String? documentImageUrl = await ProvideImage().getImageUrl(imageKey);
         setState(() {
-          if(documentImageUrl!=null) {
+          if (documentImageUrl != null) {
             _documentImageToDisplay = documentImageUrl;
           }
         });
       }
     } catch (e) {
-      // print(e);
+      // // print(e);
     }
   }
 
@@ -161,8 +159,10 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       setState(() {
         _loading = false;
       });
-      Fluttertoast.showToast(msg: 'Documents updated successfully!'.tr(),
-          backgroundColor: Colors.green, toastLength: Toast.LENGTH_LONG);
+      Fluttertoast.showToast(
+          msg: 'Documents updated successfully!'.tr(),
+          backgroundColor: Colors.green,
+          toastLength: Toast.LENGTH_LONG);
       Navigator.pop(context, true);
     } else {
       setState(() {
@@ -211,8 +211,9 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                                       imageUrl: _profileImageView,
                                       fit: BoxFit.cover,
                                       useOldImageOnUrlChange: false,
-                                      placeholder: (context, url) =>
-                                          Center(child: const CircularProgressIndicator()),
+                                      placeholder: (context, url) => Center(
+                                          child:
+                                              const CircularProgressIndicator()),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                     )
@@ -260,13 +261,15 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                     Column(
                       children: [
                         DropdownButtonFormField(
-                          hint: (_documentType=="" || _documentType=='') ?  const Text('Select id Type') : Text(_documentType),
+                          hint: (_documentType == "" || _documentType == '')
+                              ? const Text('Select id Type')
+                              : Text(_documentType),
                           onChanged: (value) {
                             setState(() {
                               _documentType = value.toString();
                               _message = '';
                             });
-                            // print(_documentType);
+                            // // print(_documentType);
                           },
                           items: documentsList.map((String value) {
                             return DropdownMenuItem(
@@ -284,8 +287,9 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                                     child: CachedNetworkImage(
                                       imageUrl: _documentImageToDisplay,
                                       useOldImageOnUrlChange: false,
-                                      placeholder: (context, url) =>
-                                          Center(child: const CircularProgressIndicator()),
+                                      placeholder: (context, url) => Center(
+                                          child:
+                                              const CircularProgressIndicator()),
                                       errorWidget: (context, url, error) =>
                                           const Icon(Icons.error),
                                     ),

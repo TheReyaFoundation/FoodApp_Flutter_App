@@ -4,7 +4,10 @@ import '../utilities/constants.dart';
 
 class StepsTitle extends StatelessWidget {
   const StepsTitle(
-      {required this.stepNumber, required this.title, this.isCompleted});
+      {super.key,
+      required this.stepNumber,
+      required this.title,
+      this.isCompleted});
 
   final String stepNumber;
   final String title;

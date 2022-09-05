@@ -22,7 +22,7 @@ class Dish {
           phoneNumber: dishData["phoneNumber"] ?? '',
           servingArea: dishData["servingArea"] ?? '',
           pickupLocation:
-              PickupLocation.fromJson(dishData["pickupLocation"]??''),
+              PickupLocation.fromJson(dishData["pickupLocation"] ?? ''),
           productStatus: dishData["productStatus"] ?? '',
           supplyLocation: dishData["supplyLocation"] ?? '',
           unitType: dishData["unitType"] ?? '',
@@ -68,7 +68,7 @@ class Dish {
               DishModel.fromJson(jsonDecode(response.body)['offering']);
           return responseData;
         } catch (e) {
-          // print(e);
+          // // print(e);
         }
       } else {
         return null;
@@ -100,7 +100,7 @@ class Dish {
 
   Future<List<DishModel>?> dishList({required String userId}) async {
     String url = '$kApiBaseUrl/getUserOfferings/$userId';
-    // print("user offerings===========url $url");
+    // // print("user offerings===========url $url");
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     if (response.statusCode == 200) {
@@ -116,7 +116,7 @@ class Dish {
           }
         }
       }
-      // print('listDish: $listDish');
+      // // print('listDish: $listDish');
       return listDish;
     } else {
       return null;
@@ -134,7 +134,7 @@ class Dish {
     if (response.statusCode == 200) {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
-      for (Map<String, dynamic>  dish in responseData) {
+      for (Map<String, dynamic> dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           DishModel listItem = DishModel.fromJson(dish);
           DateTime supplyEndDateTime =
@@ -147,7 +147,7 @@ class Dish {
           }
         }
       }
-      // print('listDish: $listDish');
+      // // print('listDish: $listDish');
       return listDish;
     } else {
       return null;
@@ -244,7 +244,7 @@ class Dish {
         return false;
       }
     } catch (e) {
-      // print(e);
+      // // print(e);
       return null;
     }
   }
@@ -298,7 +298,7 @@ class Dish {
         return null;
       }
     } catch (e) {
-      // print(e);
+      // // print(e);
       return null;
     }
   }

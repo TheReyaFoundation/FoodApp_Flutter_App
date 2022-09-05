@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class CustomCard extends StatelessWidget {
-  const CustomCard({this.width, this.height, required this.child, this.color});
+  const CustomCard(
+      {super.key, this.width, this.height, required this.child, this.color});
 
   final Color? color;
   final double? height;

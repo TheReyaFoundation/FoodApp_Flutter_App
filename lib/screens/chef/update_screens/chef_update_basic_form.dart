@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../../components/large_button.dart';
 import '../../../models/user_model.dart';
@@ -12,6 +12,7 @@ import '../../../utilities/input_decoration_style.dart';
 
 class ChefUpdateBasicForm extends StatefulWidget {
   const ChefUpdateBasicForm({
+    super.key,
     required this.tabController,
     required this.userData,
   });
@@ -20,7 +21,7 @@ class ChefUpdateBasicForm extends StatefulWidget {
   final User userData;
 
   @override
-  _ChefUpdateBasicFormState createState() => _ChefUpdateBasicFormState();
+  State<ChefUpdateBasicForm> createState() => _ChefUpdateBasicFormState();
 }
 
 class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
@@ -36,20 +37,20 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
       initialValue: widget.userData.fullName,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter your name';
-        }
+            return 'Please enter your name';
+          }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Full Name", hintTextStr: "Full Name"),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _name = value;
-        });
+            _name = value;
+          });
         }
       },
     );
@@ -66,10 +67,10 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _phone = value;
-        });
+            _phone = value;
+          });
         }
       },
     );
@@ -81,20 +82,20 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
       style: theme.textTheme.bodyText1,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty || !EmailValidator.validate(value)) {
-          return 'Please enter a valid email';
-        }
+            return 'Please enter a valid email';
+          }
         }
         return null;
       },
       decoration: InputStyle.textFieldStyle(
           labelTextStr: "Email", hintTextStr: "Email"),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _email = value;
-        });
+            _email = value;
+          });
         }
       },
     );
@@ -127,13 +128,15 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
       _loading = false;
     });
     if (chefUpdate == true) {
-      Fluttertoast.showToast(msg: 'Details Updated Successfully'.tr(),
-          toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+      Fluttertoast.showToast(
+          msg: 'Details Updated Successfully'.tr(),
+          toastLength: Toast.LENGTH_LONG,
+          backgroundColor: Colors.green);
 
       Navigator.pop(context, true);
     } else {
-      Fluttertoast.showToast(msg:
-          'Something went wrong, please check the forms & try again'.tr(),
+      Fluttertoast.showToast(
+        msg: 'Something went wrong, please check the forms & try again'.tr(),
       );
     }
   }

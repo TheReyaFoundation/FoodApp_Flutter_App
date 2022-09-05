@@ -26,12 +26,12 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   String _accountNumber = '';
   String _IFSCCode = '';
   final String _message = '';
-  String noBankFound= 'No banks found';
+  String noBankFound = 'No banks found';
 
   @override
   initState() {
     super.initState();
-    print(widget.userData['bankname']);
+    // print(widget.userData['bankname']);
     if (widget.userData['bankname'] != '' &&
         widget.userData['bankname'] != null) {
       _bankName = kBankList.where((element) {
@@ -45,7 +45,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   }
 
   Widget _buildSelectBankInput(ThemeData theme) {
-    // print("mapdata ${widget.userData}");
+    // // print("mapdata ${widget.userData}");
     return ButtonTheme(
       child: DropdownButton(
         hint: const Text('Select Bank'),
@@ -60,7 +60,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         onChanged: (value) {
           setState(() {
             _bankName = value.toString();
-            // print(_bankName);
+            // // print(_bankName);
           });
         },
         items: List.generate(
@@ -83,12 +83,12 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       // obscureText: true,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter a bank account number';
-        } else if (value == widget.userData['accountNumber']) {
-          return 'Please enter a different account number';
-        }
+            return 'Please enter a bank account number';
+          } else if (value == widget.userData['accountNumber']) {
+            return 'Please enter a different account number';
+          }
         }
         return null;
       },
@@ -101,10 +101,10 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         });
       },
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _accountNumber = value;
-        });
+            _accountNumber = value;
+          });
         }
       },
     );
@@ -114,13 +114,13 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please confirm account number';
-        }
-        if (value != _accountNumber) {
-          return 'Account number does not match';
-        }
+            return 'Please confirm account number';
+          }
+          if (value != _accountNumber) {
+            return 'Account number does not match';
+          }
         }
         return null;
       },
@@ -129,10 +129,10 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
           hintTextStr: "Confirm Account Number"),
       keyboardType: TextInputType.number,
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _accountNumber = value;
-        });
+            _accountNumber = value;
+          });
         }
       },
     );
@@ -143,12 +143,12 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
       style: theme.textTheme.bodyText1,
       initialValue: widget.userData['ifsc_code'],
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter an IFSC code';
-        } else if (value.length < 5) {
-          return 'Please enter a valid IFSC code';
-        }
+            return 'Please enter an IFSC code';
+          } else if (value.length < 5) {
+            return 'Please enter a valid IFSC code';
+          }
         }
         return null;
       },
@@ -157,10 +157,10 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         hintTextStr: "IFSC Code",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _IFSCCode = value;
-        });
+            _IFSCCode = value;
+          });
         }
       },
     );
@@ -189,17 +189,21 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
                 _loading = false;
               });
               Navigator.pop(context);
-              Fluttertoast.showToast(msg: 'Bank Details Updated Successfully'.tr(),
-                  toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+              Fluttertoast.showToast(
+                  msg: 'Bank Details Updated Successfully'.tr(),
+                  toastLength: Toast.LENGTH_LONG,
+                  backgroundColor: Colors.green);
             } else {
               setState(() {
                 _loading = false;
               });
-              Fluttertoast.showToast(msg:'Something went wrong, please try again'.tr(),
+              Fluttertoast.showToast(
+                  msg: 'Something went wrong, please try again'.tr(),
                   toastLength: Toast.LENGTH_LONG);
             }
           } else {
-            Fluttertoast.showToast(msg: 'Please select a bank name',
+            Fluttertoast.showToast(
+                msg: 'Please select a bank name',
                 toastLength: Toast.LENGTH_LONG);
           }
         }
@@ -224,14 +228,16 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
             Expanded(
               child: SingleChildScrollView(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0, vertical: 20.0),
                   width: double.infinity,
                   child: Form(
                     key: _bankFormKey,
                     child: Column(
                       children: [
-                        (_bankName==null || _bankName.isEmpty) ? Container() :_buildSelectBankInput(theme),
+                        (_bankName == null || _bankName.isEmpty)
+                            ? Container()
+                            : _buildSelectBankInput(theme),
                         const SizedBox(height: 25.0),
                         _buildAccountNumber(theme),
                         const SizedBox(height: 25.0),

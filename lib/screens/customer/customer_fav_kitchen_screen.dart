@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/dish_search_header.dart';
 import '../../components/kitchen_card.dart';
@@ -16,8 +16,10 @@ import '../../utilities/shared_pref/shared_pref_util.dart';
 import 'kitchen_search.dart';
 
 class CustomerFavKitchenScreen extends StatefulWidget {
+  const CustomerFavKitchenScreen({super.key});
+
   @override
-  _CustomerFavKitchenScreenState createState() =>
+  State<CustomerFavKitchenScreen> createState() =>
       _CustomerFavKitchenScreenState();
 }
 
@@ -56,8 +58,10 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
       return true;
     } else {
       setState(() => _loading = false);
-      Fluttertoast.showToast(msg: "Something went wrong, please try again".tr(),
-          toastLength: Toast.LENGTH_LONG, gravity: ToastGravity.BOTTOM);
+      Fluttertoast.showToast(
+          msg: "Something went wrong, please try again".tr(),
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM);
       return false;
     }
   }

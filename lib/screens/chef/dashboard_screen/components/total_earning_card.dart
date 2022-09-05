@@ -6,14 +6,14 @@ import '../../../../components/color_card.dart';
 import '../../../../providers/chef_data_provider.dart';
 
 class TotalEarningCard extends StatelessWidget {
-  const TotalEarningCard({required this.amount});
+  const TotalEarningCard({super.key, required this.amount});
 
   final String amount;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final Size screenSize = MediaQuery.of(context).size;
+    // final Size screenSize = MediaQuery.of(context).size;
     final userData = Provider.of<ChefDataProvider>(context).chefData;
     return ColorCard(
       color: const Color(0xff2accac),

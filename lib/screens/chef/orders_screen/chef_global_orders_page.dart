@@ -11,7 +11,8 @@ class ChefGlobalOrdersPage extends StatelessWidget {
       RefreshController(initialRefresh: false);
   final Function onPullDown;
 
-  ChefGlobalOrdersPage({Key? key, required this.dishList, required this.onPullDown});
+  ChefGlobalOrdersPage(
+      {super.key, required this.dishList, required this.onPullDown});
 
   @override
   Widget build(BuildContext context) {

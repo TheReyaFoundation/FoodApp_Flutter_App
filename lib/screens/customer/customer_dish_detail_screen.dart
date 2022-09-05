@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../components/customer_image_slider.dart';
 import '../../components/customer_pickup_time_card.dart';
@@ -15,12 +15,12 @@ import '../../providers/cart_data.dart';
 import '../../utilities/constants.dart';
 
 class CustomerDishDetailScreen extends StatefulWidget {
-  const CustomerDishDetailScreen({required this.dish});
+  const CustomerDishDetailScreen({super.key, required this.dish});
 
   final DishModel dish;
 
   @override
-  _CustomerDishDetailScreenState createState() =>
+  State<CustomerDishDetailScreen> createState() =>
       _CustomerDishDetailScreenState();
 }
 
@@ -46,17 +46,21 @@ class _CustomerDishDetailScreenState extends State<CustomerDishDetailScreen> {
     if (count + 1 <= itemRemaining) {
       if (_canAddDish(dish)) {
         context.read<CartData>().addToCart(dish: dish);
-        Fluttertoast.showToast(msg: 'Item added to cart'.tr(),
-            toastLength: Toast.LENGTH_LONG, backgroundColor: Colors.green);
+        Fluttertoast.showToast(
+            msg: 'Item added to cart'.tr(),
+            toastLength: Toast.LENGTH_LONG,
+            backgroundColor: Colors.green);
         Navigator.pop(context);
       } else {
-        Fluttertoast.showToast(msg:
-            'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
-                .tr(),
+        Fluttertoast.showToast(
+            msg:
+                'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
+                    .tr(),
             toastLength: Toast.LENGTH_LONG);
       }
     } else {
-      Fluttertoast.showToast(msg: 'Out of stock'.tr(), toastLength: Toast.LENGTH_LONG);
+      Fluttertoast.showToast(
+          msg: 'Out of stock'.tr(), toastLength: Toast.LENGTH_LONG);
     }
   }
 

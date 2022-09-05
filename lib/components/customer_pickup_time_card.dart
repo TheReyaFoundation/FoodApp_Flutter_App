@@ -5,7 +5,7 @@ import '../models/dish_model.dart';
 import '../utilities/constants.dart';
 
 class CustomerPickupTimeCard extends StatelessWidget {
-  const CustomerPickupTimeCard({required this.dish});
+  const CustomerPickupTimeCard({super.key, required this.dish});
 
   final DishModel dish;
 
@@ -28,7 +28,8 @@ class CustomerPickupTimeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
     return Container(
-      padding: const EdgeInsets.only(top: 10.0, bottom: 5.0, right: 20.0, left: 20.0),
+      padding: const EdgeInsets.only(
+          top: 10.0, bottom: 5.0, right: 20.0, left: 20.0),
       decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: kBoxShadow,

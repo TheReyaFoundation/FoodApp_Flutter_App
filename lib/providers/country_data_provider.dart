@@ -6,7 +6,7 @@ class CountryDataProvider {
     var countryData = await LocationHelper().fetchCountryFromGeoCode();
     if (countryData != null) {
       String countryCode = countryData['short_name'];
-      // print(countryData['long_name']);
+      // // print(countryData['long_name']);
       if (countryCode == 'IN') {
         CountryDataModel countryData = CountryDataModel(
             currency: 'INR', countryCode: 'IN', countryName: 'India');

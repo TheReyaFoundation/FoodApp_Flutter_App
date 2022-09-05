@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class SmallButton extends StatelessWidget {
-  const SmallButton({required this.text, required this.onPressed});
+  const SmallButton({super.key, required this.text, required this.onPressed});
 
   final String text;
   final Function onPressed;
@@ -9,12 +9,21 @@ class SmallButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return FlatButton(
-      padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
+    return TextButton(
       onPressed: () => onPressed(),
-      color: theme.primaryColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(5.0),
+      style: ButtonStyle(
+        padding: MaterialStateProperty.all(
+          const EdgeInsets.symmetric(
+            horizontal: 30.0,
+            vertical: 10.0,
+          ),
+        ),
+        shape: MaterialStateProperty.all(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+          ),
+        ),
+        backgroundColor: MaterialStateProperty.all(theme.primaryColor),
       ),
       child: Text(
         text,

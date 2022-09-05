@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ShowMessage extends StatelessWidget {
-  const ShowMessage({required this.message, required this.isError});
+  const ShowMessage({super.key, required this.message, required this.isError});
 
   final String message;
   final bool isError;

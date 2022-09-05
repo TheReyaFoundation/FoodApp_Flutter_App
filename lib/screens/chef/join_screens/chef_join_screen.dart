@@ -9,14 +9,17 @@ import 'chef_join_tabs.dart';
 
 class ChefJoinScreen extends StatefulWidget {
   const ChefJoinScreen(
-      {required this.phoneNumber, required this.otp, this.isCustomer});
+      {super.key,
+      required this.phoneNumber,
+      required this.otp,
+      this.isCustomer});
 
   final String phoneNumber;
   final String otp;
   final bool? isCustomer;
 
   @override
-  _ChefJoinScreenState createState() => _ChefJoinScreenState();
+  State<ChefJoinScreen> createState() => _ChefJoinScreenState();
 }
 
 class _ChefJoinScreenState extends State<ChefJoinScreen>

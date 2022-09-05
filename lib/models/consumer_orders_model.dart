@@ -91,8 +91,8 @@ class Order {
 
 class Product {
   Product({
-    required  this.count,
-    required  this.price,
+    required this.count,
+    required this.price,
   });
 
   int count;

@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fl_country_code_picker/fl_country_code_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:sms_autofill/sms_autofill.dart';
-import 'package:fl_country_code_picker/fl_country_code_picker.dart';
+
 import '../classes/custom_snack_bar.dart';
 import '../components/large_button.dart';
 import '../components/login_screen_header.dart';
@@ -28,7 +29,8 @@ class _LoginScreenState extends State<LoginScreen> {
   String _message = '';
   bool _isError = false;
   String _selectedPhoneCode = '+91';
-  final countryPicker = const FlCountryCodePicker(filteredCountries: ['US', 'CA', 'IN']);
+  final countryPicker =
+      const FlCountryCodePicker(filteredCountries: ['US', 'CA', 'IN']);
 
   @override
   initState() {
@@ -85,11 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        // print(value);
-        if(value!=null){
-           setState(() {
-          phoneNumber = _selectedPhoneCode + value;
-        });
+        // // print(value);
+        if (value != null) {
+          setState(() {
+            phoneNumber = _selectedPhoneCode + value;
+          });
         }
       },
     );
@@ -192,10 +194,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     // ),
                                     GestureDetector(
                                       onTap: () async {
-                                        final code = await countryPicker
-                                            .showPicker(context: context,);
+                                        final code =
+                                            await countryPicker.showPicker(
+                                          context: context,
+                                        );
                                         if (code != null) {
-                                          print(code.toString());
+                                          // print(code.toString());
                                           setState(() {
                                             _selectedPhoneCode =
                                                 code.dialCode.toString();

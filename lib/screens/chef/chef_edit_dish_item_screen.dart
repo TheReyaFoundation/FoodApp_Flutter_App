@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -30,10 +28,10 @@ import '../../utilities/shared_pref/shared_pref_util.dart';
 import 'chef_image_library_screen.dart';
 
 class ChefEditDishItemScreen extends StatefulWidget {
-  const ChefEditDishItemScreen({required this.dishData});
+  const ChefEditDishItemScreen({super.key, required this.dishData});
   final DishModel dishData;
   @override
-  _ChefEditDishItemScreenState createState() => _ChefEditDishItemScreenState();
+  State<ChefEditDishItemScreen> createState() => _ChefEditDishItemScreenState();
 }
 
 class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
@@ -200,7 +198,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       _getImageUrl();
     }
     // } catch (e) {
-    //   // print(e);
+    //   // // print(e);
     // }
   }
 
@@ -224,7 +222,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
       _getImageUrl();
     }
     // } catch (e) {
-    //   // print(e);
+    //   // // print(e);
     // }
   }
 
@@ -743,7 +741,13 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
     user.Address? add;
     selectedAddress = _userData.addresses.singleWhere(
         (element) => element.addressId == dish.pickUpLocationId,
-        orElse: () => add??user.Address(addressId: '', address: '', pickupLocation: user.PickupLocation(long: "28.7041", lat: "77.1025")));
+        orElse: () =>
+            add ??
+            user.Address(
+                addressId: '',
+                address: '',
+                pickupLocation:
+                    user.PickupLocation(long: "28.7041", lat: "77.1025")));
 
     return DropdownButtonFormField<user.Address>(
       isExpanded: true,
@@ -1267,7 +1271,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                                 useOldImageOnUrlChange: false,
                                                 fit: BoxFit.cover,
                                                 placeholder: (context, url) =>
-                                                    Center(child: const CircularProgressIndicator()),
+                                                    Center(
+                                                        child:
+                                                            const CircularProgressIndicator()),
                                                 errorWidget:
                                                     (context, url, error) =>
                                                         const Icon(Icons.error),

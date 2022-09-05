@@ -7,13 +7,13 @@ enum Area { local, global }
 
 class ToggleOrdersPage extends StatefulWidget {
   const ToggleOrdersPage(
-      {required this.pageOne, required this.pageTwo, this.bgColor});
+      {super.key, required this.pageOne, required this.pageTwo, this.bgColor});
   final Widget pageOne;
   final Widget pageTwo;
   final Color? bgColor;
 
   @override
-  _ToggleOrdersPageState createState() => _ToggleOrdersPageState();
+  State<ToggleOrdersPage> createState() => _ToggleOrdersPageState();
 }
 
 class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
@@ -129,15 +129,13 @@ class _ToggleOrdersPageState extends State<ToggleOrdersPage> {
                 ),
               ),
               const SizedBox(height: 10.0),
-              Container(
-                child: Expanded(
-                  child: PageView(
-                    onPageChanged: (index) {
-                      _togglePageTabs(index);
-                    },
-                    controller: _areaPageController,
-                    children: [widget.pageOne, widget.pageTwo],
-                  ),
+              Expanded(
+                child: PageView(
+                  onPageChanged: (index) {
+                    _togglePageTabs(index);
+                  },
+                  controller: _areaPageController,
+                  children: [widget.pageOne, widget.pageTwo],
                 ),
               ),
             ],

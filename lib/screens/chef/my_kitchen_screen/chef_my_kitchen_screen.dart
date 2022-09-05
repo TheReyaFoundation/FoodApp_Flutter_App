@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../components/small_button.dart';
 import '../../../models/dish_model.dart';
@@ -18,8 +18,10 @@ import '../dish_detail_screen/chef_dish_detail_screen.dart';
 import 'components/menu_item_card.dart';
 
 class ChefMyKitchenScreen extends StatefulWidget {
+  const ChefMyKitchenScreen({super.key});
+
   @override
-  _ChefMyKitchenScreenState createState() => _ChefMyKitchenScreenState();
+  State<ChefMyKitchenScreen> createState() => _ChefMyKitchenScreenState();
 }
 
 class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
@@ -29,7 +31,37 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   bool _disposed = false;
   List<DishModel> _dishList = [];
   bool _loading = false;
-  User _userData = User(phoneNumber: '', userType: '', pincode: '', documentType: '', otpValue: '', ifscCode: '', bankname: '', createdAt: DateTime.now(), address: '', referralCode: '', fullName: '', email: '', country: '', accountNumber: '', profileImage: '', videos: [], requestType: '', userId: '', appId: '', userStatus: '', document: '', type: '', street: '', addresses: [], state: '', joinedConsumerIds: [], joinedProviderIds: [], currency: '', banks: [], userState: '');
+  User _userData = User(
+      phoneNumber: '',
+      userType: '',
+      pincode: '',
+      documentType: '',
+      otpValue: '',
+      ifscCode: '',
+      bankname: '',
+      createdAt: DateTime.now(),
+      address: '',
+      referralCode: '',
+      fullName: '',
+      email: '',
+      country: '',
+      accountNumber: '',
+      profileImage: '',
+      videos: [],
+      requestType: '',
+      userId: '',
+      appId: '',
+      userStatus: '',
+      document: '',
+      type: '',
+      street: '',
+      addresses: [],
+      state: '',
+      joinedConsumerIds: [],
+      joinedProviderIds: [],
+      currency: '',
+      banks: [],
+      userState: '');
 
   @override
   void initState() {
@@ -68,10 +100,10 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
           setState(() => _loading = false);
         }
       }
-    }else{
+    } else {
       if (!_disposed) {
-          setState(() => _loading = false);
-        }
+        setState(() => _loading = false);
+      }
     }
   }
 
@@ -85,7 +117,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
             content: const Text(
                 'Are you sure you want to remove dish from today\'s menu list'),
             actions: [
-              FlatButton(
+              TextButton(
                 child: const Text(
                   'Cancel',
                   style: TextStyle(color: kChefPrimaryColor),
@@ -94,7 +126,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                   Navigator.of(context).pop();
                 },
               ),
-              FlatButton(
+              TextButton(
                 child: const Text(
                   'Remove',
                   style: TextStyle(color: kChefPrimaryColor),
@@ -127,7 +159,7 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
     List<DishModel> addedDishes = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ChefAddMenuItemScreen(),
+        builder: (context) => const ChefAddMenuItemScreen(),
       ),
     );
     _fetchDishes();
@@ -258,8 +290,9 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
                                         _fetchDishes();
                                       }
                                     } else {
-                                      Fluttertoast.showToast(msg:
-                                          'Your account is pending for approval',
+                                      Fluttertoast.showToast(
+                                          msg:
+                                              'Your account is pending for approval',
                                           toastLength: Toast.LENGTH_LONG);
                                     }
                                   },

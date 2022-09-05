@@ -7,7 +7,7 @@ import '../../../models/dish_model.dart';
 import 'components/menu_item_details.dart';
 
 class ChefLocalOrdersPage extends StatelessWidget {
-  ChefLocalOrdersPage({required this.dishList, required this.onPullDown});
+  ChefLocalOrdersPage({super.key, required this.dishList, required this.onPullDown});
 
   final Function onPullDown;
   final List<DishModel> dishList;

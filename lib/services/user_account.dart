@@ -1,13 +1,14 @@
 import 'dart:convert';
 
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/country_data_model.dart';
 import '../models/user_model.dart';
+import '../utilities/constants.dart';
 import 'locationHelper.dart';
 import 'network_helper.dart';
 import 'user_data.dart';
-import '../utilities/constants.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 class UserAccount {
   Future registerChef(CountryDataModel countryData) async {
@@ -60,9 +61,9 @@ class UserAccount {
       'addresses': [formattedAddress],
       'banks': [],
     };
-    // print(jsonEncode(postBody));
+    // // print(jsonEncode(postBody));
     var response = await networkHelper.postData(url: url, postBody: postBody);
-    // print(response.statusCode);
+    // // print(response.statusCode);
     if (response.statusCode == 200) {
       return true;
     } else {
@@ -85,13 +86,13 @@ class UserAccount {
       'referredBy': userData['referredBy'],
       'banks': [],
     };
-    // print(url);
-    // print('preRegisterConsumer: ${jsonEncode(postBody)}');
+    // // print(url);
+    // // print('preRegisterConsumer: ${jsonEncode(postBody)}');
 
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
-    // print(response.statusCode);
-    // print(response.body);
+    // // print(response.statusCode);
+    // // print(response.body);
     if (response.statusCode == 200) {
       var userDetails = await UserData()
           .getCustomerData(phoneNumber: userData['phoneNumber']);
@@ -121,7 +122,7 @@ class UserAccount {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     Map basicDetails = jsonDecode(prefs.getString('userJoinBasicData') ?? '{}');
-    // print(basicDetails);
+    // // print(basicDetails);
     Map addressDetails =
         jsonDecode(prefs.getString('userJoinAddressData') ?? '{}');
     Map bankDetails = jsonDecode(prefs.getString('userJoinBankData') ?? '{}');
@@ -167,12 +168,12 @@ class UserAccount {
     var response = await networkHelper.putData(
         url: convertCustomerUrl, putBody: putBodyForConversion);
     if (response.statusCode == 200) {
-      // print('user converted');
+      // // print('user converted');
       var updateUserDataResponse = await networkHelper.putData(
           url: updateUserDataUrl, putBody: putBodyForDataUpdate);
-      // print(updateUserDataResponse.body);
+      // // print(updateUserDataResponse.body);
       if (updateUserDataResponse.statusCode == 200) {
-        // print('user Data Updated');
+        // // print('user Data Updated');
         _resetSharedPrefsForUserUpdate();
         return true;
       } else {
@@ -315,17 +316,17 @@ class UserAccount {
 
   Future<bool> addDeliveryAddress(
       {required String userId, required List<Map> addressList}) async {
-    print("addDeliveryAddress");
+    // print("addDeliveryAddress");
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
 
     Map putBody = {'deliveryAddresses': addressList};
     var response = await networkHelper.putData(url: url, putBody: putBody);
     if (response.statusCode == 200) {
-      print("return true");
+      // print("return true");
       return true;
     } else {
-      print("return false");
+      // print("return false");
       return false;
     }
   }
@@ -334,10 +335,10 @@ class UserAccount {
       {required String userId, required List<dynamic> tokenList}) async {
     String url = '$kApiBaseUrl/user/$userId';
     NetworkHelper networkHelper = NetworkHelper();
-    print("addDeviceToken $url");
+    // print("addDeviceToken $url");
     Map putBody = {'deviceTokens': tokenList};
     var response = await networkHelper.putData(url: url, putBody: putBody);
-    print("addDeviceToken $response");
+    // print("addDeviceToken $response");
     if (response.statusCode == 200) {
       return true;
     } else {

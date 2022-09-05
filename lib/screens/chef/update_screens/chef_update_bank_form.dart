@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../../components/large_button.dart';
 import '../../../components/show_message.dart';
@@ -11,13 +11,14 @@ import '../../../utilities/banks.dart';
 import '../../../utilities/input_decoration_style.dart';
 
 class ChefUpdateBankForm extends StatefulWidget {
-  const ChefUpdateBankForm({required this.tabController, required this.userData});
+  const ChefUpdateBankForm(
+      {super.key, required this.tabController, required this.userData});
 
   final TabController tabController;
   final User userData;
 
   @override
-  _ChefUpdateBankFormState createState() => _ChefUpdateBankFormState();
+  State<ChefUpdateBankForm> createState() => _ChefUpdateBankFormState();
 }
 
 class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
@@ -74,12 +75,12 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
       initialValue: widget.userData.accountNumber,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter a bank account number';
-        } else if (value == widget.userData.accountNumber) {
-          return 'Please enter a different account number';
-        }
+            return 'Please enter a bank account number';
+          } else if (value == widget.userData.accountNumber) {
+            return 'Please enter a different account number';
+          }
         }
         return null;
       },
@@ -92,10 +93,10 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
         });
       },
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _accountNumber = value;
-        });
+            _accountNumber = value;
+          });
         }
       },
     );
@@ -105,16 +106,16 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
     return TextFormField(
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (_accountNumber != '') {
-          if (value.isEmpty) {
-            return 'Please confirm account number';
+            if (value.isEmpty) {
+              return 'Please confirm account number';
+            }
+            if (value != _accountNumber) {
+              return 'Account number does not match';
+            }
+            return null;
           }
-          if (value != _accountNumber) {
-            return 'Account number does not match';
-          }
-          return null;
-        }
         }
         return null;
       },
@@ -123,10 +124,10 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
           hintTextStr: "Confirm Account Number"),
       keyboardType: TextInputType.number,
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _accountNumber = value;
-        });
+            _accountNumber = value;
+          });
         }
       },
     );
@@ -138,12 +139,12 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
       initialValue: widget.userData.ifscCode,
       style: theme.textTheme.bodyText1,
       validator: (value) {
-        if(value!=null){
+        if (value != null) {
           if (value.isEmpty) {
-          return 'Please enter an IFSC code';
-        } else if (value.length < 5) {
-          return 'Please enter a valid IFSC code';
-        }
+            return 'Please enter an IFSC code';
+          } else if (value.length < 5) {
+            return 'Please enter a valid IFSC code';
+          }
         }
         return null;
       },
@@ -152,10 +153,10 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
         hintTextStr: "IFSC Code",
       ),
       onSaved: (value) {
-        if(value!=null){
+        if (value != null) {
           setState(() {
-          _IFSCCode = value;
-        });
+            _IFSCCode = value;
+          });
         }
       },
     );
@@ -201,8 +202,10 @@ class _ChefUpdateBankFormState extends State<ChefUpdateBankForm> {
             _loading = false;
           });
           if (updateBank == true) {
-            Fluttertoast.showToast(msg: 'Bank account was updated successfully!'.tr(),
-                backgroundColor: Colors.green, toastLength: Toast.LENGTH_LONG);
+            Fluttertoast.showToast(
+                msg: 'Bank account was updated successfully!'.tr(),
+                backgroundColor: Colors.green,
+                toastLength: Toast.LENGTH_LONG);
             // ignore: use_build_context_synchronously
             Navigator.pop(context, true);
           } else {
