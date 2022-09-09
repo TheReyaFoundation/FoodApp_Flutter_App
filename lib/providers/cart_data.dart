@@ -26,7 +26,7 @@ class CartData extends ChangeNotifier {
   get deliveryAddressData => _deliveryAddressData;
 
   void setCurrency({required String currency, required bool isListen}) {
-    // print("setCurrency");
+    // // print("setCurrency");
     _currency = currency;
     if (isListen) {
       notifyListeners();
@@ -34,16 +34,16 @@ class CartData extends ChangeNotifier {
   }
 
   void setAddress(Map addressData) {
-    // print("setAddress");
-    // print("setAddress _deliveryAddressData  $_deliveryAddressData");
+    // // print("setAddress");
+    // // print("setAddress _deliveryAddressData  $_deliveryAddressData");
     _deliveryAddressData = addressData;
-    // print(deliveryAddressData);
+    // // print(deliveryAddressData);
     saveCartLocally();
     notifyListeners();
   }
 
   void removeSingleDishData(DishModel dish) {
-    // print("removeSingleDishData");
+    // // print("removeSingleDishData");
     if (savedCart.isNotEmpty) {
       int itemCount = savedCart[dish.productOfferingId]['count'];
       _cartItemCount = _cartItemCount - itemCount;
@@ -57,7 +57,7 @@ class CartData extends ChangeNotifier {
 
   //this refreshes the ui with delivery enabled or disabled
   void _refreshHomeDeliveryBool() {
-    // print("removeSingleDishData");
+    // // print("removeSingleDishData");
     bool homDelivery = false;
     if (cart.isNotEmpty) {
       for (var item in cart.values.toList()) {
@@ -71,7 +71,7 @@ class CartData extends ChangeNotifier {
   }
 
   void toggleHomeDelivery(DishModel dish, String value) async {
-    // print("toggleHomeDelivery");
+    // // print("toggleHomeDelivery");
     if (cart.containsKey(dish.productOfferingId)) {
       cart[dish.productOfferingId]['isHomeDelivery'] = value;
       //delivery charge
@@ -107,7 +107,7 @@ class CartData extends ChangeNotifier {
 
   //this adds the dish to cart
   void addToCart({required DishModel dish}) {
-    // print("addToCart");
+    // // print("addToCart");
     if (!cart.containsKey(dish.productOfferingId)) {
       cart[dish.productOfferingId] = {
         'dish': dish,
@@ -119,7 +119,7 @@ class CartData extends ChangeNotifier {
     } else {
       cart[dish.productOfferingId]['count'] += 1;
     }
-    // print(cart);
+    // // print(cart);
     calculateTotalCartValue();
     saveCartLocally();
     countCartItems();
@@ -127,7 +127,7 @@ class CartData extends ChangeNotifier {
 
   //this removes item from cart
   void removeFromCart({required DishModel dish}) {
-    // print("removeFromCart");
+    // // print("removeFromCart");
     if (cart.isNotEmpty) {
       var cartItemList = cart.values.toList();
       if (cart.containsKey(dish.productOfferingId)) {
@@ -155,7 +155,7 @@ class CartData extends ChangeNotifier {
 
   //this counts the item in cart
   void countCartItems() {
-    // print("countCartItems");
+    // // print("countCartItems");
     int count = 0;
     if (cart.keys.isNotEmpty) {
       for (Map item in cart.values) {
@@ -168,7 +168,7 @@ class CartData extends ChangeNotifier {
 
   //this resets the cart data
   void resetCart() {
-    // print("resetCart");
+    // // print("resetCart");
     totalCartValue = 0;
     totalSavedCartValue = 0;
     cart = {};
@@ -183,7 +183,7 @@ class CartData extends ChangeNotifier {
 
   //this saves the cart data to shared pref
   void saveCartLocally() async {
-    // print("saveCartLocally");
+    // // print("saveCartLocally");
     String rawCart = jsonEncode(cart);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('cart', rawCart);
@@ -205,7 +205,7 @@ class CartData extends ChangeNotifier {
 
   //this saves and returns the total value and total delivery charges
   void saveTotalValue() async {
-    // print("saveTotalValue");
+    // // print("saveTotalValue");
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setDouble('localCartValue', totalCartValue);
     prefs.setDouble('deliveryCharge', _deliveryCharge);
@@ -218,7 +218,7 @@ class CartData extends ChangeNotifier {
 
   //This fetches the cart data from shared pref and saves in the cart map
   void fetchLocalCart() async {
-    // print("fetchLocalCart");
+    // // print("fetchLocalCart");
     if (savedCart.isNotEmpty && cart.isNotEmpty) {
       return;
     }
@@ -254,14 +254,14 @@ class CartData extends ChangeNotifier {
       Map? savedDeliveryAddressData = jsonDecode(prefsDeliveryAddressData);
       _deliveryAddressData = savedDeliveryAddressData;
     } else {
-      // print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
+      // // print('Empty delivery address ${prefs.getString('deliveryAddressData')}');
     }
     notifyListeners();
   }
 
   //this calculates the total cart value with delivery charges if applicable
   void calculateTotalCartValue() {
-    // print("calculateTotalCartValue");
+    // // print("calculateTotalCartValue");
     totalCartValue = 0.0;
     if (cart.isNotEmpty) {
       var cartItemList = cart.values.toList();

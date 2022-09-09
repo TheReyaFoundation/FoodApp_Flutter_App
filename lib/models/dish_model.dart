@@ -89,7 +89,7 @@ class DishModel {
         priceWithCommission: json["priceWithCommission"] ?? '',
         dishSupplyStartDateTime: json["dishSupplyStartDateTime"] ?? '',
         productOfferingId: json["productOfferingId"] ?? '',
-        servingCount: json["servingCount"] ?? '',
+        servingCount: int.parse(json["servingCount"].toString()) ?? 0,
         productName: json["productName"] ?? '',
         createdAt: DateTime.parse(json["createdAt"]),
         pickUpLocationId: json["pickUpLocationId"] ?? '',

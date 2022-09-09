@@ -23,7 +23,7 @@ class GstAndCommissionProvider extends ChangeNotifier {
 
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
-    // // print(response.body);
+    // // // print(response.body);
     var responseData = jsonDecode(response.body);
     _gst = double.parse(responseData['GSTPercentage'].toString());
     _commission = double.parse(responseData['CommissionPercentage'].toString());

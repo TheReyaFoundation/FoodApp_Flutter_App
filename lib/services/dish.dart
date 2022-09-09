@@ -108,7 +108,8 @@ class Dish {
       List<DishModel> listDish = [];
       for (Map<String, dynamic> dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
-          if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
+          if (!_isSold(int.parse(dish['servingCount'].toString()),
+              dish['totalQuantitySold'])) {
             if (!_isClosed(dish['orderCloseDateTime'])) {
               DishModel listItem = DishModel.fromJson(dish);
               listDish.add(listItem);
@@ -126,6 +127,8 @@ class Dish {
   Future<List<DishModel>?> dishListForChefOrders(
       {required String userId}) async {
     String url = '$kApiBaseUrl/getUserOfferings/$userId';
+    // print(url);
+    // print("oooooooooooooooooooooooo");
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     DateTime timeNow = DateTime.now();
@@ -137,8 +140,11 @@ class Dish {
       for (Map<String, dynamic> dish in responseData) {
         if (dish['productStatus'] != 'disabled') {
           DishModel listItem = DishModel.fromJson(dish);
+          // print(listItem.dishSupplyCloseDateTime);
+          // print("IIIIIIIIIIIIIIIIIIIIIIIIII");
           DateTime supplyEndDateTime =
-              format.parse(listItem.dishSupplyCloseDateTime);
+              format.parse(listItem.dishSupplyCloseDateTime.trim());
+
           DateTime yesterday = timeNow.subtract(
             const Duration(days: 1),
           );
@@ -173,7 +179,8 @@ class Dish {
       var responseData = jsonDecode(response.body);
       List<DishModel> listDish = [];
       for (Map dish in responseData) {
-        if (!_isSold(dish['servingCount'], dish['totalQuantitySold'])) {
+        if (!_isSold(int.parse(dish['servingCount'].toString()),
+            dish['totalQuantitySold'])) {
           if (!_isClosed(dish['orderCloseDateTime'])) {
             if (dish['productStatus'] != 'disabled' &&
                 dish['publishStatus'] != 'Un-Published') {

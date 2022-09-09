@@ -87,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       keyboardType: TextInputType.phone,
       onSaved: (value) {
-        // // print(value);
+        // // // print(value);
         if (value != null) {
           setState(() {
             phoneNumber = _selectedPhoneCode + value;
@@ -199,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           context: context,
                                         );
                                         if (code != null) {
-                                          // print(code.toString());
+                                          // // print(code.toString());
                                           setState(() {
                                             _selectedPhoneCode =
                                                 code.dialCode.toString();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:path/path.dart';
 
 class SmallButton extends StatelessWidget {
   const SmallButton({super.key, required this.text, required this.onPressed});
@@ -26,6 +27,7 @@ class SmallButton extends StatelessWidget {
         backgroundColor: MaterialStateProperty.all(theme.primaryColor),
       ),
       child: Text(
+        style: const TextStyle(color: Colors.white),
         text,
       ),
     );

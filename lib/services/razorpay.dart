@@ -45,8 +45,8 @@ class Razorpay {
     }
 
     var response = await _channel.invokeMethod('open', options);
-    // // print(
-    //     "// print the response of payment success-full-----------\n ${response}");
+    // // // print(
+    //     "// // print the response of payment success-full-----------\n ${response}");
     _handleResult(response);
   }
 

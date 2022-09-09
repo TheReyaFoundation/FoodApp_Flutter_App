@@ -10,7 +10,7 @@ class LocationHelper {
   final String _googleApikey = 'AIzaSyDFVy7OfCfLMP5MseLJr4mBYIzaYYpVwv4';
 
   Future<Map> getLatLong({required String address}) async {
-    // // print(address);
+    // // // print(address);
     Map emptyLatLong = {
       'Lat': '',
       'Long': '',
@@ -40,7 +40,7 @@ class LocationHelper {
       {required gps.LocationData locationData}) async {
     if (locationData != null) {
       String latLong = '${locationData.latitude},${locationData.longitude}';
-      // // print(latLong);
+      // // // print(latLong);
 
       String url =
           'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
@@ -153,7 +153,7 @@ class LocationHelper {
     permissionGranted = await location.hasPermission();
     if (permissionGranted == gps.PermissionStatus.denied ||
         permissionGranted == gps.PermissionStatus.deniedForever) {
-      // // print("_permisiion granted value $_permissionGranted");
+      // // // print("_permisiion granted value $_permissionGranted");
       permissionGranted = await location.requestPermission();
       if (permissionGranted != gps.PermissionStatus.granted) {
         return null;
@@ -162,16 +162,16 @@ class LocationHelper {
 
     // var status = await Permission.location.status;
     // if(status.isDenied){
-    //   // print("============================================================isDenied");
+    //   // // print("============================================================isDenied");
     //   await Permission.location.request();
     // }else if(status.isPermanentlyDenied){
-    //   // print("=========================================================isPermanentlyDenied");
+    //   // // print("=========================================================isPermanentlyDenied");
     //   // showLocationPermissionDeniedDialog();
     // }else if(status.isUndetermined){
-    //   // print("===================================================================isUndetermined");
+    //   // // print("===================================================================isUndetermined");
     //   await Permission.location.request();
     // }else if(status.isRestricted){
-    //   // print("===============================================================================isRestricted");
+    //   // // print("===============================================================================isRestricted");
     //   await Permission.location.request();
     // }else{
     //   return null;
@@ -179,9 +179,9 @@ class LocationHelper {
 
     gps.LocationData locationData;
     locationData = await location.getLocation();
-    // print("locatiionData" +
-        // locationData.latitude.toString() +
-        // locationData.longitude.toString());
+    // // print("locatiionData" +
+    // locationData.latitude.toString() +
+    // locationData.longitude.toString());
     if (locationData != null) {
       return locationData;
     } else {
@@ -190,7 +190,7 @@ class LocationHelper {
   }
 
   Future<Map?> getSearchedLocation(String address) async {
-    // // print('searching: $address');
+    // // // print('searching: $address');
     String url =
         'https://maps.googleapis.com/maps/api/geocode/json?address=$address&key=$_googleApikey';
     NetworkHelper networkHelper = NetworkHelper();

@@ -55,7 +55,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
   void _getFileUrl(filePath) async {
     ProvideImage provideImage = ProvideImage();
     String? imageUrl = await provideImage.getImageUrl(filePath);
-    // // print(imageUrl);
+    // // // print(imageUrl);
     setState(() {
       if (imageUrl != null) {
         _profileImageView = imageUrl;
@@ -96,7 +96,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
       }
     }
     // } catch (e) {
-    //   // // print(e);
+    //   // // // print(e);
     // }
   }
 
@@ -125,7 +125,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
         });
       }
     } catch (e) {
-      // // print(e);
+      // // // print(e);
     }
   }
 
@@ -269,7 +269,7 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
                               _documentType = value.toString();
                               _message = '';
                             });
-                            // // print(_documentType);
+                            // // // print(_documentType);
                           },
                           items: documentsList.map((String value) {
                             return DropdownMenuItem(

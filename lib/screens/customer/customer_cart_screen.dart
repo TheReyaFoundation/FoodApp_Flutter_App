@@ -121,7 +121,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     try {
       _razorpay.open(options);
     } catch (e) {
-      // // print(e);
+      // // // print(e);
     }
   }
 
@@ -378,15 +378,15 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
         newAddress.address != '') {
       if (customerData['deliveryAddresses'] != null &&
           customerData['deliveryAddresses'] != []) {
-        // print(
-            // "inside  if customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'] != []");
+        // // print(
+        // "inside  if customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'] != []");
         List<Map> oldDeliveryAddressList = [];
         for (Map address in customerData['deliveryAddresses']) {
           address['isDefault'] = 'false';
           oldDeliveryAddressList.add(address);
         }
 
-        // print("oldDeliveryAddressList $oldDeliveryAddressList");
+        // // print("oldDeliveryAddressList $oldDeliveryAddressList");
 
         Map newPickedAddress = {
           'address': newAddress.address,
@@ -397,12 +397,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
           },
           'createdOn': DateTime.now().toIso8601String()
         };
-        // print("newPickedAddress $newPickedAddress");
+        // // print("newPickedAddress $newPickedAddress");
         addressList.add(newPickedAddress);
         addressList = addressList + oldDeliveryAddressList;
-        // print("addressList $addressList");
+        // // print("addressList $addressList");
       } else {
-        // print("inside else");
+        // // print("inside else");
         addressList = [
           {
             'address': newAddress.address,
@@ -414,30 +414,30 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
             'createdOn': DateTime.now().toIso8601String()
           }
         ];
-        // print("else inside addressList $addressList");
+        // // print("else inside addressList $addressList");
       }
       setState(() {
         _loading = true;
       });
       if (customerId != null) {
-        // print("inside addressList customerId != null");
+        // // print("inside addressList customerId != null");
         bool addAddress = await UserAccount()
             .addDeliveryAddress(addressList: addressList, userId: customerId);
-        // print("inside addressList customerId != null // print addAddress bool $addAddress");
+        // // print("inside addressList customerId != null // // print addAddress bool $addAddress");
         setState(() {
           _loading = false;
         });
         if (addAddress) {
-          // print("inside if addAddress == true");
+          // // print("inside if addAddress == true");
           context.read<CustomerDataProvider>().getUserData();
-          // print("after context.read<CustomerDataProvider>().getUserData();");
+          // // print("after context.read<CustomerDataProvider>().getUserData();");
           context.read<CartData>().setAddress(addressList[0]);
-          // print("context.read<CartData>().setAddress(addressList[0]);");
+          // // print("context.read<CartData>().setAddress(addressList[0]);");
           _isHomeDeliveryAvailable(
             context.read<CartData>(),
             customerData,
           );
-          // print("_isHomeDeliveryAvailable(context.read<CartData>(),customerData,);");
+          // // print("_isHomeDeliveryAvailable(context.read<CartData>(),customerData,);");
         }
       }
     }
@@ -445,21 +445,22 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //this will select the default delivery address
   void _selectDefaultDeliveryAddress(Map customerData) {
-    // print("selectDefaultDeliveryAddress(customerData)");
+    // // print("selectDefaultDeliveryAddress(customerData)");
     CartData cartData = context.read<CartData>();
-    // print("cartData.deliveryAddressData ${cartData.deliveryAddressData}");
-    // print(
-        // "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
-    // print(
-        // "customerData['deliveryAddresses'].length ${customerData['deliveryAddresses'].length}");
-    if ((cartData.deliveryAddressData == null || cartData.deliveryAddressData.isEmpty) &&
+    // // print("cartData.deliveryAddressData ${cartData.deliveryAddressData}");
+    // // print(
+    // "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
+    // // print(
+    // "customerData['deliveryAddresses'].length ${customerData['deliveryAddresses'].length}");
+    if ((cartData.deliveryAddressData == null ||
+            cartData.deliveryAddressData.isEmpty) &&
         customerData['deliveryAddresses'] != null &&
         customerData['deliveryAddresses'].length > 0) {
-      // print(
-          // "customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'].length > 0");
+      // // print(
+      // "customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'].length > 0");
       for (Map address in customerData['deliveryAddresses']) {
         if (address['isDefault'] == 'true') {
-          // print("address['isDefault'] == 'true'");
+          // // print("address['isDefault'] == 'true'");
           cartData.setAddress(address);
         }
       }
@@ -517,11 +518,11 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
   //check if home delivery available
   void _isHomeDeliveryAvailable(CartData cartData, Map customerData) {
-    // print("_isHomeDeliveryAvailable");
+    // // print("_isHomeDeliveryAvailable");
     //when called loop through cart and add dish ids to the not deliverable list
-    // print(
-        // "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
-    // print("cartData.deliveryAddressData ${cartData.deliveryAddressData}");
+    // // print(
+    // "customerData['deliveryAddresses'] ${customerData['deliveryAddresses']}");
+    // // print("cartData.deliveryAddressData ${cartData.deliveryAddressData}");
     setState(() {
       deliveryNotAvailableForDishes = <String>[];
     });
@@ -531,7 +532,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     if (userAddressData == null) {
       return;
     }
-    // print("userAddressData $userAddressData");
+    // // print("userAddressData $userAddressData");
     double userLat = userAddressData['geoCode']['lat'];
     double userLong = userAddressData['geoCode']['long'];
 
@@ -1047,7 +1048,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                 .deliveryAddressData);
                                                       }
                                                     } catch (e) {
-                                                      // print(e);
+                                                      // // print(e);
                                                     }
                                                   } else if (notAvailableToAddress) {
                                                     _showWarningAlert(

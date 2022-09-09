@@ -55,7 +55,7 @@
 //         onChanged: (value) {
 //           setState(() {
 //             _bankName = value;
-//             // print(_bankName);
+//             // // print(_bankName);
 //           });
 //         },
 //         items: List.generate(
@@ -195,12 +195,12 @@
 //                   };
 //                   prefs.setString(
 //                       'userJoinBankData', jsonEncode(userJoinBankData));
-//                   // print(widget.isCustomer);
+//                   // // print(widget.isCustomer);
 //                   if (widget.isCustomer == true) {
-//                     // print('converting customer');
+//                     // // print('converting customer');
 //                     _convertToChef();
 //                   } else {
-//                     // print('new chef');
+//                     // // print('new chef');
 //                     _registerChef();
 //                   }
 //                 }
@@ -226,12 +226,12 @@
 //           //   'ifsc_code': _IFSCCode,
 //           // };
 //           // prefs.setString('userJoinBankData', jsonEncode(userJoinBankData));
-//           // // print(widget.isCustomer);
+//           // // // print(widget.isCustomer);
 //           // if (widget.isCustomer == true) {
-//           //   // print('converting customer');
+//           //   // // print('converting customer');
 //           //   _convertToChef();
 //           // } else {
-//           //   // print('new chef');
+//           //   // // print('new chef');
 //           //   _registerChef();
 //           // }
 //         }
@@ -270,7 +270,7 @@
 //       setState(() {
 //         _message = 'Something went wrong, please check the forms & try again';
 //       });
-//       // print('Something went wrong, please try again');
+//       // // print('Something went wrong, please try again');
 //     }
 //   }
 //
@@ -305,7 +305,7 @@
 //       setState(() {
 //         _message = 'Something went wrong, please check the forms & try again';
 //       });
-//       // print('Something went wrong, please try again');
+//       // // print('Something went wrong, please try again');
 //     }
 //   }
 //
@@ -320,12 +320,12 @@
 //       'ifsc_code': _IFSCCode,
 //     };
 //     prefs.setString('userJoinBankData', jsonEncode(userJoinBankData));
-//     // print(widget.isCustomer);
+//     // // print(widget.isCustomer);
 //     if (widget.isCustomer == true) {
-//       // print('converting customer');
+//       // // print('converting customer');
 //       _convertToChef();
 //     } else {
-//       // print('new chef');
+//       // // print('new chef');
 //       _registerChef();
 //     }
 //   }

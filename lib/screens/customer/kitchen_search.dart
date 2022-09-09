@@ -46,7 +46,7 @@ class KitchenSearch extends SearchDelegate {
             element['fullName'].toLowerCase().contains(query.toLowerCase()))
         .toList();
 
-    // // print(chefsList);
+    // // // print(chefsList);
 
     return ListView.builder(
       itemCount: chefsList.length,

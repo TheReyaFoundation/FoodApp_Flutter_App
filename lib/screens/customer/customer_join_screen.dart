@@ -160,14 +160,14 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
             'otpValue': widget.otp,
             'type': _type,
           };
-          // // print(userJoinData);
+          // // // print(userJoinData);
           CountryDataModel? countryData =
               await CountryDataProvider().getCountryData();
-          // // print(countryData);
+          // // // print(countryData);
           if (countryData != null) {
             bool register =
                 await UserAccount().registerCustomer(userJoinData, countryData);
-            // // print(register);
+            // // // print(register);
             if (register == true) {
               setState(() => _loading = false);
               Navigator.push(

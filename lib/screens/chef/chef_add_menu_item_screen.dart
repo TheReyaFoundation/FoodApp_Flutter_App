@@ -196,9 +196,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     // try {
     final pickedImage = await picker.pickImage(source: ImageSource.gallery);
     CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
-    // print("croppedFile $croppedFile");
+    // // print("croppedFile $croppedFile");
     if (croppedFile != null) {
-      // print("croppedFile $croppedFile");
+      // // print("croppedFile $croppedFile");
       Navigator.pop(context);
       setState(() => _loading = true);
       String? uploadedImage = await UploadS3().uploadFile(
@@ -214,7 +214,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       _getImageUrl();
     }
     // } catch (e) {
-    //   // // print(e);
+    //   // // // print(e);
     // }
   }
 
@@ -224,9 +224,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
     // try {
     final pickedImage = await picker.pickImage(source: ImageSource.camera);
     CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
-    // print("croppedFile $croppedFile");
+    // // print("croppedFile $croppedFile");
     if (croppedFile != null) {
-      // print("croppedFile $croppedFile");
+      // // print("croppedFile $croppedFile");
       Navigator.pop(context);
       setState(() => _loading = true);
       String? uploadedImage = await UploadS3().uploadFile(
@@ -242,7 +242,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       _getImageUrl();
     }
     // } catch (e) {
-    //   // // print(e);
+    //   // // // print(e);
     // }
   }
 
@@ -474,7 +474,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       onChanged: (value) {
-        // print("_localServeCount $_localServeCount");
+        // // print("_localServeCount $_localServeCount");
         setState(() {
           _isLocalSelected = true;
           _localServeCount = int.tryParse(value) ?? 0;
@@ -482,7 +482,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
       },
       onSaved: (value) {
         setState(() {
-          // print("_localServeCount $_localServeCount");
+          // // print("_localServeCount $_localServeCount");
           if (value != null) {
             _localServeCount = int.tryParse(value) ?? 0;
           }
@@ -1109,7 +1109,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   });
                 } else {
                   setState(() => _loading = false);
-                  // // print('Something went wrong');
+                  // // // print('Something went wrong');
                 }
               }
               if (_isGlobalSelected) {
@@ -1124,10 +1124,10 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                   });
                 } else {
                   setState(() => _loading = false);
-                  // // print('Something went wrong');
+                  // // // print('Something went wrong');
                 }
               }
-              // // print(addedDishes);
+              // // // print(addedDishes);
               Navigator.pop(context, addedDishes);
             }
           }

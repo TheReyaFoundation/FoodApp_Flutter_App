@@ -111,7 +111,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
     String userId = widget.chefId;
     setState(() => _loading = true);
     List<DishModel>? dishes = await Dish().dishList(userId: userId);
-    // // print(dishes.length);
+    // // // print(dishes.length);
     if (dishes != null) {
       if (dishes.isNotEmpty) {
         setState(() {
@@ -318,7 +318,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                                             if (_filteredDishList[index]
                                                     .servingArea ==
                                                 'local') {
-                                              // // print("dish publish status${_filteredDishList[index].publishStatus}\n");
+                                              // // // print("dish publish status${_filteredDishList[index].publishStatus}\n");
                                               return Column(
                                                 key: isRefresh
                                                     ? UniqueKey()

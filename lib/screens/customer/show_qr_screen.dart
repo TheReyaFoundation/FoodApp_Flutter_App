@@ -48,7 +48,7 @@ class ShowQRScreen extends StatelessWidget {
   }
 
   String _getStatus(String status) {
-    // // print(status);
+    // // // print(status);
     if (status == 'captured') {
       return 'Order Placed';
     } else if (status == 'COD') {
@@ -126,13 +126,13 @@ class ShowQRScreen extends StatelessWidget {
                       future: Order().getOrderDetailForConsumer(orderId),
                       builder: (context, snapshot) {
                         if (snapshot.connectionState == ConnectionState.done) {
-                          // // print(snapshot.data);
+                          // // // print(snapshot.data);
                           Map data = (snapshot.data as Map)['products'];
                           List orders = data.values.toList();
                           List orderIds = orders[0].keys.toList();
                           return Column(
                             children: List.generate(orderIds.length, (index) {
-                              // // print(index);
+                              // // // print(index);
                               return FutureBuilder(
                                 future: Dish().getDish(orderIds[index]),
                                 builder: (context, snapshot) {

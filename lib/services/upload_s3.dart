@@ -42,7 +42,7 @@ class UploadS3 {
   Future<String?> uploadFile(
       {required filePicked, required String productName}) async {
     var fileName = basename(filePicked.path);
-    // // print("filjsnsjh nameeee ------- $fileName");
+    // // // print("filjsnsjh nameeee ------- $fileName");
     Uint8List byteData = await filePicked.readAsBytes();
     // String url = kApiBaseUrl + '/s3/getImagePresignedUrl/';
     String url =
@@ -60,23 +60,23 @@ class UploadS3 {
         url: url, postBody: postBodyToGetPresignedUrl);
     if (response != null) {
       String presignedUploadUrl = jsonDecode(response.body)['url'];
-      // // print("presignedUploadUrl-------------------$presignedUploadUrl");
+      // // // print("presignedUploadUrl-------------------$presignedUploadUrl");
       // try uploading
-      // // print("bytteeeData --------$byteData");
+      // // // print("bytteeeData --------$byteData");
       http.Response uploadFile =
           await http.put(Uri.parse(presignedUploadUrl), body: byteData);
-      // // print("UploadFile.statuscode--------${uploadFile.statusCode}");
-      // // print("UploadFile.statuscode--------${uploadFile.reasonPhrase}");
+      // // // print("UploadFile.statuscode--------${uploadFile.statusCode}");
+      // // // print("UploadFile.statuscode--------${uploadFile.reasonPhrase}");
       if (uploadFile.statusCode == 200) {
-        // // print("UploadFile.statuscode inside 200--------${uploadFile.statusCode}");
-        // // print("fileeeenaaammemmeee---------$fileName");
+        // // // print("UploadFile.statuscode inside 200--------${uploadFile.statusCode}");
+        // // // print("fileeeenaaammemmeee---------$fileName");
         return fileName;
       } else {
-        // // print(null);
+        // // // print(null);
         return null;
       }
     } else {
-      // // print("2nd null");
+      // // // print("2nd null");
       return null;
     }
   }

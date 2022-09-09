@@ -27,12 +27,12 @@ class ChefLocalDashboardPage extends StatelessWidget {
         context.watch<ChefDataProvider>().chefData;
     late User userData;
     userData = User.fromJson(userDataMap);
-    // // print("userdata===============${userData.fullName}");
-    // // print("userdata===============${userData.address}");
-    // // print("userdata===============${userData.street}");
-    // // print("userdata===============${userData.pincode}");
-    // // print("userdata===============${userData.state}");
-    // // print("userdata===============${userData.country}");
+    // // // print("userdata===============${userData.fullName}");
+    // // // print("userdata===============${userData.address}");
+    // // // print("userdata===============${userData.street}");
+    // // // print("userdata===============${userData.pincode}");
+    // // // print("userdata===============${userData.state}");
+    // // // print("userdata===============${userData.country}");
     return SingleChildScrollView(
       child: FutureBuilder(
         future: Dashboard().getTodayDashboardData(),

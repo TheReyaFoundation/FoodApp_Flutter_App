@@ -11,16 +11,16 @@ class NetworkHelper {
     http.Response response = await http
         .get(Uri.parse(url), headers: kApiHeaders)
         .timeout(const Duration(seconds: 30));
-    // print("response body of getData customer" + response.body);
-    // print(response.statusCode);
+    // // print("response body of getData customer" + response.body);
+    // // print(response.statusCode);
     return response;
     // } on TimeoutException {
     //   return null;
     // } on SocketException {
-    //   // print('Socket Error:');
+    //   // // print('Socket Error:');
     //   return null;
     // } on Error {
-    //   // print('General Error:');
+    //   // // print('General Error:');
     //   return null;
     // }
   }
@@ -34,10 +34,10 @@ class NetworkHelper {
     // } on TimeoutException {
     //   return null;
     // } on SocketException {
-    //   // // print('Socket Error: $e');
+    //   // // // print('Socket Error: $e');
     //   return null;
     // } on Error {
-    //   // // print('General Error: $e');
+    //   // // // print('General Error: $e');
     //   return null;
     // }
   }
@@ -56,10 +56,10 @@ class NetworkHelper {
     // } on TimeoutException {
     //   return null;
     // } on SocketException {
-    //   // // print('Socket Error: $e');
+    //   // // // print('Socket Error: $e');
     //   return null;
     // } on Error {
-    //   // // print('General Error: $e');
+    //   // // // print('General Error: $e');
     //   return null;
     // }
   }
@@ -73,10 +73,10 @@ class NetworkHelper {
     // } on TimeoutException {
     //   return null;
     // } on SocketException {
-    //   // // print('Socket Error: $e');
+    //   // // // print('Socket Error: $e');
     //   return null;
     // } on Error {
-    //   // // print('General Error: $e');
+    //   // // // print('General Error: $e');
     //   return null;
     // }
   }

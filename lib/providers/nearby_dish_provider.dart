@@ -16,13 +16,13 @@ class NearbyDishProvider extends ChangeNotifier {
   late List<DishModel> nearbyDishes;
 
   Future<List<DishModel>?> loadNearbyDishes() async {
-    // // print('fecthing nearby dishes');
+    // // // print('fecthing nearby dishes');
     //get customer id
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? customerId = prefs.getString('customerId');
     //get user consumer latLong if no latlong provided
     userLatLong = (await _getUserCurrentLatLong())!;
-    // // print(userLatLong);
+    // // // print(userLatLong);
     String url =
         'https://yhoq67i030.execute-api.ap-south-1.amazonaws.com/dev/checkIfWithInRange';
     Map postBody = {

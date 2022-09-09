@@ -112,7 +112,7 @@ class GlobalDishProvider extends ChangeNotifier {
         });
       } else {
         _userLatLong = (await _getCurrentLatLong())!;
-        // print(_userLatLong);
+        // // print(_userLatLong);
         _address = (await _getCustomerAddress(_userLatLong))!;
         if (_userLatLong != null || _address != null) {
           userLocation = {
@@ -124,7 +124,7 @@ class GlobalDishProvider extends ChangeNotifier {
         }
       }
     }
-    // // print("radius is $_radius");
+    // // // print("radius is $_radius");
     List<DishModel>? dishes = await Dish().nearByDishList(
         customerId: customerId ?? '',
         radius: _radius,
@@ -136,7 +136,7 @@ class GlobalDishProvider extends ChangeNotifier {
             .where((DishModel element) => element.servingArea == 'global')
             .toList();
         // globalDishes.forEach((element) {
-        //   // print(element.productName);
+        //   // // print(element.productName);
         // });
         _dishList = globalDishes;
         _filteredDish = globalDishes;
@@ -166,7 +166,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
     late Map userLocation;
     if (lat != null && long != null) {
-      // // print('latlong provided: $lat, $long');
+      // // // print('latlong provided: $lat, $long');
       Map selectedLocation =
           jsonDecode(prefs.getString('searchedLocation') ?? '{}');
       _address = selectedLocation['Address'];
@@ -229,8 +229,8 @@ class GlobalDishProvider extends ChangeNotifier {
       'Long': long,
     };
     prefs.setString('searchedLocation', jsonEncode(addressWithLatLong));
-    // print("addressWithLatLong");
-    // print(addressWithLatLong);
+    // // print("addressWithLatLong");
+    // // print(addressWithLatLong);
   }
 
   void filterDishes({isVegOnly, isDeliveryOnly}) {
@@ -297,7 +297,7 @@ class GlobalDishProvider extends ChangeNotifier {
 
   Future<LocationData?> _getCurrentLatLong() async {
     LocationData? latLong = await LocationHelper().getUserLatLong();
-    // print("latlong" + latLong.toString());
+    // // print("latlong" + latLong.toString());
     if (latLong != null) {
       return latLong;
     } else {

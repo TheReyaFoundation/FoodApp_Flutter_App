@@ -31,7 +31,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   @override
   initState() {
     super.initState();
-    // print(widget.userData['bankname']);
+    // // print(widget.userData['bankname']);
     if (widget.userData['bankname'] != '' &&
         widget.userData['bankname'] != null) {
       _bankName = kBankList.where((element) {
@@ -45,7 +45,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
   }
 
   Widget _buildSelectBankInput(ThemeData theme) {
-    // // print("mapdata ${widget.userData}");
+    // // // print("mapdata ${widget.userData}");
     return ButtonTheme(
       child: DropdownButton(
         hint: const Text('Select Bank'),
@@ -60,7 +60,7 @@ class _UpdateBankDetailsScreenState extends State<UpdateBankDetailsScreen> {
         onChanged: (value) {
           setState(() {
             _bankName = value.toString();
-            // // print(_bankName);
+            // // // print(_bankName);
           });
         },
         items: List.generate(

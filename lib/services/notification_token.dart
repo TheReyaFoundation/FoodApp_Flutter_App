@@ -7,10 +7,10 @@ import 'user_account.dart';
 
 class NotificationToken {
   void initialize(Map customerData) async {
-    // print("_________>"); // print("customerData inside NotificationToken $customerData");
+    // // print("_________>"); // // print("customerData inside NotificationToken $customerData");
     final FirebaseMessaging fcm = FirebaseMessaging.instance;
     String deviceToken = await fcm.getToken() ?? "";
-    // print(deviceToken);
+    // // print(deviceToken);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool tokenStored = await _storeDeviceToken(customerData, deviceToken);
     prefs.setString('deviceToken', deviceToken);
@@ -18,13 +18,13 @@ class NotificationToken {
     FirebaseMessaging.instance
         .getInitialMessage()
         .then((RemoteMessage? message) {
-      // print('getInitialMessage data: ${message?.data}');
+      // // print('getInitialMessage data: ${message?.data}');
       // TODO optional
     });
     // onMessage: When the app is open and it receives a push notification
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      // print("onMessage: ${message.notification?.title}");
-      // print("onMessage: ${message.notification?.body}");
+      // // print("onMessage: ${message.notification?.title}");
+      // // print("onMessage: ${message.notification?.body}");
 
       Map<String, dynamic> _customMessage = {
         "notification": {
@@ -36,37 +36,37 @@ class NotificationToken {
     });
     // replacement for onResume: When the app is in the background and opened directly from the push notification.
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      // print('onMessageOpenedApp data: ${message.data}');
+      // // print('onMessageOpenedApp data: ${message.data}');
       // TODO optional
     });
     // FirebaseMessaging.onBackgroundMessage(_messageHandler);
     // _fcm.configure(
     //   onMessage: (Map<String, dynamic> message) async {
-    //     // // print("onMessage: $message");
+    //     // // // print("onMessage: $message");
     //     await showNotification(message);
     //   },
     //   onLaunch: (Map<String, dynamic> message) async {
-    //     // // print("onLaunch: $message");
+    //     // // // print("onLaunch: $message");
     //     // TODO optional
     //   },
     //   onResume: (Map<String, dynamic> message) async {
-    //     // // print("onResume: $message");
+    //     // // // print("onResume: $message");
     //     // TODO optional
     //   },
     // );
   }
 
   Future<void> _messageHandler(RemoteMessage event) async {
-    // print('_messageHandler ${event.notification?.title}');
+    // // print('_messageHandler ${event.notification?.title}');
   }
 
   Future<bool> _storeDeviceToken(Map userData, String newToken) async {
-    // print("_storeDeviceToken user data $userData");
-    // print("_storeDeviceToken token $newToken");
+    // // print("_storeDeviceToken user data $userData");
+    // // print("_storeDeviceToken token $newToken");
     List<dynamic> tokens = [];
     if (userData['deviceTokens'] == null) {
       tokens.add(newToken);
-      // print("userData['userId'] ${userData['userId']}");
+      // // print("userData['userId'] ${userData['userId']}");
       bool addTokens = await UserAccount()
           .addDeviceToken(userId: userData['userId'], tokenList: tokens);
       return addTokens;

@@ -50,7 +50,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   //   WidgetsBinding.instance.addObserver(this);
   //   WidgetsBinding.instance.addTimingsCallback((timings) async {
   //     await Permission.location.status.asStream().listen((event) {
-  //       // print("event=================$event");
+  //       // // print("event=================$event");
   //     });
   //   });
   //   Permission _permission = Permission.location;
@@ -74,7 +74,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   // Future<void> _checkPermission(Permission permission) async {
   //   try{
   //     final status = await permission.status;
-  //     // print("permission status $status");
+  //     // // print("permission status $status");
   //     if(status == PermissionStatus.granted){
   //       _locationDenied = false;
   //       setState(() {});
@@ -83,7 +83,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   //       setState(() {});
   //     }
   // if (status == PermissionStatus.granted) {
-  //   // print('Permission granted');
+  //   // // print('Permission granted');
   //   setState(() {
   //     _locationDenied = false;
   //     context.read<GlobalDishProvider>().refresh();
@@ -91,16 +91,16 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   //     _isDeliveryOnly = false;
   //   });
   // } else if (status == PermissionStatus.denied) {
-  //   // print('Permission denied. Show a dialog and again ask for the permission');
+  //   // // print('Permission denied. Show a dialog and again ask for the permission');
   //   await Permission.location.request();
   // } else if (status == PermissionStatus.permanentlyDenied) {
-  //   // print('Take the user to the settings page.');
+  //   // // print('Take the user to the settings page.');
   //   setState(() {
   //     _locationDenied = true;
   //   });
   // }
   //   }catch(e){
-  //     // print("exception occurred in location home");
+  //     // // print("exception occurred in location home");
   //   }
   // }
 
@@ -117,7 +117,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
   }
 
   void changeLocation() async {
-    // print("change location");
+    // // print("change location");
     var isLocationSelected =
         await showSearch(context: context, delegate: LocationSearch());
     if (isLocationSelected != null) {
@@ -148,7 +148,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     final theme = Theme.of(context);
     final Size screenSize = MediaQuery.of(context).size;
     var customerData = context.watch<CustomerDataProvider>().customerData;
-    // print(
+    // // print(
     // "customerData inside main() before  calling initialize $customerData");
     if (customerData != null && customerData.isNotEmpty && !isFCMCalled) {
       isFCMCalled = true;
@@ -157,7 +157,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     GlobalDishProvider globalDishProvider = context.watch<GlobalDishProvider>();
     // if(globalDishProvider.dishList.isEmpty && !_callLocationFunction){
     //   Permission _permission = Permission.location;
-    //   // print("calling check permission");
+    //   // // print("calling check permission");
     //   _checkPermission(_permission);
     // }
     return Scaffold(
@@ -351,7 +351,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                                       onChangeEnd: (value) {
                                         globalDishProvider
                                             .fetchDishesByRadius();
-                                        // // print(
+                                        // // // print(
                                         //     'here $_isDeliveryOnly  $_isOnlyVeg');
                                         _isOnlyVeg = false;
                                         _isDeliveryOnly = false;
