@@ -740,7 +740,7 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
 
                                                     
                                                         customerData['deliveryAddresses'] !=
-                                                                    null &&
+                                                                    null && 
                                                                 customerData[
                                                                         'deliveryAddresses'] !=
                                                                     []
