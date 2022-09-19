@@ -127,8 +127,8 @@ class Dish {
   Future<List<DishModel>?> dishListForChefOrders(
       {required String userId}) async {
     String url = '$kApiBaseUrl/getUserOfferings/$userId';
-    // print(url);
-    // print("oooooooooooooooooooooooo");
+    print(url);
+    print("oooooooooooooooooooooooo");
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response = await networkHelper.getData(url);
     DateTime timeNow = DateTime.now();
@@ -166,12 +166,15 @@ class Dish {
     required String customerId,
   }) async {
     String url = '$kApiBaseUrl/checkIfWithInRange';
+
     Map postBody = {
       "userLatLng": userLocation,
       "km": radius,
       "userId": customerId
     };
-
+    print("777777777");
+    print(url);
+    print(postBody);
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);

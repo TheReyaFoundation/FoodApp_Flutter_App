@@ -56,12 +56,18 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     setState(() {
       _loading = true;
     });
+    print("enter this funnction");
     var addressData = await LocationHelper().fetchAddressFromGeoCodeForJoin();
-    // // // print("addressData $addressData");
+    print("addressData $addressData");
     if (addressData != null) {
-      for (var item in addressData[0]['address_components']) {
+      print("+++++++++++++++++++++++++addressData $addressData");
+      for (var item in addressData[4]['address_components']) {
+        print("-----------");
+        print(item['types'][0]);
         if (item['types'][0] == 'route') {
           setState(() {
+            print("----------");
+            print(item['long_name']);
             _streetInput.text = item['long_name'];
           });
         }
@@ -123,13 +129,22 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         }
         return null;
       },
-      decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Address".tr(),
-          hintTextStr: "House No, Apartment Name",
-          suffixIcon: Icons.gps_fixed,
-          onIconTap: () {
+      decoration: InputDecoration(
+        label: Text("Address"),
+        hintText: "House No, Apartment Name",
+        suffixIcon: IconButton(
+          onPressed: () {
             _fetchAddressData();
-          }),
+          },
+          icon: Icon(Icons.gps_fixed),
+        ),
+
+        // Icons.gps_fixed,
+        // onIconTap: () {
+        //   print("on tap work");
+        //   _fetchAddressData();
+        // }
+      ),
       onChanged: (value) {
         setState(() {
           _address = value;

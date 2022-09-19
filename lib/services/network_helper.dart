@@ -11,8 +11,9 @@ class NetworkHelper {
     http.Response response = await http
         .get(Uri.parse(url), headers: kApiHeaders)
         .timeout(const Duration(seconds: 30));
-    // // print("response body of getData customer" + response.body);
-    // // print(response.statusCode);
+    print("response body of getData customer" + response.body);
+    print(response.statusCode);
+
     return response;
     // } on TimeoutException {
     //   return null;

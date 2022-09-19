@@ -62,6 +62,7 @@ class UserData {
     Map putBody = {'reqType': 'getMembers', "userId": userId};
     http.Response response =
         await networkHelper.putData(url: url, putBody: putBody);
+
     if (response.statusCode == 200) {
       var joinedMembersJson = jsonDecode(response.body);
       return joinedMembersJson;

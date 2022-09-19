@@ -258,6 +258,7 @@ class LocationHelper {
 
       String url =
           'https://maps.googleapis.com/maps/api/geocode/json?latlng=$latLong&key=$_googleApikey';
+      print(url);
       NetworkHelper networkHelper = NetworkHelper();
       http.Response response = await networkHelper.getData(url);
       if (response.statusCode == 200) {

@@ -12,7 +12,9 @@ import '../../utilities/constants.dart';
 import '../../utilities/shared_pref/shared_pref_util.dart';
 
 class CustomerDeliveryAddresses extends StatefulWidget {
-  const CustomerDeliveryAddresses({super.key});
+  CustomerDeliveryAddresses({super.key, required this.isFromCart});
+
+  bool isFromCart;
 
   @override
   State<CustomerDeliveryAddresses> createState() =>
@@ -80,7 +82,10 @@ class _CustomerDeliveryAddressesState extends State<CustomerDeliveryAddresses> {
                   msg: 'Address was added successfully',
                   toastLength: Toast.LENGTH_LONG,
                   backgroundColor: Colors.green);
-              customerProvider.getUserData();
+              // customerProvider.getUserData();
+              if (widget.isFromCart) {
+                Navigator.pop(context, true);
+              }
             }
           }
         } else {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -22,6 +23,7 @@ import '../../services/user_account.dart';
 import '../../utilities/address_pick_map.dart';
 import '../../utilities/constants.dart';
 import '../../utilities/shared_pref/shared_pref_util.dart';
+import 'customer_deliver_addresses.dart';
 import 'customer_orders_screen.dart';
 
 class CustomerCartScreen extends StatefulWidget {
@@ -443,6 +445,40 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     }
   }
 
+  //add delivery address
+  void _addDeliveryAddressNew(Map<String, dynamic> customerData) async {
+    setState(() {
+      _loading = true;
+    });
+    if (customerData['deliveryAddresses'] != null &&
+        customerData['deliveryAddresses'] != []) {
+      print(
+          "inside  if customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'] != []");
+      List<Map> oldDeliveryAddressList = [];
+      for (Map address in customerData['deliveryAddresses']) {
+        address['isDefault'] = 'false';
+        oldDeliveryAddressList.add(address);
+      }
+      print("oldDeliveryAddressList $oldDeliveryAddressList");
+      // // print("inside if addAddress == true");
+      context.read<CustomerDataProvider>().getUserData();
+      // // print("after context.read<CustomerDataProvider>().getUserData();");
+      context.read<CartData>().setAddress(oldDeliveryAddressList[0]);
+      print(oldDeliveryAddressList[0]);
+      context.read<CartData>().setAddress(customerData['deliveryAddresses'][0]);
+      print("context.read<CartData>().setAddress(addressList[0]);");
+      _isHomeDeliveryAvailable(
+        context.read<CartData>(),
+        customerData,
+      );
+      _selectDefaultDeliveryAddress(customerData);
+      // // print("_isHomeDeliveryAvailable(context.read<CartData>(),customerData,);");
+    }
+    setState(() {
+      _loading = false;
+    });
+  }
+
   //this will select the default delivery address
   void _selectDefaultDeliveryAddress(Map customerData) {
     // // print("selectDefaultDeliveryAddress(customerData)");
@@ -669,19 +705,40 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                         'Change')
                                                                     .tr(),
                                                               ),
-                                                            // TextButton(
-                                                            //   onPressed:
-                                                            //       () async {
-                                                            //     _addDeliveryAddress(
-                                                            //         context,
-                                                            //         customerData);
-                                                            //   },
-                                                            //   child: const Text(
-                                                            //           'Add New')
-                                                            //       .tr(),
-                                                            // ),
+                                                            TextButton(
+                                                              onPressed:
+                                                                  () async {
+                                                                final popped =
+                                                                    await Navigator
+                                                                        .push(
+                                                                  context,
+                                                                  CupertinoPageRoute(
+                                                                      builder:
+                                                                          (context) =>
+                                                                              CustomerDeliveryAddresses(
+                                                                                isFromCart: true,
+                                                                              )),
+                                                                );
+                                                                print(
+                                                                    "popped ${popped.toString()}");
+                                                                if (popped ==
+                                                                    true) {
+                                                                  print(
+                                                                      "inside popped");
+                                                                  _addDeliveryAddressNew(context
+                                                                      .read<
+                                                                          CustomerDataProvider>()
+                                                                      .customerData);
+                                                                }
+                                                              },
+                                                              child: const Text(
+                                                                      'Add New')
+                                                                  .tr(),
+                                                            ),
                                                           ],
                                                         ),
+
+                                                    
                                                         customerData['deliveryAddresses'] !=
                                                                     null &&
                                                                 customerData[

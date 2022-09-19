@@ -45,6 +45,8 @@ class ProvideImage {
       NetworkHelper networkHelper = NetworkHelper();
       http.Response response = await networkHelper.postDataForImageUpload(
           url: url, postBody: postBodyToGetFileUrl);
+      print('111111111111');
+      print(postBodyToGetFileUrl);
       if (response != null) {
         String fileUrl = jsonDecode(response.body)['url'];
         return fileUrl;

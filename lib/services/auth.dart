@@ -30,6 +30,9 @@ class Auth {
 
     Map postBody = {'phoneNumber': phoneNumber, 'otpValue': otp};
 
+    print(url);
+    print(postBody);
+
     NetworkHelper networkHelper = NetworkHelper();
 
     var response = await networkHelper.postData(url: url, postBody: postBody);

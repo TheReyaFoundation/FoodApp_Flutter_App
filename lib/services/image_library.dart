@@ -17,6 +17,9 @@ class ImageLibrary {
     };
     http.Response response =
         await networkHelper.postData(url: url, postBody: postBody);
+    print("-----00000000000-----");
+    print(url);
+    print(postBody);
     if (response.statusCode == 200) {
       ImageLibraryModel data =
           ImageLibraryModel.fromJson(jsonDecode(response.body));
