@@ -332,7 +332,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 context,
                                 CupertinoPageRoute(
                                     builder: (context) =>
-                                        CustomerDeliveryAddresses()),
+                                        CustomerDeliveryAddresses(isFromCart: false,)),
                               );
                             },
                             text: 'Delivery Addresses'.tr(),

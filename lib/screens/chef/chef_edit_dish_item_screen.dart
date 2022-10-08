@@ -561,10 +561,59 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         }
         return null;
       },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Order Close Date & Time'.tr(),
-          labelTextStr: 'Order Close Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
+      decoration: InputDecoration(
+          hintText: 'Order Close Date & Time'.tr(),
+          labelText: 'Order Close Date & Time'.tr(),
+          suffixIcon: IconButton(
+            icon: Icon(
+              Icons.watch_later,
+              color: Colors.red,
+            ),
+            onPressed: () {
+              setState(() {
+                _supplyStartDateTimeInput.clear();
+                _supplyCloseDateTimeInput.clear();
+              });
+              DateTime today = DateTime.now();
+              DatePicker.showDatePicker(context,
+                  showTitleActions: true,
+                  minTime: DateTime(today.year, today.month, today.day),
+                  maxTime: DateTime(today.year, today.month, today.day + 5),
+                  onChanged: (date) {}, onConfirm: (date) {
+                String pickedDate = DateFormat("d MMMM y").format(date);
+                setState(() {
+                  _orderCloseDate = DateTime(date.year, date.month, date.day,
+                      date.hour, date.minute, 0);
+                });
+
+                DatePicker.showTime12hPicker(context, onConfirm: (time) {
+                  String pickedTime = DateFormat("h:mma").format(time);
+                  setState(() {
+                    DateTime selectedTime = DateTime(
+                        _orderCloseDate.year,
+                        _orderCloseDate.month,
+                        _orderCloseDate.day,
+                        time.hour,
+                        time.minute,
+                        0);
+                    DateTime now = DateTime.now();
+                    DateTime currentTime = DateTime(
+                        now.year, now.month, now.day, now.hour, now.minute, 0);
+                    if (selectedTime.compareTo(currentTime) >= 0) {
+                      _orderCloseDateTimeInput.text =
+                          '$pickedTime, $pickedDate';
+                      selectedOrderCloseTime =
+                          format.parse('$pickedTime, $pickedDate');
+                    } else {
+                      Fluttertoast.showToast(
+                          msg: 'Please select valid time',
+                          toastLength: Toast.LENGTH_LONG);
+                    }
+                  });
+                });
+              }, currentTime: DateTime.now(), locale: LocaleType.en);
+            },
+          )),
       onTap: () {
         setState(() {
           _supplyStartDateTimeInput.clear();
@@ -632,10 +681,52 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         }
         return null;
       },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Date & Time'.tr(),
-          labelTextStr: 'Dish Supply Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
+      decoration: InputDecoration(
+          hintText: 'Dish Supply Date & Time'.tr(),
+          labelText: 'Dish Supply Date & Time'.tr(),
+          suffixIcon: IconButton(
+            icon: Icon(
+              Icons.watch_later,
+              color: Colors.red,
+            ),
+            onPressed: () {
+              setState(() {
+                _supplyCloseDateTimeInput.clear();
+              });
+              DateTime today = DateTime.now();
+              DatePicker.showDatePicker(context,
+                  showTitleActions: true,
+                  minTime: _orderCloseDate,
+                  maxTime: DateTime(today.year, today.month, today.day + 5),
+                  onChanged: (date) {}, onConfirm: (date) {
+                String pickedDate = DateFormat("d MMMM y").format(date);
+                setState(() {
+                  _pickedSupplyStartDate = date;
+                });
+
+                DatePicker.showTime12hPicker(context,
+                    currentTime: selectedOrderCloseTime
+                        .add(const Duration(minutes: 45)), onConfirm: (time) {
+                  String pickedTime = DateFormat("h:mma").format(time);
+                  setState(() {
+                    selectedSupplyStartTime =
+                        format.parse('$pickedTime, $pickedDate');
+                    if (selectedSupplyStartTime
+                            .difference(selectedOrderCloseTime) >=
+                        const Duration(minutes: 45)) {
+                      _supplyStartDateTimeInput.text =
+                          '$pickedTime, $pickedDate';
+                    } else {
+                      Fluttertoast.showToast(
+                          msg:
+                              'Minimum time gap is 45 mins, Please choose again',
+                          toastLength: Toast.LENGTH_LONG);
+                    }
+                  });
+                });
+              }, currentTime: DateTime.now(), locale: LocaleType.en);
+            },
+          )),
       onTap: () {
         setState(() {
           _supplyCloseDateTimeInput.clear();
@@ -694,10 +785,47 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
         }
         return null;
       },
-      decoration: InputStyle.textFieldStyle(
-          hintTextStr: 'Dish Supply Close Date & Time'.tr(),
-          labelTextStr: 'Dish Supply Close Date & Time'.tr(),
-          suffixIcon: Icons.watch_later),
+      decoration: InputDecoration(
+          hintText: 'Dish Supply Close Date & Time'.tr(),
+          labelText: 'Dish Supply Close Date & Time'.tr(),
+          suffixIcon: IconButton(
+            icon: Icon(
+              Icons.watch_later,
+              color: Colors.red,
+            ),
+            onPressed: () {
+              DatePicker.showDatePicker(context,
+                  showTitleActions: true,
+                  minTime: _pickedSupplyStartDate,
+                  maxTime: DateTime(
+                      _pickedSupplyStartDate.year,
+                      _pickedSupplyStartDate.month,
+                      _pickedSupplyStartDate.day + 5),
+                  onChanged: (date) {}, onConfirm: (date) {
+                String pickedDate = DateFormat("d MMMM y").format(date);
+
+                DatePicker.showTime12hPicker(context,
+                    currentTime: selectedSupplyStartTime
+                        .add(const Duration(minutes: 45)), onConfirm: (time) {
+                  String pickedTime = DateFormat("h:mma").format(time);
+                  setState(() {
+                    if (format
+                            .parse('$pickedTime, $pickedDate')
+                            .difference(selectedSupplyStartTime) >=
+                        const Duration(minutes: 45)) {
+                      _supplyCloseDateTimeInput.text =
+                          '$pickedTime, $pickedDate';
+                    } else {
+                      Fluttertoast.showToast(
+                          msg:
+                              'Minimum time gap is 45 mins, Please choose again',
+                          toastLength: Toast.LENGTH_LONG);
+                    }
+                  });
+                });
+              }, currentTime: DateTime.now(), locale: LocaleType.en);
+            },
+          )),
       onTap: () {
         DatePicker.showDatePicker(context,
             showTitleActions: true,

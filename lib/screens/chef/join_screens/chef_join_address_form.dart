@@ -123,13 +123,16 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         }
         return null;
       },
-      decoration: InputStyle.textFieldStyle(
-          labelTextStr: "Address".tr(),
-          hintTextStr: "House No, Apartment Name",
-          suffixIcon: Icons.gps_fixed,
-          onIconTap: () {
+      decoration: InputDecoration(
+        label: Text("Address").tr(),
+        hintText: "House No, Apartment Name".tr(),
+        suffixIcon: IconButton(
+          icon: Icon(Icons.gps_fixed, color: Colors.red,),
+          onPressed: (){
             _fetchAddressData();
-          }),
+          },
+        )
+      ),
       onChanged: (value) {
         setState(() {
           _address = value;
