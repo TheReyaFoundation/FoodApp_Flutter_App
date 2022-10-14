@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 // Production base url
 // const kApiBaseUrl = 'https://k2il42a482.execute-api.us-east-1.amazonaws.com/prod';
-const kApiBaseUrl = 'https://api.fac1world.com';
+const kApiBaseUrl = 'https://dev.fac1world.com';
 const kApiHeaders = {
   'X-api-key': 'FUNPXVdIK11wZ1APJpPsD9nk9eTNY9XhwBpY9289',
 };

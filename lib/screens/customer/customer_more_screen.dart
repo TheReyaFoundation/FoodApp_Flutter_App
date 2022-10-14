@@ -197,6 +197,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 ),
                           const SizedBox(height: 5.0),
                           InkWell(
+                            // splashColor: Colors.black,
                             onTap: () async {
                               user = User.fromJson(userData);
                               bool updateUser = await Navigator.push(
@@ -223,13 +224,10 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                       .copyWith(color: Colors.white),
                                 ),
                                 const SizedBox(width: 5.0),
-                                const Padding(
-                                  padding: EdgeInsets.only(bottom: 5.0),
-                                  child: Icon(
-                                    Icons.arrow_forward_ios,
-                                    size: 12.0,
-                                    color: Colors.white,
-                                  ),
+                                const Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 12.0,
+                                  color: Colors.white,
                                 )
                               ],
                             ),
