@@ -14,9 +14,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               Blue// printIdentifier = "97C146ED1CF9000F007C117D"
+               BlueprintIdentifier = "97C146ED1CF9000F007C117D"
                BuildableName = "Runner.app"
-               Blue// printName = "Runner"
+               BlueprintName = "Runner"
                ReferencedContainer = "container:Runner.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -27,15 +27,6 @@
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
-      <MacroExpansion>
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            Blue// printIdentifier = "97C146ED1CF9000F007C117D"
-            BuildableName = "Runner.app"
-            Blue// printName = "Runner"
-            ReferencedContainer = "container:Runner.xcodeproj">
-         </BuildableReference>
-      </MacroExpansion>
       <Testables>
       </Testables>
    </TestAction>
@@ -53,15 +44,15 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            Blue// printIdentifier = "97C146ED1CF9000F007C117D"
+            BlueprintIdentifier = "97C146ED1CF9000F007C117D"
             BuildableName = "Runner.app"
-            Blue// printName = "Runner"
+            BlueprintName = "Runner"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction
-      buildConfiguration = "Profile"
+      buildConfiguration = "Release"
       shouldUseLaunchSchemeArgsEnv = "YES"
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
@@ -70,9 +61,9 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            Blue// printIdentifier = "97C146ED1CF9000F007C117D"
+            BlueprintIdentifier = "97C146ED1CF9000F007C117D"
             BuildableName = "Runner.app"
-            Blue// printName = "Runner"
+            BlueprintName = "Runner"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
