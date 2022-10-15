@@ -51,7 +51,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need access to your location to track orders and delivery.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Permission required to access microphone.</string>
+	<string>Permission required to access microphone for voice search.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Permission required to select image from gallery</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
