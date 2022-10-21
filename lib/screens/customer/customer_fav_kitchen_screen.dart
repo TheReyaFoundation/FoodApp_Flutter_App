@@ -193,7 +193,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                             ),
                           ),
                   )
-                : Center(child: const CircularProgressIndicator()),
+                : const Center(child: CircularProgressIndicator()),
           ],
         ),
       ),

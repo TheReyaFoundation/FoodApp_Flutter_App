@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:path/path.dart';
-
 class SmallButton extends StatelessWidget {
   const SmallButton({super.key, required this.text, required this.onPressed});
 

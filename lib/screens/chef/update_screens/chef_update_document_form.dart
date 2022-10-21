@@ -186,143 +186,139 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               //select profile photo
-              Container(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      height: 90.0,
-                      width: 90.0,
-                      decoration: BoxDecoration(
-                          color: kUploadBackgroundColor,
-                          borderRadius: BorderRadius.circular(100)),
-                      child: Stack(
-                        children: [
-                          Container(
-                            height: 90.0,
-                            width: 90.0,
-                            decoration: BoxDecoration(
-                                color: kUploadBackgroundColor,
-                                borderRadius: BorderRadius.circular(100)),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(100),
-                              child: _profileImageView != ''
-                                  ? CachedNetworkImage(
-                                      imageUrl: _profileImageView,
-                                      fit: BoxFit.cover,
-                                      useOldImageOnUrlChange: false,
-                                      placeholder: (context, url) => Center(
-                                          child:
-                                              const CircularProgressIndicator()),
-                                      errorWidget: (context, url, error) =>
-                                          const Icon(Icons.error),
-                                    )
-                                  : Container(),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    height: 90.0,
+                    width: 90.0,
+                    decoration: BoxDecoration(
+                        color: kUploadBackgroundColor,
+                        borderRadius: BorderRadius.circular(100)),
+                    child: Stack(
+                      children: [
+                        Container(
+                          height: 90.0,
+                          width: 90.0,
+                          decoration: BoxDecoration(
+                              color: kUploadBackgroundColor,
+                              borderRadius: BorderRadius.circular(100)),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: _profileImageView != ''
+                                ? CachedNetworkImage(
+                                    imageUrl: _profileImageView,
+                                    fit: BoxFit.cover,
+                                    useOldImageOnUrlChange: false,
+                                    placeholder: (context, url) => const Center(
+                                        child:
+                                            CircularProgressIndicator()),
+                                    errorWidget: (context, url, error) =>
+                                        const Icon(Icons.error),
+                                  )
+                                : Container(),
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.center,
+                          child: IconButton(
+                            onPressed: _pickProfileImage,
+                            icon: const Icon(
+                              Icons.add,
+                              color: kChefPrimaryColor,
                             ),
                           ),
-                          Align(
-                            alignment: Alignment.center,
-                            child: IconButton(
-                              onPressed: _pickProfileImage,
-                              icon: const Icon(
-                                Icons.add,
-                                color: kChefPrimaryColor,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 15.0),
-                    Text(
-                      'CHANGE PROFILE PHOTO',
-                      style: theme.textTheme.bodyText1,
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 15.0),
+                  Text(
+                    'CHANGE PROFILE PHOTO',
+                    style: theme.textTheme.bodyText1,
+                  ),
+                ],
               ),
               const SizedBox(height: 20.0),
               const Divider(height: 5.0),
               const SizedBox(height: 15.0),
-              Container(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'ADD DOCUMENT',
-                      style: theme.textTheme.bodyText1,
-                    ).tr(),
-                    Text(
-                      'Make sure your id proof should not be blurred',
-                      style: theme.textTheme.headline3!
-                          .copyWith(color: kLightColor),
-                    ).tr(),
-                    const SizedBox(height: 10.0),
-                    Column(
-                      children: [
-                        DropdownButtonFormField(
-                          hint: (_documentType == "" || _documentType == '')
-                              ? const Text('Select id Type')
-                              : Text(_documentType),
-                          onChanged: (value) {
-                            setState(() {
-                              _documentType = value.toString();
-                              _message = '';
-                            });
-                            // // // print(_documentType);
-                          },
-                          items: documentsList.map((String value) {
-                            return DropdownMenuItem(
-                              value: value,
-                              child: Text(value),
-                            );
-                          }).toList(),
-                        ),
-                        const SizedBox(height: 10.0),
-                        InkWell(
-                            onTap: () {},
-                            child: _documentImageToDisplay != ''
-                                ? SizedBox(
-                                    width: double.infinity,
-                                    child: CachedNetworkImage(
-                                      imageUrl: _documentImageToDisplay,
-                                      useOldImageOnUrlChange: false,
-                                      placeholder: (context, url) => Center(
-                                          child:
-                                              const CircularProgressIndicator()),
-                                      errorWidget: (context, url, error) =>
-                                          const Icon(Icons.error),
-                                    ),
-                                  )
-                                : Container()),
-                        _documentImageToDisplay != ''
-                            ? Container(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10.0),
-                                child: InkWell(
-                                  onTap: () {
-                                    setState(() {
-                                      _documentImageToDisplay = '';
-                                    });
-                                  },
-                                  child: Text(
-                                    'CLEAR',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: theme.primaryColor),
-                                  ).tr(),
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                        const SizedBox(height: 10.0),
-                      ],
-                    ),
-                    InkWell(
-                      onTap: _pickDocumentImage,
-                      child: const UploadBox(height: 60.0),
-                    ),
-                  ],
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'ADD DOCUMENT',
+                    style: theme.textTheme.bodyText1,
+                  ).tr(),
+                  Text(
+                    'Make sure your id proof should not be blurred',
+                    style: theme.textTheme.headline3!
+                        .copyWith(color: kLightColor),
+                  ).tr(),
+                  const SizedBox(height: 10.0),
+                  Column(
+                    children: [
+                      DropdownButtonFormField(
+                        hint: (_documentType == "" || _documentType == '')
+                            ? const Text('Select id Type')
+                            : Text(_documentType),
+                        onChanged: (value) {
+                          setState(() {
+                            _documentType = value.toString();
+                            _message = '';
+                          });
+                          // // // print(_documentType);
+                        },
+                        items: documentsList.map((String value) {
+                          return DropdownMenuItem(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 10.0),
+                      InkWell(
+                          onTap: () {},
+                          child: _documentImageToDisplay != ''
+                              ? SizedBox(
+                                  width: double.infinity,
+                                  child: CachedNetworkImage(
+                                    imageUrl: _documentImageToDisplay,
+                                    useOldImageOnUrlChange: false,
+                                    placeholder: (context, url) => const Center(
+                                        child:
+                                            CircularProgressIndicator()),
+                                    errorWidget: (context, url, error) =>
+                                        const Icon(Icons.error),
+                                  ),
+                                )
+                              : Container()),
+                      _documentImageToDisplay != ''
+                          ? Container(
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 10.0),
+                              child: InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    _documentImageToDisplay = '';
+                                  });
+                                },
+                                child: Text(
+                                  'CLEAR',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: theme.primaryColor),
+                                ).tr(),
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                      const SizedBox(height: 10.0),
+                    ],
+                  ),
+                  InkWell(
+                    onTap: _pickDocumentImage,
+                    child: const UploadBox(height: 60.0),
+                  ),
+                ],
               ),
               const SizedBox(height: 20.0),
               const Divider(height: 5.0),

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 
@@ -75,6 +76,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
         _loading = false;
       });
     } else if (response['message'] == 'User does not exists') {
+      // Logger().e("user user does not exists");
       //if user does not exists
       setState(() {
         _loading = false;
@@ -102,6 +104,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
                     )));
       }
     } else if (response['user'] != '') {
+      // Logger().e("user already exists");
       //if user is registered
       setState(() {
         _loading = false;
@@ -111,6 +114,7 @@ class _OTPScreenState extends State<OTPScreen> with CodeAutoFill {
       if (widget.role.toLowerCase() == 'chef') {
         //if user type is only consumer then migrate the user to provider_consumer
         if (response['User']['userType'] == 'consumer') {
+          // Logger().e("response['User']['userType'] ${response['User']['userType']}");
           Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(

@@ -290,7 +290,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                     List<String> selectedLibraryImages = await Navigator.push(
                         context,
                         CupertinoPageRoute(
-                          builder: (context) => ChefImageLibraryScreen(),
+                          builder: (context) => const ChefImageLibraryScreen(),
                         ));
                     setState(() {
                       _imagesList += selectedLibraryImages;
@@ -565,7 +565,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           hintText: 'Order Close Date & Time'.tr(),
           labelText: 'Order Close Date & Time'.tr(),
           suffixIcon: IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.watch_later,
               color: Colors.red,
             ),
@@ -685,7 +685,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           hintText: 'Dish Supply Date & Time'.tr(),
           labelText: 'Dish Supply Date & Time'.tr(),
           suffixIcon: IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.watch_later,
               color: Colors.red,
             ),
@@ -789,7 +789,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
           hintText: 'Dish Supply Close Date & Time'.tr(),
           labelText: 'Dish Supply Close Date & Time'.tr(),
           suffixIcon: IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.watch_later,
               color: Colors.red,
             ),
@@ -1399,9 +1399,9 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                                                 useOldImageOnUrlChange: false,
                                                 fit: BoxFit.cover,
                                                 placeholder: (context, url) =>
-                                                    Center(
+                                                    const Center(
                                                         child:
-                                                            const CircularProgressIndicator()),
+                                                            CircularProgressIndicator()),
                                                 errorWidget:
                                                     (context, url, error) =>
                                                         const Icon(Icons.error),
@@ -1430,7 +1430,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
                       onTap: () {
                         _showUploadImageOptions(theme);
                       },
-                      child: UploadBox(
+                      child: const UploadBox(
                         height: 80.0,
                       ),
                     ),

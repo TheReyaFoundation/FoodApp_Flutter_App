@@ -1545,9 +1545,9 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                                                     fit: BoxFit.cover,
                                                     placeholder: (context,
                                                             url) =>
-                                                        Center(
+                                                        const Center(
                                                             child:
-                                                                const CircularProgressIndicator()),
+                                                                CircularProgressIndicator()),
                                                     errorWidget: (context, url,
                                                             error) =>
                                                         const Icon(Icons.error),
@@ -1583,7 +1583,7 @@ class _ChefAddMenuItemScreenState extends State<ChefAddMenuItemScreen> {
                               _showUploadImageOptions(theme);
                             }
                           },
-                          child: UploadBox(
+                          child: const UploadBox(
                             height: 80.0,
                           ),
                         ),

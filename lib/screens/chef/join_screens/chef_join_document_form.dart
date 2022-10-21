@@ -211,9 +211,9 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                             imageUrl: _imageToDisplay,
                                             fit: BoxFit.cover,
                                             useOldImageOnUrlChange: false,
-                                            placeholder: (context, url) => Center(
+                                            placeholder: (context, url) => const Center(
                                                 child:
-                                                    const CircularProgressIndicator()),
+                                                    CircularProgressIndicator()),
                                             errorWidget:
                                                 (context, url, error) =>
                                                     const Icon(Icons.error),
@@ -288,9 +288,9 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
                                           child: CachedNetworkImage(
                                             imageUrl: _documentImageToDisplay,
                                             useOldImageOnUrlChange: false,
-                                            placeholder: (context, url) => Center(
+                                            placeholder: (context, url) => const Center(
                                                 child:
-                                                    const CircularProgressIndicator()),
+                                                    CircularProgressIndicator()),
                                             errorWidget:
                                                 (context, url, error) =>
                                                     const Icon(Icons.error),

@@ -153,7 +153,7 @@ class _ChefOrdersScreenState extends State<ChefOrdersScreen> {
             child: const FaIcon(FontAwesomeIcons.qrcode),
             onPressed: () async {
               bool updateOrder = await Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => OrderPickupScreen()));
+                  MaterialPageRoute(builder: (context) => const OrderPickupScreen()));
               if (updateOrder) {
                 _fetchDishes();
               }

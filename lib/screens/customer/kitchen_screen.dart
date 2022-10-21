@@ -209,7 +209,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                           fit: BoxFit.cover,
                           useOldImageOnUrlChange: false,
                           placeholder: (context, url) =>
-                              Center(child: const CircularProgressIndicator()),
+                              const Center(child: CircularProgressIndicator()),
                           errorWidget: (context, url, error) =>
                               const Icon(Icons.error),
                         ),

@@ -474,24 +474,24 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
     setState(() {
       _loading = true;
     });
-    print("customerData address ${customerData['deliveryAddresses']}");
+    // print("customerData address ${customerData['deliveryAddresses']}");
     if (customerData['deliveryAddresses'] != null &&
         customerData['deliveryAddresses'] != []) {
-      print(
-          "inside  if customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'] != []");
+      // print(
+      //     "inside  if customerData['deliveryAddresses'] != null && customerData['deliveryAddresses'] != []");
       List<Map> oldDeliveryAddressList = [];
       for (Map address in customerData['deliveryAddresses']) {
         address['isDefault'] = 'false';
         oldDeliveryAddressList.add(address);
       }
-      print("oldDeliveryAddressList $oldDeliveryAddressList");
+      // print("oldDeliveryAddressList $oldDeliveryAddressList");
       // // print("inside if addAddress == true");
       context.read<CustomerDataProvider>().getUserData();
       // // print("after context.read<CustomerDataProvider>().getUserData();");
       context.read<CartData>().setAddress(oldDeliveryAddressList[0]);
-      print(oldDeliveryAddressList[0]);
+      // print(oldDeliveryAddressList[0]);
       context.read<CartData>().setAddress(customerData['deliveryAddresses'][0]);
-      print("context.read<CartData>().setAddress(addressList[0]);");
+      // print("context.read<CartData>().setAddress(addressList[0]);");
       _isHomeDeliveryAvailable(
         context.read<CartData>(),
         customerData,
@@ -721,12 +721,12 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                                                 isFromCart: true,
                                                                               )),
                                                                 );
-                                                                print(
-                                                                    "popped ${popped.toString()}");
+                                                                // print(
+                                                                //     "popped ${popped.toString()}");
                                                                 if (popped ==
                                                                     true) {
-                                                                  print(
-                                                                      "inside popped");
+                                                                  // print(
+                                                                  //     "inside popped");
                                                                   _addDeliveryAddressNew(context
                                                                       .read<
                                                                           CustomerDataProvider>()

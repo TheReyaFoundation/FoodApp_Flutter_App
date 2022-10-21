@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:email_validator/email_validator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:foodapp/screens/customer/account_deletion_screens/account_deletion_screen.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../../components/large_button.dart';
@@ -162,8 +164,14 @@ class _ChefUpdateBasicFormState extends State<ChefUpdateBasicForm> {
                 buildEmailInput(theme),
                 const SizedBox(height: 30.0),
                 buildSubmitButton(),
-
                 const SizedBox(height: 20.0),
+                TextButton(child: const Text('Request for account deletion', style: TextStyle(color: Colors.red, fontSize: 15.0),),
+                  onPressed: (){
+                    Navigator.push((context),
+                                CupertinoPageRoute(builder: (context) {
+                                return AccountDeletionScreen(userData: widget.userData,);
+                              }));
+                  },)
               ],
             ),
           ),

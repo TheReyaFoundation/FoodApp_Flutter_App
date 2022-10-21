@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../utilities/constants.dart';
-
 class BigButton extends StatelessWidget {
   const BigButton(
       {Key? key,
@@ -26,7 +24,7 @@ class BigButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
           ),
-          backgroundColor: MaterialStateProperty.all(kButtonColor),
+          backgroundColor: MaterialStateProperty.all(Theme.of(context).primaryColor),
         ),
         onPressed: () => onPress(),
         child: Padding(

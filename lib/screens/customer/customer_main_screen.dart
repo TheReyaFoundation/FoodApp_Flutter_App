@@ -11,7 +11,6 @@ import '../../providers/customer_data_provider.dart';
 import '../../providers/global_dish_provider.dart';
 import '../../providers/joined_chefs_provider.dart';
 import '../../providers/user_location_data.dart';
-import '../../services/notification_token.dart';
 import '../../utilities/constants.dart';
 import '../../utilities/shared_pref/shared_pref_util.dart';
 import '../select_role_screen/select_role_screen.dart';
@@ -49,9 +48,9 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
     return [
       const CustomerHomeScreen(),
       const CustomerFavKitchenScreen(),
-      CustomerCartScreen(),
+      const CustomerCartScreen(),
       CustomerOrdersScreen(),
-      CustomerMoreScreen(),
+      const CustomerMoreScreen(),
     ];
   }
 

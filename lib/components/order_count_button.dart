@@ -51,12 +51,6 @@ class _OrderCountButtonState extends State<OrderCountButton> {
               msg: 'Can\'t add multiple currencies to the cart'.tr(),
               toastLength: Toast.LENGTH_LONG);
         }
-      } else {
-        Fluttertoast.showToast(
-            msg:
-                'Can\'t add to cart as the supply time is different. Please try again after purchasing the previous item'
-                    .tr(),
-            toastLength: Toast.LENGTH_LONG);
       }
     } else {
       Fluttertoast.showToast(

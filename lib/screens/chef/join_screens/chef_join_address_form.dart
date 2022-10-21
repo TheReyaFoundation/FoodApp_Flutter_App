@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:location/location.dart' as gps;
+import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../../components/large_button.dart';
@@ -124,10 +125,10 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
         return null;
       },
       decoration: InputDecoration(
-        label: Text("Address").tr(),
+        label: const Text("Address").tr(),
         hintText: "House No, Apartment Name".tr(),
         suffixIcon: IconButton(
-          icon: Icon(Icons.gps_fixed, color: Colors.red,),
+          icon: const Icon(Icons.gps_fixed, color: Colors.red,),
           onPressed: (){
             _fetchAddressData();
           },
@@ -376,11 +377,13 @@ class _ChefJoinAddressFormState extends State<ChefJoinAddressForm> {
     };
     PreferenceUtils.setString('userJoinBankData', jsonEncode(userJoinBankData));
     if (widget.isCustomer == true) {
+      // Logger().e("convert to chef running");
       _convertToChef();
     } else {
       CountryDataModel? countryData =
           await CountryDataProvider().getCountryData();
       if (countryData != null) {
+        // Logger().e("register chef running");
         _registerChef(countryData);
       } else {
         // Toast.show(

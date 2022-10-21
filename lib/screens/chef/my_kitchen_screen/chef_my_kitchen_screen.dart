@@ -181,27 +181,25 @@ class _ChefMyKitchenScreenState extends State<ChefMyKitchenScreen> {
   //empty screen to show if no data available
   Widget _buildEmptyDishScreen(ThemeData theme) {
     return Center(
-      child: Container(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CircleAvatar(
-              radius: 54.0,
-              backgroundImage:
-                  AssetImage('assets/images/emptyMykitchen@3x.png'),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'No Item added yet',
-              style: theme.textTheme.headline3,
-            ).tr(),
-            const SizedBox(height: 5),
-            SmallButton(
-              text: 'ADD ITEM'.tr(),
-              onPressed: _addDish,
-            )
-          ],
-        ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const CircleAvatar(
+            radius: 54.0,
+            backgroundImage:
+                AssetImage('assets/images/emptyMykitchen@3x.png'),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'No Item added yet',
+            style: theme.textTheme.headline3,
+          ).tr(),
+          const SizedBox(height: 5),
+          SmallButton(
+            text: 'ADD ITEM'.tr(),
+            onPressed: _addDish,
+          )
+        ],
       ),
     );
   }

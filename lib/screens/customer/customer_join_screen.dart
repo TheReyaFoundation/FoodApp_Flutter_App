@@ -172,7 +172,7 @@ class _CustomerJoinScreenState extends State<CustomerJoinScreen>
               setState(() => _loading = false);
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => CustomerMainScreen()),
+                MaterialPageRoute(builder: (context) => const CustomerMainScreen()),
               );
             } else {
               setState(() {

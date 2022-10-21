@@ -41,82 +41,80 @@ class ChefLocalDashboardPage extends StatelessWidget {
               snapshot.data != null) {
             DashboardModel data = snapshot.data as DashboardModel;
 
-            return Container(
-              child: Column(
-                children: [
-                  const SizedBox(height: 5.0),
-                  //today's details
-                  FutureBuilder(
-                    future: Dashboard()
-                        .getAllEarning(appStartDate, formatDate.format(today)),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        DashboardModel allData =
-                            snapshot.data as DashboardModel;
-                        return AllOrderEarningCard(
-                          orders: allData.totalProviderOrdersCount.toString(),
-                          earning: allData.totalEarningOfProvider.toString(),
-                        );
-                      } else {
-                        return const Center(
-                          child: CircularProgressIndicator(),
-                        );
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 5.0),
-                  if (userData != null)
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () async {
-                          String? getCurrentUserPhone =
-                              await UserData().getCurrentUserPhone();
-                          if (getCurrentUserPhone != null) {
-                            var userDetails = await UserData()
-                                .getChefData(phoneNumber: getCurrentUserPhone);
-                            if (userDetails != null) {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          ChefEditProfileScreen(
-                                              userData: userDetails.user)));
-                            }
+            return Column(
+              children: [
+                const SizedBox(height: 5.0),
+                //today's details
+                FutureBuilder(
+                  future: Dashboard()
+                      .getAllEarning(appStartDate, formatDate.format(today)),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done) {
+                      DashboardModel allData =
+                          snapshot.data as DashboardModel;
+                      return AllOrderEarningCard(
+                        orders: allData.totalProviderOrdersCount.toString(),
+                        earning: allData.totalEarningOfProvider.toString(),
+                      );
+                    } else {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: 5.0),
+                if (userData != null)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () async {
+                        String? getCurrentUserPhone =
+                            await UserData().getCurrentUserPhone();
+                        if (getCurrentUserPhone != null) {
+                          var userDetails = await UserData()
+                              .getChefData(phoneNumber: getCurrentUserPhone);
+                          if (userDetails != null) {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        ChefEditProfileScreen(
+                                            userData: userDetails.user)));
                           }
-                        },
-                        child: Text(
-                          'Enable Bank Transfer'.tr(),
-                          style: theme.textTheme.headline3!
-                              .copyWith(color: theme.primaryColor),
-                        ),
+                        }
+                      },
+                      child: Text(
+                        'Enable Bank Transfer'.tr(),
+                        style: theme.textTheme.headline3!
+                            .copyWith(color: theme.primaryColor),
                       ),
                     ),
-                  const SizedBox(height: 5.0),
-                  //today's details
-                  DailyOrderEarningCard(
-                    orders: data.totalProviderOrdersCount.toString(),
-                    earning: data.totalEarningOfProvider.toString(),
                   ),
-                  const SizedBox(height: 10.0),
-                  //monthly earning
-                  const Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20.0,
-                      vertical: 15.0,
-                    ),
-                    child: MonthlyEarningCard(
-                      totalOrders: '0020',
-                      totalEarning: '',
-                    ),
+                const SizedBox(height: 5.0),
+                //today's details
+                DailyOrderEarningCard(
+                  orders: data.totalProviderOrdersCount.toString(),
+                  earning: data.totalEarningOfProvider.toString(),
+                ),
+                const SizedBox(height: 10.0),
+                //monthly earning
+                const Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.0,
+                    vertical: 15.0,
                   ),
-                  //button
-                  const SizedBox(height: 30.0),
-                  // LargeIconButton(
-                  //     text: 'EXPORT', icon: Icons.forward, onPressed: () {}),
-                  const SizedBox(height: 50.0)
-                ],
-              ),
+                  child: MonthlyEarningCard(
+                    totalOrders: '0020',
+                    totalEarning: '',
+                  ),
+                ),
+                //button
+                const SizedBox(height: 30.0),
+                // LargeIconButton(
+                //     text: 'EXPORT', icon: Icons.forward, onPressed: () {}),
+                const SizedBox(height: 50.0)
+              ],
             );
           } else {
             return Center(

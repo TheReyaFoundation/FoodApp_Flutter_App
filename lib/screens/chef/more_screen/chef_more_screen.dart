@@ -464,7 +464,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                         onPressed: () {
                           Navigator.push((context),
                               CupertinoPageRoute(builder: (context) {
-                            return ChefInvitedMembersPage();
+                            return const ChefInvitedMembersPage();
                           }));
                         },
                         text: 'My Clients'.tr(),

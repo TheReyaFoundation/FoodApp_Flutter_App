@@ -23,7 +23,7 @@ void chefPage(context) async {
   bool chefIsLoggedIn = await isChefLoggedIn();
   if (chefIsLoggedIn == true) {
     Navigator.push(
-        context, MaterialPageRoute(builder: (context) => ChefMainScreen()));
+        context, MaterialPageRoute(builder: (context) => const ChefMainScreen()));
   } else {
     Navigator.push(context,
         MaterialPageRoute(builder: (context) => LoginScreen(role: role)));
