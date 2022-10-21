@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../screens/web_view.dart';
@@ -54,6 +56,7 @@ class _ImageSliderState extends State<ImageSlider> {
                         return GestureDetector(
                           onTap: () {
                             // _launchWebsite();
+                            if(Platform.isAndroid)
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
