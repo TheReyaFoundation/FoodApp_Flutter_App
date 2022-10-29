@@ -13,8 +13,8 @@ class NetworkHelper {
     http.Response response = await http
         .get(Uri.parse(url), headers: kApiHeaders)
         .timeout(const Duration(seconds: 30));
-    // Logger().e(url);
-    // Logger().e("response body of getData" + response.body);
+    Logger().e(url);
+    Logger().e("response body of getData" + response.body);
     // print("response body of getData" + response.body);
     // print(response.statusCode);
     return response;
@@ -34,9 +34,9 @@ class NetworkHelper {
     http.Response response = await http
         .post(Uri.parse(url), body: jsonEncode(postBody), headers: kApiHeaders)
         .timeout(const Duration(seconds: 30));
-    // Logger().e(url);
-    // Logger().e(postBody);
-    // Logger().e("response body of postData" + response.body);
+    Logger().e(url);
+    Logger().e(postBody);
+    Logger().e("response body of postData" + response.body);
     //      print("response body of postData" + response.body);
     // print(response.statusCode);
     return response;
@@ -61,9 +61,9 @@ class NetworkHelper {
     http.Response response = await http
         .post(Uri.parse(url), body: jsonEncode(postBody), headers: kApiHeaders)
         .timeout(const Duration(seconds: 30));
-    // Logger().e(url);
-    // Logger().e(postBody);
-    // Logger().e("response body of postDataForImageUpload" + response.body);
+    Logger().e(url);
+    Logger().e(postBody);
+    Logger().e("response body of postDataForImageUpload" + response.body);
     //      print("response body of postDataForImageUpload" + response.body);
     // print(response.statusCode);
     return response;
@@ -83,9 +83,9 @@ class NetworkHelper {
     http.Response response = await http
         .put(Uri.parse(url), body: jsonEncode(putBody), headers: kApiHeaders)
         .timeout(const Duration(seconds: 30));
-    // Logger().e(url);
-    // Logger().e(putBody);
-    // Logger().e("response body of putData" + response.body);
+    Logger().e(url);
+    Logger().e(putBody);
+    Logger().e("response body of putData" + response.body);
     //      print("response body of putData" + response.body);
     // print(response.statusCode);
     return response;

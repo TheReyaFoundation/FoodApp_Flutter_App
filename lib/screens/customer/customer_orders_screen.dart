@@ -1,6 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:foodapp/components/custom_dialog_box.dart';
+import 'package:foodapp/screens/login_screen.dart';
+import 'package:foodapp/screens/select_role_screen/select_role_functions.dart';
+import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -10,10 +15,42 @@ import '../../providers/customer_orders_provider.dart';
 import '../../utilities/constants.dart';
 import 'show_qr_screen.dart';
 
-class CustomerOrdersScreen extends StatelessWidget {
-  final refreshController = RefreshController();
+class CustomerOrdersScreen extends StatefulWidget {
 
   CustomerOrdersScreen({super.key});
+
+  @override
+  State<CustomerOrdersScreen> createState() => _CustomerOrdersScreenState();
+}
+
+class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
+  final refreshController = RefreshController();
+
+  bool customerLoggedIn  = false;
+
+  @override
+  void initState() {
+    customerLoggedIn = isCustomerLoggedIn();
+    Logger().e("print customerLoggedIn Value $customerLoggedIn");
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if(customerLoggedIn == false){
+        showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+      }
+    });
+    super.initState();
+  }
+
   String _orderStatus(String status) {
     if (status == 'captured') {
       return 'Order Placed';
@@ -52,7 +89,7 @@ class CustomerOrdersScreen extends StatelessWidget {
           'Orders',
         ).tr(),
       ),
-      body: ChangeNotifierProvider(
+      body: (customerLoggedIn) ? ChangeNotifierProvider(
         create: (_) => CustomerOrdersProvider(),
         child: Column(
           children: [
@@ -203,7 +240,24 @@ class CustomerOrdersScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      ): Container(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
+        color: Colors.white,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Image.asset("assets/images/login_required.jpg"),
+            ),
+            const SizedBox(height: 20,),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text("PLease login to continue the favourite chefs tab requires you to login"),
+            ),
+          ],
+        ),
+      )
     );
   }
 }

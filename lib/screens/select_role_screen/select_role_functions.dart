@@ -8,13 +8,14 @@ import '../login_screen.dart';
 //customer section
 void customerPage(BuildContext context) async {
   String role = 'Customer';
-  bool isCustLoggedIn = await isCustomerLoggedIn();
-  if (isCustLoggedIn == true) {
-    Navigator.pushNamed(context, CustomerMainScreen.id);
-  } else {
-    Navigator.push(context,
-        MaterialPageRoute(builder: (context) => LoginScreen(role: role)));
-  }
+  bool isCustLoggedIn = isCustomerLoggedIn();
+  // if (isCustLoggedIn == true) {
+  //   Navigator.pushNamed(context, CustomerMainScreen.id);
+  // } else {
+  //   Navigator.push(context,
+  //       MaterialPageRoute(builder: (context) => LoginScreen(role: role)));
+  // }
+   Navigator.pushNamed(context, CustomerMainScreen.id);
 }
 
 //chef section
@@ -37,7 +38,7 @@ Future<bool> isChefLoggedIn() async {
 }
 
 // chef if customer number saved in device, if yes then logged in
-Future<bool> isCustomerLoggedIn() async {
+bool isCustomerLoggedIn() {
   String customerPhone = PreferenceUtils.getString('customerPhone')??'';
   return customerPhone.isNotEmpty ? true : false;
 }

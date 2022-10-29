@@ -3,6 +3,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:foodapp/components/custom_dialog_box.dart';
+import 'package:foodapp/screens/login_screen.dart';
+import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -17,6 +20,7 @@ import '../../models/user_model.dart';
 import '../../providers/customer_data_provider.dart';
 import '../../services/user_data.dart';
 import '../onboarding_help.dart';
+import '../select_role_screen/select_role_functions.dart';
 import '../select_role_screen/select_role_screen.dart';
 import 'customer_deliver_addresses.dart';
 import 'customer_referral_earning_screen.dart';
@@ -33,6 +37,15 @@ class CustomerMoreScreen extends StatefulWidget {
 class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   final bool _loading = false;
   late User user;
+  bool customerLoggedIn  = false;
+
+  @override
+  void initState() {
+    customerLoggedIn = isCustomerLoggedIn();
+    Logger().e("print customerLoggedIn Value $customerLoggedIn");
+    super.initState();
+  }
+
 
   void _sendInvite(String referralCode) {
     Share.share(
@@ -154,7 +167,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           child: Text(
                             (userData.containsKey('fullName') == true)
                                 ? userData['fullName'][0].toUpperCase()
-                                : '...',
+                                : 'G',
                             style: TextStyle(
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.bold,
@@ -169,11 +182,11 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           //Name
-                          userData != null
+                          userData != null 
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
+                                    (customerLoggedIn) ? Text(
                                       (userData.containsKey('fullName')
                                               ? userData['fullName']
                                               : "...")
@@ -181,14 +194,18 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                           .camelCase(),
                                       style: theme.textTheme.headline2!
                                           .copyWith(color: Colors.white),
+                                    ) : Text(
+                                      "Guest",
+                                      style: theme.textTheme.headline2!
+                                          .copyWith(color: Colors.white),
                                     ),
-                                    Text(
+                                    (customerLoggedIn) ? Text(
                                       (userData['phoneNumber'])
                                           .toString()
                                           .camelCase(),
                                       style: theme.textTheme.headline3!
                                           .copyWith(color: Colors.white),
-                                    ),
+                                    ) : Container(),
                                   ],
                                 )
                               : const SpinKitThreeBounce(
@@ -199,7 +216,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           InkWell(
                             // splashColor: Colors.black,
                             onTap: () async {
-                              user = User.fromJson(userData);
+                              if(customerLoggedIn){
+                                user = User.fromJson(userData);
                               bool updateUser = await Navigator.push(
                                 (context),
                                 MaterialPageRoute(
@@ -214,6 +232,20 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 context
                                     .read<CustomerDataProvider>()
                                     .getUserData();
+                              }
+                              }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
                               }
                             },
                             child: Row(
@@ -249,19 +281,49 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                         children: [
                           OptionTextLink(
                             onPressed: () {
-                              Navigator.push(
+                              if(customerLoggedIn){
+                                Navigator.push(
                                   context,
                                   CupertinoPageRoute(
                                       builder: (context) =>
                                           CustomerReferralEarningScreen(
                                             customerData: userData,
                                           )));
+                              }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
                             },
                             text: 'My Referrals'.tr(),
                           ),
                           OptionTextLink(
                             onPressed: () {
-                              _sendInvite(userData['referralCode'] ?? '');
+                              if(customerLoggedIn){
+                                _sendInvite(userData['referralCode'] ?? '');
+                              }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
                             },
                             text: 'Refer & Earn'.tr(),
                           ),
@@ -275,11 +337,28 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               // Spacer(),
                               InkWell(
                                 onTap: () {
-                                  _sendReferralCode(
+                                  if(customerLoggedIn){
+                                    _sendReferralCode(
                                       userData['referralCode'] ?? '');
+                                  }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
+                                  
                                 },
                                 onLongPress: () {
-                                  Clipboard.setData(ClipboardData(
+                                  if(customerLoggedIn){
+                                    Clipboard.setData(ClipboardData(
                                           text: userData['referralCode'] ?? ''))
                                       .then((_) {
                                     ScaffoldMessenger.of(context).showSnackBar(
@@ -287,6 +366,21 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                             content: Text(
                                                 "Referral code was copied to clipboard")));
                                   });
+                                  }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
+                                  
                                 },
                                 child: userData != null
                                     ? Chip(
@@ -294,12 +388,12 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                           padding:
                                               const EdgeInsets.only(top: 4.0),
                                           child: Text(
-                                            userData['referralCode'].toString(),
+                                            (userData['referralCode'].toString()=="null") ? "Not Assigned" : userData['referralCode'].toString(),
                                             style: theme.textTheme.headline3,
                                           ),
                                         ),
                                       )
-                                    : SpinKitThreeBounce(
+                                    :  SpinKitThreeBounce(
                                         color: theme.primaryColor,
                                         size: 30.0,
                                       ),
@@ -308,7 +402,8 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           ),
                           OptionTextLink(
                             onPressed: () async {
-                              var userDetails = await UserData()
+                              if(customerLoggedIn){
+                                var userDetails = await UserData()
                                   .getCustomerData(
                                       phoneNumber: userData['phoneNumber']);
                               // // print("UserDetails ${userDetails['User']}");
@@ -321,17 +416,47 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                               userData: userDetails['User'],
                                             )));
                               }
+                              }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
                             },
                             text: 'Update Bank Details'.tr(),
                           ),
                           OptionTextLink(
                             onPressed: () async {
-                              Navigator.push(
+                              if(customerLoggedIn){
+                                Navigator.push(
                                 context,
                                 CupertinoPageRoute(
                                     builder: (context) =>
                                         CustomerDeliveryAddresses(isFromCart: false,)),
                               );
+                              }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
+                              
                             },
                             text: 'Delivery Addresses'.tr(),
                           ),
@@ -396,7 +521,23 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                           ),
                           OptionTextLink(
                             onPressed: () {
-                              _logoutConfirmDialog(context);
+                              if(customerLoggedIn){
+                                _logoutConfirmDialog(context);
+                              }else{
+                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                              }
+                              
                             },
                             text: 'Log out'.tr(),
                           ),

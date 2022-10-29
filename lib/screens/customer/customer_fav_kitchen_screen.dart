@@ -1,10 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:foodapp/screens/login_screen.dart';
+import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
 
+import '../../components/custom_dialog_box.dart';
 import '../../components/dish_search_header.dart';
 import '../../components/kitchen_card.dart';
 import '../../providers/joined_chefs_provider.dart';
@@ -13,6 +17,7 @@ import '../../services/user_account.dart';
 import '../../services/user_data.dart';
 import '../../utilities/constants.dart';
 import '../../utilities/shared_pref/shared_pref_util.dart';
+import '../select_role_screen/select_role_functions.dart';
 import 'kitchen_search.dart';
 
 class CustomerFavKitchenScreen extends StatefulWidget {
@@ -26,6 +31,30 @@ class CustomerFavKitchenScreen extends StatefulWidget {
 class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
   bool _loading = false;
   late Map _userData;
+  bool customerLoggedIn  = false;
+
+  @override
+  void initState() {
+    customerLoggedIn = isCustomerLoggedIn();
+    Logger().e("print customerLoggedIn Value $customerLoggedIn");
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if(customerLoggedIn == false){
+        showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+      }
+    });
+    super.initState();
+  }
 
   void searchAllChefs() async {
     setState(() {
@@ -96,7 +125,22 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         actions: [
           GestureDetector(
             onTap: () {
-              searchAllChefs();
+              if(customerLoggedIn){
+                searchAllChefs();
+              }else{
+                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+              }
             },
             child: Row(
               children: [
@@ -111,12 +155,27 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
           IconButton(
             icon: const Icon(Icons.add),
             onPressed: () async {
-              searchAllChefs();
+              if(customerLoggedIn){
+                searchAllChefs();
+              }else{
+                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+              }
             },
           ),
         ],
       ),
-      body: ModalProgressHUD(
+      body: (customerLoggedIn) ? ModalProgressHUD(
         inAsyncCall: _loading,
         child: Column(
           children: [
@@ -196,7 +255,24 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                 : const Center(child: CircularProgressIndicator()),
           ],
         ),
-      ),
+      ) : Container(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
+        color: Colors.white,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Image.asset("assets/images/login_required.jpg"),
+            ),
+            const SizedBox(height: 20,),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text("PLease login to continue the favourite chefs tab requires you to login"),
+            ),
+          ],
+        ),
+      )
     );
   }
 }
