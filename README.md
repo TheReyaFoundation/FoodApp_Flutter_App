@@ -1,16 +1,6 @@
 # foodapp
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+This branch is an update of branch "origin/migration_to_flutter3" branch which on top of that contains the customer login as optional
+so this branch contains:
+1. whole updated/migrated code to flutter 3 
+2. contains customer login as optional as directed by apple appstore to implement in ecommerce apps
