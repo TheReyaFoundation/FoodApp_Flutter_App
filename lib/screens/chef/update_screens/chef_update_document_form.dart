@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:foodapp/components/large_button.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -324,10 +325,13 @@ class _ChefUpdateDocumentFormState extends State<ChefUpdateDocumentForm> {
               const Divider(height: 5.0),
               const SizedBox(height: 30.0),
               // document submit button
-              BigButton(
-                onPress: saveDocuments,
-                pWidth: pWidth,
-                text: 'SUBMIT',
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 70.0),
+                child: LargeButton(
+                  onPressed: saveDocuments,
+                  // pWidth: pWidth,
+                  text: 'SUBMIT',
+                ),
               ),
               const SizedBox(height: 15.0),
               ShowMessage(

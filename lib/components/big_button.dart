@@ -28,7 +28,7 @@ class BigButton extends StatelessWidget {
         ),
         onPressed: () => onPress(),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 18.0),
+          padding: const EdgeInsets.symmetric(vertical: 12.0),
           child: Text(
             text,
             style: const TextStyle(

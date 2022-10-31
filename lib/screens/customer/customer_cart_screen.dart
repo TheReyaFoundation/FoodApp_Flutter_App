@@ -4,8 +4,12 @@ import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:foodapp/components/custom_dialog_box.dart';
 import 'package:foodapp/screens/customer/customer_deliver_addresses.dart';
+import 'package:foodapp/screens/login_screen.dart';
+import 'package:foodapp/screens/select_role_screen/select_role_functions.dart';
 import 'package:latlong2/latlong.dart';
+// import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -38,10 +42,13 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   bool _loading = false;
   List<String> deliveryNotAvailableForDishes = [];
   bool notAvailableToAddress = false;
+  bool customerLoggedIn  = false;
 
   @override
   void initState() {
     super.initState();
+    customerLoggedIn = isCustomerLoggedIn();
+    // Logger().e("print customerLoggedIn Value $customerLoggedIn");
     context.read<CustomerDataProvider>().getUserData();
     context.read<CartData>().fetchLocalCart();
     //Payment
@@ -827,7 +834,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                           activeColor: theme
                                                               .primaryColor,
                                                           onChanged: (value) {
-                                                            cartData
+                                                            if(customerLoggedIn){
+                                                              cartData
                                                                 .toggleHomeDelivery(
                                                               dish,
                                                               value.toString(),
@@ -838,6 +846,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                               cartData,
                                                               customerData,
                                                             );
+                                                            }else{
+                                                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Please Login First.",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                                                            }
                                                           },
                                                         ),
                                                       ),
@@ -1031,7 +1053,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             text: 'ONLINE PAYMENT'.tr(),
                                             color: theme.primaryColor,
                                             onPressed: () async {
-                                              List<DishModel>
+                                              if(customerLoggedIn){
+                                                List<DishModel>
                                                   expiredAndSoldList =
                                                   expiredOrSoldItems(cart);
                                               if (cartData.currency != null) {
@@ -1073,6 +1096,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                     toastLength:
                                                         Toast.LENGTH_LONG);
                                               }
+                                              }else{
+                                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Please Login First.",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
+                                              }
                                             },
                                           ),
                                         ),
@@ -1083,7 +1120,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                             text: 'CASH ON DELIVERY'.tr(),
                                             color: theme.primaryColor,
                                             onPressed: () async {
-                                              if (cartData.currency != null) {
+                                              if(customerLoggedIn){
+                                                if (cartData.currency != null) {
                                                 if (expiredOrSoldItems(cart)
                                                     .isNotEmpty) {
                                                   _showWarningAlert(
@@ -1127,6 +1165,20 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
                                                         'Something went wrong, please clear the cart and try again',
                                                     toastLength:
                                                         Toast.LENGTH_LONG);
+                                              }
+                                              }else{
+                                                showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  String role = 'Customer';
+                                  return CustomDialogBox(
+                                    descriptions: "Please Login First.",
+                                    text: "Ok",
+                                    title: "Login  Required",
+                                    function: () => Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
+                                  );
+                                });
                                               }
                                             },
                                           ),

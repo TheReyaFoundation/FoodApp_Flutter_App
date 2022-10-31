@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:location/location.dart';
+// import 'package:logger/logger.dart';
+import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/dish_model.dart';
@@ -30,6 +32,8 @@ class NearbyDishProvider extends ChangeNotifier {
       "km": "2",
       "userId": customerId,
     };
+    // Logger().e("url $url");
+    // Logger().e("postBody $postBody");
 
     NetworkHelper networkHelper = NetworkHelper();
     http.Response response =

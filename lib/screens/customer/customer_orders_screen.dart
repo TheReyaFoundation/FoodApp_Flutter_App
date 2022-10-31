@@ -5,7 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodapp/components/custom_dialog_box.dart';
 import 'package:foodapp/screens/login_screen.dart';
 import 'package:foodapp/screens/select_role_screen/select_role_functions.dart';
-import 'package:logger/logger.dart';
+// import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -31,7 +31,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   @override
   void initState() {
     customerLoggedIn = isCustomerLoggedIn();
-    Logger().e("print customerLoggedIn Value $customerLoggedIn");
+    // Logger().e("print customerLoggedIn Value $customerLoggedIn");
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if(customerLoggedIn == false){
         showDialog(
@@ -39,7 +39,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -248,7 +248,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10.0),
-              child: Image.asset("assets/images/login_required.jpg"),
+              child: Image.asset("assets/images/login_required.png"),
             ),
             const SizedBox(height: 20,),
             const Padding(

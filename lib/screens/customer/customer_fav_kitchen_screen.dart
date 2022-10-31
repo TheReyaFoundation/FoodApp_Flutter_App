@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:foodapp/screens/login_screen.dart';
-import 'package:logger/logger.dart';
+// import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:stringr/stringr.dart';
@@ -36,7 +36,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
   @override
   void initState() {
     customerLoggedIn = isCustomerLoggedIn();
-    Logger().e("print customerLoggedIn Value $customerLoggedIn");
+    // Logger().e("print customerLoggedIn Value $customerLoggedIn");
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if(customerLoggedIn == false){
         showDialog(
@@ -44,7 +44,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -133,7 +133,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -163,7 +163,7 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -262,8 +262,8 @@ class _CustomerFavKitchenScreenState extends State<CustomerFavKitchenScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10.0),
-              child: Image.asset("assets/images/login_required.jpg"),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Image.asset("assets/images/login_required.png", height: MediaQuery.of(context).size.height/2, width: MediaQuery.of(context).size.width,),
             ),
             const SizedBox(height: 20,),
             const Padding(

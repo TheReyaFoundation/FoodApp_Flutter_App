@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:foodapp/components/custom_dialog_box.dart';
 import 'package:foodapp/screens/login_screen.dart';
-import 'package:logger/logger.dart';
+// import 'package:logger/logger.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -42,7 +42,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
   @override
   void initState() {
     customerLoggedIn = isCustomerLoggedIn();
-    Logger().e("print customerLoggedIn Value $customerLoggedIn");
+    // Logger().e("print customerLoggedIn Value $customerLoggedIn");
     super.initState();
   }
 
@@ -239,7 +239,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -295,7 +295,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -316,7 +316,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -346,7 +346,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -372,7 +372,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -422,7 +422,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -448,7 +448,7 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                                 builder: (BuildContext context) {
                                   String role = 'Customer';
                                   return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
+                                    descriptions: "Please Login First.",
                                     text: "Ok",
                                     title: "Login  Required",
                                     function: () => Navigator.push(context,
@@ -524,22 +524,13 @@ class _CustomerMoreScreenState extends State<CustomerMoreScreen> {
                               if(customerLoggedIn){
                                 _logoutConfirmDialog(context);
                               }else{
-                                showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  String role = 'Customer';
-                                  return CustomDialogBox(
-                                    descriptions: "Customer Favourite chefs tab requires you to be login to access thhis feature",
-                                    text: "Ok",
-                                    title: "Login  Required",
-                                    function: () => Navigator.push(context,
-        MaterialPageRoute(builder: (context) => LoginScreen(role: role))),
-                                  );
-                                });
+                                String role = 'Customer';
+                                Navigator.push(context,
+        MaterialPageRoute(builder: (context) => LoginScreen(role: role)));
                               }
                               
                             },
-                            text: 'Log out'.tr(),
+                            text: (customerLoggedIn) ?  'Log out'.tr() : 'Log in',
                           ),
                         ],
                       ),
