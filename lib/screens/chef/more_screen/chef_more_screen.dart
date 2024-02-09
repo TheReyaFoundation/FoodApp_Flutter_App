@@ -4,7 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -128,7 +129,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
   }
 
   Future<bool> _addPickUpLocation(
-      LocationResult? addressData, String address) async {
+      AddressResult? addressData, String address) async {
     setState(() => _loading = true);
     List<Address> addresses = _userData.addresses;
     String chefId = _userData.userId;
@@ -143,8 +144,8 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
           addressId: newAddressId,
           address: address,
           pickupLocation: PickupLocation(
-              lat: addressData.latLng!.latitude.toString(),
-              long: addressData.latLng!.longitude.toString()));
+              lat: addressData.latlng.latitude.toString(),
+              long: addressData.latlng.longitude.toString()));
       addresses.add(newAddress);
       bool addAddresses = await UserAccount()
           .addPickUpAddress(addressList: addresses, userId: chefId);
@@ -172,7 +173,7 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
     }
   }
 
-  void _showAddressConfirmDialog(context, LocationResult addressData) async {
+  void _showAddressConfirmDialog(context, AddressResult addressData) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -388,31 +389,31 @@ class _ChefMoreScreenState extends State<ChefMoreScreen> {
                             height: 30.0,
                             child: InkWell(
                               onTap: () async {
-                                // AddressResult result =
-                                //     await showGoogleMapLocationPicker(
-                                //   context: context,
-                                //   apiKey: kGoogleApiKey,
-                                //   language: 'en',
-                                //   pinWidget: const Icon(
-                                //     Icons.location_pin,
-                                //     color: Colors.red,
-                                //     size: 55,
-                                //   ),
-                                //   appBarTitle: 'Pick your address',
-                                //   searchHint: 'Search your address',
-                                //   addressTitle: 'Delivery Address',
-                                //   initialLocation: const latlng.LatLng(28, 77),
-                                //   confirmButtonText: 'Location confirmation',
-                                //   country: 'in',
-                                //   addressPlaceHolder: 'Move the map',
-                                //   confirmButtonColor: Colors.blue,
-                                //   pinColor: Colors.blue,
-                                //   confirmButtonTextColor: Colors.white,
-                                // );
-                                LocationResult? result =
-                                    await showLocationPicker(
-                                        context, kGoogleApiKey,
-                                        language: 'en');
+                                AddressResult result =
+                                    await showGoogleMapLocationPicker(
+                                  context: context,
+                                  apiKey: kGoogleApiKey,
+                                  language: 'en',
+                                  pinWidget: const Icon(
+                                    Icons.location_pin,
+                                    color: Colors.red,
+                                    size: 55,
+                                  ),
+                                  appBarTitle: 'Pick your address',
+                                  searchHint: 'Search your address',
+                                  addressTitle: 'Delivery Address',
+                                  initialLocation: const LatLng(28, 77),
+                                  confirmButtonText: 'Location confirmation',
+                                  country: 'in',
+                                  addressPlaceHolder: 'Move the map',
+                                  confirmButtonColor: Colors.blue,
+                                  pinColor: Colors.blue,
+                                  confirmButtonTextColor: Colors.white,
+                                );
+                                // LocationResult? result =
+                                //     await showLocationPicker(
+                                //         context, kGoogleApiKey,
+                                //         language: 'en');
                                 if (result != null)
                                   _showAddressConfirmDialog(context, result);
                               },

@@ -98,7 +98,7 @@ class _ChefJoinDocumentFormState extends State<ChefJoinDocumentForm> {
   Future<void> _pickVideo() async {
     ImagePicker picker = ImagePicker();
     try {
-      final pickedVideo = await picker.getVideo(
+      final pickedVideo = await picker.pickVideo(
           source: ImageSource.gallery, maxDuration: const Duration(minutes: 2));
       if (pickedVideo != null) {
         setState(() {

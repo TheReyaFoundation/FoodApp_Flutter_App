@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../models/user_model.dart';
 import 'constants.dart';
@@ -22,29 +23,29 @@ Future<PickedAddressData?> pickAddress(
   newAddress = '';
   lat = 0;
   long = 0;
-  LocationResult? result =
-      await showLocationPicker(context, kGoogleApiKey, language: 'en');
-  // AddressResult result =
-  //     await  await showGoogleMapLocationPicker(
-  //       context: context,
-  //       apiKey: kGoogleApiKey,
-  //       language: 'en',
-  //       pinWidget: const Icon(Icons.location_pin,color: Colors.red,size: 55,),
-  //       appBarTitle: 'Pick your address',
-  //       searchHint: 'Search your address',
-  //       addressTitle: 'Delivery Address',
-  //       initialLocation: const latlng.LatLng(28.7041, 77.1025),
-  //       confirmButtonText: 'Location confirmation',
-  //       country: 'in',
-  //       addressPlaceHolder: 'Move the map',
-  //       confirmButtonColor: Colors.red,
-  //       pinColor: Colors.blue,
-  //       confirmButtonTextColor: Colors.black,
-  //     );
+  // LocationResult? result =
+  //     await showLocationPicker(context, kGoogleApiKey, language: 'en');
+  AddressResult result =
+      await  await showGoogleMapLocationPicker(
+        context: context,
+        apiKey: kGoogleApiKey,
+        language: 'en',
+        pinWidget: const Icon(Icons.location_pin,color: Colors.red,size: 55,),
+        appBarTitle: 'Pick your address',
+        searchHint: 'Search your address',
+        addressTitle: 'Delivery Address',
+        initialLocation: const LatLng(28.7041, 77.1025),
+        confirmButtonText: 'Location confirmation',
+        country: 'in',
+        addressPlaceHolder: 'Move the map',
+        confirmButtonColor: Colors.red,
+        pinColor: Colors.blue,
+        confirmButtonTextColor: Colors.black,
+      );
   User userData = User.fromJson(user);
   if (result != null) {
-    lat = result.latLng!.latitude;
-    long = result.latLng!.longitude;
+    lat = result.latlng.latitude;
+    long = result.latlng.longitude;
     await _showAddressConfirmDialog(context, result, userData);
 
     PickedAddressData addressData =
@@ -55,7 +56,7 @@ Future<PickedAddressData?> pickAddress(
 }
 
 _showAddressConfirmDialog(
-    BuildContext context, LocationResult addressData, User userData) async {
+    BuildContext context, AddressResult addressData, User userData) async {
   return showDialog<void>(
     context: context,
     barrierDismissible: false, // user must tap button!
@@ -78,7 +79,7 @@ _showAddressConfirmDialog(
 }
 
 class ConfirmAddressDialogue extends StatefulWidget {
-  final LocationResult addressData;
+  final AddressResult addressData;
   final User userData;
   final Function(bool value, String address) onUpdated;
 
@@ -95,7 +96,7 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
   @override
   initState() {
     super.initState();
-    _address = widget.addressData.formattedAddress;
+    _address = widget.addressData.address;
   }
 
   @override

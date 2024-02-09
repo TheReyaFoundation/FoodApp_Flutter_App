@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -206,7 +206,7 @@ class _ChefEditDishItemScreenState extends State<ChefEditDishItemScreen> {
   Future<void> _pickCameraImage() async {
     ImagePicker picker = ImagePicker();
     // try {
-    final pickedImage = await picker.getImage(source: ImageSource.camera);
+    final pickedImage = await picker.pickImage(source: ImageSource.camera);
     CroppedFile? croppedFile = await CropImage().crop(pickedImage, context);
     if (croppedFile != null) {
       Navigator.pop(context);

@@ -74,8 +74,7 @@ class ShowQRScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 30.0),
                 Text(
-                  'Show this code while\n picking up your order'
-                      .toUpperCase(),
+                  'Show this code while\n picking up your order'.toUpperCase(),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       fontSize: 15.0,
@@ -85,7 +84,7 @@ class ShowQRScreen extends StatelessWidget {
                 const SizedBox(height: 20.0),
                 Container(
                   constraints: const BoxConstraints(maxHeight: 300),
-                  child: QrImage(
+                  child: QrImageView(
                     data: userOrderId,
                     version: QrVersions.auto,
                     size: screenSize.width * 0.7,
@@ -177,8 +176,7 @@ class ShowQRScreen extends StatelessWidget {
                         }),
                       );
                     } else {
-                      return const Center(
-                          child: CircularProgressIndicator());
+                      return const Center(child: CircularProgressIndicator());
                     }
                   },
                 ),

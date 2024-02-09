@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:google_map_location_picker/google_map_location_picker.dart';
+import 'package:google_map_location_picker_flutter/google_map_location_picker_flutter.dart';
 
 import '../../../../models/user_model.dart';
 
 class ConfirmAddressDialogue extends StatefulWidget {
-  final LocationResult addressData;
+  final AddressResult addressData;
   final User userData;
   final Function(bool value, String address)? onUpdated;
 
@@ -23,7 +23,7 @@ class _ConfirmAddressDialogueState extends State<ConfirmAddressDialogue> {
   @override
   initState() {
     super.initState();
-    _address = widget.addressData.formattedAddress;
+    _address = widget.addressData.address;
   }
 
   @override

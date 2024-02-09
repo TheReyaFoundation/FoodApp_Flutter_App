@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:month_picker_dialog_2/month_picker_dialog.dart';
+import 'package:mx_month_picker/mx_month_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../models/dashboard_model.dart';
@@ -60,7 +60,7 @@ class _MonthlyEarningCardState extends State<MonthlyEarningCard> {
               const SizedBox(width: 5.0),
               InkWell(
                 onTap: () {
-                  showMonthPicker(
+                  showMonthYearPicker(
                     context: context,
                     firstDate: DateTime(DateTime.now().year - 1, 5),
                     lastDate: DateTime.now(),

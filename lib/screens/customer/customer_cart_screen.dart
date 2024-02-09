@@ -350,8 +350,8 @@ class _CustomerCartScreenState extends State<CustomerCartScreen> {
   AwesomeDialog _showSuccessAlert(context) {
     return AwesomeDialog(
       context: context,
-      dialogType: DialogType.SUCCES,
-      animType: AnimType.BOTTOMSLIDE,
+      dialogType: DialogType.success,
+      animType: AnimType.bottomSlide,
       title: 'YAY!! Order Placed',
       desc: '',
       btnOkOnPress: () {
