@@ -71,6 +71,7 @@ class MyApp extends StatelessWidget with WidgetsBindingObserver {
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           theme: ThemeData(
+              useMaterial3: false,
               appBarTheme: AppBarTheme(color: themeData.primaryColor),
               // brightness: Brightness.light,
               primaryColor: themeData.primaryColor,
